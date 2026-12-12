@@ -259,14 +259,15 @@ export function talk(s, post) {
     <p class="problem" role="alert" data-trouble="${esc(post.id)}"></p>
     ${example ? '<p class="scripted">Example likes and reviews</p>' : ''}
     ${post.voices?.length ? `<div class="voices"><p>Fans wrote</p>${post.voices.map(v => `<blockquote>${esc(v.text)}${v.times > 1 ? `<span> ${num(v.times)} times</span>` : ''}</blockquote>`).join('')}</div>` : ''}
-    ${list.length ? `<ul class="reviews">${list.map((r, i) => (example ? review(s, post, r, i) : signedReview(r))).join('')}</ul>` : ''}
+    ${list.length ? `<ul class="reviews">${list.map((r, i) => (example ? review(s, post, r, i) : signedReview(post, r))).join('')}</ul>` : ''}
     ${mine && !s.editing?.has(post.id) ? yours(post, mine) : open ? write(s, post, mine) : ''}`
 }
 
-/** Members are named as they listed themselves. They have no page among the examples. */
-const signedReview = r => {
-  const who = { id: '', name: r.author?.name ?? 'A member' }
-  return `<li>${visit(who, '', `${stamp(who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
+/** Members are named as they listed themselves, and their name leads to their island. */
+const member = author => ({ id: author ? 'members/' + author.id : '', name: author?.name ?? 'A member' })
+const signedReview = (post, r) => {
+  const who = member(r.author)
+  return `<li>${visit(who, `rev-${post.id}-${r.author?.id}`, `${stamp(who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
 }
 
 /** Attributes of a piece of glass in the colour and the cut of one island. map.js draws it. */
@@ -292,11 +293,11 @@ const when = at => new Date(at).toLocaleString('en-GB', { day: 'numeric', month:
 
 /** A post that somebody saved here. It carries no figures, because nothing about it was analysed. */
 export function entry(s, post) {
-  const who = post.mine ? YOU : { id: '', name: post.author?.name ?? 'A member' }
+  const who = post.mine ? YOU : member(post.author)
   const role = post.mine ? (post.shared ? EVERYONE : ONLY_YOU) : 'Member' + (post.author?.craft ? ', ' + post.author.craft : '')
   const id = esc(post.id)
   return `<article class="post words entry" id="post-${id}" data-post="${id}" ${glass('', 'post-' + post.id)} aria-labelledby="by-${id}">
-    <header><span class="author">${stamp(who)}<span><b id="by-${id}">${esc(who.name)}</b><span>${esc(role)}</span></span></span><time datetime="${new Date(post.at).toISOString()}">${when(post.at)}</time></header>
+    <header>${visit(who, 'by-' + post.id, `${stamp(who)}<span><b id="by-${id}">${esc(who.name)}</b><span>${esc(role)}</span></span>`, 'author')}<time datetime="${new Date(post.at).toISOString()}">${when(post.at)}</time></header>
     <p class="copy">${esc(post.text)}</p>
     <footer data-talk="${id}">${talk(s, post)}</footer>
   </article>`

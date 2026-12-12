@@ -29,6 +29,8 @@ test('saved posts carry counted likes only, no scripted label and no analysis', 
   const page = forum.entry(holding([]), post({ shared: true, mine: false, author: { id: 'm', name: 'Mira', craft: 'Printmaker' }, likes: 2, liked: true }))
   assert.match(page, /aria-label="Like, 2 likes"/)
   assert.match(plain(page), /Mira Member, Printmaker/)
+  assert.match(page, /href="#members\/m"/)
+  assert.doesNotMatch(forum.entry(holding([]), post()), /href="#members/)
   assert.doesNotMatch(page, /Example|\+ you|Analysis|class="board|Delete post|undefined|null|NaN/)
 })
 
