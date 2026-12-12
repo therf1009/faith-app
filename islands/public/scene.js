@@ -192,6 +192,8 @@ export class World {
     /** The part of the screen that panels leave free, as fractions. */
     this.free = { l: 0, r: 1, t: 0, b: 1 }
     this.middle = { t: 0.1, b: 0.78 }
+    /** Where the title ends on a narrow screen, as a fraction. The map starts below it. */
+    this.head = 0
     this.liquid.renderer.shadowMap.autoUpdate = false
     this.#environment()
     this.#floor()
@@ -617,7 +619,9 @@ export class World {
     REGIONS.forEach((region, i) => {
       const [x, z] = this.portrait ? region.tall : region.at
       const u = w.zone.value[i]
-      u.set(x, z, region.reach?.[this.portrait ? 1 : 0] ?? (this.portrait ? 18.5 : 29), lerp(u.w, this.coast * (this.zone === region.id ? 2.2 : 0.7), still ? 1 : Math.min(1, dt * 9)))
+      // A region nobody lives in has no coast.
+      const shine = !this.islands.some(i => i.region === region) ? 0 : this.zone === region.id ? 2.2 : 0.7
+      u.set(x, z, region.reach?.[this.portrait ? 1 : 0] ?? (this.portrait ? 18.5 : 29), lerp(u.w, this.coast * shine, still ? 1 : Math.min(1, dt * 9)))
     })
     this.#drift(t, flood)
     this.#people(dt, t, still)
@@ -701,7 +705,7 @@ export class World {
     const pad = [narrow ? 7 : 9, narrow ? 6.6 : 8, 6.6][level]
     const size = { x: [Math.min(...xs) - c[0] - pad, Math.max(...xs) - c[0] + pad], y: [0, [3, 7, 7.2][level]], z: [Math.min(...zs) - c[2] - pad * 0.8, Math.max(...zs) - c[2] + pad * (level === 0 ? 1.05 : 0.8)], back: Math.max(...zs) - c[2] - 0.8 }
     const rect = narrow
-      ? [{ l: 0.03, r: 0.97, t: 0.13, b: 0.89 }, { l: 0.02, r: 0.98, t: 0.18, b: 0.86 }, { l: 0.03, r: 0.97, ...this.middle }][level]
+      ? [{ l: 0.03, r: 0.97, t: Math.max(0.13, this.head), b: 0.89 }, { l: 0.02, r: 0.98, t: Math.max(0.18, this.head), b: 0.86 }, { l: 0.03, r: 0.97, ...this.middle }][level]
       : [{ l: 0.03, r: 0.97, t: 0.09, b: 0.82 }, { l: 0.05, r: 0.95, t: 0.11, b: 0.88 }, { l: 0.14, r: 0.86, ...this.middle }][level]
     return this.#fit(c, size, { az: [0, 0, -0.16][level], el: [1.1, 0.96, 0.6][level], fov: 30 }, rect)
   }
@@ -741,7 +745,7 @@ export class World {
     const { cam, flight, drag, lean, look } = this
     const { l, r, t: top, b } = this.free
     const roomy = this.stage === 'door' || this.stage === 'inside'
-    const key = [this.stage, roomy ? [this.active, this.step, l, r, top, b] : [look.level, look.region, look.id, look.level === 2 && this.middle.t + this.middle.b], this.width, this.height].join()
+    const key = [this.stage, roomy ? [this.active, this.step, l, r, top, b] : [look.level, look.region, look.id, look.level === 2 ? this.middle.t + this.middle.b : this.head], this.width, this.height].join()
     if (key !== flight.key) {
       const resized = flight.stage === this.stage && flight.level === look.level && flight.active === look.id + this.active + look.region && flight.step === this.step && !this.free.late
       const goal = this.#pose(island)

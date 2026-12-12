@@ -1,3 +1,4 @@
+import { REGIONS as LABELS } from './regions.js'
 import { TABLE } from './worlds-table.js'
 import { PAPER_WORLDS } from './worlds-paper.js'
 import { BENCH } from './worlds-bench.js'
@@ -18,11 +19,16 @@ export const THEMES = { ...TABLE, ...PAPER_WORLDS, ...BENCH, ...OPEN, ...CENTER 
  * island: the map goes straight to it. `reach` is its size, wide and narrow. The sea in
  * water.js has room for five regions and 21 islands.
  */
+// On a narrow screen the four regions stand in a column without a gap. If the island in the
+// middle comes back, it needs room there: -88, -45, 43 and 86.
+const SPOTS = {
+  table: { at: [-41, -25], tall: [0, -66] },
+  paper: { at: [41, -26], tall: [0, -22] },
+  bench: { at: [-41, 26], tall: [0, 22] },
+  open: { at: [41, 25], tall: [0, 66] },
+}
 export const REGIONS = [
-  { id: 'table', name: 'Kitchen table', note: 'Clay, dough, herbs and dye', at: [-41, -25], tall: [0, -88] },
-  { id: 'paper', name: 'Paper & ink', note: 'Books, pens, cards and sketches', at: [41, -26], tall: [0, -45] },
-  { id: 'bench', name: 'Workbench', note: 'Wood, willow, thread and tins', at: [-41, 26], tall: [0, 43] },
-  { id: 'open', name: 'Open air', note: 'Birds, dogs, courts and wind', at: [41, 25], tall: [0, 86] },
+  ...LABELS.map(region => ({ ...region, ...SPOTS[region.id] })),
   { id: 'center', name: 'notOcto', note: 'Fortnite Shorts and loud keyboards', at: [0, 0], tall: [0, 0], home: 'notocto', reach: [14, 11] },
 ]
 const PLACES = {

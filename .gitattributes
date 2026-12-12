@@ -1,0 +1,2 @@
+# The Windows command prompt needs its own line ends.
+*.cmd text eol=crlf

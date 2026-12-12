@@ -1,0 +1,11 @@
+# Accounts, sessions and edited data. Never commit these.
+/faith-data/
+/faith-backups/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+node_modules/

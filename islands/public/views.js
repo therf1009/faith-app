@@ -1,4 +1,4 @@
-import { share } from './kit.js'
+import { REGIONS } from './regions.js'
 
 /** Markup only. Every figure comes from the last successful analysis. */
 
@@ -16,7 +16,7 @@ export const num = n => (n == null ? '—' : n.toLocaleString('en-GB', { maximum
 const pct = n => (n == null ? 'No data' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(Math.round(n)))}%`)
 export const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const period = s => `${day(s.start)} to ${day(s.end)}`
-const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
+export const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
 const tip = text => ` data-tip="${esc(text)}"`
 /** How much the comments on each post changed since the month before. */
 export const change = r => (r.score == null ? 'Too early' : pct(r.filteredGrowth))
@@ -24,131 +24,148 @@ export const change = r => (r.score == null ? 'Too early' : pct(r.filteredGrowth
 export const arrow = '<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 9h22M15 1.5 23 9l-8 7.5"/></svg>'
 export const button = (label, action, { key = action, kind = 'main', off = false, more = '' } = {}) =>
   `<button type="button" class="${kind}" data-do="${action}" data-key="${key}"${off ? ' disabled' : ''}${more}>${label}</button>`
-const burst = '<svg class="burst" viewBox="0 0 48 48" stroke="currentColor" stroke-width="7" aria-hidden="true"><path d="M24 0v48M0 24h48M7 7l34 34M41 7 7 41"/></svg>'
-
 /* ---------------------------------------------------------------- frame */
 
-const out = s => ['map', 'home', 'list', 'forum'].includes(s.stage)
-const magnifier = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>'
-/** Says whether what is on screen is invented or real. The map and the list show both. */
-function origin(s, who) {
-  if (out(s)) {
-    if (s.stage === 'map' && s.look.level) return s.people.find(p => p.id === s.look.id)?.real ? ['true', 'Real', ' data'] : ['', 'Fictional', ' data']
-    return s.stage === 'forum' || s.stage === 'home' ? ['', 'Fictional', ' data'] : ['', 'Fictional', ', 1 real channel']
-  }
-  return who?.real ? ['true', 'Real', ' data'] : ['', 'Fictional', ' data']
-}
-export const bar = (s, who, [tone, kind, rest] = origin(s, who)) => `
-  <a class="sticker" href="#" aria-label="FAITH Engine, home">FAITH ENGINE<sup>®</sup></a>
-  <p class="sample ${tone}"><i></i><span>${kind}<span class="roomy">${rest}</span></span>${who && out(s) === false ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
-  ${out(s)
-    ? button('<i class="short" aria-hidden="true">?</i><span class="roomy">How it works</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })
-    : button('Leave', 'leave', { kind: 'plain-button', more: ' aria-label="Leave this creator"' })}`
+const place = (s, id, label) => `<a href="#${id}" data-key="to-${id}"${s.stage === id ? ' aria-current="page"' : ''}>${label}</a>`
+export const bar = s => `
+  <a class="sticker" href="${s.user ? '#list' : '#signin'}" aria-label="FAITH Engine, ${s.user ? 'creators' : 'sign in'}">FAITH ENGINE<sup>®</sup></a>
+  ${s.user ? `<nav class="places" aria-label="Main">${place(s, 'list', 'Creators')}${place(s, 'map', 'Islands')}</nav>` : ''}
+  <p class="sample"><i></i>Fictional data</p>
+  ${s.user ? `${button('<span class="roomy">How it works</span><span class="short" aria-hidden="true">?</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })}
+  <div class="account"><span class="email" title="${esc(s.user.email)}">${esc(s.user.email)}</span>${button('Sign out', 'signout', { kind: 'chip', off: s.leaving })}</div>` : ''}`
 
-export function pill(s, who, steps = STEPS) {
-  if (s.error) return `<div class="pill alert" data-glass="pill" data-fixed data-round="30" role="alert"><span>${esc(s.error)}</span>${button('Retry', 'retry', { kind: 'chip' })}</div>`
-  if (s.stage === 'map' || s.stage === 'list' || s.stage === 'forum') {
-    const side = (id, label) => `<li>${button(label, id, { kind: 'step', more: s.stage === id ? ' aria-current="page"' : '' })}</li>`
-    // Posts slide under the menu, so on the feed its glass is made by lens.js instead of the scene.
-    const glass = s.stage === 'forum' ? 'class="pill lens"' : 'class="pill" data-glass="pill" data-fixed data-round="30"'
-    return `<nav ${glass} aria-label="Main"><ol>${side('forum', 'Feed')}${side('map', 'People')}${s.stage === 'forum' ? '' : side('list', 'List')}</ol>${button(magnifier, 'seek', { kind: 'round find', more: ' aria-label="Search" aria-keyshortcuts="/"' })}</nav>`
-  }
-  if (s.stage !== 'inside') return ''
-  const locked = !who.real && (s.pick === null || !s.reviewed)
-  return `<nav class="pill" data-glass="pill" data-fixed data-round="30" aria-label="Review steps">
-    ${s.pending ? '<span class="busy" role="status"><i></i><i></i><i></i> Counting again</span>' : s.news ? `<span class="news">${esc(s.news)}</span>` : ''}
-    <ol${s.pending || s.news ? ' class="folded"' : ''}>${steps.map((step, i) => `<li>${button(`<span>${i + 1}</span> <b>${step.label}</b>`, 'step:' + i, {
+/** The way back, the five steps, and whatever just happened. */
+export function pill(s, who) {
+  const alert = s.error ? `<div class="alert" role="alert"><span>${esc(s.error)}</span>${s.retry ? button('Try again', 'retry', { kind: 'chip' }) : ''}</div>` : ''
+  if (!who) return alert
+  const back = `<a class="back" href="${esc(s.from)}" data-key="back"><span aria-hidden="true">‹</span><span>${s.from === '#list' ? 'Creators' : 'Islands'}</span></a>`
+  if (s.stage !== 'inside') return alert + back
+  const locked = s.pick === null || !s.reviewed
+  return `${alert}${back}<nav class="pill" aria-label="Review steps">
+    <ol>${STEPS.map((step, i) => `<li>${button(`<span>${i + 1}</span> <b>${step.label}</b>`, 'step:' + i, {
       kind: 'step', off: i === 4 && locked, more: `${s.step === i ? ' aria-current="step"' : ''} aria-label="${i + 1} ${step.label}"`,
-    })}</li>`).join('')}</ol></nav>`
+    })}</li>`).join('')}</ol></nav>
+    ${s.pending ? '<p class="busy"><i></i><i></i><i></i> Counting again</p>' : s.news ? `<p class="news">${esc(s.news)}</p>` : ''}`
 }
 
-/** The creator's photo, or their initials until there is one. */
-export const face = (s, p) => s.photos[p.id]
-  ? `<img class="face" src="${esc(s.photos[p.id])}" alt="">`
-  : `<i class="face" aria-hidden="true">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</i>`
+export const face = p => `<i class="face" aria-hidden="true">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</i>`
+export const regionName = id => REGIONS.find(r => r.id === id)?.name ?? id
 
-/* ---------------------------------------------------------------- home */
+export const loading = text => `<p class="loading" role="status">${esc(text)}</p>`
+export const failed = text => `<section class="failed"><h1 tabindex="-1">That did not load</h1><p>${esc(text)}</p>${button('Try again', 'retry')}</section>`
 
-export const home = s => `
-  <section class="home">
-    <h1 class="pitch" tabindex="-1"><span>The feed is full.</span> <span>Who’s really here?</span></h1>
-    <p class="intro">A creator gets thousands of comments. Some are from people, some are spam. FAITH sits down with the creator and works out which is which.</p>
-    <div class="go">${button('Meet the creators' + arrow, 'map')}${button('Open the feed', 'forum', { kind: 'plain-button' })}${button('Browse the list', 'list', { kind: 'plain-button' })}</div>
+/* ---------------------------------------------------------------- sign in */
+
+/** One form for both. Errors are written into it later, so nothing typed is ever lost. */
+export function sign({ stage, registration, notice }) {
+  const fresh = stage === 'create'
+  return `<section class="sign-in">
+    <h1 tabindex="-1">${fresh ? 'Create account' : 'Sign in'}</h1>
+    <p>${fresh ? 'The account is kept in this app’s own data folder. A lost password cannot be recovered.' : 'See which comments under a creator’s posts come from people, and which are spam.'}</p>
+    <form id="auth" method="post" action="/api/auth/${fresh ? 'register' : 'login'}" novalidate>
+      <p id="auth-error" class="problem" role="alert">${esc(notice ?? '')}</p>
+      <div class="field-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="email-error">
+        <p id="email-error" class="problem"></p>
+      </div>
+      <div class="field-row">
+        <label for="password">Password</label>
+        <div class="with-button"><input id="password" name="password" type="password" autocomplete="${fresh ? 'new-password' : 'current-password'}" autocapitalize="none" spellcheck="false" required aria-describedby="${fresh ? 'password-hint ' : ''}password-error">
+          <button type="button" data-do="peek" data-key="peek" aria-label="Show password" aria-pressed="false">Show</button></div>
+        ${fresh ? `<p id="password-hint" class="quiet">At least ${PASSWORD_MIN} characters. A few unrelated words work well.</p>` : ''}
+        <p id="password-error" class="problem"></p>
+      </div>
+      <button type="submit" class="main" data-key="submit"><span>${fresh ? 'Create account' : 'Sign in'}</span>${arrow}</button>
+    </form>
+    ${fresh ? '<p>Already have an account? <a href="#signin">Sign in</a></p>' : registration ? '<p>New here? <a href="#create">Create account</a></p>' : ''}
   </section>`
-
-/* ---------------------------------------------------------------- map */
-
-const members = (s, region) => s.people.filter(p => p.region === region.id)
-
-/** Three depths, as on a paper map: the sea with its regions, one region, one island. */
-export function map(s) {
-  const { level, region: at, id } = s.look
-  const region = s.regions.find(r => r.id === at)
-  const who = s.people.find(p => p.id === id)
-  const home = r => (r.home ? `map/${r.id}/${r.home}` : 'map/' + r.id)
-  const back = (label, where) => button(label, 'visit:' + where, { kind: 'crumb' })
-  return `
-  <div class="field" data-field></div>
-  <div class="trail">
-    ${level ? `<p>${back('All regions', 'map')}${level === 2 && !region.home ? back(esc(region.name), 'map/' + region.id) : ''}</p>` : ''}
-    <h1 class="pitch${who?.real ? ' as-is' : ''}" tabindex="-1"><span>${level === 0 ? 'Pick a region' : level === 1 ? esc(region.name) : esc(who.name)}</span></h1>
-  </div>
-  ${level === 0 ? `<ul aria-label="Regions">${s.regions.map((r, i) => `
-    <li><button type="button" class="zone${r.home ? ' real' : ''}" data-zone="${r.id}" data-glass="zone-${r.id}" data-tone="smoke" data-round="26" data-late="${s.seen ? i * 50 : 1500 + i * 200}" data-do="visit:${home(r)}" data-key="zone-${r.id}">
-      <b>${esc(r.name)}</b><span>${esc(r.note)}</span><em>${r.home ? 'Real channel' : many(members(s, r).length, 'creator')}</em></button></li>`).join('')}</ul>` : ''}
-  ${level === 1 ? `<ul aria-label="Creators in ${esc(region.name)}">${members(s, region).map((p, i) => `
-    <li><button type="button" class="tag" data-tag="${esc(p.id)}" data-glass="tag-${esc(p.id)}" data-tone="smoke" data-round="24" data-late="${160 + i * 60}" data-do="visit:map/${region.id}/${esc(p.id)}" data-key="tag-${esc(p.id)}">
-      ${face(s, p)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></button></li>`).join('')}</ul>` : ''}
-  ${level === 2 ? `<section class="card" data-card="${esc(who.id)}" data-glass="card" data-round="28" data-late="180">
-      ${face(s, who)}<p class="role">${esc(who.role)}</p>
-      ${button('Open' + arrow, 'visit:' + esc(who.id), { more: ` aria-label="Open ${esc(who.name)}"` })}
-    </section>` : ''}
-  <div class="zoom" data-solid data-glass="zoom" data-fixed data-round="25" data-tone="smoke" role="group" aria-label="Zoom, depth ${level + 1} of 3">
-    ${button('−', 'zoom:out', { kind: 'round', off: level === 0, more: ' aria-label="Zoom out"' })}
-    <span aria-hidden="true">${[0, 1, 2].map(i => `<i${i === level ? ' class="on"' : ''}></i>`).join('')}</span>
-    ${button('+', 'zoom:in', { kind: 'round', off: level === 2, more: ' aria-label="Zoom in"' })}
-  </div>`
 }
+/** The server has the last word, see auth.mjs. */
+export const PASSWORD_MIN = 12
 
-/* ---------------------------------------------------------------- list */
+/* ---------------------------------------------------------------- directory */
 
-export const list = s => `
-  <section class="list" data-glass="list" data-fixed data-round="30">
+const select = (id, label, value, options, all) => `<div class="field-row"><label for="f-${id}">${label}</label>
+  <select id="f-${id}" name="${id}" data-key="f-${id}">${all ? `<option value="">${all}</option>` : ''}${options.map(o => `<option value="${esc(o.value)}"${o.value === value ? ' selected' : ''}>${esc(o.label)}${o.count ? ` (${o.count})` : ''}</option>`).join('')}</select></div>`
+const amount = (id, label, value) => `<div class="field-row"><label for="f-${id}">${label}</label>
+  <input id="f-${id}" name="${id}" data-key="f-${id}" type="text" inputmode="numeric" autocomplete="off" value="${esc(value)}" aria-describedby="range-error"></div>`
+
+export function list({ filters: f, choices, more }) {
+  const named = choices.region.map(o => ({ ...o, label: regionName(o.value) }))
+  return `<section class="directory">
     <header>
       <h1 tabindex="-1">Creators</h1>
-      <label class="sr" for="query">Search by name, role or goal</label>
-      <input id="query" data-key="query" type="search" autocomplete="off" placeholder="Name, role or goal" value="${esc(s.query)}">
-      <div class="chips" role="group" aria-label="Region">
-        ${[{ id: '', name: 'All' }, ...s.regions].map(r => button(`${esc(r.name)} <small>${r.id ? members(s, r).length : s.people.length}</small>`, 'only:' + r.id, { kind: 'filter', more: ` aria-pressed="${s.only === r.id}"` })).join('')}
-      </div>
+      <p id="count" role="status"></p>
     </header>
-    <ul id="found" class="rows"></ul>
+    <form id="filters" role="search" aria-label="Find creators">
+      <div class="field-row"><label for="query">Search</label>
+        <input id="query" name="query" data-key="query" type="search" autocomplete="off" spellcheck="false" placeholder="Name, craft, city or goal" value="${esc(f.query)}" aria-keyshortcuts="/"></div>
+      <button type="button" class="chip more-button" data-do="more" data-key="more" aria-expanded="${more}" aria-controls="more">Filters</button>
+      <div id="more" class="${more ? 'open' : ''}">
+        ${select('platform', 'Platform', f.platform, choices.platform, 'All platforms')}
+        ${select('region', 'Creative region', f.region, named, 'All regions')}
+        ${select('city', 'City', f.city, choices.city, 'All cities')}
+        <fieldset aria-describedby="range-error"><legend>Followers</legend>${amount('min', 'From', f.min)}${amount('max', 'To', f.max)}</fieldset>
+        <p id="range-error" class="problem" role="alert"></p>
+        <fieldset class="defaults"><legend>Default analysis</legend>
+          <p class="quiet">Results with the standard settings. What you change in a review is not saved here.</p>
+          ${select('quality', 'Review category', f.quality, choices.quality, 'All categories')}
+          <label class="check"><input type="checkbox" name="traffic" data-key="f-traffic"${f.traffic ? ' checked' : ''}><span>Traffic needs review (${choices.traffic})</span></label>
+        </fieldset>
+      </div>
+    </form>
+    <div class="results">
+      <div class="tools"><div id="active"></div>${select('sort', 'Sort by', f.sort, [{ value: 'name', label: 'Name' }, { value: 'most', label: 'Most followers' }, { value: 'fewest', label: 'Fewest followers' }])}</div>
+      <ul id="found" class="rows"></ul>
+    </div>
   </section>`
+}
 
-export const found = (s, people) => people.length
-  ? people.map(p => `<li><button type="button" data-do="visit:${esc(p.id)}" data-key="row-${esc(p.id)}">
-      ${face(s, p)}<span class="name"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></span><span class="asks">${esc(p.goal)}</span>${arrow}</button></li>`).join('')
-  : '<li class="nobody">Nobody matches that. Try a craft, such as baker.</li>'
+/** What is switched on, each with a way to switch it off. */
+export const active = items => items.length
+  ? items.map(([key, label]) => button(`${esc(label)} <span aria-hidden="true">×</span>`, 'drop:' + key, { kind: 'filter', more: ` aria-label="Remove filter: ${esc(label)}"` })).join('') + button('Clear all', 'clear', { kind: 'plain-button' })
+  : ''
 
-/* ---------------------------------------------------------------- door */
+export const found = people => people.length
+  ? people.map(p => `<li><a href="#${esc(p.id)}" data-key="row-${esc(p.id)}">
+      ${face(p)}<span class="name"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></span>
+      <span class="where"><span>${esc(p.platform)}, ${esc(p.city)}</span><span>${num(p.followers)} followers</span></span>
+      <span class="asks">${esc(p.goal)}</span>${arrow}</a></li>`).join('')
+  : `<li class="nobody"><b>No creator matches this.</b><span>Try a craft such as baker, or remove a filter.</span>${button('Clear all', 'clear', { key: 'clear-empty', kind: 'chip' })}</li>`
 
-export const door = (s, who, post = s.feed?.posts.find(p => p.by === who.id)) => `
-  <section class="door" data-glass="main">
-    <div class="id">${face(s, who)}<div>
-      <p class="role">${esc(who.role)}</p>
-      <div class="photo"><label><input id="photo" data-key="photo" type="file" accept="image/jpeg,image/png,image/webp"><span>${s.photos[who.id] ? 'Change photo' : 'Add a photo'}</span></label>${s.photos[who.id] ? button('Remove', 'unphoto', { kind: 'text' }) : ''}</div>
-    </div></div>
-    <h1 tabindex="-1" style="--long:${Math.max(...who.name.split(/[ -]/).map(w => w.length))}">${esc(who.name)}</h1>
-    <p class="series"><b>${esc(who.series)}</b> ${esc(who.platform)}, ${esc(who.city)}. ${num(who.followers)} followers.</p>
+/* ---------------------------------------------------------------- islands */
+
+/** What stands here until the map is ready, or instead of it. The map itself is in map-views.js. */
+export const islands = status => status === 'none'
+  ? `<section class="failed"><h1 tabindex="-1">No 3D here</h1><p>The islands need WebGL, and this browser has it switched off. Every creator and analysis is also in the list.</p><a class="chip" href="#list">Open Creators</a></section>`
+  : status === 'failed'
+    ? `<section class="failed"><h1 tabindex="-1">The islands did not load</h1><p>Try again. Every creator and analysis is also in the list.</p>${button('Try again', 'unfold')}<a class="chip" href="#list">Open Creators</a></section>`
+    : loading('Loading the islands')
+
+/* ---------------------------------------------------------------- profile */
+
+export const profile = (s, who) => `
+  <section class="profile">
+    <header>${face(who)}<div><h1 tabindex="-1">${esc(who.name)}</h1><p class="role">${esc(who.role)}</p></div></header>
     <p class="about">${esc(who.background)}</p>
+    <div class="question"><h2>The question</h2><p>${esc(who.goal)}</p>
+      ${button((s.pending ? 'Opening' : 'View analysis') + arrow, 'start', { off: s.pending })}
+      ${who.region ? `<a class="chip" href="#map/${esc(who.region)}/${esc(who.id)}" data-key="island">View island</a>` : ''}
+      <p class="quiet">This creator is invented, so their permission to read the posts is simulated.</p></div>
+    <dl>
+      <div><dt>Series</dt><dd>${esc(who.series)}</dd></div>
+      <div><dt>Platform</dt><dd>${esc(who.platform)}</dd></div>
+      <div><dt>City</dt><dd>${esc(who.city)}</dd></div>
+      <div><dt>Followers</dt><dd>${num(who.followers)}</dd></div>
+      <div><dt>Age</dt><dd>${num(who.age)}</dd></div>
+      ${who.region ? `<div><dt>Creative region</dt><dd>${esc(regionName(who.region))}</dd></div>` : ''}
+    </dl>
     <div class="reads">
-      <div><h2>We read</h2><ul><li>${who.posts} posts from two months</li><li>Comments from each post’s first seven days</li><li>Views, shares, new followers and watch time</li><li>Other people’s posts on similar subjects</li></ul></div>
+      <div><h2>Subjects</h2><ul>${who.episodes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div><h2>We read</h2><ul><li>${who.posts == null ? 'Posts' : many(who.posts, 'post')} from two months</li><li>Comments from each post’s first seven days</li><li>Views, shares, new followers and watch time</li><li>Other people’s posts on similar subjects</li></ul></div>
       <div><h2>We never read</h2><ul><li>The work itself, or what made it</li><li>Private messages</li><li>Who the commenters are</li></ul></div>
     </div>
-    ${s.result
-      ? button('Go back in' + arrow, 'step:0')
-      : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: s.pending })}
-    ${post ? button('Read their post in the feed', 'visit:forum/' + esc(post.id), { kind: 'text' }) : ''}
   </section>`
 
 /* ---------------------------------------------------------------- steps */
@@ -193,7 +210,7 @@ export function performance({ result: r }) {
       <ul>${tile('Views', now.views)}${tile('Total comments', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
       </section>
     <section class="posts" data-glass="wide" data-late="170">
-      <div class="row"><h2>Comments on each post</h2><p class="key"><i class="in"></i>Comments <i class="out"></i>Spam${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} comments</span>` : ''}</p></div>
+      <div class="row"><h2>Comments on each post</h2><p class="key"><i class="in"></i>Comments <i class="out"></i>Spam</p></div>
       <div class="charts" style="grid-template-columns:${a.posts}fr ${b.posts}fr">${chart(a, 'Month before', 'before')}${chart(b, 'This month', '')}</div>
       ${r.fragile ? `<p class="warn">${change ? 'One post decides this result. Without it, the trend would turn around.' : 'The two months are very close. One post could tip it either way.'}</p>` : ''}
       ${r.loyalty.returnRate == null ? '' : `<p class="came">${r.loyalty.returning ? `<b>${many(r.loyalty.returning, 'person', 'people')}</b> came back to comment again, out of ${num(r.loyalty.previous)} the month before.` : `None of the ${num(r.loyalty.previous)} people who commented the month before came back.`}</p>`}
@@ -290,7 +307,7 @@ export function market({ result: r, pending }, who) {
 
 export function opportunities({ result: r, pick, reviewed, pending }, who) {
   return `<div class="panels opportunities">
-    <section class="title" data-glass="main"><h1 tabindex="-1">What to do next?</h1><p>${esc(who.goal)} ${care(r.advice.caution)}</p><p class="quiet">Each idea is a door on the island.</p></section>
+    <section class="title" data-glass="main"><h1 tabindex="-1">What to do next?</h1><p>${esc(who.goal)} ${care(r.advice.caution)}</p></section>
     ${r.options.map((o, i) => `<article class="option${pick === i ? ' picked' : ''}${o.blocked ? ' blocked' : ''}" data-glass="group-${i}" data-late="${80 + i * 80}"${pick === i ? ' data-tone="acid"' : ''} aria-labelledby="o-${i}">
       <p class="kind">${o.blocked ? 'Not possible' : r.suggested === i ? 'Best match' : 'Also possible'}</p>
       <h2 id="o-${i}">${esc(o.title)}</h2><p>${esc(o.partner)}</p>
@@ -335,12 +352,11 @@ export function brief({ result: r, pick, pending }, who) {
 
 const close = button('Close', 'close', { kind: 'plain-button' })
 export const help = () => `${close}<h2 id="info-title">How it works</h2>
-  <p>Twenty creators here are invented. Pick one, sit with them, and check together which comments come from real people.</p>
-  <p>The island in the middle is real: the YouTube channel notOcto, shown with permission and read only from public pages. It is never mixed with the invented ones.</p>
+  <p>Every creator here is invented, with invented posts and comments. Pick one, read their profile, and check which comments come from people and which are spam.</p>
+  <p>Islands shows the same people on a 3D map. Scroll, pinch or press + and − to move closer, and drag to look around.</p>
   <p>FAITH compares creators only with their own past. Several comments by one person on the same post count once, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
-  <p>Nothing is sent to anyone. Leaving an island clears what you decided there. A photo you add stays in this browser. Use your own, or one you may use.</p>
-  <h3>Pictures</h3>
-  <p>The islands are cut from works in the Cleveland Museum of Art, all released as CC0. The full list is in the README.</p>`
+  <p>Nothing is sent to anyone. Your choices in a review last until you leave that creator, reload or sign out. The filters in the directory always describe the standard settings.</p>
+  <p>The islands are cut from works in the Cleveland Museum of Art, all released as CC0.</p>`
 
 export function formula(r) {
   const row = (s, name) => `<tr><th scope="row">${name}<small>${period(s)}</small></th><td>${s.posts}</td><td>${num(s.observed)}</td><td>${num(s.removed)}</td><td>${num(s.filtered)}</td><td>${num(s.rate)}</td></tr>`

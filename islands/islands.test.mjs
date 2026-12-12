@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
 import { analyze } from '../engine.mjs'
 import { creators } from './creators.mjs'
@@ -80,22 +82,33 @@ test('a large audience is drawn with fewer figures, a small one reply by reply',
   assert.equal(share(run('lazar').current), 1)
 })
 
-test('the server serves the map, the creators and the same analysis', async t => {
-  const server = createApp()
+test('the server serves the page, the creators and the same analysis after signing in', async t => {
+  const dataDir = await mkdtemp(join(tmpdir(), 'faith-islands-'))
+  const server = createApp({ dataDir, cost: { N: 1024 } })
   await new Promise(done => server.listen(0, '127.0.0.1', done))
-  t.after(() => server.close())
+  t.after(async () => {
+    await new Promise(done => {
+      server.close(done)
+      server.closeAllConnections()
+    })
+    await rm(dataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 })
+  })
   const url = 'http://127.0.0.1:' + server.address().port
-  const post = (body, type = 'application/json') => fetch(url + '/api/analyze', { method: 'POST', headers: { 'Content-Type': type }, body })
-  for (const path of ['/', '/style.css', '/app.js', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
+  let cookie = ''
+  const send = (path, body, type = 'application/json') => fetch(url + path, { method: 'POST', headers: { 'Content-Type': type, Origin: url, 'X-FAITH-Request': '1', cookie }, body })
+  const post = (body, type) => send('/api/analyze', body, type)
+  for (const path of ['/', '/style.css', '/app.js', '/views.js', '/directory.js']) assert.equal((await fetch(url + path)).status, 200, path)
+  // The files of the map stay in place for a later release.
+  for (const path of ['/island.js', '/map.js', '/map.css', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
   for (const path of ['/creators.mjs', '/../server.mjs', '/..%2fserver.mjs', '/fonts']) assert.equal((await fetch(url + path)).status, 404, path)
-  const list = await (await fetch(url + '/api/cases')).json()
-  assert.deepEqual(list.map(c => c.id), [...creators, ...real].map(c => c.id))
+  assert.equal((await fetch(url + '/api/cases')).status, 401)
+  assert.equal((await post('{"consent":true,"id":"vlad"}')).status, 401)
+  cookie = (await send('/api/auth/register', '{"email":"islands@example.com","password":"a long enough phrase"}')).headers.get('set-cookie').split(';')[0]
+  const list = await (await fetch(url + '/api/cases', { headers: { cookie } })).json()
+  assert.deepEqual(list.map(c => c.id), creators.map(c => c.id))
   assert.ok(list.every(c => !c.periods && c.goal))
-  assert.deepEqual(await (await fetch(url + '/api/channel/notocto')).json(), reports.notocto)
-  assert.equal((await fetch(url + '/reports/notOcto.pdf')).headers.get('content-type'), 'application/pdf')
-  for (const path of ['/api/channel/sorina', '/api/channel/__proto__', '/reports/analysis.json']) assert.equal((await fetch(url + path)).status, 404, path)
+  for (const path of ['/api/feed', '/api/channel/notocto', '/api/channel/__proto__', '/reports/notOcto.pdf', '/reports/analysis.json']) assert.equal((await fetch(url + path, { headers: { cookie } })).status, 404, path)
   assert.equal((await post('{"consent":true,"id":"notocto"}')).status, 400)
-  assert.deepEqual(await (await fetch(url + '/api/feed')).json(), feed)
   for (const body of ['{', 'null', '{}', '{"consent":true,"id":"miron","upload":[]}']) assert.equal((await post(body)).status, 400)
   assert.equal((await post('{}', 'text/plain')).status, 415)
   assert.equal((await post('x'.repeat(5000))).status, 413)

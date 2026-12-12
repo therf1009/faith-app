@@ -1,18 +1,12 @@
 // The twenty synthetic creators of data/synthetic-creators, ready for the shared engine.
 // Every file there holds one event log. Nothing in it is changed here: a creator only
-// gets the id of the roster and a region on the map.
+// gets the id of the roster and a region on the map. The server reads its database instead,
+// see storage.mjs. This loader stays for the feed and as the reference in the tests.
 import { readFile } from 'node:fs/promises'
+import { PLACES } from './places.mjs'
 
 const DATA = new URL('../data/synthetic-creators/', import.meta.url)
 const read = async path => JSON.parse(await readFile(new URL(path, DATA), 'utf8'))
-
-/** Who lives where. The order decides the place inside a region. */
-const PLACES = {
-  table: ['sorina', 'miron', 'iulia', 'flori', 'alva'],
-  paper: ['ilinca', 'brina', 'vlad', 'naia', 'silvan'],
-  bench: ['zenia', 'lazar', 'calin', 'octav', 'nora'],
-  open: ['corvin', 'petru', 'sabina', 'alin', 'felix'],
-}
 
 export const roster = await read('creators.json')
 const byId = new Map(roster.map(p => [p.id, p]))

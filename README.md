@@ -4,23 +4,36 @@
 
 A creator and reviewer can ask how much of a surge survives filtering and which opportunity deserves a small experiment. One editable fictional event log runs through six modules. The app never scans the creator’s work for AI, ranks creators or declares who is human.
 
-## Start here
+## Start the app
 
-Use Node.js 24 from the repository root. No package installation, database, external API key or internet connection is needed after checkout.
+Use Node.js 24 or newer. There is nothing to install, and it works without an internet connection.
 
 ```sh
-node --test
+node islands/server.mjs
+```
+
+On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. You land on the list of 20 fictional creators. Stop with Ctrl+C.
+
+Run every test with `node --test`. The tests use temporary folders and never touch your data.
+
+Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands/README.md](islands/README.md) explains the accounts, backups, moving to another PC and deployment.
+
+## The earlier debug console
+
+The first, single-case demo is still here and stays separate. It has no sign-in, stores nothing and cannot reach the accounts or the database.
+
+```sh
 node server.mjs
 ```
 
-Open [the local app](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
+Open [the debug console](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
 
 For parallel work use `docs/ai-filtering-plan` as the integration branch. The simplified interface is also on `frontend/debug-console`. The first design remains on `frontend/corridor`. Branch from the version you want before editing.
 
 - [Current interface, controls and acceptance checks](FRONTEND-PROTOTYPE.md)
 - [Original product plan](FAITH-Plan.md), [broader UI roadmap](FAITH-Frontend.md) and [team research](FAITH-Teams.md) describe future capabilities. Their illustrative figures differ from this runnable sample.
 
-## Four-minute walkthrough
+## Four-minute walkthrough of the debug console
 
 | Time | Show | What changes |
 | --- | --- | --- |
@@ -32,6 +45,8 @@ For parallel work use `docs/ai-filtering-plan` as the integration branch. The si
 | 3:35–4:00 | Data | Download the editable event log or load a different fictional example. Each run uses the same engines. |
 
 ## Engine contracts
+
+Both apps use this engine unchanged.
 
 [engine.mjs](engine.mjs) coordinates the modules. Each exports a pure calculation and a trace containing input values, substituted steps and outputs. The API returns all six in `debug`. The console displays the last successful run and can download its traces. The report uses the same outputs.
 
@@ -46,7 +61,7 @@ For parallel work use `docs/ai-filtering-plan` as the integration branch. The si
 
 The classifier uses unique tokens, add-one smoothing and a 0.75 positive threshold. It abstains on unfamiliar or weak evidence. Its scores are uncalibrated. Shared phrases, coordinated fans and missing evidence can all mislead these rules. No classifier here verifies human identity, detects AI authorship of audio or determines whether individual views were automated. Data acquisition, authenticated platform access, fan pages, automatic outreach and sales projections are outside this prototype.
 
-## Editable data and local API
+## Editable data and local API of the debug console
 
 Use **Data → Download template**. Edit the UTF-8 JSON, then **Data → Choose file → Run file** after confirming fictional data. Keep real research and account exports outside the contest app, repository and tests. The server validates structure and the fictional flag. It cannot verify that a person supplied fictional content.
 

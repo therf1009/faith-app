@@ -1,16 +1,17 @@
-// Serves the map and the shared analysis. No packages, no keys, nothing stored.
+// The product server: sign-in, the directory and the shared analysis. No packages. Everything
+// it remembers is in the data folder, see storage.mjs.
 import { readFile, readdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { extname } from 'node:path'
+import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { analyze } from '../engine.mjs'
-import { creators, directory } from './creators.mjs'
-import { feed } from './feed.mjs'
-import { papers, real, reports } from './real.mjs'
+import { Refusal, createAuth } from './auth.mjs'
+import { openStorage } from './storage.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.pdf': 'application/pdf' }
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
 const KEYS = new Set(['id', 'consent', 'decisions', 'excludeGenerated'])
+const LIMIT = 4096
 
 // Only files that exist at startup are served, so a crafted path reaches nothing else.
 const files = new Map()
@@ -20,65 +21,158 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
 }
 files.set('/', 'index.html')
 
-// A picture named after a creator in public/faces is shown as their photo.
-const people = [...directory, ...real].map(p => {
-  const photo = ['jpg', 'png', 'webp'].map(type => `/faces/${p.id}.${type}`).find(path => files.has(path))
-  return photo ? { ...p, photo } : p
-})
-
 const HEADERS = {
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
-  'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'",
+  'Referrer-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
 }
 
-async function body(req) {
-  let text = ''
-  req.setEncoding('utf8')
-  for await (const part of req) {
-    text += part
-    if (text.length > 4096) return null
+const loopback = name => /^(localhost|127(\.\d{1,3}){3}|\[?::1\]?|::ffff:127(\.\d{1,3}){3})$/i.test(name ?? '')
+/** The text of a request, or null when it is too long. The rest is then left unread. */
+async function read(req) {
+  if (Number(req.headers['content-length']) > LIMIT) return null
+  const parts = []
+  let size = 0
+  for await (const part of req.iterator({ destroyOnReturn: false })) {
+    size += part.length
+    if (size > LIMIT) return null
+    parts.push(part)
   }
-  return text
+  return Buffer.concat(parts).toString('utf8')
 }
 
-export const createApp = () => createServer(async (req, res) => {
-  const json = (status, data) => {
-    res.writeHead(status, { ...HEADERS, 'Content-Type': 'application/json; charset=utf-8' })
-    res.end(JSON.stringify(data))
-  }
-  const route = req.url.split('?')[0]
-  if (req.method === 'GET' && route === '/api/cases') return json(200, people)
-  if (req.method === 'GET' && route === '/api/feed') return json(200, feed)
-  if (req.method === 'GET' && route.startsWith('/api/channel/')) {
-    const id = route.slice('/api/channel/'.length)
-    return Object.hasOwn(reports, id) ? json(200, reports[id]) : json(404, { error: 'Not found.' })
-  }
-  if (req.method === 'POST' && route === '/api/analyze') {
-    if (req.headers['content-type']?.split(';')[0] !== 'application/json') return json(415, { error: 'Use JSON for the review controls.' })
-    try {
-      const text = await body(req)
-      if (text === null) return json(413, { error: 'Only case controls are accepted.' })
-      const data = JSON.parse(text)
-      if (!data || typeof data !== 'object' || Object.keys(data).some(k => !KEYS.has(k)))
-        return json(400, { error: 'Only fictional cases and review decisions are supported.' })
-      return json(200, analyze(data, creators))
-    } catch (error) {
-      return json(400, { error: error instanceof SyntaxError ? 'Invalid JSON.' : error.message })
+/**
+ * Without `origin` the app is for this computer only: plain HTTP on a loopback address.
+ * With `origin` it is a deployment behind HTTPS, and only pages from there may send data.
+ * The other options are for tests.
+ */
+export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, ...options } = {}) {
+  const storage = openStorage({ dir: dataDir, seedDir, now })
+  const auth = createAuth(storage, { now, ...options })
+  const secure = Boolean(origin?.startsWith('https:'))
+  // The prefix makes browsers refuse this cookie unless it is Secure and tied to one host.
+  const cookie = secure ? '__Host-faith' : 'faith'
+  const headers = secure ? { ...HEADERS, 'Strict-Transport-Security': 'max-age=31536000' } : HEADERS
+
+  const local = req => loopback(req.socket.remoteAddress) && loopback(req.headers.host?.replace(/:\d+$/, ''))
+  /** A foreign name that points at this computer is refused, and so is a page from elsewhere. */
+  const trusted = req => Boolean(origin) || local(req)
+  const sameOrigin = req => req.headers.origin === (origin ?? 'http://' + req.headers.host) && req.headers['x-faith-request'] === '1'
+  const open = req => registration ?? (!origin && local(req))
+  const tokenOf = req => req.headers.cookie?.split(';').map(c => c.trim()).find(c => c.startsWith(cookie + '='))?.slice(cookie.length + 1)
+  const addressOf = req => (trustProxy && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress
+  const bake = (token, seconds) => `${cookie}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${seconds}${secure ? '; Secure' : ''}`
+
+  async function api(req, route, json) {
+    const token = tokenOf(req)
+    const signIn = () => json(401, { error: 'Sign in to continue.', registration: open(req) })
+    if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
+
+    if (req.method === 'GET') {
+      if (route !== '/api/auth/me' && route !== '/api/cases') return json(404, { error: 'Not found.' })
+      const account = auth.account(token)
+      if (!account) return signIn()
+      return json(200, route === '/api/cases' ? storage.directory() : account)
     }
+
+    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze']
+    if (req.method !== 'POST' || !known.includes(route)) return json(404, { error: 'Not found.' })
+    if (route === '/api/analyze' && !auth.account(token)) return signIn()
+    if (!sameOrigin(req)) return json(403, { error: 'Open FAITH from its own address.' })
+    if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') return json(415, { error: 'Send JSON.' })
+    const text = await read(req)
+    if (text === null) return json(413, { error: 'That is too much data.' }, { Connection: 'close' })
+
+    if (route === '/api/auth/logout') {
+      auth.logout(token)
+      return json(200, { ok: true }, { 'Set-Cookie': bake('', 0) })
+    }
+    let data
+    try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
+    if (route === '/api/analyze') return analysis(data, json)
+    if (route === '/api/auth/register' && !open(req)) return json(403, { error: 'New accounts are closed here.' })
+    const work = route === '/api/auth/register' ? auth.register : auth.login
+    const session = await work(data, { address: addressOf(req), token })
+    return json(route === '/api/auth/register' ? 201 : 200, session.account, { 'Set-Cookie': bake(session.token, session.seconds) })
   }
-  if (req.method !== 'GET' || !(files.has(route) || papers.has(route))) return json(404, { error: 'Not found.' })
-  const source = papers.get(route) ?? new URL(files.get(route), ROOT)
-  const type = TYPES[extname(source.pathname)]
-  const data = await readFile(source).catch(() => null)
-  if (!data) return json(500, { error: 'A required file is missing.' })
-  res.writeHead(200, { ...HEADERS, 'Content-Type': type.startsWith('text') ? type + '; charset=utf-8' : type })
-  res.end(data)
-})
+
+  function analysis(data, json) {
+    if (!data || typeof data !== 'object' || Object.keys(data).some(k => !KEYS.has(k))) return json(400, { error: 'Only fictional cases and review decisions are supported.' })
+    const profile = typeof data.id === 'string' ? storage.profile(data.id) : null
+    let result
+    // What the engine refuses is about the controls that were sent, so its reason is shown.
+    try { result = analyze(data, profile ? [profile] : []) } catch (error) { return json(400, { error: error.message }) }
+    return json(200, result)
+  }
+
+  const server = createServer(async (req, res) => {
+    const json = (status, data, more) => {
+      res.writeHead(status, { ...headers, ...more, 'Content-Type': 'application/json; charset=utf-8' })
+      res.end(JSON.stringify(data))
+    }
+    const route = req.url.split('?')[0]
+    try {
+      if (route.startsWith('/api/')) return await api(req, route, json)
+      if (req.method !== 'GET' || !files.has(route)) return json(404, { error: 'Not found.' })
+      const path = files.get(route)
+      const data = await readFile(new URL(path, ROOT))
+      const type = TYPES[extname(path)]
+      res.writeHead(200, { ...headers, 'Content-Type': type.startsWith('text') ? type + '; charset=utf-8' : type })
+      res.end(data)
+    } catch (error) {
+      if (res.headersSent) return res.destroy()
+      if (error instanceof Refusal) return json(error.status, { error: error.message, field: error.field }, error.wait ? { 'Retry-After': error.wait } : {})
+      console.error(`${req.method} ${files.has(route) || route.startsWith('/api/') ? route : 'request'} failed: ${error.message}`)
+      json(500, { error: 'Something went wrong on the server.' })
+    }
+  })
+  server.headersTimeout = 10_000
+  server.requestTimeout = 15_000
+  server.on('close', () => storage.close())
+  return server
+}
+
+/** Reads the environment and refuses a combination that would send passwords in the clear. */
+export function settings(env = process.env) {
+  const host = env.HOST || '127.0.0.1'
+  let origin = null
+  if (env.FAITH_ORIGIN) {
+    const url = URL.canParse(env.FAITH_ORIGIN) ? new URL(env.FAITH_ORIGIN) : null
+    if (!url || url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash) throw new Error('FAITH_ORIGIN must be an https address without a path, such as https://faith.example.com.')
+    origin = url.origin
+  }
+  if (!origin && !loopback(host)) throw new Error('Other devices can only reach FAITH over HTTPS. Set FAITH_ORIGIN to its https address, or leave HOST out to use it on this computer.')
+  if (!['', 'on', 'off', undefined].includes(env.FAITH_REGISTRATION)) throw new Error('FAITH_REGISTRATION must be on or off.')
+  return {
+    host, port: Number(env.PORT || 4318),
+    app: {
+      origin, trustProxy: env.FAITH_TRUST_PROXY === 'on',
+      registration: env.FAITH_REGISTRATION ? env.FAITH_REGISTRATION === 'on' : null,
+      dataDir: env.FAITH_DATA_DIR ? resolve(env.FAITH_DATA_DIR) : undefined,
+    },
+  }
+}
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.PORT || 4318)
-  // Only this computer can open the app, unless HOST=0.0.0.0 lets in the local network.
-  const host = process.env.HOST || '127.0.0.1'
-  createApp().listen(port, host, () => console.log(`FAITH Islands: http://${host}:${port}`))
+  try {
+    const { host, port, app } = settings()
+    const server = createApp(app)
+    server.on('error', error => {
+      console.error(error.code === 'EADDRINUSE' ? `Port ${port} is in use. FAITH may already be running. Set PORT to use another one.` : error.message)
+      server.emit('close')
+      process.exitCode = 1
+    })
+    server.listen(port, host, () => console.log(`FAITH: ${app.origin ?? `http://${host}:${port}`}\nStop it with Ctrl+C.`))
+    // Closing the server closes the database, so the data folder can be moved afterwards.
+    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => {
+      server.close(() => process.exit(0))
+      server.closeAllConnections()
+    })
+  } catch (error) {
+    console.error(error.message)
+    process.exitCode = 1
+  }
 }

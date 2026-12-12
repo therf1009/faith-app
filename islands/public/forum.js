@@ -1,3 +1,4 @@
+import { fold } from './basics.js'
 import { CAST } from './cast.js'
 import { INKS } from './inks.js'
 import { arrange, colour, hash } from './mosaic.js'
@@ -273,7 +274,7 @@ export function forum(s) {
 
 /* ---------------------------------------------------------------- search */
 
-export const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export { fold }
 /** Marks the words that were typed. Accents do not matter, so "afis" finds Afiș. */
 function lit(text, words) {
   const chars = [...text]
