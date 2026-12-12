@@ -69,7 +69,7 @@ const field = ({ name, dots, across, up, x, y, lines = '', notes = [] }) => {
   </svg>`
 }
 const log = (from, to) => v => (Math.log10(Math.max(v, from)) - Math.log10(from)) / (Math.log10(to) - Math.log10(from))
-const about = u => `${plain(u)}\n${date(u.at)}, ${num(u.views)} views, ${num(u.accounts)} ${u.accounts === 1 ? 'person' : 'people'} commented`
+const about = u => `${plain(u)}\n${date(u.at)}, ${num(u.views)} views, ${num(u.accounts)} ${u.accounts === 1 ? 'account' : 'accounts'} commented`
 
 /** A day per square, a column per week, from January to December 2025. */
 function calendar(r) {
@@ -192,27 +192,27 @@ export function comments({ result: r }) {
   const most = talked[0].commentingAccounts
   return `<div class="panels comments">
     <section class="title" data-glass="main"><h1 tabindex="-1">Watched is not discussed</h1>
-      <p>“${esc(plain(loud))}” got ${num(loud.views)} views and ${num(loud.accounts)} people talking. “${esc(plain(quiet))}” got ${num(quiet.views)} views and one.</p></section>
+      <p>“${esc(plain(loud))}” got ${num(loud.views)} views and comments from ${num(loud.accounts)} accounts. “${esc(plain(quiet))}” got ${num(quiet.views)} views and one.</p></section>
     <section data-glass="wide" data-late="90">
-      <h2>People talking, against views</h2>
+      <h2>Accounts commenting, against views</h2>
       ${field({
-        name: `${list.length} Shorts by views and by how many people commented. The most discussed has ${loud.accounts} people and ${num(loud.views)} views. The most watched has ${quiet.accounts} and ${num(quiet.views)} views.`,
+        name: `${list.length} Shorts by views and by how many accounts commented. The most discussed has ${loud.accounts} accounts and ${num(loud.views)} views. The most watched has ${quiet.accounts} and ${num(quiet.views)} views.`,
         x: log(100, 45000), y: v => v / (most + 1), across: [[100, '100'], [1000, '1k'], [10000, '10k'], [40000, '40k views']], up: [[0, '0'], [5, '5'], [10, '10'], [15, '15']],
         dots: list.map(u => ({ x: u.views, y: u.accounts, cls: marked.has(u.id) ? 'lead-dot' : '', r: marked.has(u.id) ? 7 : 4.5, tip: about(u) })),
         notes: [{ x: loud.views, y: loud.accounts, text: plain(loud) }, { x: quiet.views, y: quiet.accounts, text: plain(quiet), dx: 4, dy: -15, end: true }],
       })}
-      <p class="quiet">Each dot is one Short. Higher means more different people commented.</p>
+      <p class="quiet">Each dot is one Short. Higher means more different accounts commented.</p>
     </section>
     <section data-glass="group-0" data-late="160">
       <div class="row"><h2>${num(m.total)} comments, sorted</h2>${legend([['c-short', 'Counted'], ['c-video', 'His own'], ['c-live', 'Repeats']])}</div>
-      ${split('Comments', [{ cls: 'c-short', label: 'Counted', value: m.counted }, { cls: 'c-video', label: 'His own replies', value: m.own }, { cls: 'c-live', label: 'Repeats by the same person', value: m.repeats }])}
-      <p>Each person counts once per upload, so ${num(m.counted)} stay. He wrote ${num(m.own)} himself, which is a creator answering his audience.</p>
+      ${split('Comments', [{ cls: 'c-short', label: 'Counted', value: m.counted }, { cls: 'c-video', label: 'His own replies', value: m.own }, { cls: 'c-live', label: 'Repeats by the same account', value: m.repeats }])}
+      <p>Each account counts once per upload, so ${num(m.counted)} stay. He wrote ${num(m.own)} himself, which is a creator answering his audience.</p>
       <p class="quiet">On the island, the comments that do not count float above the rest. Only ${num(m.kinds.request)} messages look like a request. ${num(m.kinds.uncertain)} were too short or too much slang to tell.</p>
     </section>
     <section data-glass="group-1" data-late="230">
       <h2>Most discussed Shorts</h2>
       <ul class="lines links">${talked.map(t => `<li${tip(about(named(t.id)))}><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(plain(named(t.id)))}</a><i style="width:${(t.commentingAccounts / most) * 100}%"></i><b>${t.commentingAccounts}</b></li>`).join('')}</ul>
-      ${table('Most discussed and most watched Shorts', ['Short', 'People', 'Views'], [...new Set([...talked, ...watched].map(t => t.id))].map(id => [esc(plain(named(id))), num(named(id).accounts), num(named(id).views)]))}
+      ${table('Most discussed and most watched Shorts', ['Short', 'Accounts', 'Views'], [...new Set([...talked, ...watched].map(t => t.id))].map(id => [esc(plain(named(id))), num(named(id).accounts), num(named(id).views)]))}
     </section>
     <footer>${next('Compare two periods', 3)}</footer>
   </div>`
@@ -225,7 +225,7 @@ export function change({ result: r }) {
   const span = w => `${day(w.from)} to ${day(w.through)}`
   const rows = [
     ['Uploads', a.uploads, b.uploads, c.uploads], ['Total views', a.views, b.views, c.views], ['Typical views', a.medianViews, b.medianViews, c.medianViews],
-    ['Average without the best clip', a.meanViewsWithoutTop, b.meanViewsWithoutTop, c.meanViewsWithoutTop], ['People commenting per Short', a.visibleComments.pairsPerPost, b.visibleComments.pairsPerPost, c.pairsPerPost],
+    ['Average without the best clip', a.meanViewsWithoutTop, b.meanViewsWithoutTop, c.meanViewsWithoutTop], ['Accounts commenting per Short', a.visibleComments.pairsPerPost, b.visibleComments.pairsPerPost, c.pairsPerPost],
   ]
   const widest = Math.max(...rows.map(x => Math.abs(x[3])))
   const show = n => (n < 10 ? n.toFixed(2) : num(Math.round(n)))
@@ -252,7 +252,7 @@ export function change({ result: r }) {
     <section data-glass="group-1" data-late="230">
       <h2>Who came back to comment</h2>
       <div class="gates"><p><b>${o.earlierAccounts - o.accountsInBoth}</b>only before</p><p><b>${o.accountsInBoth}</b>in both</p><p><b>${o.laterAccounts - o.accountsInBoth}</b>only after</p></div>
-      <p>These are the three gates on the island. One person commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts, then on ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
+      <p>These are the three gates on the island. One account commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts, then on ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
       <p class="quiet">Comments only. Nobody can see here who came back to watch.</p>
     </section>
     <footer>${next('Plan the next test', 4)}</footer>
@@ -292,8 +292,8 @@ export function test({ result: r }, who) {
       <ol class="weeks">${Array.from({ length: 8 }, (_, i) => `<li><span>${i + 1}</span>${(i % 2 ? ['plain', 'ask'] : ['ask', 'plain']).map(k => `<i class="${k}">${k === 'ask' ? '?' : ''}</i>`).join('')}</li>`).join('')}</ol>
       <p class="tones"><span><i class="ask"></i>With the question</span><span><i class="plain"></i>Without. The order swaps every week.</span></p>
       <div class="cols">
-        <section><h2>After seven days, compare</h2><ul><li>How many different people commented</li><li>Views on each Short</li><li>How many weeks the question won</li></ul></section>
-        <section><h2>Keep in mind</h2><ul><li>Same topic, length and posting time.</li><li>Check that one loyal fan does not decide it.</li><li>The clip with 17 people talking was called “Use this sound”. One clip proves nothing yet.</li></ul></section>
+        <section><h2>After seven days, compare</h2><ul><li>How many different accounts commented</li><li>Views on each Short</li><li>How many weeks the question won</li></ul></section>
+        <section><h2>Keep in mind</h2><ul><li>Same topic, length and posting time.</li><li>Check that one loyal fan does not decide it.</li><li>The clip with comments from 17 accounts was called “Use this sound”. One clip proves nothing yet.</li></ul></section>
       </div>
       <section class="second"><h2>Second idea: more keyboard ASMR</h2>
         <ul class="lines wide-name">${[['ASMR videos', asmr], ['Other videos', other]].map(([name, x]) => `<li${tip(`${name}: ${x.uploads} videos, typically ${num(x.medianViews)} views`)}><span>${name}</span><i style="width:${(x.medianViews / asmr.medianViews) * 100}%"></i><b>${num(x.medianViews)}</b></li>`).join('')}</ul>
@@ -308,7 +308,7 @@ export function test({ result: r }, who) {
 
 export const source = r => `${button('Close', 'close', { kind: 'plain-button' })}<h2 id="info-title">Where this comes from</h2>
   <p>The public pages of <a href="${esc(r.channel.url)}" target="_blank" rel="noopener noreferrer">${esc(r.channel.handle)}</a>, read without signing in on ${date(r.asOf)}. The channel is shown with its owner’s permission.</p>
-  <p>The views of the ${num(r.channel.publicUploads)} uploads add up to the total the channel shows. Several comments by one person on the same upload count once. Names and messages were not kept.</p>
+  <p>The views of the ${num(r.channel.publicUploads)} uploads add up to the total the channel shows. Several comments by one account on the same upload count once. Names and messages were not kept.</p>
   <h3>Why there is no trend</h3>
   <p>We need five posts in each of two recent months, and exact times for the comments. The months ${r.index.windows.map(w => `${day(w.from)} to ${day(w.through)}`).join(' and ')} 2026 had no uploads.</p>
   <p><a href="/reports/notOcto.pdf" target="_blank" rel="noopener">Open the full report (PDF)</a></p>`
