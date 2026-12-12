@@ -25,7 +25,12 @@ i.c-fell { background: var(--fell); }
 i.c-rose { background: var(--rose); }
 .tones.steps span { gap: 4px; }
 .data { margin-top: 6px; }
-.data .scroll { margin-top: 4px; }
+.data .scroll { margin-top: 4px; max-height: 22rem; }
+.data thead { position: sticky; top: 0; background: var(--ink); }
+.data tbody th { overflow-wrap: anywhere; }
+.data th small { display: block; font-size: 0.875rem; color: var(--soft); }
+.panels .data + p { margin-top: 12px; }
+.panels section > h3 { margin-top: 12px; }
 .data thead th { vertical-align: bottom; line-height: 1.25; }
 .channel .score { grid-column: span 3; display: flex; flex-direction: column; justify-content: center; padding-block: 28px; }
 .channel .score { container-type: inline-size; }
