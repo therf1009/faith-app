@@ -50,13 +50,14 @@ export function bar(s) {
   <div id="menu" class="lens" popover>
     <p class="email" title="${esc(s.user.email)}">${esc(s.user.email)}</p>
     <a href="#me">My space</a>
+    <a href="#members">Member islands</a>
     <a href="#intro">What FAITH does</a>
     ${button('How it works', 'help', { key: 'help-menu', kind: 'item' })}
     ${button('Sign out', 'signout', { kind: 'item', off: s.leaving })}
   </div>` : ''}`
 }
 
-const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${s.stage === id ? ' aria-current="page"' : ''}>${label}</a></li>`
+const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${(s.stage === id || (s.stage === 'members' && id === 'list')) ? ' aria-current="page"' : ''}>${label}</a></li>`
 
 /** The menu, or the five steps of an analysis. The page slides under it, so lens.js makes its glass. */
 export function pill(s, who, steps = STEPS) {
@@ -159,7 +160,7 @@ export function list({ filters: f, choices, more }) {
     </form>
     <div class="results">
       <header class="tools" data-glass="tools" data-round="26">
-        <div class="heading"><h1 tabindex="-1">Creators</h1><p id="count" role="status"></p></div>
+        <div class="heading"><h1 tabindex="-1">Creators</h1><p id="count" role="status"></p><a class="member-link" href="#members">Member islands ${arrow}</a></div>
         ${select('sort', 'Sort by', f.sort, [{ value: 'name', label: 'Name' }, { value: 'most', label: 'Most followers' }, { value: 'fewest', label: 'Fewest followers' }])}
         <div id="active"></div>
       </header>
@@ -185,9 +186,9 @@ export const found = (s, people) => people.length
 
 /** What stands here until the map is ready, or instead of it. The map itself is in map-views.js. */
 export const islands = status => status === 'none'
-  ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">No 3D here</h1><p>The islands need WebGL, and this browser has it switched off. Every creator and analysis is also in the list.</p><a class="chip" href="#list">Open Creators</a></section>`
+  ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">Map unavailable</h1><p>This map needs WebGL. Member islands and the creator list still work here.</p><a class="chip" href="#members">Member islands</a><a class="chip" href="#list">Open Creators</a></section>`
   : status === 'failed'
-    ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">The islands did not load</h1><p>Try again. Every creator and analysis is also in the list.</p>${button('Try again', 'unfold')}<a class="chip" href="#list">Open Creators</a></section>`
+    ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">The islands did not load</h1><p>Try again. Every creator and analysis is also in the list.</p>${button('Try again', 'unfold')}<a class="chip" href="#members">Member islands</a><a class="chip" href="#list">Open Creators</a></section>`
     : loading('Loading the islands')
 
 /* ---------------------------------------------------------------- profile */

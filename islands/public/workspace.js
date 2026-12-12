@@ -212,7 +212,7 @@ export function workspace(s, portrait = '') {
         <h1 tabindex="-1">${esc(h.profile.name)}</h1>
         <p>${esc(h.career.replace(h.profile.name + ' · ', ''))}</p>
         ${h.profile.goal ? `<p class="quiet">My goal · ${esc(h.profile.goal)}</p>` : ''}
-        <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}</div>
+        <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}<a class="plain-button" href="#members">Member islands</a></div>
       </div>
       ${portrait}
     </section>
