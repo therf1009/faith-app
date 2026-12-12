@@ -276,18 +276,38 @@ function performance(home, p, preview) {
   </div>`
 }
 
+/** The island on the turntable: the one being tried, or the saved one. */
+export const shown = s => s.home.islandOptions[s.trying] ?? s.home.island
+const lookName = o => o.landform[0].toUpperCase() + o.landform.slice(1) + ' · ' + o.palette
+
+/** One island turns on the page and shows the look that is pressed. Nothing is saved before the last button. */
+function looks(s) {
+  const { islandOptions, islandChoice, listed } = s.home
+  return `<div class="looks" role="group" aria-labelledby="looks-title">
+    <h2 id="looks-title">Choose a look</h2>
+    <div class="look-options">${islandOptions.map((o, i) => `<button type="button" class="look theme-${esc(o.palette)}" data-do="space:try:${i}" data-key="look-${i}" aria-pressed="${i === s.trying}">
+      <i aria-hidden="true"></i><b>${esc(lookName(o))}</b>${i === islandChoice ? '<span>Current</span>' : ''}</button>`).join('')}</div>
+    <p class="quiet">${listed ? 'Members will see the look you save.' : 'Only you can see your island until you list it.'} Your accounts and results stay the same.</p>
+    <div class="space-line">${button(s.trying === islandChoice ? 'This is your current look' : 'Use this look', 'space:wear', { off: s.trying === islandChoice })}${link('Cancel','space:unlook')}</div>
+  </div>`
+}
+
+/** The design and nothing else, so that the score and the listing cannot change with it. */
+export const wearing = s => ({ action: 'design', revision: s.home.revision, choice: s.trying })
+
 export function workspace(s, portrait = '') {
   const h = s.home
   if (!h.profile) return start(h)
   const p = active(s)
+  const choosing = s.trying != null
   return `<div class="private-home">
     <section class="space-panel hero-space lens">
       <div class="space-cap">
         <p class="space-tag">${h.listed ? 'Listed island · private analysis' : 'Private island'}</p>
         <h1 tabindex="-1">${esc(h.profile.name)}</h1>
-        <p>${esc(h.career.replace(h.profile.name + ' · ', ''))}</p>
+        ${choosing ? looks(s) : `<p>${esc(h.career.replace(h.profile.name + ' · ', ''))}</p>
         ${h.profile.goal ? `<p class="quiet">My goal · ${esc(h.profile.goal)}</p>` : ''}
-        <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}<a class="plain-button" href="#members">Member islands</a></div>
+        <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}${h.islandOptions.length > 1 ? link('Change look','space:looks') : ''}<a class="plain-button" href="#members">Member islands</a></div>`}
       </div>
       ${portrait}
     </section>

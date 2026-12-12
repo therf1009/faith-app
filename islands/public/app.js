@@ -28,7 +28,7 @@ const blank = () => ({
   look: { level: 0, region: null, id: null }, island: null, from: '#feed',
   feed: null, forum: null, following: false, sent: null, drafts: new Map(), editing: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
-  home: null, selected: null, preview: null,
+  home: null, selected: null, preview: null, trying: null,
   memberId: null, group: null, memberFilters: members.defaults(),
 })
 let state = blank()
@@ -358,7 +358,7 @@ function route(hash, moveFocus = true) {
     state.memberId = null
   }
   if (last === 'me' && id !== 'me') {
-    state.preview = null
+    state.preview = state.trying = null
     if ($('#info').open) $('#info').close()
   }
   const before = address()
@@ -449,7 +449,7 @@ function body() {
   if (state.stage === 'failed') return views.failed('FAITH did not answer. Check that it is running.')
   if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Opening your feed')
   if (!state.user) return views.sign(state)
-  if (state.stage === 'me') return space.workspace(state, members.portrait(state.home.island))
+  if (state.stage === 'me') return space.workspace(state, members.portrait(space.shown(state)))
   if (state.stage === 'members') return members.browse(state)
   if (state.stage === 'feed') return talk.feed(state)
   if (state.stage === 'intro') return views.intro()
@@ -481,7 +481,7 @@ function paint() {
   bend()
   if (state.stage === 'me' || state.stage === 'members') {
     isle?.pause()
-    const designs = state.stage === 'me' ? [state.home.island] : state.group?.items.map(p => p.island) || []
+    const designs = state.stage === 'me' ? [space.shown(state)] : state.group?.items.map(p => p.island) || []
     showPrints(main, designs, localPrint)
   } else {
     closePrints()
@@ -609,7 +609,9 @@ const ACTIONS = {
     paint()
     if (innerWidth <= 760) $('.account-report')?.scrollIntoView({ block: 'start' })
   },
-  space(action) {
+  space(action, option) {
+    if (['looks', 'try', 'unlook'].includes(action)) return tryLook(action === 'unlook' ? null : action === 'try' ? Number(option) : state.home.islandChoice)
+    if (action === 'wear') return state.trying !== null && saveSpace(null, space.wearing(state))
     if (action === 'restore') {
       state.preview = null
       paint()
@@ -914,6 +916,17 @@ function modal(html) {
   info.showModal()
 }
 
+/** Shows a look without saving it. Null closes the choice and brings back the saved one. */
+function tryLook(option) {
+  const before = state.trying
+  state.trying = option
+  if (option === null) state.error = null
+  paint()
+  if (option === null) $('[data-key="space:looks"]')?.focus({ preventScroll: true })
+  else if (before === null) $(`[data-key="look-${option}"]`)?.focus({ preventScroll: true })
+  $('#status').textContent = option === null ? 'Your look has not changed' : option === state.home.islandChoice ? 'Showing your current look' : 'Showing a look that is not saved'
+}
+
 async function saveSpace(form, ready = null) {
   const mine = state
   if (mine.saving || !mine.home) return
@@ -944,7 +957,9 @@ async function saveSpace(form, ready = null) {
       state.preview = data
     } else {
       state.home = data
-      state.preview = null
+      state.trying = null
+      // A look has nothing to do with the filters that are being tried.
+      if (body.action !== 'design') state.preview = null
       if (['visibility', 'revoke'].includes(body.action)) renewForum(body.action === 'revoke')
       if (body.action === 'add') state.selected = data.accounts.at(-1).id
       else if (!data.accounts.some(a => a.id === state.selected)) state.selected = data.primary
@@ -952,7 +967,7 @@ async function saveSpace(form, ready = null) {
     if (form?.closest('#info')) $('#info').close()
     state.error = null
     paint()
-    $('#status').textContent = preview ? 'Preview calculated' : body.action === 'rules' ? 'Rules saved' : 'Workspace saved'
+    $('#status').textContent = preview ? 'Preview calculated' : body.action === 'rules' ? 'Rules saved' : body.action === 'design' ? 'Look saved' : 'Workspace saved'
     if (state.stage === 'me') {
       if (preview || ['summary', 'sample', 'import', 'local', 'rules'].includes(body.action)) {
         const area = innerWidth > 760 ? '.account-report' : '.space-score'
@@ -960,6 +975,7 @@ async function saveSpace(form, ready = null) {
         // The control that was used may be gone, and the result is what comes next.
         $('.space-score h2')?.focus({ preventScroll: true })
       }
+      else if (body.action === 'design') $('[data-key="space:looks"]')?.focus({ preventScroll: true })
       else if (['setup', 'revoke'].includes(body.action)) scrollTo(0,0)
       else if (body.action === 'add') $('.account-report')?.scrollIntoView({ block: 'nearest' })
     }
@@ -1032,6 +1048,7 @@ document.addEventListener('keydown', event => {
     event.preventDefault()
     return seek()
   }
+  if (event.key === 'Escape' && !writing && state.stage === 'me' && state.trying !== null && !$('#menu').matches(':popover-open')) tryLook(null)
   if (event.key === 'Escape' && !writing && state.stage === 'members' && state.memberId && !$('#menu').matches(':popover-open')) visit('#members')
   if (event.key === 'Escape' && !writing && creatorOpen() && !$('#menu').matches(':popover-open')) visit(state.stage === 'inside' ? '#' + state.id : state.from)
 })
