@@ -55,8 +55,9 @@ test('only this creator’s account and post pairs contribute to the index',()=>
 
 test('unchanged reviewed responses per post give a zero index',()=>{
   const copy=structuredClone(cases[0])
-  const period=copy.periods[1]
-  period.replies=Array.from({length:80},(_,i)=>reply(period.posts[i%10],'account'+i,i))
+  for (const period of copy.periods) {
+    period.replies=Array.from({length:80},(_,i)=>reply(period.posts[i%10],'account'+i,period.start+'-'+i))
+  }
   const result=run({},[copy])
   assert.equal(result.score,0)
   assert.equal(result.advice.quality,'steady')
