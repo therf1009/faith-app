@@ -615,6 +615,7 @@ const ACTIONS = {
       return
     }
     if (action === 'primary') return saveSpace(null)
+    if (action === 'keep') return state.preview && saveSpace(null, space.ruling(state))
     modal(space.dialogue(state.home, space.active(state), action))
   },
   refreshHome: () => { $('#info').close(); location.reload() },
@@ -880,7 +881,7 @@ function modal(html) {
   info.showModal()
 }
 
-async function saveSpace(form) {
+async function saveSpace(form, ready = null) {
   const mine = state
   if (mine.saving || !mine.home) return
   const preview = form?.dataset.space === 'review'
@@ -891,7 +892,7 @@ async function saveSpace(form) {
   mine.saving = true
   if (submit) submit.disabled = true
   try {
-    const body = form ? await space.submission(form, mine.home, selected) : { action: 'primary', revision: mine.home.revision, id: selected.id }
+    const body = ready ?? (form ? await space.submission(form, mine.home, selected) : { action: 'primary', revision: mine.home.revision, id: selected.id })
     if (mine !== state || (form && !form.isConnected)) return
     const response = await send(preview ? '/api/workspace/review' : '/api/workspace', body).catch(() => null)
     if (mine !== state) return
@@ -918,11 +919,13 @@ async function saveSpace(form) {
     if (form?.closest('#info')) $('#info').close()
     state.error = null
     paint()
-    $('#status').textContent = preview ? 'Preview calculated' : 'Workspace saved'
+    $('#status').textContent = preview ? 'Preview calculated' : body.action === 'rules' ? 'Rules saved' : 'Workspace saved'
     if (state.stage === 'me') {
-      if (preview || ['summary', 'sample', 'import'].includes(body.action)) {
+      if (preview || ['summary', 'sample', 'import', 'local', 'rules'].includes(body.action)) {
         const area = innerWidth > 760 ? '.account-report' : '.space-score'
         $(area)?.scrollIntoView({ block: 'start' })
+        // The control that was used may be gone, and the result is what comes next.
+        $('.space-score h2')?.focus({ preventScroll: true })
       }
       else if (['setup', 'revoke'].includes(body.action)) scrollTo(0,0)
       else if (body.action === 'add') $('.account-report')?.scrollIntoView({ block: 'nearest' })
