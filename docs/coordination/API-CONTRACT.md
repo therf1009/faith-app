@@ -94,3 +94,25 @@ This changes the shared wording rule only, preserving the current promotion and 
 Account reports also return observedIndex and reviewGap (observed growth minus reviewed growth in percentage points). These values describe rule effects. No AI causation can be inferred. No score, traffic ratio, disclosure or request share comes from the decorative model.
 
 In GET /api/feed, each fictional post's text, initial likes, reviewer identity, stars and review text are scripted. Post order, suggested people and the choice of figures are editorial. Dates are picked from the event log. Voices are selected repeated phrases with occurrence counts. The path is fictional roster context. Other stats are derived from the default calculations. Plans use the selected fictional opportunity and its supporting account count. Visitor contributions are separate from calculated evidence.
+
+## Forum continuity · #9
+
+GET /api/feed retains the scripted Phase 1 layer. GET /api/forum?page=1 returns a separate page of account posts, including signed-in members' explicitly shared posts. Add following=1 for followed authors. The page size is ten. A demo reaction is a private overlay for the current visitor, keyed by the existing post id. No action affects the six engines. All text is plain text.
+
+```json
+{"page":1,"limit":10,"total":1,"items":[{"id":"POST","text":"I tried two inks.","at":1797112800000,"mine":true,"author":null,"shared":false,"likes":0,"liked":false,"reviews":[]}],"demo":[{"id":"by-sorina","liked":true,"review":{"text":"Clear comparison","stars":4}}]}
+```
+
+A shared post has `author: {id,name,craft}` from the creator's current listing. Likes on member posts are actual aggregate counts, including the viewer's like. Reviews have text, stars, mine and author. A private entry has no other viewers. A demo overlay has at most one saved review per account per post. Show the difference between scripted totals and the viewer's own response.
+
+POST /api/forum accepts one of the following objects and returns `{"ok":true}`. Reload the affected page. All writes require a session, same-origin JSON and the FAITH request header. A new post returns its id as well.
+
+```json
+{"action":"post","text":"I tried two inks.","shared":false}
+{"action":"like","id":"POST","liked":true}
+{"action":"review","id":"POST","stars":4,"text":"Clear comparison","shared":false}
+{"action":"unreview","id":"POST"}
+{"action":"delete","id":"POST"}
+```
+
+Post and review text are 1–280 characters. A shared post requires a listed profile and explicit sharing. Reviews on shared posts also require a listed profile and shared=true. Reviews on samples and private posts must use shared=false. Only the author can delete a post. Unlisting deletes shared posts and shared reviews together with incoming follows. Revocation also removes the owner's private Forum records and outgoing follows. Confirm these consequences in the interface.
