@@ -1,52 +1,62 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { analyze } from '../engine.mjs'
 import { creators } from './creators.mjs'
 import { createApp } from './server.mjs'
-import { FEED, loadFeed } from './public/forum-data.js'
-import { INKS, contrast, fold, textOn } from './public/forum.js'
+import { feed, figure } from './feed.mjs'
+import { CAST } from './public/cast.js'
+import { contrast, fold, textOn } from './public/forum.js'
+import { INKS } from './public/inks.js'
+import { share } from './public/kit.js'
 import { COLS, KINDS, arrange, fits, variants } from './public/mosaic.js'
+import { REGIONS, THEMES } from './public/worlds.js'
 
 const run = (id, more = {}) => analyze({ consent: true, id, ...more }, creators)
 
-test('the festival founder: most of the surge is noise', () => {
-  const r = run('vlad')
-  assert.deepEqual([r.prior.observed, r.prior.filtered, r.current.observed, r.current.filtered], [99, 72, 288, 117])
-  assert.equal(r.score, 162.5)
-  assert.ok(r.observedGrowth > 190)
-  assert.equal(r.options[r.suggested].topic, 'Constanța')
-  assert.ok(r.activity.find(a => a.key === 'views').flag)
-})
-
-test('the faith app founder: a quiet audience that is mostly real', () => {
-  const r = run('teo')
-  assert.deepEqual([r.prior.filtered, r.current.filtered, r.current.removed], [48, 66, 14])
-  assert.equal(r.score, 137.5)
-  assert.equal(r.options[r.suggested].topic, 'Forgiveness')
-  assert.equal(r.activity.filter(a => a.flag).length, 0)
-})
-
-test('the musician matches the shared scenario, figure for figure', () => {
-  const [ours, shared] = [run('mara'), analyze({ consent: true, id: 'demo' })]
-  for (const key of ['score', 'observedGrowth', 'filteredGrowth', 'marketGrowth', 'unfilteredGrowth', 'suggested']) assert.equal(ours[key], shared[key], key)
-  assert.deepEqual(ours.loyalty, shared.loyalty)
-  assert.equal(run('mara', { decisions: { promotion: 'keep' } }).score, 200)
-})
-
-test('a smaller audience and a history that is too short', () => {
-  assert.equal(Math.round(run('mihnea').score), 83)
-  assert.equal(run('dinu').score, null)
-  assert.equal(run('dinu').advice.quality, 'limited history')
-})
-
-test('each creator gets a suggestion from their own audience and six traces', () => {
-  for (const { id } of creators) {
-    const r = run(id)
-    assert.notEqual(r.suggested, null, id)
-    assert.ok(!r.options[r.suggested].blocked && r.options[r.suggested].own.posts >= 2, id)
-    assert.ok(r.loyalty.returning > 0 && r.loyalty.returning < r.loyalty.previous, id)
+test('the engine gives the results that came with the datasets', async () => {
+  const expected = JSON.parse(await readFile(new URL('../data/synthetic-creators/analysis.json', import.meta.url), 'utf8'))
+  assert.equal(creators.length, 20)
+  assert.deepEqual(new Set(creators.map(c => c.id)), new Set(expected.map(e => e.id)))
+  for (const e of expected) {
+    const r = run(e.id)
+    assert.equal(r.score, e.score, e.id)
+    assert.equal(r.suggested, e.suggested, e.id)
+    assert.deepEqual([r.prior.filtered, r.current.filtered, r.current.observed], [e.windows[0].filtered, e.windows[1].filtered, e.windows[1].observed], e.id)
+    assert.deepEqual([r.loyalty.returning, r.fragile, r.marketGrowth], [e.returning, e.fragile, e.marketGrowth], e.id)
     assert.equal(r.debug.length, 6)
   }
+})
+
+test('every creator has an island, a cast, inks and a place in one of four regions', () => {
+  for (const c of creators) {
+    assert.ok(THEMES[c.id] && CAST[c.id] && INKS[c.id], c.id)
+    assert.ok(REGIONS.some(r => r.id === c.region), c.id)
+    assert.ok(c.name && c.series && c.background && c.city && c.episodes.length, c.id)
+  }
+  assert.equal(Object.keys(THEMES).length, creators.length)
+  for (const r of REGIONS) assert.equal(creators.filter(c => c.region === r.id).length, 5, r.id)
+})
+
+test('what the posts say about a month is what the engine finds', () => {
+  assert.ok(run('sorina').score > 100 && run('sorina', { decisions: { prompt: 'exclude' } }).score < 100)
+  assert.ok(run('vlad').observedGrowth > 0 && run('vlad').filteredGrowth < 0)
+  assert.ok(run('miron').fragile)
+  assert.equal(run('petru').activity.find(a => a.key === 'seconds').current, null)
+  assert.equal(run('alva').loyalty.returning, 0)
+  assert.equal(run('octav').score, 100)
+  assert.ok(run('naia').marketGrowth < 0 && run('silvan').marketGrowth > 0 && run('silvan').score < 100)
+  assert.deepEqual(['sabina', 'lazar'].map(id => run(id).score), [null, null])
+  assert.deepEqual(['calin', 'felix'].map(id => run(id).suggested), [null, null])
+})
+
+test('a large audience is drawn with fewer figures, a small one reply by reply', () => {
+  for (const { id } of creators) {
+    const { current } = run(id)
+    const per = share(current)
+    assert.ok(current.observed / per <= 300 && Math.max(...current.perPost.map(p => p.observed)) / per <= 40, id)
+  }
+  assert.equal(share(run('lazar').current), 1)
 })
 
 test('the server serves the map, the creators and the same analysis', async t => {
@@ -55,55 +65,48 @@ test('the server serves the map, the creators and the same analysis', async t =>
   t.after(() => server.close())
   const url = 'http://127.0.0.1:' + server.address().port
   const post = (body, type = 'application/json') => fetch(url + '/api/analyze', { method: 'POST', headers: { 'Content-Type': type }, body })
-  for (const path of ['/', '/style.css', '/app.js', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js']) assert.equal((await fetch(url + path)).status, 200, path)
+  for (const path of ['/', '/style.css', '/app.js', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
   for (const path of ['/creators.mjs', '/../server.mjs', '/..%2fserver.mjs', '/fonts']) assert.equal((await fetch(url + path)).status, 404, path)
   const list = await (await fetch(url + '/api/cases')).json()
-  assert.deepEqual(list.map(c => c.id), ['vlad', 'alma', 'costin', 'mihnea', 'mara', 'sandu', 'ada', 'crina', 'luca', 'teo', 'tudor', 'cezar', 'radu', 'dinu'])
+  assert.deepEqual(list.map(c => c.id), creators.map(c => c.id))
   assert.ok(list.every(c => !c.periods && c.goal))
-  for (const body of ['{', 'null', '{}', '{"consent":true,"id":"mara","upload":[]}']) assert.equal((await post(body)).status, 400)
+  assert.deepEqual(await (await fetch(url + '/api/feed')).json(), feed)
+  for (const body of ['{', 'null', '{}', '{"consent":true,"id":"miron","upload":[]}']) assert.equal((await post(body)).status, 400)
   assert.equal((await post('{}', 'text/plain')).status, 415)
   assert.equal((await post('x'.repeat(5000))).status, 413)
-  assert.equal((await (await post('{"consent":true,"id":"vlad"}')).json()).score, 162.5)
+  assert.equal((await (await post('{"consent":true,"id":"vlad"}')).json()).score, run('vlad').score)
 })
 
-test('every figure in the feed is the one the engine gives', () => {
-  const real = {
-    crowd: r => ({ people: r.current.filtered, noise: r.current.removed }),
-    index: r => ({ score: Math.round(r.score * 10) / 10 }),
-    bars: r => ({ was: r.prior.filtered / r.prior.posts, values: r.current.perPost.map(p => p.filtered) }),
-    back: r => ({ back: r.loyalty.returning, of: r.loyalty.previous }),
-    growth: r => ({ raw: Math.round(r.observedGrowth), real: Math.round(r.filteredGrowth) }),
-    change: (r, { what }) => { const m = r.activity.find(a => a.key === what); return { what, from: m.prior, to: m.current } },
-    ask: (r, { text }) => ({ text, accounts: r.options.find(o => o.own.example === text)?.own.accounts }),
-    market: ({ current: { market: m } }) => ({ documented: m.documented, assisted: m.assisted, unknown: m.unknown, generated: m.generated }),
-    path: (r, stat, creator) => ({ steps: creator.path }),
-  }
-  assert.deepEqual(Object.keys(real).sort(), [...KINDS].sort())
-  for (const post of FEED) {
+test('every post shows three to six figures of its own creator', () => {
+  assert.deepEqual(new Set(feed.posts.map(p => p.by)), new Set(creators.map(c => c.id)))
+  for (const post of feed.posts) {
+    assert.ok(post.stats.length >= 3 && post.stats.length <= 6, post.id)
     const [r, creator] = [run(post.by), creators.find(c => c.id === post.by)]
-    for (const { kind, ...shown } of post.stats) {
-      const actual = real[kind](r, shown, creator)
-      if (kind === 'bars') actual.was = Math.round(actual.was)
-      assert.deepEqual(shown, actual, `${post.id}: ${kind}`)
-    }
+    for (const stat of post.stats) assert.deepEqual(stat, figure(stat.what ?? stat.kind, r, creator), `${post.id}: ${stat.kind}`)
+    assert.ok(post.stats.every(x => KINDS.includes(x.kind)), post.id)
   }
 })
 
-test('the feed names only known people and hands out a fresh copy', async () => {
+test('fan comments come from the event log of the same creator', () => {
+  for (const post of feed.posts) {
+    const written = creators.find(c => c.id === post.by).periods[1].replies.filter(r => !r.bot).map(r => r.text)
+    assert.equal(post.voices.length, 2, post.id)
+    for (const v of post.voices) assert.ok(written.filter(t => t.startsWith(v.text)).length >= v.times, post.id)
+  }
+})
+
+test('the feed names only known people', () => {
   const known = new Set(creators.map(c => c.id))
-  const feed = await loadFeed()
-  const named = [...feed.people, ...feed.jobs.map(j => j.by), ...feed.posts.flatMap(p => [p.by, ...p.reviews.map(r => r.by)])]
+  const named = [...feed.people, ...feed.plans.map(p => p.by), ...feed.posts.flatMap(p => [p.by, ...p.reviews.map(r => r.by)])]
   assert.deepEqual(named.filter(id => !known.has(id)), [])
   assert.equal(new Set(feed.posts.map(p => p.id)).size, feed.posts.length)
-  assert.ok(feed.posts.every(p => p.reviews.every(r => r.by !== p.by && r.stars >= 1 && r.stars <= 5)))
-  feed.posts[0].reviews.length = 0
-  assert.ok((await loadFeed()).posts[0].reviews.length)
+  assert.ok(feed.posts.every(p => p.reviews.length && p.reviews.every(r => r.by !== p.by && r.stars >= 1 && r.stars <= 5)))
 })
 
 test('the grid is full, drops nothing and never repeats itself', () => {
   let last = ''
   const seen = new Set()
-  for (const post of FEED) {
+  for (const post of feed.posts) {
     const made = arrange(post.stats, post.id, last)
     assert.notEqual(made.plan, last)
     assert.deepEqual(new Set(made.tiles.map(t => t.stat)), new Set(post.stats))
@@ -112,7 +115,7 @@ test('the grid is full, drops nothing and never repeats itself', () => {
     last = made.plan
     seen.add(made.plan + made.tiles.map(t => t.stat.kind))
   }
-  assert.equal(seen.size, FEED.length)
+  assert.equal(seen.size, feed.posts.length)
 })
 
 test('any mix of three to six figures finds a place', () => {
@@ -130,5 +133,5 @@ test('text can be read on every ink', () => {
 })
 
 test('search ignores case and Romanian accents', () => {
-  assert.equal(fold('Constanța'), fold('CONSTANTA'))
+  assert.equal(fold('Răchitaru'), fold('RACHITARU'))
 })

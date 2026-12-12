@@ -1,3 +1,5 @@
+import { share } from './kit.js'
+
 /** Markup only. Every figure comes from the last successful analysis. */
 
 export const STEPS = [
@@ -12,8 +14,6 @@ const swaps = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#3
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
 export const num = n => (n == null ? '—' : n.toLocaleString('en-GB', { maximumFractionDigits: 1 }))
 const pct = n => (n == null ? 'No data' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(Math.round(n)))}%`)
-/** A topic in the middle of a sentence. Abbreviations such as AI keep their capitals. */
-const inline = text => (/^[A-Z]{2}/.test(text) ? text : text[0].toLowerCase() + text.slice(1))
 const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const period = s => `${day(s.start)} to ${day(s.end)}`
 const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
@@ -89,7 +89,7 @@ export function map(s) {
     <li><button type="button" class="tag" data-tag="${esc(p.id)}" data-glass="tag-${esc(p.id)}" data-tone="smoke" data-round="24" data-late="${160 + i * 60}" data-do="visit:map/${region.id}/${esc(p.id)}" data-key="tag-${esc(p.id)}">
       ${face(s, p)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></button></li>`).join('')}</ul>` : ''}
   ${level === 2 ? `<section class="card" data-card="${esc(who.id)}" data-glass="card" data-round="28" data-late="180">
-      ${face(s, who)}<div><p class="role">${esc(who.role)}</p><p class="goal">${esc(who.goal)}</p></div>
+      ${face(s, who)}<p class="role">${esc(who.role)}</p>
       ${button('Open' + arrow, 'visit:' + esc(who.id), { more: ` aria-label="Open ${esc(who.name)}"` })}
     </section>` : ''}
   <div class="zoom" data-solid data-glass="zoom" data-fixed data-round="25" data-tone="smoke" role="group" aria-label="Zoom, depth ${level + 1} of 3">
@@ -117,28 +117,27 @@ export const list = s => `
 export const found = (s, people) => people.length
   ? people.map(p => `<li><button type="button" data-do="visit:${esc(p.id)}" data-key="row-${esc(p.id)}">
       ${face(s, p)}<span class="name"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></span><span class="asks">${esc(p.goal)}</span>${arrow}</button></li>`).join('')
-  : '<li class="nobody">Nobody matches that. Try a role, such as musician.</li>'
+  : '<li class="nobody">Nobody matches that. Try a craft, such as baker.</li>'
 
 /* ---------------------------------------------------------------- door */
 
-export const door = (s, who) => `
+export const door = (s, who, post = s.feed?.posts.find(p => p.by === who.id)) => `
   <section class="door" data-glass="main">
     <div class="id">${face(s, who)}<div>
       <p class="role">${esc(who.role)}</p>
       <div class="photo"><label><input id="photo" data-key="photo" type="file" accept="image/jpeg,image/png,image/webp"><span>${s.photos[who.id] ? 'Change photo' : 'Add a photo'}</span></label>${s.photos[who.id] ? button('Remove', 'unphoto', { kind: 'text' }) : ''}</div>
     </div></div>
-    <h1 tabindex="-1">${esc(who.name)}</h1>
-    <ol class="career" aria-label="Career so far">${(who.path ?? []).map(p => `<li>${esc(p)}</li>`).join('')}</ol>
-    <p class="goal">${esc(who.goal)}</p>
+    <h1 tabindex="-1" style="--long:${Math.max(...who.name.split(/[ -]/).map(w => w.length))}">${esc(who.name)}</h1>
+    <p class="series"><b>${esc(who.series)}</b> ${esc(who.platform)}, ${esc(who.city)}. ${num(who.followers)} followers.</p>
+    <p class="about">${esc(who.background)}</p>
     <div class="reads">
-      <div><h2>We read</h2><ul><li>${who.posts} posts over two 28-day periods</li><li>Replies in each post’s first seven days</li><li>Totals for views, follows, shares and clicks</li><li>Other people’s posts about ${esc(inline(who.topic))}</li></ul></div>
+      <div><h2>We read</h2><ul><li>${who.posts} posts over two 28-day periods</li><li>Replies in each post’s first seven days</li><li>Totals for views, follows, shares and clicks</li><li>Other people’s posts on similar subjects</li></ul></div>
       <div><h2>We never read</h2><ul><li>The work itself, or what made it</li><li>Private messages</li><li>Who the repliers are</li></ul></div>
     </div>
-    <label class="check"><input type="checkbox" id="consent" data-key="consent"${s.consent ? ' checked' : ''}${s.result ? ' disabled' : ''}>
-      <span>The creator is here and agrees. Consent is simulated because this account is fictional.</span></label>
     ${s.result
       ? button('Go back in' + arrow, 'step:0')
-      : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: !s.consent || s.pending })}
+      : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: s.pending })}
+    ${post ? button('Read their post in the feed', 'visit:forum/' + esc(post.id), { kind: 'text' }) : ''}
   </section>`
 
 /* ---------------------------------------------------------------- steps */
@@ -172,7 +171,7 @@ export function performance({ result: r }) {
       ${r.loyalty.returnRate == null ? '' : `<p><b>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)}</b> earlier accounts came back</p>`}
     </section>
     <section class="posts" data-glass="wide" data-late="170">
-      <div class="row"><h2>Answers, post by post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside</p></div>
+      <div class="row"><h2>Answers, post by post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? ` <span>1 figure on the island is ${share(b)} replies</span>` : ''}</p></div>
       <div class="charts">${chart(a, 'Earlier')}${chart(b, 'Latest')}</div>
       ${r.fragile ? '<p class="warn">One post changes the direction of this result. Treat it with care.</p>' : ''}
     </section>
@@ -226,7 +225,7 @@ export function market({ result: r, pending }, who) {
   const kinds = [['documented', b.documented, 'Process documented'], ['assisted', b.assisted, 'AI-assisted'], ['unknown', b.unknown, 'Unknown origin'], ['generated', b.generated, 'Disclosed as generated']]
   return `<div class="panels market">
     <section class="title" data-glass="main">
-      <h1 tabindex="-1">${esc(r.topic)}, outside your feed</h1>
+      <h1 tabindex="-1">Outside ${esc(r.topic)}</h1>
       <p>Other people’s posts. ${many(b.publishers, 'publisher')}, ${num(b.posts)} posts, ${num(b.works)} distinct works.</p>
     </section>
     <section class="score" data-glass="side" data-late="80">

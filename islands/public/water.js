@@ -8,7 +8,7 @@ import { dice, lerp } from './kit.js'
  */
 
 export const LEVEL = -0.5
-const MAX = 14
+const MAX = 20
 
 const fragment = /* glsl */ `
 #define MAX ${MAX}
@@ -19,7 +19,7 @@ uniform vec4 isle[MAX];   // x, z, radius, presence
 uniform int kind[MAX];
 uniform sampler2D grain;  // layered noise in red, plain noise in green
 uniform vec3 deep[MAX], glow[MAX];
-uniform vec4 zone[3];     // x, z, radius, brightness
+uniform vec4 zone[4];     // x, z, radius, brightness
 uniform vec2 res;
 uniform vec4 wake;
 uniform vec3 eye, sun, horizon;
@@ -188,7 +188,7 @@ void main() {
   c += vec3(.62, 1., .14) * (rim * 1.6 + rim * bolt(p * .22, .02) * 5.);
 
   // Regions, seen from far away: a charged coastline drawn on the water.
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 4; i++) {
     if (zone[i].w < .01) continue;
     vec2 to = (p - zone[i].xy) * vec2(1., 1.22);
     float a = atan(to.y, to.x);
@@ -255,7 +255,7 @@ export class Water {
       feed: { value: feed }, mirror: { value: this.mirror.texture }, time: { value: 0 }, flood: { value: 0 }, env: { value: 0 }, count: { value: 0 },
       isle: { value: Array.from({ length: MAX }, () => new THREE.Vector4()) }, deep: { value: colours() }, glow: { value: colours() },
       grain: { value: grain() }, kind: { value: new Int32Array(MAX) },
-      zone: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) },
+      zone: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) },
       res: { value: new THREE.Vector2(1, 1) }, wake: { value: new THREE.Vector4() }, eye: { value: new THREE.Vector3() }, sun: { value: new THREE.Vector3(0, 1, 0) }, horizon: { value: new THREE.Color() },
     }
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShaderMaterial({

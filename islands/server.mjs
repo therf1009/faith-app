@@ -5,6 +5,7 @@ import { extname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { analyze } from '../engine.mjs'
 import { creators, directory } from './creators.mjs'
+import { feed } from './feed.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
@@ -47,6 +48,7 @@ export const createApp = () => createServer(async (req, res) => {
   }
   const route = req.url.split('?')[0]
   if (req.method === 'GET' && route === '/api/cases') return json(200, people)
+  if (req.method === 'GET' && route === '/api/feed') return json(200, feed)
   if (req.method === 'POST' && route === '/api/analyze') {
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return json(415, { error: 'Use JSON for the review controls.' })
     try {

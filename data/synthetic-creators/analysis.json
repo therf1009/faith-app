@@ -1,0 +1,2185 @@
+[
+  {
+    "id": "sorina",
+    "fictional": true,
+    "name": "Sorina Lutofir",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 7,
+        "observed": 464,
+        "filtered": 426,
+        "rate": 60.857142857142854,
+        "traffic": {
+          "views": 356743,
+          "seconds": 19,
+          "follows": 821,
+          "shares": 2212,
+          "clicks": 3211,
+          "actions": 337
+        },
+        "selectedWorks": 32,
+        "allWorks": 38
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 8,
+        "observed": 601,
+        "filtered": 564,
+        "rate": 70.5,
+        "traffic": {
+          "views": 365576,
+          "seconds": 21,
+          "follows": 841,
+          "shares": 2267,
+          "clicks": 3290,
+          "actions": 345
+        },
+        "selectedWorks": 41,
+        "allWorks": 49
+      }
+    ],
+    "score": 115.84507042253522,
+    "reason": null,
+    "filteredGrowth": 15.845070422535217,
+    "fragile": false,
+    "returning": 141,
+    "returnRate": 36.71875,
+    "previousAccounts": 384,
+    "currentAccounts": 529,
+    "marketGrowth": 28.125,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Cluj",
+        "title": "Cluj · a wheel-throwing workshop for breakfast dishes",
+        "partner": "Demo workshop 1 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Cluj event. Look for 13 local sign-ups before booking.",
+        "own": {
+          "accounts": 60,
+          "posts": 8,
+          "example": "Can you host a session in Cluj? 🙏"
+        },
+        "external": 9
+      },
+      {
+        "index": 1,
+        "topic": "pair of nesting mugs",
+        "title": "Pair of nesting mugs pilot",
+        "partner": "The Breakfast Kiln · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the pair of nesting mugs and count opt-ins over 7 days. Aim for 13 before funding a pilot.",
+        "own": {
+          "accounts": 22,
+          "posts": 7,
+          "example": "Please bring back the pair of nesting mugs. 🤞"
+        },
+        "external": 18
+      },
+      {
+        "index": 2,
+        "topic": "Oradea",
+        "title": "Oradea · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for The Breakfast Kiln.",
+        "own": {
+          "accounts": 8,
+          "posts": 5,
+          "example": "Please host another meetup in Oradea! 🤞"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +15.8%.",
+      "context": "External supply changed by +28.1%.",
+      "rationale": "60 accounts requested Cluj across 8 posts. 9 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Open a 7-day RSVP list for the Cluj event. Look for 13 local sign-ups before booking.",
+      "title": "Cluj · a wheel-throwing workshop for breakfast dishes",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "corvin",
+    "fictional": true,
+    "name": "Corvin Stufărel",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 149,
+        "filtered": 136,
+        "rate": 22.666666666666668,
+        "traffic": {
+          "views": 32462,
+          "seconds": 143,
+          "follows": 75,
+          "shares": 201,
+          "clicks": 292,
+          "actions": 31
+        },
+        "selectedWorks": 28,
+        "allWorks": 33
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 131,
+        "filtered": 119,
+        "rate": 17,
+        "traffic": {
+          "views": 31136,
+          "seconds": 156,
+          "follows": 72,
+          "shares": 193,
+          "clicks": 280,
+          "actions": 29
+        },
+        "selectedWorks": 35,
+        "allWorks": 42
+      }
+    ],
+    "score": 75,
+    "reason": null,
+    "filteredGrowth": -25.000000000000004,
+    "fragile": false,
+    "returning": 80,
+    "returnRate": 63.492063492063494,
+    "previousAccounts": 126,
+    "currentAccounts": 113,
+    "marketGrowth": 25,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Brașov",
+        "title": "Brașov · a morning meetup to count birds in the park",
+        "partner": "Demo workshop 2 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Brașov event. Look for 5 local sign-ups before booking.",
+        "own": {
+          "accounts": 17,
+          "posts": 6,
+          "example": "Please host another meetup in Brașov! 💚"
+        },
+        "external": 11
+      },
+      {
+        "index": 1,
+        "topic": "pocket guide",
+        "title": "Pocket guide pilot",
+        "partner": "One Bench, Ten Minutes · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the pocket guide and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+        "own": {
+          "accounts": 6,
+          "posts": 6,
+          "example": "Please show us the pocket guide! 💚"
+        },
+        "external": 13
+      },
+      {
+        "index": 2,
+        "topic": "Constanța",
+        "title": "Constanța · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for One Bench, Ten Minutes.",
+        "own": {
+          "accounts": 3,
+          "posts": 3,
+          "example": "Mai veniți și în Constanța? 💚"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "declining",
+      "strength": "Reviewed responses per post changed by -25%.",
+      "context": "External supply changed by +25%.",
+      "rationale": "17 accounts requested Brașov across 6 posts. 11 external accounts also asked.",
+      "caution": "Audience and market trends differ. Check direct interest before committing.",
+      "next": "Open a 7-day RSVP list for the Brașov event. Look for 5 local sign-ups before booking.",
+      "title": "Brașov · a morning meetup to count birds in the park",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "zenia",
+    "fictional": true,
+    "name": "Zenia Colțifer",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 8,
+        "observed": 635,
+        "filtered": 584,
+        "rate": 73,
+        "traffic": {
+          "views": 593280,
+          "seconds": 23,
+          "follows": 1365,
+          "shares": 3678,
+          "clicks": 5340,
+          "actions": 561
+        },
+        "selectedWorks": 49,
+        "allWorks": 59
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 8,
+        "observed": 1031,
+        "filtered": 791,
+        "rate": 98.875,
+        "traffic": {
+          "views": 1625587,
+          "seconds": 10,
+          "follows": 3739,
+          "shares": 10079,
+          "clicks": 14630,
+          "actions": 1536
+        },
+        "selectedWorks": 64,
+        "allWorks": 76
+      }
+    ],
+    "score": 135.44520547945206,
+    "reason": null,
+    "filteredGrowth": 35.445205479452056,
+    "fragile": false,
+    "returning": 84,
+    "returnRate": 15.909090909090908,
+    "previousAccounts": 528,
+    "currentAccounts": 714,
+    "marketGrowth": 30.612244897959183,
+    "flags": [
+      "Views"
+    ],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Oradea",
+        "title": "Oradea · a miniature kitchen workshop",
+        "partner": "Demo workshop 4 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Oradea event. Look for 24 local sign-ups before booking.",
+        "own": {
+          "accounts": 87,
+          "posts": 8,
+          "example": "Mai veniți și în Oradea? 💚"
+        },
+        "external": 26
+      },
+      {
+        "index": 1,
+        "topic": "miniature pantry kit",
+        "title": "Miniature pantry kit pilot",
+        "partner": "Rooms With the Lid On · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the miniature pantry kit and count opt-ins over 7 days. Aim for 24 before funding a pilot.",
+        "own": {
+          "accounts": 42,
+          "posts": 8,
+          "example": "Would you show us the miniature pantry kit next week?"
+        },
+        "external": 16
+      },
+      {
+        "index": 2,
+        "topic": "Timișoara",
+        "title": "Timișoara · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Rooms With the Lid On.",
+        "own": {
+          "accounts": 25,
+          "posts": 7,
+          "example": "Când veniți și la Timișoara cu echipa?"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +35.4%.",
+      "context": "External supply changed by +30.6%.",
+      "rationale": "87 accounts requested Oradea across 8 posts. 26 external accounts also asked.",
+      "caution": "Check the flagged traffic before treating reach as demand.",
+      "next": "Open a 7-day RSVP list for the Oradea event. Look for 24 local sign-ups before booking.",
+      "title": "Oradea · a miniature kitchen workshop",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "miron",
+    "fictional": true,
+    "name": "Miron Frământel",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 286,
+        "filtered": 262,
+        "rate": 43.666666666666664,
+        "traffic": {
+          "views": 90700,
+          "seconds": 143,
+          "follows": 209,
+          "shares": 562,
+          "clicks": 816,
+          "actions": 86
+        },
+        "selectedWorks": 37,
+        "allWorks": 44
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 387,
+        "filtered": 354,
+        "rate": 50.57142857142857,
+        "traffic": {
+          "views": 117308,
+          "seconds": 156,
+          "follows": 270,
+          "shares": 2306,
+          "clicks": 1056,
+          "actions": 111
+        },
+        "selectedWorks": 47,
+        "allWorks": 56
+      }
+    ],
+    "score": 115.81243184296619,
+    "reason": null,
+    "filteredGrowth": 15.812431842966195,
+    "fragile": true,
+    "returning": 89,
+    "returnRate": 37.552742616033754,
+    "previousAccounts": 237,
+    "currentAccounts": 336,
+    "marketGrowth": 27.027027027027028,
+    "flags": [
+      "Shares"
+    ],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Iași",
+        "title": "Iași · a bread workshop on reading the crumb",
+        "partner": "Demo workshop 3 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Iași event. Look for 11 local sign-ups before booking.",
+        "own": {
+          "accounts": 36,
+          "posts": 7,
+          "example": "Când mai veniți la Iași? 💚"
+        },
+        "external": 14
+      },
+      {
+        "index": 1,
+        "topic": "baking journal",
+        "title": "Baking journal pilot",
+        "partner": "A Tale of Two Tins · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the baking journal and count opt-ins over 7 days. Aim for 11 before funding a pilot.",
+        "own": {
+          "accounts": 20,
+          "posts": 6,
+          "example": "Please bring back the baking journal. 🤞"
+        },
+        "external": 17
+      },
+      {
+        "index": 2,
+        "topic": "Sibiu",
+        "title": "Sibiu · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for A Tale of Two Tins.",
+        "own": {
+          "accounts": 9,
+          "posts": 3,
+          "example": "Mai veniți și în Sibiu? 🤞"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "sensitive to one post",
+      "strength": "Reviewed responses per post changed by +15.8%.",
+      "context": "External supply changed by +27%.",
+      "rationale": "36 accounts requested Iași across 7 posts. 14 external accounts also asked.",
+      "caution": "One post changes the direction of growth. Collect another period first.",
+      "next": "Open a 7-day RSVP list for the Iași event. Look for 11 local sign-ups before booking.",
+      "title": "Iași · a bread workshop on reading the crumb",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "ilinca",
+    "fictional": true,
+    "name": "Ilinca Fălțescu",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 7,
+        "observed": 244,
+        "filtered": 222,
+        "rate": 31.714285714285715,
+        "traffic": {
+          "views": 184352,
+          "seconds": 19,
+          "follows": 424,
+          "shares": 1143,
+          "clicks": 1659,
+          "actions": 174
+        },
+        "selectedWorks": 29,
+        "allWorks": 34
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 9,
+        "observed": 534,
+        "filtered": 491,
+        "rate": 54.55555555555556,
+        "traffic": {
+          "views": 335521,
+          "seconds": 21,
+          "follows": 772,
+          "shares": 2080,
+          "clicks": 3020,
+          "actions": 317
+        },
+        "selectedWorks": 37,
+        "allWorks": 44
+      }
+    ],
+    "score": 172.022022022022,
+    "reason": null,
+    "filteredGrowth": 72.02202202202201,
+    "fragile": false,
+    "returning": 64,
+    "returnRate": 31.372549019607842,
+    "previousAccounts": 204,
+    "currentAccounts": 443,
+    "marketGrowth": 27.586206896551722,
+    "flags": [],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Sibiu",
+        "title": "Sibiu · a bookbinding workshop for reading journals",
+        "partner": "Demo workshop 6 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Sibiu event. Look for 15 local sign-ups before booking.",
+        "own": {
+          "accounts": 30,
+          "posts": 9,
+          "example": "Can you host a session in Sibiu? 🙏"
+        },
+        "external": 12
+      },
+      {
+        "index": 1,
+        "topic": "refillable reading journal",
+        "title": "Refillable reading journal pilot",
+        "partner": "The Open Spine · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the refillable reading journal and count opt-ins over 7 days. Aim for 15 before funding a pilot.",
+        "own": {
+          "accounts": 59,
+          "posts": 9,
+          "example": "Please bring back the refillable reading journal. 🤞"
+        },
+        "external": 13
+      },
+      {
+        "index": 2,
+        "topic": "Cluj",
+        "title": "Cluj · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for The Open Spine.",
+        "own": {
+          "accounts": 11,
+          "posts": 9,
+          "example": "Please bring this to Cluj!"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +72%.",
+      "context": "External supply changed by +27.6%.",
+      "rationale": "59 accounts requested refillable reading journal across 9 posts. 13 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Show a price for the refillable reading journal and count opt-ins over 7 days. Aim for 15 before funding a pilot.",
+      "title": "Refillable reading journal pilot",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "petru",
+    "fictional": true,
+    "name": "Petru Botălin",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 351,
+        "filtered": 323,
+        "rate": 53.833333333333336,
+        "traffic": {
+          "views": 318969,
+          "seconds": 23,
+          "follows": 734,
+          "shares": 1978,
+          "clicks": 2871,
+          "actions": 301
+        },
+        "selectedWorks": 41,
+        "allWorks": 49
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 6,
+        "observed": 440,
+        "filtered": 405,
+        "rate": 67.5,
+        "traffic": {
+          "views": 873975,
+          "seconds": null,
+          "follows": 2010,
+          "shares": 5419,
+          "clicks": 7866,
+          "actions": 826
+        },
+        "selectedWorks": 53,
+        "allWorks": 63
+      }
+    ],
+    "score": 125.38699690402476,
+    "reason": null,
+    "filteredGrowth": 25.386996904024763,
+    "fragile": false,
+    "returning": 98,
+    "returnRate": 33.44709897610922,
+    "previousAccounts": 293,
+    "currentAccounts": 370,
+    "marketGrowth": 29.26829268292683,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Timișoara",
+        "title": "Timișoara · a scent game workshop for dogs and their owners",
+        "partner": "Demo workshop 7 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Timișoara event. Look for 12 local sign-ups before booking.",
+        "own": {
+          "accounts": 45,
+          "posts": 6,
+          "example": "Mai veniți și în Timișoara?"
+        },
+        "external": 17
+      },
+      {
+        "index": 1,
+        "topic": "scent game deck",
+        "title": "Scent game deck pilot",
+        "partner": "A Nose Above the Floor · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the scent game deck and count opt-ins over 7 days. Aim for 12 before funding a pilot.",
+        "own": {
+          "accounts": 28,
+          "posts": 6,
+          "example": "Please show us the scent game deck! 🤞"
+        },
+        "external": 19
+      },
+      {
+        "index": 2,
+        "topic": "Brașov",
+        "title": "Brașov · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for A Nose Above the Floor.",
+        "own": {
+          "accounts": 12,
+          "posts": 5,
+          "example": "Când mai veniți la Brașov? 🙏"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +25.4%.",
+      "context": "External supply changed by +29.3%.",
+      "rationale": "45 accounts requested Timișoara across 6 posts. 17 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Open a 7-day RSVP list for the Timișoara event. Look for 12 local sign-ups before booking.",
+      "title": "Timișoara · a scent game workshop for dogs and their owners",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "sabina",
+    "fictional": true,
+    "name": "Sabina Roțivan",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 4,
+        "observed": 212,
+        "filtered": 195,
+        "rate": 48.75,
+        "traffic": {
+          "views": 179735,
+          "seconds": 19,
+          "follows": 413,
+          "shares": 1114,
+          "clicks": 1618,
+          "actions": 170
+        },
+        "selectedWorks": 34,
+        "allWorks": 40
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 591,
+        "filtered": 544,
+        "rate": 77.71428571428571,
+        "traffic": {
+          "views": 327118,
+          "seconds": 21,
+          "follows": 752,
+          "shares": 2028,
+          "clicks": 2944,
+          "actions": 309
+        },
+        "selectedWorks": 43,
+        "allWorks": 51
+      }
+    ],
+    "score": null,
+    "reason": "At least five posts in both periods are needed.",
+    "filteredGrowth": null,
+    "fragile": false,
+    "returning": 37,
+    "returnRate": 20.555555555555557,
+    "previousAccounts": 180,
+    "currentAccounts": 496,
+    "marketGrowth": 26.470588235294116,
+    "flags": [],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "București",
+        "title": "București · an outdoor roller skating meetup",
+        "partner": "Demo workshop 8 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the București event. Look for 17 local sign-ups before booking.",
+        "own": {
+          "accounts": 28,
+          "posts": 7,
+          "example": "Veniți și în București, vă rog! 🤞"
+        },
+        "external": 18
+      },
+      {
+        "index": 1,
+        "topic": "printable drill pack",
+        "title": "Printable drill pack pilot",
+        "partner": "Chalk on Eight Wheels · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the printable drill pack and count opt-ins over 7 days. Aim for 17 before funding a pilot.",
+        "own": {
+          "accounts": 63,
+          "posts": 7,
+          "example": "Can we try the printable drill pack? 🙏"
+        },
+        "external": 11
+      },
+      {
+        "index": 2,
+        "topic": "Iași",
+        "title": "Iași · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Chalk on Eight Wheels.",
+        "own": {
+          "accounts": 16,
+          "posts": 6,
+          "example": "Please host another meetup in Iași! 💚"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "limited history",
+      "strength": "At least five posts in both periods are needed.",
+      "context": "External supply changed by +26.5%.",
+      "rationale": "63 accounts requested printable drill pack across 7 posts. 11 external accounts also asked.",
+      "caution": "Gather a comparable baseline before projecting growth.",
+      "next": "Show a price for the printable drill pack and count opt-ins over 7 days. Aim for 17 before funding a pilot.",
+      "title": "Printable drill pack pilot",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "lazar",
+    "fictional": true,
+    "name": "Lazăr Răchitaru",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 5,
+        "observed": 23,
+        "filtered": 13,
+        "rate": 2.6,
+        "traffic": {
+          "views": 10573,
+          "seconds": 28,
+          "follows": 24,
+          "shares": 66,
+          "clicks": 95,
+          "actions": 10
+        },
+        "selectedWorks": 27,
+        "allWorks": 32
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 6,
+        "observed": 58,
+        "filtered": 47,
+        "rate": 7.833333333333333,
+        "traffic": {
+          "views": 19243,
+          "seconds": 31,
+          "follows": 44,
+          "shares": 119,
+          "clicks": 173,
+          "actions": 18
+        },
+        "selectedWorks": 35,
+        "allWorks": 41
+      }
+    ],
+    "score": null,
+    "reason": "The earlier period needs at least 20 qualifying responses.",
+    "filteredGrowth": null,
+    "fragile": false,
+    "returning": 3,
+    "returnRate": 23.076923076923077,
+    "previousAccounts": 13,
+    "currentAccounts": 47,
+    "marketGrowth": 29.62962962962963,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Oradea",
+        "title": "Oradea · a willow weaving workshop for small trays",
+        "partner": "Demo workshop 4 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
+        "own": {
+          "accounts": 5,
+          "posts": 3,
+          "example": "Când mai veniți la Oradea? 💚"
+        },
+        "external": 11
+      },
+      {
+        "index": 1,
+        "topic": "tray weaving kit",
+        "title": "Tray weaving kit pilot",
+        "partner": "Willow by the Inch · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the tray weaving kit and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+        "own": {
+          "accounts": 2,
+          "posts": 2,
+          "example": "Could we get a preview of the tray weaving kit? 💚"
+        },
+        "external": 12
+      },
+      {
+        "index": 2,
+        "topic": "Timișoara",
+        "title": "Timișoara · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Willow by the Inch.",
+        "own": {
+          "accounts": 2,
+          "posts": 2,
+          "example": "Can we join a willow weaving workshop for small trays in Timișoara? 💚"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "limited history",
+      "strength": "The earlier period needs at least 20 qualifying responses.",
+      "context": "External supply changed by +29.6%.",
+      "rationale": "5 accounts requested Oradea across 3 posts. 11 external accounts also asked.",
+      "caution": "Gather a comparable baseline before projecting growth.",
+      "next": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
+      "title": "Oradea · a willow weaving workshop for small trays",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "naia",
+    "fictional": true,
+    "name": "Naia Scoicălin",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 8,
+        "observed": 313,
+        "filtered": 286,
+        "rate": 35.75,
+        "traffic": {
+          "views": 238326,
+          "seconds": 19,
+          "follows": 548,
+          "shares": 1478,
+          "clicks": 2145,
+          "actions": 225
+        },
+        "selectedWorks": 30,
+        "allWorks": 36
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 362,
+        "filtered": 333,
+        "rate": 47.57142857142857,
+        "traffic": {
+          "views": 277748,
+          "seconds": 21,
+          "follows": 639,
+          "shares": 1722,
+          "clicks": 2500,
+          "actions": 263
+        },
+        "selectedWorks": 20,
+        "allWorks": 61
+      }
+    ],
+    "score": 133.06693306693305,
+    "reason": null,
+    "filteredGrowth": 33.06693306693306,
+    "fragile": false,
+    "returning": 74,
+    "returnRate": 27.92452830188679,
+    "previousAccounts": 265,
+    "currentAccounts": 303,
+    "marketGrowth": -33.333333333333336,
+    "flags": [],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Constanța",
+        "title": "Constanța · a seaside sketching meetup by the rock pools",
+        "partner": "Demo workshop 5 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Constanța event. Look for 10 local sign-ups before booking.",
+        "own": {
+          "accounts": 20,
+          "posts": 7,
+          "example": "Please bring this to Constanța! 💚"
+        },
+        "external": 5
+      },
+      {
+        "index": 1,
+        "topic": "postcard set",
+        "title": "Postcard set pilot",
+        "partner": "A Puddle of Sea · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the postcard set and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
+        "own": {
+          "accounts": 44,
+          "posts": 7,
+          "example": "Could we get a preview of the postcard set?"
+        },
+        "external": 8
+      },
+      {
+        "index": 2,
+        "topic": "București",
+        "title": "București · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for A Puddle of Sea.",
+        "own": {
+          "accounts": 11,
+          "posts": 7,
+          "example": "Când mai veniți la București?"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +33.1%.",
+      "context": "External supply changed by -33.3%.",
+      "rationale": "44 accounts requested postcard set across 7 posts. 8 external accounts also asked.",
+      "caution": "Audience and market trends differ. Check direct interest before committing.",
+      "next": "Show a price for the postcard set and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
+      "title": "Postcard set pilot",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "flori",
+    "fictional": true,
+    "name": "Flori Lăstărică",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 7,
+        "observed": 378,
+        "filtered": 348,
+        "rate": 49.714285714285715,
+        "traffic": {
+          "views": 89151,
+          "seconds": 143,
+          "follows": 205,
+          "shares": 553,
+          "clicks": 802,
+          "actions": 84
+        },
+        "selectedWorks": 33,
+        "allWorks": 39
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 603,
+        "filtered": 555,
+        "rate": 79.28571428571429,
+        "traffic": {
+          "views": 130794,
+          "seconds": 156,
+          "follows": 301,
+          "shares": 811,
+          "clicks": 1177,
+          "actions": 124
+        },
+        "selectedWorks": 42,
+        "allWorks": 50
+      }
+    ],
+    "score": 159.48275862068968,
+    "reason": null,
+    "filteredGrowth": 59.482758620689665,
+    "fragile": false,
+    "returning": 148,
+    "returnRate": 46.540880503144656,
+    "previousAccounts": 318,
+    "currentAccounts": 507,
+    "marketGrowth": 27.272727272727273,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Cluj",
+        "title": "Cluj · a balcony herb swap and planting workshop",
+        "partner": "Demo workshop 1 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Cluj event. Look for 17 local sign-ups before booking.",
+        "own": {
+          "accounts": 38,
+          "posts": 7,
+          "example": "Can we join a balcony herb swap and planting workshop in Cluj? 🤞"
+        },
+        "external": 16
+      },
+      {
+        "index": 1,
+        "topic": "planter calendar",
+        "title": "Planter calendar pilot",
+        "partner": "Six Handspans of Green · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the planter calendar and count opt-ins over 7 days. Aim for 17 before funding a pilot.",
+        "own": {
+          "accounts": 13,
+          "posts": 6,
+          "example": "Would you show us the planter calendar next week?"
+        },
+        "external": 12
+      },
+      {
+        "index": 2,
+        "topic": "Oradea",
+        "title": "Oradea · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Six Handspans of Green.",
+        "own": {
+          "accounts": 60,
+          "posts": 7,
+          "example": "Please host another meetup in Oradea! 🤞"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +59.5%.",
+      "context": "External supply changed by +27.3%.",
+      "rationale": "38 accounts requested Cluj across 7 posts. 16 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Open a 7-day RSVP list for the Cluj event. Look for 17 local sign-ups before booking.",
+      "title": "Cluj · a balcony herb swap and planting workshop",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "calin",
+    "fictional": true,
+    "name": "Călin Cheițan",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 5,
+        "observed": 105,
+        "filtered": 95,
+        "rate": 19,
+        "traffic": {
+          "views": 226356,
+          "seconds": 23,
+          "follows": 521,
+          "shares": 1403,
+          "clicks": 2037,
+          "actions": 214
+        },
+        "selectedWorks": 52,
+        "allWorks": 62
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 205,
+        "filtered": 186,
+        "rate": 26.571428571428573,
+        "traffic": {
+          "views": 397884,
+          "seconds": 25,
+          "follows": 915,
+          "shares": 2467,
+          "clicks": 3581,
+          "actions": 376
+        },
+        "selectedWorks": 66,
+        "allWorks": 79
+      }
+    ],
+    "score": 139.84962406015038,
+    "reason": null,
+    "filteredGrowth": 39.84962406015038,
+    "fragile": false,
+    "returning": 19,
+    "returnRate": 20.87912087912088,
+    "previousAccounts": 91,
+    "currentAccounts": 174,
+    "marketGrowth": 26.923076923076923,
+    "flags": [],
+    "suggested": null,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Brașov",
+        "title": "Brașov · a meetup to solve pocket puzzles",
+        "partner": "Demo workshop 2 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Brașov event. Look for 6 local sign-ups before booking.",
+        "own": {
+          "accounts": 4,
+          "posts": 1,
+          "example": "Can you host a session in Brașov? 💚"
+        },
+        "external": 17
+      },
+      {
+        "index": 1,
+        "topic": "monthly puzzle box",
+        "title": "Monthly puzzle box pilot",
+        "partner": "One Move by Monday · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the monthly puzzle box and count opt-ins over 7 days. Aim for 6 before funding a pilot.",
+        "own": {
+          "accounts": 2,
+          "posts": 1,
+          "example": "Please show us the monthly puzzle box!"
+        },
+        "external": 27
+      },
+      {
+        "index": 2,
+        "topic": "Constanța",
+        "title": "Constanța · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for One Move by Monday.",
+        "own": {
+          "accounts": 0,
+          "posts": 0
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +39.8%.",
+      "context": "External supply changed by +26.9%.",
+      "rationale": "No available offer has requests across two of your posts.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Ask one specific follow-up question on two posts and review the replies.",
+      "title": "Collect more requests",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "nora",
+    "fictional": true,
+    "name": "Nora Peticaru",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 181,
+        "filtered": 165,
+        "rate": 27.5,
+        "traffic": {
+          "views": 159968,
+          "seconds": 19,
+          "follows": 368,
+          "shares": 992,
+          "clicks": 1440,
+          "actions": 151
+        },
+        "selectedWorks": 35,
+        "allWorks": 42
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 7,
+        "observed": 348,
+        "filtered": 321,
+        "rate": 45.857142857142854,
+        "traffic": {
+          "views": 275045,
+          "seconds": 21,
+          "follows": 633,
+          "shares": 1705,
+          "clicks": 5615,
+          "actions": 174
+        },
+        "selectedWorks": 45,
+        "allWorks": 54
+      }
+    ],
+    "score": 166.75324675324674,
+    "reason": null,
+    "filteredGrowth": 66.75324675324674,
+    "fragile": false,
+    "returning": 53,
+    "returnRate": 35.333333333333336,
+    "previousAccounts": 150,
+    "currentAccounts": 291,
+    "marketGrowth": 28.571428571428573,
+    "flags": [
+      "Link clicks"
+    ],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Iași",
+        "title": "Iași · a visible mending workshop for denim",
+        "partner": "Demo workshop 3 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Iași event. Look for 10 local sign-ups before booking.",
+        "own": {
+          "accounts": 19,
+          "posts": 7,
+          "example": "Când veniți și la Iași cu echipa? 🙏"
+        },
+        "external": 15
+      },
+      {
+        "index": 1,
+        "topic": "mending sampler",
+        "title": "Mending sampler pilot",
+        "partner": "Streets in the Seams · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the mending sampler and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
+        "own": {
+          "accounts": 34,
+          "posts": 7,
+          "example": "Can we try the mending sampler? 🤞"
+        },
+        "external": 15
+      },
+      {
+        "index": 2,
+        "topic": "Sibiu",
+        "title": "Sibiu · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Streets in the Seams.",
+        "own": {
+          "accounts": 7,
+          "posts": 4,
+          "example": "Can we join a visible mending workshop for denim in Sibiu?"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +66.8%.",
+      "context": "External supply changed by +28.6%.",
+      "rationale": "34 accounts requested mending sampler across 7 posts. 15 external accounts also asked.",
+      "caution": "Check the flagged traffic before treating reach as demand.",
+      "next": "Show a price for the mending sampler and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
+      "title": "Mending sampler pilot",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "silvan",
+    "fictional": true,
+    "name": "Silvan Potecel",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 258,
+        "filtered": 236,
+        "rate": 39.333333333333336,
+        "traffic": {
+          "views": 48977,
+          "seconds": 143,
+          "follows": 113,
+          "shares": 304,
+          "clicks": 441,
+          "actions": 46
+        },
+        "selectedWorks": 25,
+        "allWorks": 30
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 8,
+        "observed": 200,
+        "filtered": 183,
+        "rate": 22.875,
+        "traffic": {
+          "views": 43675,
+          "seconds": 156,
+          "follows": 100,
+          "shares": 271,
+          "clicks": 393,
+          "actions": 41
+        },
+        "selectedWorks": 32,
+        "allWorks": 38
+      }
+    ],
+    "score": 58.15677966101695,
+    "reason": null,
+    "filteredGrowth": -41.84322033898305,
+    "fragile": false,
+    "returning": 72,
+    "returnRate": 33.333333333333336,
+    "previousAccounts": 216,
+    "currentAccounts": 169,
+    "marketGrowth": 28,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Sibiu",
+        "title": "Sibiu · a pencil sketching walk on a woodland trail",
+        "partner": "Demo workshop 6 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Sibiu event. Look for 6 local sign-ups before booking.",
+        "own": {
+          "accounts": 22,
+          "posts": 8,
+          "example": "Când mai veniți la Sibiu? 🤞"
+        },
+        "external": 12
+      },
+      {
+        "index": 1,
+        "topic": "folding sketchbook",
+        "title": "Folding sketchbook pilot",
+        "partner": "The Way Back in Graphite · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the folding sketchbook and count opt-ins over 7 days. Aim for 6 before funding a pilot.",
+        "own": {
+          "accounts": 12,
+          "posts": 6,
+          "example": "Can we review the folding sketchbook together? 💚"
+        },
+        "external": 9
+      },
+      {
+        "index": 2,
+        "topic": "Cluj",
+        "title": "Cluj · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for The Way Back in Graphite.",
+        "own": {
+          "accounts": 3,
+          "posts": 3,
+          "example": "Când mai veniți la Cluj? 🙏"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "declining",
+      "strength": "Reviewed responses per post changed by -41.8%.",
+      "context": "External supply changed by +28%.",
+      "rationale": "22 accounts requested Sibiu across 8 posts. 12 external accounts also asked.",
+      "caution": "Audience and market trends differ. Check direct interest before committing.",
+      "next": "Open a 7-day RSVP list for the Sibiu event. Look for 6 local sign-ups before booking.",
+      "title": "Sibiu · a pencil sketching walk on a woodland trail",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "iulia",
+    "fictional": true,
+    "name": "Iulia Plisărescu",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 7,
+        "observed": 797,
+        "filtered": 734,
+        "rate": 104.85714285714286,
+        "traffic": {
+          "views": 663865,
+          "seconds": 23,
+          "follows": 1527,
+          "shares": 4116,
+          "clicks": 5975,
+          "actions": 627
+        },
+        "selectedWorks": 44,
+        "allWorks": 52
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 8,
+        "observed": 1251,
+        "filtered": 1155,
+        "rate": 144.375,
+        "traffic": {
+          "views": 963810,
+          "seconds": 25,
+          "follows": 5649,
+          "shares": 5976,
+          "clicks": 8674,
+          "actions": 911
+        },
+        "selectedWorks": 56,
+        "allWorks": 67
+      }
+    ],
+    "score": 137.68732970027247,
+    "reason": null,
+    "filteredGrowth": 37.68732970027247,
+    "fragile": false,
+    "returning": 62,
+    "returnRate": 9.198813056379821,
+    "previousAccounts": 674,
+    "currentAccounts": 1043,
+    "marketGrowth": 27.272727272727273,
+    "flags": [
+      "Follows"
+    ],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Timișoara",
+        "title": "Timișoara · a dumpling workshop for beginners",
+        "partner": "Demo workshop 7 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Timișoara event. Look for 35 local sign-ups before booking.",
+        "own": {
+          "accounts": 146,
+          "posts": 8,
+          "example": "Please bring this to Timișoara! 🤞"
+        },
+        "external": 17
+      },
+      {
+        "index": 1,
+        "topic": "recipe booklet",
+        "title": "Recipe booklet pilot",
+        "partner": "Friday in a Fold · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the recipe booklet and count opt-ins over 7 days. Aim for 35 before funding a pilot.",
+        "own": {
+          "accounts": 74,
+          "posts": 8,
+          "example": "Would you show us the recipe booklet next week?"
+        },
+        "external": 20
+      },
+      {
+        "index": 2,
+        "topic": "Brașov",
+        "title": "Brașov · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Friday in a Fold.",
+        "own": {
+          "accounts": 37,
+          "posts": 8,
+          "example": "Veniți și în Brașov, vă rog! 🤞"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +37.7%.",
+      "context": "External supply changed by +27.3%.",
+      "rationale": "146 accounts requested Timișoara across 8 posts. 17 external accounts also asked.",
+      "caution": "Check the flagged traffic before treating reach as demand.",
+      "next": "Open a 7-day RSVP list for the Timișoara event. Look for 35 local sign-ups before booking.",
+      "title": "Timișoara · a dumpling workshop for beginners",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "octav",
+    "fictional": true,
+    "name": "Octav Motărilă",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 5,
+        "observed": 161,
+        "filtered": 145,
+        "rate": 29,
+        "traffic": {
+          "views": 61859,
+          "seconds": 143,
+          "follows": 142,
+          "shares": 384,
+          "clicks": 557,
+          "actions": 58
+        },
+        "selectedWorks": 36,
+        "allWorks": 43
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 5,
+        "observed": 159,
+        "filtered": 145,
+        "rate": 29,
+        "traffic": {
+          "views": 64952,
+          "seconds": 156,
+          "follows": 149,
+          "shares": 403,
+          "clicks": 585,
+          "actions": 61
+        },
+        "selectedWorks": 46,
+        "allWorks": 55
+      }
+    ],
+    "score": 100,
+    "reason": null,
+    "filteredGrowth": 0,
+    "fragile": true,
+    "returning": 52,
+    "returnRate": 39.097744360902254,
+    "previousAccounts": 133,
+    "currentAccounts": 133,
+    "marketGrowth": 27.77777777777778,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "București",
+        "title": "București · a cat furniture design workshop",
+        "partner": "Demo workshop 8 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the București event. Look for 5 local sign-ups before booking.",
+        "own": {
+          "accounts": 20,
+          "posts": 5,
+          "example": "Când veniți și la București cu echipa?"
+        },
+        "external": 17
+      },
+      {
+        "index": 1,
+        "topic": "window perch",
+        "title": "Window perch pilot",
+        "partner": "The Nap Test · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the window perch and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+        "own": {
+          "accounts": 12,
+          "posts": 5,
+          "example": "Please show us the window perch! 🙏"
+        },
+        "external": 13
+      },
+      {
+        "index": 2,
+        "topic": "Iași",
+        "title": "Iași · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for The Nap Test.",
+        "own": {
+          "accounts": 0,
+          "posts": 0
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "sensitive to one post",
+      "strength": "Reviewed responses per post changed by 0%.",
+      "context": "External supply changed by +27.8%.",
+      "rationale": "20 accounts requested București across 5 posts. 17 external accounts also asked.",
+      "caution": "One post changes the direction of growth. Collect another period first.",
+      "next": "Open a 7-day RSVP list for the București event. Look for 5 local sign-ups before booking.",
+      "title": "București · a cat furniture design workshop",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "brina",
+    "fictional": true,
+    "name": "Brina Cartonaș",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 5,
+        "observed": 285,
+        "filtered": 261,
+        "rate": 52.2,
+        "traffic": {
+          "views": 222000,
+          "seconds": 19,
+          "follows": 511,
+          "shares": 1376,
+          "clicks": 1998,
+          "actions": 210
+        },
+        "selectedWorks": 31,
+        "allWorks": 37
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 10,
+        "observed": 447,
+        "filtered": 410,
+        "rate": 41,
+        "traffic": {
+          "views": 321465,
+          "seconds": 21,
+          "follows": 739,
+          "shares": 1993,
+          "clicks": 2893,
+          "actions": 304
+        },
+        "selectedWorks": 40,
+        "allWorks": 47
+      }
+    ],
+    "score": 78.54406130268198,
+    "reason": null,
+    "filteredGrowth": -21.45593869731801,
+    "fragile": false,
+    "returning": 114,
+    "returnRate": 48.10126582278481,
+    "previousAccounts": 237,
+    "currentAccounts": 374,
+    "marketGrowth": 29.032258064516128,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Brașov",
+        "title": "Brașov · a pop-up card workshop",
+        "partner": "Demo workshop 2 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Brașov event. Look for 13 local sign-ups before booking.",
+        "own": {
+          "accounts": 54,
+          "posts": 10,
+          "example": "Mai veniți și în Brașov? 💚"
+        },
+        "external": 14
+      },
+      {
+        "index": 1,
+        "topic": "template bundle",
+        "title": "Template bundle pilot",
+        "partner": "Postage in Motion · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the template bundle and count opt-ins over 7 days. Aim for 13 before funding a pilot.",
+        "own": {
+          "accounts": 22,
+          "posts": 9,
+          "example": "Please show us the template bundle!"
+        },
+        "external": 13
+      },
+      {
+        "index": 2,
+        "topic": "Constanța",
+        "title": "Constanța · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Postage in Motion.",
+        "own": {
+          "accounts": 8,
+          "posts": 6,
+          "example": "Can you host a session in Constanța?"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "declining",
+      "strength": "Reviewed responses per post changed by -21.5%.",
+      "context": "External supply changed by +29%.",
+      "rationale": "54 accounts requested Brașov across 10 posts. 14 external accounts also asked.",
+      "caution": "Audience and market trends differ. Check direct interest before committing.",
+      "next": "Open a 7-day RSVP list for the Brașov event. Look for 13 local sign-ups before booking.",
+      "title": "Brașov · a pop-up card workshop",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "alin",
+    "fictional": true,
+    "name": "Alin Saltovei",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 10,
+        "observed": 313,
+        "filtered": 286,
+        "rate": 28.6,
+        "traffic": {
+          "views": 275454,
+          "seconds": 23,
+          "follows": 634,
+          "shares": 1708,
+          "clicks": 2479,
+          "actions": 260
+        },
+        "selectedWorks": 39,
+        "allWorks": 46
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 5,
+        "observed": 237,
+        "filtered": 218,
+        "rate": 43.6,
+        "traffic": {
+          "views": 243614,
+          "seconds": 25,
+          "follows": 560,
+          "shares": 1510,
+          "clicks": 2193,
+          "actions": 230
+        },
+        "selectedWorks": 49,
+        "allWorks": 59
+      }
+    ],
+    "score": 152.44755244755245,
+    "reason": null,
+    "filteredGrowth": 52.44755244755245,
+    "fragile": false,
+    "returning": 68,
+    "returnRate": 26.254826254826256,
+    "previousAccounts": 259,
+    "currentAccounts": 198,
+    "marketGrowth": 25.641025641025642,
+    "flags": [],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Cluj",
+        "title": "Cluj · a jump rope meetup for first-time skippers",
+        "partner": "Demo workshop 1 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Cluj event. Look for 7 local sign-ups before booking.",
+        "own": {
+          "accounts": 7,
+          "posts": 5,
+          "example": "Veniți și în Cluj, vă rog! 🙏"
+        },
+        "external": 12
+      },
+      {
+        "index": 1,
+        "topic": "video course",
+        "title": "Video course pilot",
+        "partner": "Across the Tape · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the video course and count opt-ins over 7 days. Aim for 7 before funding a pilot.",
+        "own": {
+          "accounts": 27,
+          "posts": 5,
+          "example": "Would you show us the video course next week?"
+        },
+        "external": 21
+      },
+      {
+        "index": 2,
+        "topic": "Oradea",
+        "title": "Oradea · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Across the Tape.",
+        "own": {
+          "accounts": 11,
+          "posts": 5,
+          "example": "Veniți și în Oradea, vă rog!"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +52.4%.",
+      "context": "External supply changed by +25.6%.",
+      "rationale": "27 accounts requested video course across 5 posts. 21 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Show a price for the video course and count opt-ins over 7 days. Aim for 7 before funding a pilot.",
+      "title": "Video course pilot",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "alva",
+    "fictional": true,
+    "name": "Alva Cojinar",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 7,
+        "observed": 120,
+        "filtered": 108,
+        "rate": 15.428571428571429,
+        "traffic": {
+          "views": 92849,
+          "seconds": 28,
+          "follows": 214,
+          "shares": 576,
+          "clicks": 836,
+          "actions": 88
+        },
+        "selectedWorks": 30,
+        "allWorks": 35
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 6,
+        "observed": 153,
+        "filtered": 139,
+        "rate": 23.166666666666668,
+        "traffic": {
+          "views": 117053,
+          "seconds": 31,
+          "follows": 269,
+          "shares": 726,
+          "clicks": 1053,
+          "actions": 111
+        },
+        "selectedWorks": 38,
+        "allWorks": 45
+      }
+    ],
+    "score": 150.15432098765433,
+    "reason": null,
+    "filteredGrowth": 50.15432098765432,
+    "fragile": false,
+    "returning": 0,
+    "returnRate": 0,
+    "previousAccounts": 108,
+    "currentAccounts": 139,
+    "marketGrowth": 26.666666666666668,
+    "flags": [],
+    "suggested": 0,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Oradea",
+        "title": "Oradea · a natural dye workshop with fabric swatches",
+        "partner": "Demo workshop 4 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
+        "own": {
+          "accounts": 14,
+          "posts": 5,
+          "example": "Please bring this to Oradea! 🤞"
+        },
+        "external": 16
+      },
+      {
+        "index": 1,
+        "topic": "swatch book",
+        "title": "Swatch book pilot",
+        "partner": "A Month on the Windowsill · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the swatch book and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+        "own": {
+          "accounts": 4,
+          "posts": 3,
+          "example": "Can we review the swatch book together? 🤞"
+        },
+        "external": 10
+      },
+      {
+        "index": 2,
+        "topic": "Timișoara",
+        "title": "Timișoara · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for A Month on the Windowsill.",
+        "own": {
+          "accounts": 5,
+          "posts": 5,
+          "example": "Mai veniți și în Timișoara? 🤞"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +50.2%.",
+      "context": "External supply changed by +26.7%.",
+      "rationale": "14 accounts requested Oradea across 5 posts. 16 external accounts also asked.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
+      "title": "Oradea · a natural dye workshop with fabric swatches",
+      "marketDiverges": false
+    }
+  },
+  {
+    "id": "vlad",
+    "fictional": true,
+    "name": "Vlad Penițean",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 203,
+        "filtered": 184,
+        "rate": 30.666666666666668,
+        "traffic": {
+          "views": 40160,
+          "seconds": 143,
+          "follows": 92,
+          "shares": 249,
+          "clicks": 361,
+          "actions": 38
+        },
+        "selectedWorks": 26,
+        "allWorks": 31
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 6,
+        "observed": 250,
+        "filtered": 131,
+        "rate": 21.833333333333332,
+        "traffic": {
+          "views": 33844,
+          "seconds": 156,
+          "follows": 78,
+          "shares": 210,
+          "clicks": 305,
+          "actions": 32
+        },
+        "selectedWorks": 34,
+        "allWorks": 40
+      }
+    ],
+    "score": 71.19565217391303,
+    "reason": null,
+    "filteredGrowth": -28.804347826086964,
+    "fragile": false,
+    "returning": 68,
+    "returnRate": 40.23668639053255,
+    "previousAccounts": 169,
+    "currentAccounts": 121,
+    "marketGrowth": 30.76923076923077,
+    "flags": [],
+    "suggested": 1,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Iași",
+        "title": "Iași · a meetup to test fountain pens on different papers",
+        "partner": "Demo workshop 3 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Iași event. Look for 5 local sign-ups before booking.",
+        "own": {
+          "accounts": 5,
+          "posts": 4,
+          "example": "Please host another meetup in Iași!"
+        },
+        "external": 11
+      },
+      {
+        "index": 1,
+        "topic": "paper sample pack",
+        "title": "Paper sample pack pilot",
+        "partner": "Groceries in Ink · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the paper sample pack and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+        "own": {
+          "accounts": 17,
+          "posts": 5,
+          "example": "Can we try the paper sample pack? 💚"
+        },
+        "external": 11
+      },
+      {
+        "index": 2,
+        "topic": "Sibiu",
+        "title": "Sibiu · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Groceries in Ink.",
+        "own": {
+          "accounts": 2,
+          "posts": 2,
+          "example": "Când mai veniți la Sibiu?"
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "declining",
+      "strength": "Reviewed responses per post changed by -28.8%.",
+      "context": "External supply changed by +30.8%.",
+      "rationale": "17 accounts requested paper sample pack across 5 posts. 11 external accounts also asked.",
+      "caution": "Audience and market trends differ. Check direct interest before committing.",
+      "next": "Show a price for the paper sample pack and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
+      "title": "Paper sample pack pilot",
+      "marketDiverges": true
+    }
+  },
+  {
+    "id": "felix",
+    "fictional": true,
+    "name": "Felix Vântureac",
+    "windows": [
+      {
+        "start": "2026-10-10",
+        "end": "2026-11-06",
+        "posts": 6,
+        "observed": 164,
+        "filtered": 150,
+        "rate": 25,
+        "traffic": {
+          "views": 139847,
+          "seconds": 19,
+          "follows": 322,
+          "shares": 867,
+          "clicks": 1259,
+          "actions": 132
+        },
+        "selectedWorks": 33,
+        "allWorks": 39
+      },
+      {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "posts": 6,
+        "observed": 235,
+        "filtered": 214,
+        "rate": 35.666666666666664,
+        "traffic": {
+          "views": 190047,
+          "seconds": 21,
+          "follows": 437,
+          "shares": 1178,
+          "clicks": 1710,
+          "actions": 180
+        },
+        "selectedWorks": 42,
+        "allWorks": 50
+      }
+    ],
+    "score": 142.66666666666666,
+    "reason": null,
+    "filteredGrowth": 42.66666666666666,
+    "fragile": false,
+    "returning": 35,
+    "returnRate": 25,
+    "previousAccounts": 140,
+    "currentAccounts": 194,
+    "marketGrowth": 27.272727272727273,
+    "flags": [],
+    "suggested": null,
+    "options": [
+      {
+        "index": 0,
+        "topic": "Constanța",
+        "title": "Constanța · a beach workshop on making diamond kites",
+        "partner": "Demo workshop 5 · 16 Jan 2027",
+        "caution": "Check travel and venue costs before committing.",
+        "action": "Open a 7-day RSVP list for the Constanța event. Look for 7 local sign-ups before booking.",
+        "own": {
+          "accounts": 0,
+          "posts": 0
+        },
+        "external": 16
+      },
+      {
+        "index": 1,
+        "topic": "kite kit",
+        "title": "Kite kit pilot",
+        "partner": "Three Tails to the Wind · 23 Jan 2027",
+        "caution": "People asking for a preview may not be willing to pay.",
+        "action": "Show a price for the kite kit and count opt-ins over 7 days. Aim for 7 before funding a pilot.",
+        "own": {
+          "accounts": 0,
+          "posts": 0
+        },
+        "external": 12
+      },
+      {
+        "index": 2,
+        "topic": "București",
+        "title": "București · second session",
+        "partner": "Demo venue B · 30 Jan 2027",
+        "caution": "The host cannot move this date.",
+        "action": "Request another date.",
+        "blocked": "The 30 Jan slot overlaps a recording for Three Tails to the Wind.",
+        "own": {
+          "accounts": 0,
+          "posts": 0
+        },
+        "external": 0
+      }
+    ],
+    "advice": {
+      "quality": "growing",
+      "strength": "Reviewed responses per post changed by +42.7%.",
+      "context": "External supply changed by +27.3%.",
+      "rationale": "No available offer has requests across two of your posts.",
+      "caution": "A request does not guarantee a sale.",
+      "next": "Ask one specific follow-up question on two posts and review the replies.",
+      "title": "Collect more requests",
+      "marketDiverges": false
+    }
+  }
+]

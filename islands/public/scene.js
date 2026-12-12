@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.js'
-import { Spring, TAU, canvasTexture, clamp, dice, ease, glow, lerp, light, ring } from './kit.js'
+import { share, Spring, TAU, canvasTexture, clamp, dice, ease, glow, lerp, light, ring } from './kit.js'
 import { Troupe, cast, standee } from './cast.js'
 import { LEVEL, Water } from './water.js'
 import { CLOCK, hang } from './craft.js'
@@ -191,6 +191,7 @@ export class World {
     this.lean = { x: new Spring(0, 24), y: new Spring(0, 24) }
     /** The part of the screen that panels leave free, as fractions. */
     this.free = { l: 0, r: 1, t: 0, b: 1 }
+    this.middle = { t: 0.1, b: 0.78 }
     this.liquid.renderer.shadowMap.autoUpdate = false
     this.#environment()
     this.#floor()
@@ -435,7 +436,7 @@ export class World {
     this.result = null
   }
 
-  /** One figure per response in the latest period, one card per external work. */
+  /** One figure per response in the latest period, or per few in a large audience. One card per external work. */
   show(result, step, pick) {
     const island = this.byId.get(this.active)
     const fresh = !this.result
@@ -445,8 +446,9 @@ export class World {
     if (fresh) {
       const { current } = result
       const kinds = []
-      for (const g of current.groups) for (let i = 0; i < g.count; i++) kinds.push(g.id)
-      while (kinds.length < current.observed) kinds.push('reader')
+      const per = share(current)
+      for (const g of current.groups) for (let i = 0; i < Math.round(g.count / per); i++) kinds.push(g.id)
+      while (kinds.length < Math.round(current.observed / per)) kinds.push('reader')
       const roll = dice(3)
       this.agents = kinds.slice(0, CAPACITY).map((kind, i) => ({
         kind, i, size: 0, p: new THREE.Vector3(roll(-1, 1), -1, roll(1, 3)), v: new THREE.Vector3(roll(-3, 3), roll(5, 11), roll(-2, 3)), goal: new THREE.Vector3(), delay: roll(0.9), spin: roll(TAU), r: roll(), shade: new THREE.Color('#888'),
@@ -463,6 +465,7 @@ export class World {
 
   #arrange() {
     const { rules, current, options } = this.result
+    const per = share(current)
     const kept = a => a.kind === 'reader' || rules[a.kind] !== 'exclude'
     const inside = this.agents.filter(kept)
     const outside = this.agents.filter(a => !kept(a))
@@ -480,13 +483,16 @@ export class World {
       const gap = Math.min(0.98, 8.4 / posts.length)
       let a = 0
       let b = 0
+      let own = 0
+      let rest = 0
       posts.forEach((post, p) => {
         const x = (p - (posts.length - 1) / 2) * gap
         const stack = (list, base, n) => scatter(list, (agent, k) => agent.goal.set(x + ((k % 2) - 0.5) * 0.33, base + Math.floor(k / 4) * 0.5, n + (Math.floor(k / 2) % 2 - 0.5) * 0.33))
-        const own = inside.slice(a, (a += post.filtered))
-        stack(own, 0.06, 1.7)
-        const rest = outside.slice(b, (b += post.observed - post.filtered))
-        stack(rest, 0.06 + Math.ceil(own.length / 4) * 0.5 + 0.75, 1.7)
+        own += post.filtered
+        rest += post.observed - post.filtered
+        const counted = inside.slice(a, (a = Math.round(own / per)))
+        stack(counted, 0.06, 1.7)
+        stack(outside.slice(b, (b = Math.round(rest / per))), 0.06 + Math.ceil(counted.length / 4) * 0.5 + 0.75, 1.7)
       })
       scatter([...inside.slice(a), ...outside.slice(b)], (agent, n) => agent.goal.set(Math.cos(n) * 5, 0.06, 3 + Math.sin(n)))
     } else if (this.step === 1) {
@@ -513,7 +519,7 @@ export class World {
     } else if (this.step === 3) {
       const queue = [...inside]
       options.forEach((option, o) => {
-        const n = Math.min(option.own.accounts, queue.length)
+        const n = Math.min(Math.ceil(option.own.accounts / per), queue.length)
         scatter(queue.splice(0, n), (agent, k) => agent.goal.set((o - 1) * GATE + ((k % 5) - 2) * 0.3, 0.06, 2 + Math.floor(k / 5) * 0.34))
       })
       scatter(queue, (agent, n) => {
@@ -691,8 +697,8 @@ export class World {
     const pad = [narrow ? 7 : 9, narrow ? 6.6 : 8, 6.6][level]
     const size = { x: [Math.min(...xs) - c[0] - pad, Math.max(...xs) - c[0] + pad], y: [0, [3, 7, 7.2][level]], z: [Math.min(...zs) - c[2] - pad * 0.8, Math.max(...zs) - c[2] + pad * (level === 0 ? 1.05 : 0.8)], back: Math.max(...zs) - c[2] - 0.8 }
     const rect = narrow
-      ? [{ l: 0.03, r: 0.97, t: 0.13, b: 0.89 }, { l: 0.02, r: 0.98, t: 0.18, b: 0.86 }, { l: 0.03, r: 0.97, t: 0.2, b: 0.62 }][level]
-      : [{ l: 0.03, r: 0.97, t: 0.09, b: 0.97 }, { l: 0.05, r: 0.95, t: 0.11, b: 0.88 }, { l: 0.16, r: 0.84, t: 0.1, b: 0.78 }][level]
+      ? [{ l: 0.03, r: 0.97, t: 0.13, b: 0.89 }, { l: 0.02, r: 0.98, t: 0.18, b: 0.86 }, { l: 0.03, r: 0.97, ...this.middle }][level]
+      : [{ l: 0.03, r: 0.97, t: 0.09, b: 0.82 }, { l: 0.05, r: 0.95, t: 0.11, b: 0.88 }, { l: 0.14, r: 0.86, ...this.middle }][level]
     return this.#fit(c, size, { az: [0, 0, -0.16][level], el: [1.1, 0.96, 0.6][level], fov: 30 }, rect)
   }
 
@@ -731,7 +737,7 @@ export class World {
     const { cam, flight, drag, lean, look } = this
     const { l, r, t: top, b } = this.free
     const roomy = this.stage === 'door' || this.stage === 'inside'
-    const key = [this.stage, roomy ? [this.active, this.step, l, r, top, b] : [look.level, look.region, look.id], this.width, this.height].join()
+    const key = [this.stage, roomy ? [this.active, this.step, l, r, top, b] : [look.level, look.region, look.id, look.level === 2 && this.middle.t + this.middle.b], this.width, this.height].join()
     if (key !== flight.key) {
       const resized = flight.stage === this.stage && flight.level === look.level && flight.active === look.id + this.active + look.region && flight.step === this.step && !this.free.late
       const goal = this.#pose(island)

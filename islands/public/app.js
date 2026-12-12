@@ -21,7 +21,7 @@ const ui = $('#ui')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 const state = {
-  people: [], regions: REGIONS, photos: {}, stage: 'home', look: { level: 0, region: null, id: null }, from: '#map', id: null, step: 0, consent: false, result: null, pick: null, reviewed: false,
+  people: [], regions: REGIONS, photos: {}, stage: 'home', look: { level: 0, region: null, id: null }, from: '#map', id: null, step: 0, result: null, pick: null, reviewed: false,
   pending: false, error: null, news: null, query: '', only: '', seen: false,
   feed: null, liked: new Set(), open: new Set(), stamps: {}, post: null, scroll: 0,
 }
@@ -76,7 +76,7 @@ async function analyze(changes = {}) {
   const { promotion = 'exclude', prompt = 'keep' } = before?.rules ?? {}
   retry = () => analyze(changes)
   const data = await request('/api/analyze', {
-    id: state.id, consent: state.consent, decisions: { promotion, prompt }, excludeGenerated: before?.excludeGenerated ?? true, ...changes,
+    id: state.id, consent: true, decisions: { promotion, prompt }, excludeGenerated: before?.excludeGenerated ?? true, ...changes,
   })
   if (!data) return null
   retry = null
@@ -167,7 +167,7 @@ let painted = ''
 /** Leaving a creator discards everything that was decided there. */
 function forget() {
   cancel()
-  Object.assign(state, { consent: false, result: null, pick: null, reviewed: false, news: null, step: 0 })
+  Object.assign(state, { result: null, pick: null, reviewed: false, news: null, step: 0 })
 }
 
 const visit = hash => {
@@ -206,17 +206,58 @@ function paint() {
   if (state.stage === 'forum') lens($('#pill .lens'))
   if (state.stage === 'list') search()
   document.title = (state.stage === 'home' ? 'Who’s really here?' : state.stage === 'map' ? 'The map' : state.stage === 'list' ? 'Creators' : state.stage === 'forum' ? 'Feed' : state.stage === 'door' ? person().name : `${views.STEPS[state.step].label}, ${person().name}`) + ' | FAITH Engine'
+  fit()
   clear()
   const number = main.querySelector('[data-count]')
   if (number && !same && !calm.matches) countUp(number)
 }
 
+/** The door is always shown whole: its type grows or shrinks until the panel fills the room it has. */
+function fit() {
+  const door = $('#view .door')
+  if (!door) return
+  const { paddingTop, paddingBottom } = getComputedStyle($('#view'))
+  const room = innerHeight - parseFloat(paddingTop) - parseFloat(paddingBottom)
+  const fits = size => {
+    door.style.setProperty('--fit', size)
+    return door.offsetHeight <= room && door.scrollWidth <= door.clientWidth
+  }
+  let [low, high] = [0.6, clamp(innerHeight / 1000, 1, 2.4)]
+  if (fits(high)) return
+  for (let i = 0; i < 7; i++) {
+    const size = (low + high) / 2
+    if (fits(size)) low = size
+    else high = size
+  }
+  fits(low)
+}
+
+/** On the map, the card of one creator rests under the island and clear of the corner controls. */
+const dock = { x: 0, y: 0 }
+function land() {
+  const card = $('[data-card]')
+  if (!card) return
+  const width = card.offsetWidth
+  const corners = [...document.querySelectorAll('.trail, .zoom, #pill')].map(n => n.getBoundingClientRect()).filter(r => r.height)
+  const low = corners.filter(r => r.top > innerHeight / 2)
+  const left = Math.max(0, ...low.filter(r => r.right < innerWidth / 2).map(r => r.right)) + 12
+  const right = Math.min(innerWidth, ...low.filter(r => r.left > innerWidth / 2).map(r => r.left)) - 12
+  // Between the corner controls when there is room for it, otherwise above them.
+  const beside = right - left >= width
+  dock.x = beside ? clamp((innerWidth - width) / 2, left, right - width) : (innerWidth - width) / 2
+  dock.y = Math.min(innerHeight - 10, ...(beside ? [] : low.map(r => r.top))) - 14 - card.offsetHeight
+  const over = world.portrait ? corners.filter(r => r.top < innerHeight / 2) : []
+  world.middle = { t: Math.max(64, ...over.map(r => r.bottom + 10)) / innerHeight, b: (dock.y - 14) / innerHeight }
+}
+
 /** Tells the scene which part of the screen the panels leave free, so an island fits beside them. */
 function clear() {
-  if (!world || outside()) return
+  if (!world) return
+  land()
+  if (outside()) return
   const panel = $('#view .panels, #view .door')?.getBoundingClientRect()
   if (!panel) return
-  const high = document.body.dataset.stage === 'inside' ? 0.45 : 0.4
+  const high = state.stage === 'inside' ? 0.45 : (panel.top - 8) / innerHeight
   world.free = world.portrait
     ? { l: 0.02, r: 0.98, t: 66 / innerHeight, b: high }
     : { l: Math.round(panel.right + 6) / innerWidth, r: 0.985, t: 74 / innerHeight, b: 0.95 }
@@ -238,8 +279,8 @@ function countUp(node) {
 }
 
 function search() {
-  const words = state.query.toLowerCase().trim()
-  const people = state.people.filter(p => (!state.only || p.region === state.only) && [p.name, p.role, p.goal, p.topic].join(' ').toLowerCase().includes(words))
+  const words = talk.fold(state.query).trim()
+  const people = state.people.filter(p => (!state.only || p.region === state.only) && talk.fold([p.name, p.role, p.city, p.series, p.goal].join(' ')).includes(words))
   replace($('#found'), views.found(state, people))
 }
 
@@ -370,9 +411,6 @@ document.addEventListener('click', event => {
 document.addEventListener('change', ({ target }) => {
   if (target.id === 'photo') {
     if (target.files[0]) addPhoto(state.id, target.files[0])
-  } else if (target.id === 'consent') {
-    state.consent = target.checked
-    paint()
   } else if (target.id === 'signed') {
     state.reviewed = target.checked
     paint()
@@ -402,10 +440,12 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Enter' && event.target.id === 'query') $('#found button')?.click()
   if (state.stage === 'map' && !event.ctrlKey && !event.metaKey && '+=-'.includes(event.key)) zoom(event.key === '-' ? 'out' : 'in')
 })
-addEventListener('hashchange', () => state.people.length && route(location.hash))
+addEventListener('hashchange', () => state.feed && route(location.hash))
 
 /* ---------------------------------------------------------------- photos */
 
+// The earlier cast used other names for the same ids, so their photos stay behind.
+const PHOTO = 'faith:face:'
 /** Shows a photo on the tag, the door and the island. It is kept in this browser only. */
 async function photo(id, source, keep = true) {
   let image = null
@@ -419,8 +459,8 @@ async function photo(id, source, keep = true) {
   world?.face(id, image)
   if (keep) {
     try {
-      if (source) localStorage.setItem('faith:photo:' + id, source)
-      else localStorage.removeItem('faith:photo:' + id)
+      if (source) localStorage.setItem(PHOTO + id, source)
+      else localStorage.removeItem(PHOTO + id)
     } catch {
       tell('Photo added, but it will be gone after a refresh')
     }
@@ -446,7 +486,7 @@ async function addPhoto(id, file) {
 async function loadPhotos() {
   for (const p of state.people) {
     let saved = null
-    try { saved = localStorage.getItem('faith:photo:' + p.id) } catch { /* storage is off */ }
+    try { saved = localStorage.getItem(PHOTO + p.id) } catch { /* storage is off */ }
     if (saved || p.photo) await photo(p.id, saved || p.photo, false).catch(() => {})
   }
 }
@@ -579,13 +619,15 @@ function tags() {
     const top = Math.min(y, innerHeight - node.offsetHeight - (world.portrait ? 92 : 26))
     node.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`
   }
-  for (const node of document.querySelectorAll('[data-tag], [data-card]')) {
-    const f = world.byId.get(node.dataset.tag ?? node.dataset.card)?.screen
-    if (f) put(node, f.x, f.y + f.h * (node.dataset.card ? 0.7 : 0.82))
+  for (const node of document.querySelectorAll('[data-tag]')) {
+    const f = world.byId.get(node.dataset.tag)?.screen
+    if (f) put(node, f.x, f.y + f.h * 0.82)
   }
+  const card = $('[data-card]')
+  if (card) card.style.transform = `translate(${dock.x.toFixed(1)}px, ${dock.y.toFixed(1)}px)`
   for (const node of document.querySelectorAll('[data-zone]')) {
     const f = world.zoneFrame(REGIONS.find(r => r.id === node.dataset.zone))
-    put(node, f.x, f.low - node.offsetHeight * 0.36)
+    put(node, f.x, f.low - node.offsetHeight * 0.3)
   }
 }
 
@@ -758,14 +800,16 @@ function loop(now) {
 }
 
 history.scrollRestoration = 'manual'
+addEventListener('resize', resize)
 addEventListener('scroll', () => {
   document.body.classList.toggle('scrolled', scrollY > 12)
   if (state.stage === 'forum' && location.hash.startsWith('#forum')) state.scroll = scrollY
 }, { passive: true })
 
 function resize() {
-  liquid.resize(innerWidth, innerHeight)
-  world.resize(innerWidth, innerHeight)
+  liquid?.resize(innerWidth, innerHeight)
+  world?.resize(innerWidth, innerHeight)
+  fit()
   clear()
 }
 
@@ -802,9 +846,10 @@ async function begin() {
   retry = begin
   const people = await request('/api/cases')
   if (!people) return
-  retry = null
   state.people = people
-  state.feed = await loadFeed()
+  state.feed = await loadFeed(request)
+  if (!state.feed) return
+  retry = null
   await Promise.all(['900 40px Archivo', '700 20px "Space Mono"', '400 20px "Space Mono"', '400 20px "Permanent Marker"'].map(f => document.fonts.load(f, 'FULLșțăĂ?'))).catch(() => {})
   if (!world) {
     try {
@@ -812,7 +857,6 @@ async function begin() {
       liquid = new Liquid(stage)
       world = new World(liquid, people, { still: calm.matches })
       resize()
-      addEventListener('resize', resize)
       // Compile everything before the first visible frame, the sea and the islands included.
       world.warm(() => liquid.render(world, [], 0))
       printAhead()

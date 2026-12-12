@@ -1,0 +1,5259 @@
+{
+  "id": "demo",
+  "fictional": true,
+  "name": "Alin Saltovei",
+  "role": "Jump rope coach",
+  "format": "TikTok videos",
+  "goal": "Would beginners pay for a video course on linking their first five jump rope steps?",
+  "topic": "Across the Tape",
+  "medium": "video",
+  "options": [
+    [
+      "Cluj",
+      "Cluj · a jump rope meetup for first-time skippers",
+      "Demo workshop 1 · 16 Jan 2027",
+      "Check travel and venue costs before committing.",
+      "Open a 7-day RSVP list for the Cluj event. Look for 7 local sign-ups before booking."
+    ],
+    [
+      "video course",
+      "Video course pilot",
+      "Across the Tape · 23 Jan 2027",
+      "People asking for a preview may not be willing to pay.",
+      "Show a price for the video course and count opt-ins over 7 days. Aim for 7 before funding a pilot."
+    ],
+    [
+      "Oradea",
+      "Oradea · second session",
+      "Demo venue B · 30 Jan 2027",
+      "The host cannot move this date.",
+      "Request another date.",
+      "The 30 Jan slot overlaps a recording for Across the Tape."
+    ]
+  ],
+  "periods": [
+    {
+      "start": 1791590400000,
+      "posts": [
+        {
+          "id": "alin-0-0",
+          "at": 1791644400000
+        },
+        {
+          "id": "alin-0-1",
+          "at": 1791828000000
+        },
+        {
+          "id": "alin-0-2",
+          "at": 1792076400000
+        },
+        {
+          "id": "alin-0-3",
+          "at": 1792350000000
+        },
+        {
+          "id": "alin-0-4",
+          "at": 1792605600000
+        },
+        {
+          "id": "alin-0-5",
+          "at": 1792850400000
+        },
+        {
+          "id": "alin-0-6",
+          "at": 1793116800000
+        },
+        {
+          "id": "alin-0-7",
+          "at": 1793379600000
+        },
+        {
+          "id": "alin-0-8",
+          "at": 1793638800000
+        },
+        {
+          "id": "alin-0-9",
+          "at": 1793905200000
+        }
+      ],
+      "replies": [
+        {
+          "id": "r0-24",
+          "post": "alin-0-0",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1791644401000,
+          "bot": true
+        },
+        {
+          "id": "r0-10",
+          "post": "alin-0-0",
+          "user": "fan-0-7",
+          "text": "I tried this at home. 👏",
+          "time": 1791646404438
+        },
+        {
+          "id": "r0-316",
+          "post": "alin-0-0",
+          "user": "creator",
+          "text": "Mulțumesc!",
+          "time": 1791648000000
+        },
+        {
+          "id": "r0-21",
+          "post": "alin-0-0",
+          "user": "fan-0-18",
+          "text": "Loved the close-up. 💜",
+          "time": 1791649659028
+        },
+        {
+          "id": "r0-14",
+          "post": "alin-0-0",
+          "user": "fan-0-11",
+          "text": "I was confused by the four-count heel taps.",
+          "time": 1791682742311
+        },
+        {
+          "id": "r0-5",
+          "post": "alin-0-0",
+          "user": "fan-0-2",
+          "text": "Can we review the video course together?",
+          "time": 1791692743816
+        },
+        {
+          "id": "r0-2",
+          "post": "alin-0-0",
+          "user": "regular-2",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 🙂",
+          "time": 1791712193788
+        },
+        {
+          "id": "r0-6",
+          "post": "alin-0-0",
+          "user": "fan-0-3",
+          "text": "Mi-a plăcut finalul. Am revăzut episodul. 💜",
+          "time": 1791719721620
+        },
+        {
+          "id": "r0-13",
+          "post": "alin-0-0",
+          "user": "fan-0-10",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1791722792430
+        },
+        {
+          "id": "r0-16",
+          "post": "alin-0-0",
+          "user": "fan-0-13",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1791746513701
+        },
+        {
+          "id": "r0-8",
+          "post": "alin-0-0",
+          "user": "fan-0-5",
+          "text": "Please host another meetup in Oradea! 🙏",
+          "time": 1791771719143
+        },
+        {
+          "id": "r0-3",
+          "post": "alin-0-0",
+          "user": "fan-0-0",
+          "text": "Could you film the heel taps from behind? 🙂",
+          "time": 1791815154824
+        },
+        {
+          "id": "r0-54",
+          "post": "alin-0-1",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1791828001000,
+          "bot": true
+        },
+        {
+          "id": "r0-55",
+          "post": "alin-0-1",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1791831701000,
+          "bot": true
+        },
+        {
+          "id": "r0-49",
+          "post": "alin-0-1",
+          "user": "fan-0-42",
+          "text": "Honestly, I was confused by the side swing into a cross. 🙂",
+          "time": 1791831772595
+        },
+        {
+          "id": "r0-37",
+          "post": "alin-0-1",
+          "user": "fan-0-30",
+          "text": "I loved the side swing into a cross.",
+          "time": 1791834971492
+        },
+        {
+          "id": "r0-52",
+          "post": "alin-0-1",
+          "user": "fan-0-45",
+          "text": "Please bring this to Cluj! 🤞",
+          "time": 1791837595838
+        },
+        {
+          "id": "r0-48",
+          "post": "alin-0-1",
+          "user": "fan-0-41",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1791840930593
+        },
+        {
+          "id": "r0-26",
+          "post": "alin-0-1",
+          "user": "regular-1",
+          "text": "Când veniți și la Cluj cu echipa?",
+          "time": 1791843370766
+        },
+        {
+          "id": "r0-11",
+          "post": "alin-0-0",
+          "user": "fan-0-8",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1791844982032
+        },
+        {
+          "id": "r0-45",
+          "post": "alin-0-1",
+          "user": "fan-0-38",
+          "text": "I liked the side swing into a cross. 👏",
+          "time": 1791845044750
+        },
+        {
+          "id": "r0-27",
+          "post": "alin-0-1",
+          "user": "regular-2",
+          "text": "Partea a doua e mai bună.",
+          "time": 1791845185110
+        },
+        {
+          "id": "r0-42",
+          "post": "alin-0-1",
+          "user": "fan-0-35",
+          "text": "Could you film the heel taps from behind? 💜",
+          "time": 1791846265354
+        },
+        {
+          "id": "r0-15",
+          "post": "alin-0-0",
+          "user": "fan-0-12",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1791849059310
+        },
+        {
+          "id": "r0-50",
+          "post": "alin-0-1",
+          "user": "fan-0-43",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1791849848882
+        },
+        {
+          "id": "r0-30",
+          "post": "alin-0-1",
+          "user": "fan-0-23",
+          "text": "Partea a doua e mai bună. Aștept continuarea.",
+          "time": 1791851588538
+        },
+        {
+          "id": "r0-23",
+          "post": "alin-0-0",
+          "user": "fan-0-20",
+          "text": "Veniți și în Oradea, vă rog! 🙏",
+          "time": 1791852158470
+        },
+        {
+          "id": "r0-53",
+          "post": "alin-0-1",
+          "user": "fan-0-46",
+          "text": "For me, I was confused by the side swing into a cross.",
+          "time": 1791855712358
+        },
+        {
+          "id": "r0-32",
+          "post": "alin-0-1",
+          "user": "fan-0-25",
+          "text": "For me, I never expected the side swing into a cross. 💜",
+          "time": 1791875248309
+        },
+        {
+          "id": "r0-17",
+          "post": "alin-0-0",
+          "user": "fan-0-14",
+          "text": "Sunetul e mult mai clar acum. L-am trimis mai departe.",
+          "time": 1791877118881
+        },
+        {
+          "id": "r0-1",
+          "post": "alin-0-0",
+          "user": "regular-1",
+          "text": "Honestly, I never expected the four-count heel taps. 💜",
+          "time": 1791890829010
+        },
+        {
+          "id": "r0-39",
+          "post": "alin-0-1",
+          "user": "fan-0-32",
+          "text": "I never expected the side swing into a cross. 🙂",
+          "time": 1791892628159
+        },
+        {
+          "id": "r0-28",
+          "post": "alin-0-1",
+          "user": "fan-0-21",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1791896602973
+        },
+        {
+          "id": "r0-35",
+          "post": "alin-0-1",
+          "user": "fan-0-28",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1791897170260
+        },
+        {
+          "id": "r0-47",
+          "post": "alin-0-1",
+          "user": "fan-0-40",
+          "text": "A mers mai bine data trecută. L-am trimis mai departe. 💜",
+          "time": 1791903004059
+        },
+        {
+          "id": "r0-38",
+          "post": "alin-0-1",
+          "user": "fan-0-31",
+          "text": "Please show us the video course!",
+          "time": 1791919403533
+        },
+        {
+          "id": "r0-4",
+          "post": "alin-0-0",
+          "user": "fan-0-1",
+          "text": "Mi-a plăcut ideea. Am revăzut episodul. 🙂",
+          "time": 1791924683663
+        },
+        {
+          "id": "r0-46",
+          "post": "alin-0-1",
+          "user": "fan-0-39",
+          "text": "Partea a doua e mai bună. Aștept continuarea. 🙂",
+          "time": 1791939711677
+        },
+        {
+          "id": "r0-25",
+          "post": "alin-0-1",
+          "user": "regular-0",
+          "text": "La ce pas schimbi piciorul de sprijin? 💜",
+          "time": 1791946778210
+        },
+        {
+          "id": "r0-20",
+          "post": "alin-0-0",
+          "user": "fan-0-17",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1791969766816
+        },
+        {
+          "id": "r0-34",
+          "post": "alin-0-1",
+          "user": "fan-0-27",
+          "text": "I tried this at home. 👏",
+          "time": 1791985688206
+        },
+        {
+          "id": "r0-0",
+          "post": "alin-0-0",
+          "user": "regular-0",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1791992654716
+        },
+        {
+          "id": "r0-0",
+          "post": "alin-0-0",
+          "user": "regular-0",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1791992654716
+        },
+        {
+          "id": "r0-29",
+          "post": "alin-0-1",
+          "user": "fan-0-22",
+          "text": "Loved the close-up.",
+          "time": 1792022090774
+        },
+        {
+          "id": "r0-43",
+          "post": "alin-0-1",
+          "user": "fan-0-36",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1792024682776
+        },
+        {
+          "id": "r0-40",
+          "post": "alin-0-1",
+          "user": "fan-0-33",
+          "text": "I can do the cross now but the exit still trips me up. 👏",
+          "time": 1792034694961
+        },
+        {
+          "id": "r0-33",
+          "post": "alin-0-1",
+          "user": "fan-0-26",
+          "text": "Would you show us the video course next week?",
+          "time": 1792051540452
+        },
+        {
+          "id": "r0-81",
+          "post": "alin-0-2",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1792076401000,
+          "bot": true
+        },
+        {
+          "id": "r0-12",
+          "post": "alin-0-0",
+          "user": "fan-0-9",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1792083145157
+        },
+        {
+          "id": "r0-44",
+          "post": "alin-0-1",
+          "user": "fan-0-37",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1792086226755
+        },
+        {
+          "id": "r0-75",
+          "post": "alin-0-2",
+          "user": "fan-0-63",
+          "text": "Când mai veniți la Oradea? 🤞",
+          "time": 1792086639626
+        },
+        {
+          "id": "r0-67",
+          "post": "alin-0-2",
+          "user": "fan-0-55",
+          "text": "I can do the cross now but the exit still trips me up. 🙂",
+          "time": 1792090840710
+        },
+        {
+          "id": "r0-79",
+          "post": "alin-0-2",
+          "user": "fan-0-67",
+          "text": "I liked the square step around a chalk dot. 🙂",
+          "time": 1792093114527
+        },
+        {
+          "id": "r0-74",
+          "post": "alin-0-2",
+          "user": "fan-0-62",
+          "text": "For me, I kept thinking about the square step around a chalk dot.",
+          "time": 1792094167995
+        },
+        {
+          "id": "r0-56",
+          "post": "alin-0-2",
+          "user": "regular-0",
+          "text": "I loved the square step around a chalk dot.",
+          "time": 1792098718384
+        },
+        {
+          "id": "r0-78",
+          "post": "alin-0-2",
+          "user": "fan-0-66",
+          "text": "Veniți și în Cluj, vă rog!",
+          "time": 1792114787692
+        },
+        {
+          "id": "r0-60",
+          "post": "alin-0-2",
+          "user": "fan-0-48",
+          "text": "Honestly, I loved the square step around a chalk dot. 💜",
+          "time": 1792117963702
+        },
+        {
+          "id": "r0-72",
+          "post": "alin-0-2",
+          "user": "fan-0-60",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1792118982049
+        },
+        {
+          "id": "r0-66",
+          "post": "alin-0-2",
+          "user": "fan-0-54",
+          "text": "I never expected the square step around a chalk dot.",
+          "time": 1792133365580
+        },
+        {
+          "id": "r0-58",
+          "post": "alin-0-2",
+          "user": "regular-2",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1792138299658
+        },
+        {
+          "id": "r0-22",
+          "post": "alin-0-0",
+          "user": "fan-0-19",
+          "text": "Could you film the heel taps from behind? 🙂",
+          "time": 1792138494700
+        },
+        {
+          "id": "r0-41",
+          "post": "alin-0-1",
+          "user": "fan-0-34",
+          "text": "I was confused by the side swing into a cross.",
+          "time": 1792168846325
+        },
+        {
+          "id": "r0-61",
+          "post": "alin-0-2",
+          "user": "fan-0-49",
+          "text": "I liked the square step around a chalk dot. 💜",
+          "time": 1792173789267
+        },
+        {
+          "id": "r0-7",
+          "post": "alin-0-0",
+          "user": "fan-0-4",
+          "text": "Nu mai veniți la Cluj. L-am trimis mai departe.",
+          "time": 1792185684436
+        },
+        {
+          "id": "r0-9",
+          "post": "alin-0-0",
+          "user": "fan-0-6",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1792186206412
+        },
+        {
+          "id": "r0-80",
+          "post": "alin-0-2",
+          "user": "fan-0-68",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul. 💜",
+          "time": 1792189264508
+        },
+        {
+          "id": "r0-19",
+          "post": "alin-0-0",
+          "user": "fan-0-16",
+          "text": "I liked the four-count heel taps.",
+          "time": 1792197065798
+        },
+        {
+          "id": "r0-51",
+          "post": "alin-0-1",
+          "user": "fan-0-44",
+          "text": "I loved the side swing into a cross.",
+          "time": 1792215022451
+        },
+        {
+          "id": "r0-18",
+          "post": "alin-0-0",
+          "user": "fan-0-15",
+          "text": "Would you show us the video course next week?",
+          "time": 1792227238918
+        },
+        {
+          "id": "r0-315",
+          "post": "alin-0-0",
+          "user": "regular-0",
+          "text": "Și lumina e bună.",
+          "time": 1792240560000
+        },
+        {
+          "id": "r0-31",
+          "post": "alin-0-1",
+          "user": "fan-0-24",
+          "text": "Could you film the heel taps from behind? 💜",
+          "time": 1792316119692
+        },
+        {
+          "id": "r0-71",
+          "post": "alin-0-2",
+          "user": "fan-0-59",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1792319046339
+        },
+        {
+          "id": "r0-314",
+          "post": "alin-0-0",
+          "user": "missed",
+          "text": "Am văzut abia azi.",
+          "time": 1792335600000
+        },
+        {
+          "id": "r0-77",
+          "post": "alin-0-2",
+          "user": "fan-0-65",
+          "text": "I liked the square step around a chalk dot.",
+          "time": 1792342687652
+        },
+        {
+          "id": "r0-36",
+          "post": "alin-0-1",
+          "user": "fan-0-29",
+          "text": "Mi-a plăcut finalul. Am revăzut episodul. 👏",
+          "time": 1792347257562
+        },
+        {
+          "id": "r0-59",
+          "post": "alin-0-2",
+          "user": "fan-0-47",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1792349738000
+        },
+        {
+          "id": "r0-113",
+          "post": "alin-0-3",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1792350001000,
+          "bot": true
+        },
+        {
+          "id": "r0-111",
+          "post": "alin-0-3",
+          "user": "fan-0-95",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul.",
+          "time": 1792350744586
+        },
+        {
+          "id": "r0-110",
+          "post": "alin-0-3",
+          "user": "fan-0-94",
+          "text": "Loved the close-up.",
+          "time": 1792350887258
+        },
+        {
+          "id": "r0-93",
+          "post": "alin-0-3",
+          "user": "fan-0-77",
+          "text": "Can we try the video course? 💚",
+          "time": 1792351280938
+        },
+        {
+          "id": "r0-114",
+          "post": "alin-0-3",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1792353701000,
+          "bot": true
+        },
+        {
+          "id": "r0-88",
+          "post": "alin-0-3",
+          "user": "fan-0-72",
+          "text": "For me, I never expected the slow switch between feet.",
+          "time": 1792355826201
+        },
+        {
+          "id": "r0-99",
+          "post": "alin-0-3",
+          "user": "fan-0-83",
+          "text": "Honestly, I never expected the slow switch between feet. 👏",
+          "time": 1792358386717
+        },
+        {
+          "id": "r0-89",
+          "post": "alin-0-3",
+          "user": "fan-0-73",
+          "text": "Honestly, I kept thinking about the slow switch between feet. 👏",
+          "time": 1792364437632
+        },
+        {
+          "id": "r0-105",
+          "post": "alin-0-3",
+          "user": "fan-0-89",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1792365450669
+        },
+        {
+          "id": "r0-64",
+          "post": "alin-0-2",
+          "user": "fan-0-52",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul.",
+          "time": 1792375274360
+        },
+        {
+          "id": "r0-69",
+          "post": "alin-0-2",
+          "user": "fan-0-57",
+          "text": "Când veniți și la Cluj cu echipa?",
+          "time": 1792383577367
+        },
+        {
+          "id": "r0-70",
+          "post": "alin-0-2",
+          "user": "fan-0-58",
+          "text": "I liked the square step around a chalk dot. 💜",
+          "time": 1792385996499
+        },
+        {
+          "id": "r0-62",
+          "post": "alin-0-2",
+          "user": "fan-0-50",
+          "text": "I never expected the square step around a chalk dot.",
+          "time": 1792392774932
+        },
+        {
+          "id": "r0-94",
+          "post": "alin-0-3",
+          "user": "fan-0-78",
+          "text": "For me, I was confused by the slow switch between feet. 💜",
+          "time": 1792397497874
+        },
+        {
+          "id": "r0-86",
+          "post": "alin-0-3",
+          "user": "fan-0-70",
+          "text": "La ce pas schimbi piciorul de sprijin? 💜",
+          "time": 1792399241010
+        },
+        {
+          "id": "r0-65",
+          "post": "alin-0-2",
+          "user": "fan-0-53",
+          "text": "Please bring back the video course.",
+          "time": 1792410367505
+        },
+        {
+          "id": "r0-68",
+          "post": "alin-0-2",
+          "user": "fan-0-56",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1792450611813
+        },
+        {
+          "id": "r0-104",
+          "post": "alin-0-3",
+          "user": "fan-0-88",
+          "text": "Partea a doua e mai bună. Aștept continuarea.",
+          "time": 1792464716964
+        },
+        {
+          "id": "r0-87",
+          "post": "alin-0-3",
+          "user": "fan-0-71",
+          "text": "I kept thinking about the slow switch between feet. 💜",
+          "time": 1792465870585
+        },
+        {
+          "id": "r0-95",
+          "post": "alin-0-3",
+          "user": "fan-0-79",
+          "text": "I liked the last one better.",
+          "time": 1792466389001
+        },
+        {
+          "id": "r0-57",
+          "post": "alin-0-2",
+          "user": "regular-1",
+          "text": "Can we join a jump rope meetup for first-time skippers in Oradea?",
+          "time": 1792469186306
+        },
+        {
+          "id": "r0-96",
+          "post": "alin-0-3",
+          "user": "fan-0-80",
+          "text": "I kept thinking about the slow switch between feet. 🙂",
+          "time": 1792496546646
+        },
+        {
+          "id": "r0-108",
+          "post": "alin-0-3",
+          "user": "fan-0-92",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1792500862045
+        },
+        {
+          "id": "r0-103",
+          "post": "alin-0-3",
+          "user": "fan-0-87",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1792500931015
+        },
+        {
+          "id": "r0-91",
+          "post": "alin-0-3",
+          "user": "fan-0-75",
+          "text": "Please bring back the video course. 🙏",
+          "time": 1792522205542
+        },
+        {
+          "id": "r0-112",
+          "post": "alin-0-3",
+          "user": "fan-0-96",
+          "text": "I liked the slow switch between feet. 👏",
+          "time": 1792541630818
+        },
+        {
+          "id": "r0-109",
+          "post": "alin-0-3",
+          "user": "fan-0-93",
+          "text": "Would you show us the video course next week? 🤞",
+          "time": 1792553510136
+        },
+        {
+          "id": "r0-63",
+          "post": "alin-0-2",
+          "user": "fan-0-51",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 🙂",
+          "time": 1792556083228
+        },
+        {
+          "id": "r0-102",
+          "post": "alin-0-3",
+          "user": "fan-0-86",
+          "text": "Nu mai veniți la Cluj. Aștept continuarea. 💜",
+          "time": 1792571076318
+        },
+        {
+          "id": "r0-82",
+          "post": "alin-0-3",
+          "user": "regular-0",
+          "text": "I tried this at home.",
+          "time": 1792600860949
+        },
+        {
+          "id": "r0-137",
+          "post": "alin-0-4",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1792605601000,
+          "bot": true
+        },
+        {
+          "id": "r0-133",
+          "post": "alin-0-4",
+          "user": "fan-0-112",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1792606411958
+        },
+        {
+          "id": "r0-134",
+          "post": "alin-0-4",
+          "user": "fan-0-113",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1792606462142
+        },
+        {
+          "id": "r0-117",
+          "post": "alin-0-4",
+          "user": "regular-2",
+          "text": "Could you film the heel taps from behind? 💜",
+          "time": 1792611087661
+        },
+        {
+          "id": "r0-116",
+          "post": "alin-0-4",
+          "user": "regular-1",
+          "text": "Honestly, I kept thinking about the four-count heel taps.",
+          "time": 1792614291939
+        },
+        {
+          "id": "r0-92",
+          "post": "alin-0-3",
+          "user": "fan-0-76",
+          "text": "Can we try the video course?",
+          "time": 1792615827799
+        },
+        {
+          "id": "r0-76",
+          "post": "alin-0-2",
+          "user": "fan-0-64",
+          "text": "Please bring this to Cluj!",
+          "time": 1792615830881
+        },
+        {
+          "id": "r0-118",
+          "post": "alin-0-4",
+          "user": "fan-0-97",
+          "text": "Could we get a preview of the video course? 🤞",
+          "time": 1792625986686
+        },
+        {
+          "id": "r0-130",
+          "post": "alin-0-4",
+          "user": "fan-0-109",
+          "text": "I tried this at home. 🙂",
+          "time": 1792628926353
+        },
+        {
+          "id": "r0-73",
+          "post": "alin-0-2",
+          "user": "fan-0-61",
+          "text": "Mai încet cu montajul. 🙂",
+          "time": 1792642620697
+        },
+        {
+          "id": "r0-101",
+          "post": "alin-0-3",
+          "user": "fan-0-85",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1792644047356
+        },
+        {
+          "id": "r0-129",
+          "post": "alin-0-4",
+          "user": "fan-0-108",
+          "text": "I liked the four-count heel taps.",
+          "time": 1792649488013
+        },
+        {
+          "id": "r0-106",
+          "post": "alin-0-3",
+          "user": "fan-0-90",
+          "text": "For me, I liked the slow switch between feet.",
+          "time": 1792657397389
+        },
+        {
+          "id": "r0-85",
+          "post": "alin-0-3",
+          "user": "fan-0-69",
+          "text": "For me, I kept thinking about the slow switch between feet. 🙂",
+          "time": 1792675521048
+        },
+        {
+          "id": "r0-123",
+          "post": "alin-0-4",
+          "user": "fan-0-102",
+          "text": "For me, I kept thinking about the four-count heel taps.",
+          "time": 1792680002952
+        },
+        {
+          "id": "r0-100",
+          "post": "alin-0-3",
+          "user": "fan-0-84",
+          "text": "I kept thinking about the slow switch between feet.",
+          "time": 1792687159481
+        },
+        {
+          "id": "r0-136",
+          "post": "alin-0-4",
+          "user": "fan-0-115",
+          "text": "Mai încet cu montajul. L-am trimis mai departe.",
+          "time": 1792698630405
+        },
+        {
+          "id": "r0-97",
+          "post": "alin-0-3",
+          "user": "fan-0-81",
+          "text": "Nu mai veniți la Cluj. 🙂",
+          "time": 1792710327421
+        },
+        {
+          "id": "r0-124",
+          "post": "alin-0-4",
+          "user": "fan-0-103",
+          "text": "Loved the close-up.",
+          "time": 1792733824209
+        },
+        {
+          "id": "r0-126",
+          "post": "alin-0-4",
+          "user": "fan-0-105",
+          "text": "Please host another meetup in Oradea!",
+          "time": 1792739268839
+        },
+        {
+          "id": "r0-90",
+          "post": "alin-0-3",
+          "user": "fan-0-74",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1792746011734
+        },
+        {
+          "id": "r0-125",
+          "post": "alin-0-4",
+          "user": "fan-0-104",
+          "text": "Please host another meetup in Cluj!",
+          "time": 1792759479409
+        },
+        {
+          "id": "r0-84",
+          "post": "alin-0-3",
+          "user": "regular-2",
+          "text": "I never expected the slow switch between feet. 💜",
+          "time": 1792763130910
+        },
+        {
+          "id": "r0-107",
+          "post": "alin-0-3",
+          "user": "fan-0-91",
+          "text": "Good sound and great work. 👏",
+          "time": 1792767960631
+        },
+        {
+          "id": "r0-128",
+          "post": "alin-0-4",
+          "user": "fan-0-107",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1792834147159
+        },
+        {
+          "id": "r0-119",
+          "post": "alin-0-4",
+          "user": "fan-0-98",
+          "text": "That was a wonderful surprise!",
+          "time": 1792837984756
+        },
+        {
+          "id": "r0-83",
+          "post": "alin-0-3",
+          "user": "regular-1",
+          "text": "Please bring this to Cluj! 🤞",
+          "time": 1792842511445
+        },
+        {
+          "id": "r0-172",
+          "post": "alin-0-5",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1792850401000,
+          "bot": true
+        },
+        {
+          "id": "r0-143",
+          "post": "alin-0-5",
+          "user": "fan-0-118",
+          "text": "I loved the side swing into a cross.",
+          "time": 1792853057730
+        },
+        {
+          "id": "r0-173",
+          "post": "alin-0-5",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1792854101000,
+          "bot": true
+        },
+        {
+          "id": "r0-163",
+          "post": "alin-0-5",
+          "user": "fan-0-138",
+          "text": "I was confused by the side swing into a cross. 🙂",
+          "time": 1792855157803
+        },
+        {
+          "id": "r0-121",
+          "post": "alin-0-4",
+          "user": "fan-0-100",
+          "text": "I tried this at home.",
+          "time": 1792857321998
+        },
+        {
+          "id": "r0-138",
+          "post": "alin-0-5",
+          "user": "regular-0",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1792862475616
+        },
+        {
+          "id": "r0-150",
+          "post": "alin-0-5",
+          "user": "fan-0-125",
+          "text": "I loved the side swing into a cross.",
+          "time": 1792862742859
+        },
+        {
+          "id": "r0-122",
+          "post": "alin-0-4",
+          "user": "fan-0-101",
+          "text": "I loved the four-count heel taps.",
+          "time": 1792865708488
+        },
+        {
+          "id": "r0-141",
+          "post": "alin-0-5",
+          "user": "fan-0-116",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1792879250339
+        },
+        {
+          "id": "r0-115",
+          "post": "alin-0-4",
+          "user": "regular-0",
+          "text": "Can we join a jump rope meetup for first-time skippers in Cluj?",
+          "time": 1792881647227
+        },
+        {
+          "id": "r0-120",
+          "post": "alin-0-4",
+          "user": "fan-0-99",
+          "text": "I loved the four-count heel taps. 💜",
+          "time": 1792883911912
+        },
+        {
+          "id": "r0-162",
+          "post": "alin-0-5",
+          "user": "fan-0-137",
+          "text": "Honestly, I never expected the side swing into a cross. 💜",
+          "time": 1792892066295
+        },
+        {
+          "id": "r0-135",
+          "post": "alin-0-4",
+          "user": "fan-0-114",
+          "text": "Would you show us the video course next week? 🤞",
+          "time": 1792906696901
+        },
+        {
+          "id": "r0-147",
+          "post": "alin-0-5",
+          "user": "fan-0-122",
+          "text": "I liked the side swing into a cross. 🙂",
+          "time": 1792918243565
+        },
+        {
+          "id": "r0-165",
+          "post": "alin-0-5",
+          "user": "fan-0-140",
+          "text": "Could we get a preview of the video course? 💚",
+          "time": 1792923389797
+        },
+        {
+          "id": "r0-132",
+          "post": "alin-0-4",
+          "user": "fan-0-111",
+          "text": "That was a wonderful surprise! 🙂",
+          "time": 1792933331801
+        },
+        {
+          "id": "r0-98",
+          "post": "alin-0-3",
+          "user": "fan-0-82",
+          "text": "The middle was too quiet.",
+          "time": 1792935428697
+        },
+        {
+          "id": "r0-159",
+          "post": "alin-0-5",
+          "user": "fan-0-134",
+          "text": "Would you show us the video course next week? 🙏",
+          "time": 1792944747581
+        },
+        {
+          "id": "r0-156",
+          "post": "alin-0-5",
+          "user": "fan-0-131",
+          "text": "I was confused by the side swing into a cross.",
+          "time": 1792953247247
+        },
+        {
+          "id": "r0-155",
+          "post": "alin-0-5",
+          "user": "fan-0-130",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1792963920870
+        },
+        {
+          "id": "r0-152",
+          "post": "alin-0-5",
+          "user": "fan-0-127",
+          "text": "Mi-a plăcut finalul. Aștept continuarea. 👏",
+          "time": 1792964748524
+        },
+        {
+          "id": "r0-161",
+          "post": "alin-0-5",
+          "user": "fan-0-136",
+          "text": "I liked the side swing into a cross.",
+          "time": 1792995331463
+        },
+        {
+          "id": "r0-160",
+          "post": "alin-0-5",
+          "user": "fan-0-135",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 👏",
+          "time": 1793005334090
+        },
+        {
+          "id": "r0-153",
+          "post": "alin-0-5",
+          "user": "fan-0-128",
+          "text": "Mai încet cu montajul. L-am trimis mai departe.",
+          "time": 1793007358883
+        },
+        {
+          "id": "r0-168",
+          "post": "alin-0-5",
+          "user": "fan-0-143",
+          "text": "Mi-a plăcut finalul. Aștept continuarea. 👏",
+          "time": 1793023702998
+        },
+        {
+          "id": "r0-157",
+          "post": "alin-0-5",
+          "user": "fan-0-132",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1793025639792
+        },
+        {
+          "id": "r0-131",
+          "post": "alin-0-4",
+          "user": "fan-0-110",
+          "text": "Can we review the video course together? 💚",
+          "time": 1793028550241
+        },
+        {
+          "id": "r0-140",
+          "post": "alin-0-5",
+          "user": "regular-2",
+          "text": "Mi-a plăcut ideea. Am revăzut episodul.",
+          "time": 1793044007013
+        },
+        {
+          "id": "r0-164",
+          "post": "alin-0-5",
+          "user": "fan-0-139",
+          "text": "Can we try the video course? 💚",
+          "time": 1793060295211
+        },
+        {
+          "id": "r0-144",
+          "post": "alin-0-5",
+          "user": "fan-0-119",
+          "text": "Mi-a plăcut ideea. Am revăzut episodul. 💜",
+          "time": 1793061509094
+        },
+        {
+          "id": "r0-145",
+          "post": "alin-0-5",
+          "user": "fan-0-120",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1793076164591
+        },
+        {
+          "id": "r0-127",
+          "post": "alin-0-4",
+          "user": "fan-0-106",
+          "text": "Mi-a plăcut finalul.",
+          "time": 1793091726491
+        },
+        {
+          "id": "r0-166",
+          "post": "alin-0-5",
+          "user": "fan-0-141",
+          "text": "I never expected the side swing into a cross.",
+          "time": 1793092629406
+        },
+        {
+          "id": "r0-201",
+          "post": "alin-0-6",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793116801000,
+          "bot": true
+        },
+        {
+          "id": "r0-186",
+          "post": "alin-0-6",
+          "user": "fan-0-156",
+          "text": "Please bring back the video course. 🤞",
+          "time": 1793117219522
+        },
+        {
+          "id": "r0-192",
+          "post": "alin-0-6",
+          "user": "fan-0-162",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793117342051
+        },
+        {
+          "id": "r0-202",
+          "post": "alin-0-6",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1793120501000,
+          "bot": true
+        },
+        {
+          "id": "r0-180",
+          "post": "alin-0-6",
+          "user": "fan-0-150",
+          "text": "The ending felt rushed. 💜",
+          "time": 1793122167883
+        },
+        {
+          "id": "r0-191",
+          "post": "alin-0-6",
+          "user": "fan-0-161",
+          "text": "I liked the last one better. 💜",
+          "time": 1793122466652
+        },
+        {
+          "id": "r0-171",
+          "post": "alin-0-5",
+          "user": "fan-0-146",
+          "text": "For me, I kept thinking about the side swing into a cross.",
+          "time": 1793125122360
+        },
+        {
+          "id": "r0-189",
+          "post": "alin-0-6",
+          "user": "fan-0-159",
+          "text": "I liked the square step around a chalk dot. 💜",
+          "time": 1793139460836
+        },
+        {
+          "id": "r0-190",
+          "post": "alin-0-6",
+          "user": "fan-0-160",
+          "text": "I never expected the square step around a chalk dot. 👏",
+          "time": 1793145316595
+        },
+        {
+          "id": "r0-195",
+          "post": "alin-0-6",
+          "user": "fan-0-165",
+          "text": "Honestly, I kept thinking about the square step around a chalk dot. 👏",
+          "time": 1793146418307
+        },
+        {
+          "id": "r0-169",
+          "post": "alin-0-5",
+          "user": "fan-0-144",
+          "text": "I was confused by the side swing into a cross.",
+          "time": 1793146822375
+        },
+        {
+          "id": "r0-177",
+          "post": "alin-0-6",
+          "user": "fan-0-147",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1793151543549
+        },
+        {
+          "id": "r0-174",
+          "post": "alin-0-6",
+          "user": "regular-0",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1793155359182
+        },
+        {
+          "id": "r0-176",
+          "post": "alin-0-6",
+          "user": "regular-2",
+          "text": "I was confused by the square step around a chalk dot.",
+          "time": 1793158436321
+        },
+        {
+          "id": "r0-148",
+          "post": "alin-0-5",
+          "user": "fan-0-123",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1793173040727
+        },
+        {
+          "id": "r0-154",
+          "post": "alin-0-5",
+          "user": "fan-0-129",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793175995737
+        },
+        {
+          "id": "r0-170",
+          "post": "alin-0-5",
+          "user": "fan-0-145",
+          "text": "A mers mai bine data trecută. Am revăzut episodul.",
+          "time": 1793176868569
+        },
+        {
+          "id": "r0-158",
+          "post": "alin-0-5",
+          "user": "fan-0-133",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793182895826
+        },
+        {
+          "id": "r0-175",
+          "post": "alin-0-6",
+          "user": "regular-1",
+          "text": "I loved the square step around a chalk dot.",
+          "time": 1793206774474
+        },
+        {
+          "id": "r0-199",
+          "post": "alin-0-6",
+          "user": "fan-0-169",
+          "text": "Honestly, I loved the square step around a chalk dot.",
+          "time": 1793219187527
+        },
+        {
+          "id": "r0-182",
+          "post": "alin-0-6",
+          "user": "fan-0-152",
+          "text": "I liked the square step around a chalk dot. 👏",
+          "time": 1793219731885
+        },
+        {
+          "id": "r0-197",
+          "post": "alin-0-6",
+          "user": "fan-0-167",
+          "text": "Can we review the video course together? 🤞",
+          "time": 1793268463796
+        },
+        {
+          "id": "r0-187",
+          "post": "alin-0-6",
+          "user": "fan-0-157",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793284357138
+        },
+        {
+          "id": "r0-167",
+          "post": "alin-0-5",
+          "user": "fan-0-142",
+          "text": "Please host another meetup in Cluj!",
+          "time": 1793290188958
+        },
+        {
+          "id": "r0-151",
+          "post": "alin-0-5",
+          "user": "fan-0-126",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1793290862345
+        },
+        {
+          "id": "r0-139",
+          "post": "alin-0-5",
+          "user": "regular-1",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1793332406616
+        },
+        {
+          "id": "r0-179",
+          "post": "alin-0-6",
+          "user": "fan-0-149",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793338641711
+        },
+        {
+          "id": "r0-146",
+          "post": "alin-0-5",
+          "user": "fan-0-121",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793351887534
+        },
+        {
+          "id": "r0-227",
+          "post": "alin-0-7",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793379601000,
+          "bot": true
+        },
+        {
+          "id": "r0-215",
+          "post": "alin-0-7",
+          "user": "fan-0-180",
+          "text": "Honestly, I liked the slow switch between feet. 💜",
+          "time": 1793382770486
+        },
+        {
+          "id": "r0-217",
+          "post": "alin-0-7",
+          "user": "fan-0-182",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793383577273
+        },
+        {
+          "id": "r0-212",
+          "post": "alin-0-7",
+          "user": "fan-0-177",
+          "text": "The ending felt rushed. 👏",
+          "time": 1793391434908
+        },
+        {
+          "id": "r0-181",
+          "post": "alin-0-6",
+          "user": "fan-0-151",
+          "text": "Sunetul e mult mai clar acum. Aștept continuarea.",
+          "time": 1793393677672
+        },
+        {
+          "id": "r0-204",
+          "post": "alin-0-7",
+          "user": "regular-1",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793394446834
+        },
+        {
+          "id": "r0-208",
+          "post": "alin-0-7",
+          "user": "fan-0-173",
+          "text": "Honestly, I never expected the slow switch between feet. 🙂",
+          "time": 1793405348848
+        },
+        {
+          "id": "r0-196",
+          "post": "alin-0-6",
+          "user": "fan-0-166",
+          "text": "A mers mai bine data trecută. Am revăzut episodul. 👏",
+          "time": 1793422967790
+        },
+        {
+          "id": "r0-149",
+          "post": "alin-0-5",
+          "user": "fan-0-124",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793424898767
+        },
+        {
+          "id": "r0-142",
+          "post": "alin-0-5",
+          "user": "fan-0-117",
+          "text": "I liked the last one better. 👏",
+          "time": 1793430530934
+        },
+        {
+          "id": "r0-183",
+          "post": "alin-0-6",
+          "user": "fan-0-153",
+          "text": "Good sound and great work.",
+          "time": 1793432640920
+        },
+        {
+          "id": "r0-203",
+          "post": "alin-0-7",
+          "user": "regular-0",
+          "text": "I liked the last one better.",
+          "time": 1793455032185
+        },
+        {
+          "id": "r0-226",
+          "post": "alin-0-7",
+          "user": "fan-0-191",
+          "text": "Would you show us the video course next week? 🙏",
+          "time": 1793455832888
+        },
+        {
+          "id": "r0-184",
+          "post": "alin-0-6",
+          "user": "fan-0-154",
+          "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 🤞",
+          "time": 1793460491522
+        },
+        {
+          "id": "r0-194",
+          "post": "alin-0-6",
+          "user": "fan-0-164",
+          "text": "Loved the close-up. 💜",
+          "time": 1793460662201
+        },
+        {
+          "id": "r0-200",
+          "post": "alin-0-6",
+          "user": "fan-0-170",
+          "text": "Honestly, I was confused by the square step around a chalk dot.",
+          "time": 1793460748156
+        },
+        {
+          "id": "r0-178",
+          "post": "alin-0-6",
+          "user": "fan-0-148",
+          "text": "For me, I never expected the square step around a chalk dot. 👏",
+          "time": 1793467949428
+        },
+        {
+          "id": "r0-209",
+          "post": "alin-0-7",
+          "user": "fan-0-174",
+          "text": "Please host another meetup in Cluj!",
+          "time": 1793472555359
+        },
+        {
+          "id": "r0-225",
+          "post": "alin-0-7",
+          "user": "fan-0-190",
+          "text": "Please bring this to Cluj!",
+          "time": 1793479704854
+        },
+        {
+          "id": "r0-205",
+          "post": "alin-0-7",
+          "user": "regular-2",
+          "text": "I kept thinking about the slow switch between feet. 👏",
+          "time": 1793490492664
+        },
+        {
+          "id": "r0-219",
+          "post": "alin-0-7",
+          "user": "fan-0-184",
+          "text": "I can do the cross now but the exit still trips me up. 🙂",
+          "time": 1793495469500
+        },
+        {
+          "id": "r0-213",
+          "post": "alin-0-7",
+          "user": "fan-0-178",
+          "text": "I liked the slow switch between feet. 🙂",
+          "time": 1793508453264
+        },
+        {
+          "id": "r0-220",
+          "post": "alin-0-7",
+          "user": "fan-0-185",
+          "text": "Mai încet cu montajul. Aștept continuarea. 💜",
+          "time": 1793513598094
+        },
+        {
+          "id": "r0-210",
+          "post": "alin-0-7",
+          "user": "fan-0-175",
+          "text": "Când veniți și la Cluj cu echipa? 🙏",
+          "time": 1793558883566
+        },
+        {
+          "id": "r0-185",
+          "post": "alin-0-6",
+          "user": "fan-0-155",
+          "text": "That was a wonderful surprise! 🙂",
+          "time": 1793562271704
+        },
+        {
+          "id": "r0-253",
+          "post": "alin-0-8",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793638801000,
+          "bot": true
+        },
+        {
+          "id": "r0-250",
+          "post": "alin-0-8",
+          "user": "fan-0-211",
+          "text": "I tried this at home.",
+          "time": 1793638925838
+        },
+        {
+          "id": "r0-240",
+          "post": "alin-0-8",
+          "user": "fan-0-201",
+          "text": "Can you host a session in Cluj? 🙏",
+          "time": 1793639354088
+        },
+        {
+          "id": "r0-232",
+          "post": "alin-0-8",
+          "user": "fan-0-193",
+          "text": "Can we review the video course together? 💚",
+          "time": 1793639817945
+        },
+        {
+          "id": "r0-252",
+          "post": "alin-0-8",
+          "user": "fan-0-213",
+          "text": "Could you film the heel taps from behind? 🙂",
+          "time": 1793642487080
+        },
+        {
+          "id": "r0-228",
+          "post": "alin-0-8",
+          "user": "regular-0",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1793642502066
+        },
+        {
+          "id": "r0-188",
+          "post": "alin-0-6",
+          "user": "fan-0-158",
+          "text": "Când veniți și la Cluj cu echipa? 💚",
+          "time": 1793645990011
+        },
+        {
+          "id": "r0-206",
+          "post": "alin-0-7",
+          "user": "fan-0-171",
+          "text": "I loved the slow switch between feet. 🙂",
+          "time": 1793646359057
+        },
+        {
+          "id": "r0-207",
+          "post": "alin-0-7",
+          "user": "fan-0-172",
+          "text": "For me, I liked the slow switch between feet. 💜",
+          "time": 1793647592744
+        },
+        {
+          "id": "r0-249",
+          "post": "alin-0-8",
+          "user": "fan-0-210",
+          "text": "Honestly, I liked the four-count heel taps.",
+          "time": 1793650854237
+        },
+        {
+          "id": "r0-233",
+          "post": "alin-0-8",
+          "user": "fan-0-194",
+          "text": "I loved the four-count heel taps. 👏",
+          "time": 1793652358826
+        },
+        {
+          "id": "r0-231",
+          "post": "alin-0-8",
+          "user": "fan-0-192",
+          "text": "Please host another meetup in Oradea! 🙏",
+          "time": 1793659593596
+        },
+        {
+          "id": "r0-248",
+          "post": "alin-0-8",
+          "user": "fan-0-209",
+          "text": "I was confused by the four-count heel taps. 👏",
+          "time": 1793665145536
+        },
+        {
+          "id": "r0-198",
+          "post": "alin-0-6",
+          "user": "fan-0-168",
+          "text": "Sunetul e mult mai clar acum. L-am trimis mai departe. 👏",
+          "time": 1793668805591
+        },
+        {
+          "id": "r0-247",
+          "post": "alin-0-8",
+          "user": "fan-0-208",
+          "text": "A mers mai bine data trecută. Aștept continuarea. 👏",
+          "time": 1793669121504
+        },
+        {
+          "id": "r0-211",
+          "post": "alin-0-7",
+          "user": "fan-0-176",
+          "text": "Can we review the video course together?",
+          "time": 1793680771375
+        },
+        {
+          "id": "r0-193",
+          "post": "alin-0-6",
+          "user": "fan-0-163",
+          "text": "I can do the cross now but the exit still trips me up. 🙂",
+          "time": 1793703750146
+        },
+        {
+          "id": "r0-221",
+          "post": "alin-0-7",
+          "user": "fan-0-186",
+          "text": "Can we join a jump rope meetup for first-time skippers in Oradea?",
+          "time": 1793708802987
+        },
+        {
+          "id": "r0-222",
+          "post": "alin-0-7",
+          "user": "fan-0-187",
+          "text": "Mai încet cu montajul. Aștept continuarea. 💜",
+          "time": 1793713439380
+        },
+        {
+          "id": "r0-230",
+          "post": "alin-0-8",
+          "user": "regular-2",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793722922302
+        },
+        {
+          "id": "r0-216",
+          "post": "alin-0-7",
+          "user": "fan-0-181",
+          "text": "I liked the slow switch between feet. 👏",
+          "time": 1793738324874
+        },
+        {
+          "id": "r0-244",
+          "post": "alin-0-8",
+          "user": "fan-0-205",
+          "text": "I can do the cross now but the exit still trips me up. 👏",
+          "time": 1793740565656
+        },
+        {
+          "id": "r0-235",
+          "post": "alin-0-8",
+          "user": "fan-0-196",
+          "text": "For me, I was confused by the four-count heel taps.",
+          "time": 1793776855664
+        },
+        {
+          "id": "r0-239",
+          "post": "alin-0-8",
+          "user": "fan-0-200",
+          "text": "Când mai veniți la Oradea? 🙏",
+          "time": 1793809330098
+        },
+        {
+          "id": "r0-224",
+          "post": "alin-0-7",
+          "user": "fan-0-189",
+          "text": "Honestly, I kept thinking about the slow switch between feet.",
+          "time": 1793842245927
+        },
+        {
+          "id": "r0-218",
+          "post": "alin-0-7",
+          "user": "fan-0-183",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793866814362
+        },
+        {
+          "id": "r0-242",
+          "post": "alin-0-8",
+          "user": "fan-0-203",
+          "text": "I kept thinking about the four-count heel taps.",
+          "time": 1793891517060
+        },
+        {
+          "id": "r0-292",
+          "post": "alin-0-9",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793905201000,
+          "bot": true
+        },
+        {
+          "id": "r0-257",
+          "post": "alin-0-9",
+          "user": "fan-0-214",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793905245643
+        },
+        {
+          "id": "r0-260",
+          "post": "alin-0-9",
+          "user": "fan-0-217",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793905297430
+        },
+        {
+          "id": "r0-259",
+          "post": "alin-0-9",
+          "user": "fan-0-216",
+          "text": "I can do the cross now but the exit still trips me up. 👏",
+          "time": 1793905774202
+        },
+        {
+          "id": "r0-287",
+          "post": "alin-0-9",
+          "user": "fan-0-244",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793906995000
+        },
+        {
+          "id": "r0-269",
+          "post": "alin-0-9",
+          "user": "fan-0-226",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1793907618404
+        },
+        {
+          "id": "r0-281",
+          "post": "alin-0-9",
+          "user": "fan-0-238",
+          "text": "For me, I loved the side swing into a cross. 🙂",
+          "time": 1793907632333
+        },
+        {
+          "id": "r0-282",
+          "post": "alin-0-9",
+          "user": "fan-0-239",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1793907873683
+        },
+        {
+          "id": "r0-294",
+          "post": "alin-0-9",
+          "user": "ad-0-0",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793908800000
+        },
+        {
+          "id": "r0-295",
+          "post": "alin-0-8",
+          "user": "ad-0-1",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793908845000
+        },
+        {
+          "id": "r0-296",
+          "post": "alin-0-7",
+          "user": "ad-0-2",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793908890000
+        },
+        {
+          "id": "r0-293",
+          "post": "alin-0-9",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1793908901000,
+          "bot": true
+        },
+        {
+          "id": "r0-297",
+          "post": "alin-0-9",
+          "user": "ad-0-3",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793908935000
+        },
+        {
+          "id": "r0-298",
+          "post": "alin-0-8",
+          "user": "ad-0-4",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793908980000
+        },
+        {
+          "id": "r0-299",
+          "post": "alin-0-7",
+          "user": "ad-0-5",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909025000
+        },
+        {
+          "id": "r0-300",
+          "post": "alin-0-9",
+          "user": "ad-0-6",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909070000
+        },
+        {
+          "id": "r0-301",
+          "post": "alin-0-8",
+          "user": "ad-0-7",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909115000
+        },
+        {
+          "id": "r0-302",
+          "post": "alin-0-7",
+          "user": "ad-0-8",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909160000
+        },
+        {
+          "id": "r0-303",
+          "post": "alin-0-9",
+          "user": "ad-0-9",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909205000
+        },
+        {
+          "id": "r0-304",
+          "post": "alin-0-8",
+          "user": "ad-0-10",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909250000
+        },
+        {
+          "id": "r0-305",
+          "post": "alin-0-7",
+          "user": "ad-0-11",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793909295000
+        },
+        {
+          "id": "r0-262",
+          "post": "alin-0-9",
+          "user": "fan-0-219",
+          "text": "Please show us the video course!",
+          "time": 1793909978406
+        },
+        {
+          "id": "r0-241",
+          "post": "alin-0-8",
+          "user": "fan-0-202",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1793914029292
+        },
+        {
+          "id": "r0-268",
+          "post": "alin-0-9",
+          "user": "fan-0-225",
+          "text": "Nu mai veniți la Cluj. L-am trimis mai departe.",
+          "time": 1793915152460
+        },
+        {
+          "id": "r0-306",
+          "post": "alin-0-9",
+          "user": "team-0-0",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916000000
+        },
+        {
+          "id": "r0-307",
+          "post": "alin-0-8",
+          "user": "team-0-1",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916077142
+        },
+        {
+          "id": "r0-308",
+          "post": "alin-0-7",
+          "user": "team-0-2",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916154285
+        },
+        {
+          "id": "r0-309",
+          "post": "alin-0-9",
+          "user": "team-0-3",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916231428
+        },
+        {
+          "id": "r0-310",
+          "post": "alin-0-8",
+          "user": "team-0-4",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916308571
+        },
+        {
+          "id": "r0-311",
+          "post": "alin-0-7",
+          "user": "team-0-5",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916385714
+        },
+        {
+          "id": "r0-312",
+          "post": "alin-0-9",
+          "user": "team-0-6",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1793916462857
+        },
+        {
+          "id": "r0-254",
+          "post": "alin-0-9",
+          "user": "regular-0",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1793916934240
+        },
+        {
+          "id": "r0-273",
+          "post": "alin-0-9",
+          "user": "fan-0-230",
+          "text": "I loved the side swing into a cross.",
+          "time": 1793917882923
+        },
+        {
+          "id": "r0-223",
+          "post": "alin-0-7",
+          "user": "fan-0-188",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793921097960
+        },
+        {
+          "id": "r0-274",
+          "post": "alin-0-9",
+          "user": "fan-0-231",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793924818678
+        },
+        {
+          "id": "r0-272",
+          "post": "alin-0-9",
+          "user": "fan-0-229",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1793928848426
+        },
+        {
+          "id": "r0-238",
+          "post": "alin-0-8",
+          "user": "fan-0-199",
+          "text": "La ce pas schimbi piciorul de sprijin? 💜",
+          "time": 1793930031391
+        },
+        {
+          "id": "r0-214",
+          "post": "alin-0-7",
+          "user": "fan-0-179",
+          "text": "A mers mai bine data trecută. Am revăzut episodul. 💜",
+          "time": 1793934826229
+        },
+        {
+          "id": "r0-288",
+          "post": "alin-0-9",
+          "user": "fan-0-245",
+          "text": "Please show us the video course! 💚",
+          "time": 1793979249745
+        },
+        {
+          "id": "r0-237",
+          "post": "alin-0-8",
+          "user": "fan-0-198",
+          "text": "I can do the cross now but the exit still trips me up. 🙂",
+          "time": 1793998836381
+        },
+        {
+          "id": "r0-251",
+          "post": "alin-0-8",
+          "user": "fan-0-212",
+          "text": "For me, I liked the four-count heel taps. 💜",
+          "time": 1794002059375
+        },
+        {
+          "id": "r0-255",
+          "post": "alin-0-9",
+          "user": "regular-1",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1794008470761
+        },
+        {
+          "id": "r0-234",
+          "post": "alin-0-8",
+          "user": "fan-0-195",
+          "text": "Would you show us the video course next week? 🙏",
+          "time": 1794009580202
+        },
+        {
+          "id": "r0-264",
+          "post": "alin-0-9",
+          "user": "fan-0-221",
+          "text": "For me, I kept thinking about the side swing into a cross.",
+          "time": 1794030897481
+        },
+        {
+          "id": "r0-229",
+          "post": "alin-0-8",
+          "user": "regular-1",
+          "text": "Honestly, I never expected the four-count heel taps. 🙂",
+          "time": 1794035228796
+        },
+        {
+          "id": "r0-285",
+          "post": "alin-0-9",
+          "user": "fan-0-242",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1794063167627
+        },
+        {
+          "id": "r0-277",
+          "post": "alin-0-9",
+          "user": "fan-0-234",
+          "text": "I loved the side swing into a cross.",
+          "time": 1794066740211
+        },
+        {
+          "id": "r0-265",
+          "post": "alin-0-9",
+          "user": "fan-0-222",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1794067510229
+        },
+        {
+          "id": "r0-246",
+          "post": "alin-0-8",
+          "user": "fan-0-207",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1794091317491
+        },
+        {
+          "id": "r0-290",
+          "post": "alin-0-9",
+          "user": "fan-0-247",
+          "text": "I loved the side swing into a cross.",
+          "time": 1794097112487
+        },
+        {
+          "id": "r0-236",
+          "post": "alin-0-8",
+          "user": "fan-0-197",
+          "text": "I loved the four-count heel taps. 💜",
+          "time": 1794099050029
+        },
+        {
+          "id": "r0-266",
+          "post": "alin-0-9",
+          "user": "fan-0-223",
+          "text": "I was confused by the side swing into a cross. 🙂",
+          "time": 1794105296413
+        },
+        {
+          "id": "r0-267",
+          "post": "alin-0-9",
+          "user": "fan-0-224",
+          "text": "I never expected the side swing into a cross. 👏",
+          "time": 1794106907464
+        },
+        {
+          "id": "r0-286",
+          "post": "alin-0-9",
+          "user": "fan-0-243",
+          "text": "Can we try the video course? 🤞",
+          "time": 1794124816664
+        },
+        {
+          "id": "r0-261",
+          "post": "alin-0-9",
+          "user": "fan-0-218",
+          "text": "I kept thinking about the side swing into a cross. 👏",
+          "time": 1794189047246
+        },
+        {
+          "id": "r0-245",
+          "post": "alin-0-8",
+          "user": "fan-0-206",
+          "text": "Please bring back the video course. 🤞",
+          "time": 1794211951684
+        },
+        {
+          "id": "r0-243",
+          "post": "alin-0-8",
+          "user": "fan-0-204",
+          "text": "Prea scurt pentru mine. Am revăzut episodul.",
+          "time": 1794219327741
+        },
+        {
+          "id": "r0-291",
+          "post": "alin-0-9",
+          "user": "fan-0-248",
+          "text": "I loved the side swing into a cross. 👏",
+          "time": 1794227951806
+        },
+        {
+          "id": "r0-283",
+          "post": "alin-0-9",
+          "user": "fan-0-240",
+          "text": "A mers mai bine data trecută. L-am trimis mai departe.",
+          "time": 1794238466163
+        },
+        {
+          "id": "r0-263",
+          "post": "alin-0-9",
+          "user": "fan-0-220",
+          "text": "Can we review the video course together? 🙏",
+          "time": 1794262355999
+        },
+        {
+          "id": "r0-280",
+          "post": "alin-0-9",
+          "user": "fan-0-237",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1794265483434
+        },
+        {
+          "id": "r0-279",
+          "post": "alin-0-9",
+          "user": "fan-0-236",
+          "text": "The ending felt rushed.",
+          "time": 1794270720371
+        },
+        {
+          "id": "r0-258",
+          "post": "alin-0-9",
+          "user": "fan-0-215",
+          "text": "Sunetul e mult mai clar acum. L-am trimis mai departe.",
+          "time": 1794277301675
+        },
+        {
+          "id": "r0-275",
+          "post": "alin-0-9",
+          "user": "fan-0-232",
+          "text": "Prea scurt pentru mine. Am revăzut episodul. 👏",
+          "time": 1794310604383
+        },
+        {
+          "id": "r0-278",
+          "post": "alin-0-9",
+          "user": "fan-0-235",
+          "text": "For me, I loved the side swing into a cross.",
+          "time": 1794322806289
+        },
+        {
+          "id": "r0-284",
+          "post": "alin-0-9",
+          "user": "fan-0-241",
+          "text": "Mi-a plăcut ideea.",
+          "time": 1794325642584
+        },
+        {
+          "id": "r0-289",
+          "post": "alin-0-9",
+          "user": "fan-0-246",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1794335859960
+        },
+        {
+          "id": "r0-270",
+          "post": "alin-0-9",
+          "user": "fan-0-227",
+          "text": "I was confused by the side swing into a cross. 👏",
+          "time": 1794365118888
+        },
+        {
+          "id": "r0-256",
+          "post": "alin-0-9",
+          "user": "regular-2",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1794374749850
+        },
+        {
+          "id": "r0-271",
+          "post": "alin-0-9",
+          "user": "fan-0-228",
+          "text": "Mi-a plăcut ideea. Aștept continuarea. 💜",
+          "time": 1794384240068
+        },
+        {
+          "id": "r0-276",
+          "post": "alin-0-9",
+          "user": "fan-0-233",
+          "text": "Loved the close-up.",
+          "time": 1794472542374
+        }
+      ],
+      "traffic": {
+        "views": 275454,
+        "seconds": 23,
+        "follows": 634,
+        "shares": 1708,
+        "clicks": 2479,
+        "actions": 260
+      },
+      "feed": [
+        {
+          "id": "work-0-0",
+          "publisher": "channel-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-0",
+          "publisher": "repost-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-1",
+          "publisher": "channel-1",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-1",
+              "text": "Can we try the video course?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-2",
+          "publisher": "channel-2",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-2",
+              "text": "Can you host a session in Cluj?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-3",
+          "publisher": "channel-3",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-4",
+          "publisher": "channel-4",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-4",
+              "text": "Would you show us the video course next week?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-5",
+          "publisher": "channel-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Când veniți și la Cluj cu echipa? 💚"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-5",
+          "publisher": "repost-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Când veniți și la Cluj cu echipa? 💚"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-6",
+          "publisher": "channel-6",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-7",
+          "publisher": "channel-7",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-7",
+              "text": "Can we review the video course together? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-8",
+          "publisher": "channel-8",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-8",
+              "text": "Can you host a session in Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-9",
+          "publisher": "channel-9",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-10",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-10",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-11",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-11",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-12",
+          "publisher": "channel-12",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-0-13",
+          "publisher": "channel-13",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-13",
+              "text": "Could we get a preview of the video course? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-14",
+          "publisher": "channel-14",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-14",
+              "text": "Please bring back the video course. 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-15",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-15",
+          "publisher": "repost-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-16",
+          "publisher": "channel-16",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-16",
+              "text": "Can you host a session in Cluj? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-17",
+          "publisher": "channel-17",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-17",
+              "text": "Mai veniți și în Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-18",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-19",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-19",
+              "text": "Can you host a session in Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-20",
+          "publisher": "channel-1",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Could we get a preview of the video course?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-20",
+          "publisher": "repost-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Could we get a preview of the video course?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-21",
+          "publisher": "channel-2",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-0-22",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-22",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-23",
+          "publisher": "channel-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-23",
+              "text": "Please host another meetup in Cluj!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-24",
+          "publisher": "channel-5",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-0-25",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Când veniți și la Cluj cu echipa? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-25",
+          "publisher": "repost-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Când veniți și la Cluj cu echipa? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-26",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-26",
+              "text": "Veniți și în Cluj, vă rog! 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-27",
+          "publisher": "channel-8",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-28",
+          "publisher": "channel-9",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-28",
+              "text": "Can you host a session in Cluj? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-29",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-29",
+              "text": "Can we try the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-30",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-30",
+          "publisher": "repost-2",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-31",
+          "publisher": "channel-12",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-31",
+              "text": "Când mai veniți la Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-32",
+          "publisher": "channel-13",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-32",
+              "text": "Când mai veniți la Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-33",
+          "publisher": "channel-14",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-34",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-34",
+              "text": "Mai veniți și în Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-35",
+          "publisher": "channel-16",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Can we try the video course? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-35",
+          "publisher": "repost-0",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Can we try the video course? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-36",
+          "publisher": "channel-17",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-0-37",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-37",
+              "text": "Please bring this to Cluj! 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-38",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-38",
+              "text": "Please show us the video course!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-39",
+          "publisher": "channel-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-40",
+          "publisher": "channel-2",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Can you host a session in Cluj? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-40",
+          "publisher": "repost-5",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Can you host a session in Cluj? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-41",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-41",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-42",
+          "publisher": "channel-4",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-0-43",
+          "publisher": "channel-5",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-43",
+              "text": "Could we get a preview of the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-44",
+          "publisher": "channel-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-44",
+              "text": "Please host another meetup in Cluj! 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-45",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-45",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": []
+        }
+      ]
+    },
+    {
+      "start": 1794009600000,
+      "posts": [
+        {
+          "id": "alin-1-0",
+          "at": 1794063600000
+        },
+        {
+          "id": "alin-1-1",
+          "at": 1794942000000
+        },
+        {
+          "id": "alin-1-2",
+          "at": 1795788000000
+        },
+        {
+          "id": "alin-1-3",
+          "at": 1796047200000
+        },
+        {
+          "id": "alin-1-4",
+          "at": 1796310000000
+        }
+      ],
+      "replies": [
+        {
+          "id": "r1-43",
+          "post": "alin-1-0",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1794063601000,
+          "bot": true
+        },
+        {
+          "id": "r1-37",
+          "post": "alin-1-0",
+          "user": "fan-1-32",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1794063642794
+        },
+        {
+          "id": "r1-0",
+          "post": "alin-1-0",
+          "user": "regular-0",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1794063643026
+        },
+        {
+          "id": "r1-0",
+          "post": "alin-1-0",
+          "user": "regular-0",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1794063643026
+        },
+        {
+          "id": "r1-1",
+          "post": "alin-1-0",
+          "user": "regular-1",
+          "text": "Would you show us the video course next week?",
+          "time": 1794066220799
+        },
+        {
+          "id": "r1-240",
+          "post": "alin-1-0",
+          "user": "creator",
+          "text": "Mulțumesc!",
+          "time": 1794067200000
+        },
+        {
+          "id": "r1-44",
+          "post": "alin-1-0",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1794067301000,
+          "bot": true
+        },
+        {
+          "id": "r1-22",
+          "post": "alin-1-0",
+          "user": "fan-0-136",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1794075541793
+        },
+        {
+          "id": "r1-31",
+          "post": "alin-1-0",
+          "user": "fan-0-236",
+          "text": "Nu mai veniți la Cluj. Aștept continuarea.",
+          "time": 1794081735303
+        },
+        {
+          "id": "r1-20",
+          "post": "alin-1-0",
+          "user": "fan-0-124",
+          "text": "That was a wonderful surprise! 👏",
+          "time": 1794082693308
+        },
+        {
+          "id": "r1-10",
+          "post": "alin-1-0",
+          "user": "fan-1-5",
+          "text": "I never expected the side swing into a cross.",
+          "time": 1794087817787
+        },
+        {
+          "id": "r1-23",
+          "post": "alin-1-0",
+          "user": "fan-1-18",
+          "text": "A mers mai bine data trecută. 💜",
+          "time": 1794089473761
+        },
+        {
+          "id": "r1-12",
+          "post": "alin-1-0",
+          "user": "fan-1-7",
+          "text": "Please show us the video course!",
+          "time": 1794100070874
+        },
+        {
+          "id": "r1-9",
+          "post": "alin-1-0",
+          "user": "fan-0-61",
+          "text": "Partea a doua e mai bună. Aștept continuarea.",
+          "time": 1794115791879
+        },
+        {
+          "id": "r1-24",
+          "post": "alin-1-0",
+          "user": "fan-1-19",
+          "text": "I kept thinking about the side swing into a cross.",
+          "time": 1794130782407
+        },
+        {
+          "id": "r1-26",
+          "post": "alin-1-0",
+          "user": "fan-0-241",
+          "text": "I kept thinking about the side swing into a cross. 👏",
+          "time": 1794132810954
+        },
+        {
+          "id": "r1-7",
+          "post": "alin-1-0",
+          "user": "fan-0-56",
+          "text": "Veniți și în Cluj, vă rog! 🙏",
+          "time": 1794133022208
+        },
+        {
+          "id": "r1-25",
+          "post": "alin-1-0",
+          "user": "fan-1-20",
+          "text": "Veniți și în Oradea, vă rog!",
+          "time": 1794139123883
+        },
+        {
+          "id": "r1-19",
+          "post": "alin-1-0",
+          "user": "fan-0-21",
+          "text": "Would you show us the video course next week?",
+          "time": 1794144120727
+        },
+        {
+          "id": "r1-35",
+          "post": "alin-1-0",
+          "user": "fan-1-30",
+          "text": "Can we try the video course? 💚",
+          "time": 1794166206173
+        },
+        {
+          "id": "r1-29",
+          "post": "alin-1-0",
+          "user": "fan-1-24",
+          "text": "I kept thinking about the side swing into a cross. 👏",
+          "time": 1794176248517
+        },
+        {
+          "id": "r1-32",
+          "post": "alin-1-0",
+          "user": "fan-1-27",
+          "text": "Please bring this to Cluj! 💚",
+          "time": 1794176749567
+        },
+        {
+          "id": "r1-3",
+          "post": "alin-1-0",
+          "user": "regular-3",
+          "text": "I never expected the side swing into a cross. 🙂",
+          "time": 1794184805299
+        },
+        {
+          "id": "r1-11",
+          "post": "alin-1-0",
+          "user": "fan-0-16",
+          "text": "Could we get a preview of the video course? 🙏",
+          "time": 1794187557971
+        },
+        {
+          "id": "r1-15",
+          "post": "alin-1-0",
+          "user": "fan-0-188",
+          "text": "Honestly, I kept thinking about the side swing into a cross. 🙂",
+          "time": 1794187792961
+        },
+        {
+          "id": "r1-34",
+          "post": "alin-1-0",
+          "user": "fan-0-107",
+          "text": "Honestly, I was confused by the side swing into a cross.",
+          "time": 1794192909246
+        },
+        {
+          "id": "r1-5",
+          "post": "alin-1-0",
+          "user": "fan-1-0",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1794205610954
+        },
+        {
+          "id": "r1-2",
+          "post": "alin-1-0",
+          "user": "regular-2",
+          "text": "Mi-a plăcut finalul. Aștept continuarea.",
+          "time": 1794214173259
+        },
+        {
+          "id": "r1-4",
+          "post": "alin-1-0",
+          "user": "regular-4",
+          "text": "Can we try the video course? 🙏",
+          "time": 1794228691271
+        },
+        {
+          "id": "r1-21",
+          "post": "alin-1-0",
+          "user": "fan-1-16",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1794277867707
+        },
+        {
+          "id": "r1-27",
+          "post": "alin-1-0",
+          "user": "fan-0-244",
+          "text": "Honestly, I was confused by the side swing into a cross.",
+          "time": 1794289695100
+        },
+        {
+          "id": "r1-14",
+          "post": "alin-1-0",
+          "user": "fan-1-9",
+          "text": "Please show us the video course!",
+          "time": 1794305662689
+        },
+        {
+          "id": "r1-38",
+          "post": "alin-1-0",
+          "user": "fan-1-33",
+          "text": "Honestly, I was confused by the side swing into a cross. 👏",
+          "time": 1794342078344
+        },
+        {
+          "id": "r1-30",
+          "post": "alin-1-0",
+          "user": "fan-0-49",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1794348872453
+        },
+        {
+          "id": "r1-28",
+          "post": "alin-1-0",
+          "user": "fan-1-23",
+          "text": "Sunetul e mult mai clar acum. L-am trimis mai departe. 🙂",
+          "time": 1794384367693
+        },
+        {
+          "id": "r1-33",
+          "post": "alin-1-0",
+          "user": "fan-1-28",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1794395328891
+        },
+        {
+          "id": "r1-8",
+          "post": "alin-1-0",
+          "user": "fan-1-3",
+          "text": "Please bring back the video course.",
+          "time": 1794408391660
+        },
+        {
+          "id": "r1-18",
+          "post": "alin-1-0",
+          "user": "fan-0-228",
+          "text": "La ce pas schimbi piciorul de sprijin? 🙂",
+          "time": 1794412885920
+        },
+        {
+          "id": "r1-17",
+          "post": "alin-1-0",
+          "user": "fan-0-166",
+          "text": "I kept thinking about the side swing into a cross. 👏",
+          "time": 1794423906539
+        },
+        {
+          "id": "r1-13",
+          "post": "alin-1-0",
+          "user": "fan-1-8",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1794479095882
+        },
+        {
+          "id": "r1-6",
+          "post": "alin-1-0",
+          "user": "fan-1-1",
+          "text": "That was a wonderful surprise!",
+          "time": 1794520505891
+        },
+        {
+          "id": "r1-39",
+          "post": "alin-1-0",
+          "user": "fan-1-34",
+          "text": "Honestly, I kept thinking about the side swing into a cross. 👏",
+          "time": 1794560354449
+        },
+        {
+          "id": "r1-36",
+          "post": "alin-1-0",
+          "user": "fan-1-31",
+          "text": "Când veniți și la Oradea cu echipa? 🤞",
+          "time": 1794574968516
+        },
+        {
+          "id": "r1-42",
+          "post": "alin-1-0",
+          "user": "fan-1-37",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1794582349557
+        },
+        {
+          "id": "r1-16",
+          "post": "alin-1-0",
+          "user": "fan-1-11",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1794588151896
+        },
+        {
+          "id": "r1-41",
+          "post": "alin-1-0",
+          "user": "fan-1-36",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1794643382100
+        },
+        {
+          "id": "r1-40",
+          "post": "alin-1-0",
+          "user": "fan-0-106",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1794645644324
+        },
+        {
+          "id": "r1-239",
+          "post": "alin-1-0",
+          "user": "regular-0",
+          "text": "Și lumina e bună.",
+          "time": 1794659760000
+        },
+        {
+          "id": "r1-238",
+          "post": "alin-1-0",
+          "user": "missed",
+          "text": "Am văzut abia azi.",
+          "time": 1794754800000
+        },
+        {
+          "id": "r1-83",
+          "post": "alin-1-1",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1794942001000,
+          "bot": true
+        },
+        {
+          "id": "r1-81",
+          "post": "alin-1-1",
+          "user": "fan-0-225",
+          "text": "Could we get a preview of the video course? 🙏",
+          "time": 1794945350192
+        },
+        {
+          "id": "r1-84",
+          "post": "alin-1-1",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1794945701000,
+          "bot": true
+        },
+        {
+          "id": "r1-53",
+          "post": "alin-1-1",
+          "user": "fan-1-41",
+          "text": "I was confused by the square step around a chalk dot.",
+          "time": 1794950859323
+        },
+        {
+          "id": "r1-52",
+          "post": "alin-1-1",
+          "user": "fan-0-54",
+          "text": "I was confused by the square step around a chalk dot. 💜",
+          "time": 1794950968498
+        },
+        {
+          "id": "r1-64",
+          "post": "alin-1-1",
+          "user": "fan-1-52",
+          "text": "Mi-a plăcut finalul. Aștept continuarea.",
+          "time": 1794952128576
+        },
+        {
+          "id": "r1-47",
+          "post": "alin-1-1",
+          "user": "regular-2",
+          "text": "Good sound and great work.",
+          "time": 1794953771144
+        },
+        {
+          "id": "r1-69",
+          "post": "alin-1-1",
+          "user": "fan-1-57",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1794957862780
+        },
+        {
+          "id": "r1-59",
+          "post": "alin-1-1",
+          "user": "fan-1-47",
+          "text": "For me, I liked the square step around a chalk dot. 💜",
+          "time": 1794964336676
+        },
+        {
+          "id": "r1-54",
+          "post": "alin-1-1",
+          "user": "fan-0-122",
+          "text": "For me, I loved the square step around a chalk dot.",
+          "time": 1794969458069
+        },
+        {
+          "id": "r1-60",
+          "post": "alin-1-1",
+          "user": "fan-0-170",
+          "text": "Când veniți și la Cluj cu echipa? 🤞",
+          "time": 1794971950484
+        },
+        {
+          "id": "r1-48",
+          "post": "alin-1-1",
+          "user": "regular-3",
+          "text": "I liked the square step around a chalk dot.",
+          "time": 1794979294618
+        },
+        {
+          "id": "r1-65",
+          "post": "alin-1-1",
+          "user": "fan-1-53",
+          "text": "I kept thinking about the square step around a chalk dot. 👏",
+          "time": 1794996052711
+        },
+        {
+          "id": "r1-82",
+          "post": "alin-1-1",
+          "user": "fan-0-12",
+          "text": "Mai veniți și în Oradea?",
+          "time": 1794999196430
+        },
+        {
+          "id": "r1-61",
+          "post": "alin-1-1",
+          "user": "fan-1-49",
+          "text": "Can we try the video course? 💚",
+          "time": 1795006551303
+        },
+        {
+          "id": "r1-63",
+          "post": "alin-1-1",
+          "user": "fan-1-51",
+          "text": "Can we review the video course together?",
+          "time": 1795021545516
+        },
+        {
+          "id": "r1-50",
+          "post": "alin-1-1",
+          "user": "fan-1-38",
+          "text": "I never expected the square step around a chalk dot.",
+          "time": 1795027402035
+        },
+        {
+          "id": "r1-72",
+          "post": "alin-1-1",
+          "user": "fan-0-116",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 🙂",
+          "time": 1795033254479
+        },
+        {
+          "id": "r1-78",
+          "post": "alin-1-1",
+          "user": "fan-0-164",
+          "text": "I loved the square step around a chalk dot.",
+          "time": 1795051797799
+        },
+        {
+          "id": "r1-46",
+          "post": "alin-1-1",
+          "user": "regular-1",
+          "text": "For me, I loved the square step around a chalk dot. 👏",
+          "time": 1795064094769
+        },
+        {
+          "id": "r1-74",
+          "post": "alin-1-1",
+          "user": "fan-0-55",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1795093732889
+        },
+        {
+          "id": "r1-70",
+          "post": "alin-1-1",
+          "user": "fan-1-58",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1795110808657
+        },
+        {
+          "id": "r1-67",
+          "post": "alin-1-1",
+          "user": "fan-1-55",
+          "text": "A mers mai bine data trecută.",
+          "time": 1795111929529
+        },
+        {
+          "id": "r1-73",
+          "post": "alin-1-1",
+          "user": "fan-1-61",
+          "text": "Can we join a jump rope meetup for first-time skippers in Oradea?",
+          "time": 1795115498575
+        },
+        {
+          "id": "r1-77",
+          "post": "alin-1-1",
+          "user": "fan-0-150",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1795147644781
+        },
+        {
+          "id": "r1-55",
+          "post": "alin-1-1",
+          "user": "fan-1-43",
+          "text": "Please show us the video course! 🙏",
+          "time": 1795162172185
+        },
+        {
+          "id": "r1-80",
+          "post": "alin-1-1",
+          "user": "fan-0-145",
+          "text": "For me, I was confused by the square step around a chalk dot.",
+          "time": 1795164449772
+        },
+        {
+          "id": "r1-66",
+          "post": "alin-1-1",
+          "user": "fan-1-54",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1795183501371
+        },
+        {
+          "id": "r1-51",
+          "post": "alin-1-1",
+          "user": "fan-1-39",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1795183954834
+        },
+        {
+          "id": "r1-71",
+          "post": "alin-1-1",
+          "user": "fan-1-59",
+          "text": "Please show us the video course!",
+          "time": 1795190843398
+        },
+        {
+          "id": "r1-49",
+          "post": "alin-1-1",
+          "user": "regular-4",
+          "text": "Would you show us the video course next week? 💚",
+          "time": 1795302811725
+        },
+        {
+          "id": "r1-79",
+          "post": "alin-1-1",
+          "user": "fan-1-67",
+          "text": "I never expected the square step around a chalk dot.",
+          "time": 1795331351453
+        },
+        {
+          "id": "r1-45",
+          "post": "alin-1-1",
+          "user": "regular-0",
+          "text": "Please bring back the video course. 🤞",
+          "time": 1795371014839
+        },
+        {
+          "id": "r1-57",
+          "post": "alin-1-1",
+          "user": "fan-1-45",
+          "text": "For me, I kept thinking about the square step around a chalk dot. 👏",
+          "time": 1795388719592
+        },
+        {
+          "id": "r1-68",
+          "post": "alin-1-1",
+          "user": "fan-1-56",
+          "text": "I can do the cross now but the exit still trips me up. 👏",
+          "time": 1795444383449
+        },
+        {
+          "id": "r1-58",
+          "post": "alin-1-1",
+          "user": "fan-1-46",
+          "text": "Veniți și în Oradea, vă rog!",
+          "time": 1795446566335
+        },
+        {
+          "id": "r1-76",
+          "post": "alin-1-1",
+          "user": "fan-1-64",
+          "text": "Prea scurt pentru mine. Aștept continuarea. 👏",
+          "time": 1795458787355
+        },
+        {
+          "id": "r1-56",
+          "post": "alin-1-1",
+          "user": "fan-0-137",
+          "text": "A mers mai bine data trecută.",
+          "time": 1795465793209
+        },
+        {
+          "id": "r1-62",
+          "post": "alin-1-1",
+          "user": "fan-0-226",
+          "text": "Please bring back the video course.",
+          "time": 1795474137503
+        },
+        {
+          "id": "r1-75",
+          "post": "alin-1-1",
+          "user": "fan-0-102",
+          "text": "Good sound and great work.",
+          "time": 1795525638183
+        },
+        {
+          "id": "r1-130",
+          "post": "alin-1-2",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1795788001000,
+          "bot": true
+        },
+        {
+          "id": "r1-126",
+          "post": "alin-1-2",
+          "user": "fan-1-107",
+          "text": "Loved the close-up.",
+          "time": 1795788779007
+        },
+        {
+          "id": "r1-90",
+          "post": "alin-1-2",
+          "user": "fan-1-71",
+          "text": "Please bring back the video course. 🤞",
+          "time": 1795789485950
+        },
+        {
+          "id": "r1-92",
+          "post": "alin-1-2",
+          "user": "fan-1-73",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1795790388863
+        },
+        {
+          "id": "r1-131",
+          "post": "alin-1-2",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1795791701000,
+          "bot": true
+        },
+        {
+          "id": "r1-114",
+          "post": "alin-1-2",
+          "user": "fan-1-95",
+          "text": "Can we join a jump rope meetup for first-time skippers in Oradea? 🙏",
+          "time": 1795792468759
+        },
+        {
+          "id": "r1-125",
+          "post": "alin-1-2",
+          "user": "fan-0-77",
+          "text": "Please show us the video course!",
+          "time": 1795798969485
+        },
+        {
+          "id": "r1-95",
+          "post": "alin-1-2",
+          "user": "fan-0-191",
+          "text": "Please bring back the video course.",
+          "time": 1795799228929
+        },
+        {
+          "id": "r1-108",
+          "post": "alin-1-2",
+          "user": "fan-1-89",
+          "text": "Mi-a plăcut ideea.",
+          "time": 1795799369763
+        },
+        {
+          "id": "r1-100",
+          "post": "alin-1-2",
+          "user": "fan-1-81",
+          "text": "La ce pas schimbi piciorul de sprijin? 💜",
+          "time": 1795808323325
+        },
+        {
+          "id": "r1-124",
+          "post": "alin-1-2",
+          "user": "fan-1-105",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1795822885341
+        },
+        {
+          "id": "r1-116",
+          "post": "alin-1-2",
+          "user": "fan-1-97",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1795830081187
+        },
+        {
+          "id": "r1-113",
+          "post": "alin-1-2",
+          "user": "fan-1-94",
+          "text": "Honestly, I kept thinking about the slow switch between feet. 💜",
+          "time": 1795834903026
+        },
+        {
+          "id": "r1-99",
+          "post": "alin-1-2",
+          "user": "fan-1-80",
+          "text": "I was confused by the slow switch between feet. 💜",
+          "time": 1795848416628
+        },
+        {
+          "id": "r1-101",
+          "post": "alin-1-2",
+          "user": "fan-0-243",
+          "text": "Please host another meetup in Oradea!",
+          "time": 1795855040444
+        },
+        {
+          "id": "r1-107",
+          "post": "alin-1-2",
+          "user": "fan-1-88",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul.",
+          "time": 1795861467486
+        },
+        {
+          "id": "r1-123",
+          "post": "alin-1-2",
+          "user": "fan-0-209",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1795891720779
+        },
+        {
+          "id": "r1-119",
+          "post": "alin-1-2",
+          "user": "fan-1-100",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1795898144274
+        },
+        {
+          "id": "r1-122",
+          "post": "alin-1-2",
+          "user": "fan-0-160",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1795934770074
+        },
+        {
+          "id": "r1-127",
+          "post": "alin-1-2",
+          "user": "fan-1-108",
+          "text": "Can we review the video course together? 🤞",
+          "time": 1795947711152
+        },
+        {
+          "id": "r1-97",
+          "post": "alin-1-2",
+          "user": "fan-1-78",
+          "text": "Mi-a plăcut finalul. Aștept continuarea. 🙂",
+          "time": 1795956069195
+        },
+        {
+          "id": "r1-88",
+          "post": "alin-1-2",
+          "user": "regular-3",
+          "text": "I liked the slow switch between feet.",
+          "time": 1795964534572
+        },
+        {
+          "id": "r1-118",
+          "post": "alin-1-2",
+          "user": "fan-0-109",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1795997951634
+        },
+        {
+          "id": "r1-111",
+          "post": "alin-1-2",
+          "user": "fan-1-92",
+          "text": "Mi-a plăcut finalul. L-am trimis mai departe. 🙂",
+          "time": 1796005506149
+        },
+        {
+          "id": "r1-105",
+          "post": "alin-1-2",
+          "user": "fan-0-139",
+          "text": "Mai veniți și în Oradea? 🙏",
+          "time": 1796010382563
+        },
+        {
+          "id": "r1-128",
+          "post": "alin-1-2",
+          "user": "fan-1-109",
+          "text": "I liked the last one better.",
+          "time": 1796031175754
+        },
+        {
+          "id": "r1-112",
+          "post": "alin-1-2",
+          "user": "fan-1-93",
+          "text": "Good sound and great work. 💜",
+          "time": 1796046229015
+        },
+        {
+          "id": "r1-94",
+          "post": "alin-1-2",
+          "user": "fan-1-75",
+          "text": "Please bring this to Cluj!",
+          "time": 1796046370207
+        },
+        {
+          "id": "r1-178",
+          "post": "alin-1-3",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1796047201000,
+          "bot": true
+        },
+        {
+          "id": "r1-171",
+          "post": "alin-1-3",
+          "user": "fan-0-71",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1796048727327
+        },
+        {
+          "id": "r1-172",
+          "post": "alin-1-3",
+          "user": "fan-1-146",
+          "text": "I kept thinking about the four-count heel taps. 🙂",
+          "time": 1796049241465
+        },
+        {
+          "id": "r1-163",
+          "post": "alin-1-3",
+          "user": "fan-0-4",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1796049285586
+        },
+        {
+          "id": "r1-179",
+          "post": "alin-1-3",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1796050901000,
+          "bot": true
+        },
+        {
+          "id": "r1-165",
+          "post": "alin-1-3",
+          "user": "fan-1-139",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1796052554283
+        },
+        {
+          "id": "r1-166",
+          "post": "alin-1-3",
+          "user": "fan-1-140",
+          "text": "For me, I liked the four-count heel taps. 👏",
+          "time": 1796053487195
+        },
+        {
+          "id": "r1-173",
+          "post": "alin-1-3",
+          "user": "fan-1-147",
+          "text": "Mai încet cu montajul.",
+          "time": 1796055084589
+        },
+        {
+          "id": "r1-158",
+          "post": "alin-1-3",
+          "user": "fan-1-132",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1796055379794
+        },
+        {
+          "id": "r1-159",
+          "post": "alin-1-3",
+          "user": "fan-1-133",
+          "text": "Honestly, I kept thinking about the four-count heel taps. 👏",
+          "time": 1796056272575
+        },
+        {
+          "id": "r1-138",
+          "post": "alin-1-3",
+          "user": "fan-0-65",
+          "text": "I liked the last one better.",
+          "time": 1796059418176
+        },
+        {
+          "id": "r1-139",
+          "post": "alin-1-3",
+          "user": "fan-1-113",
+          "text": "Sunetul e mult mai clar acum. Aștept continuarea.",
+          "time": 1796063782759
+        },
+        {
+          "id": "r1-151",
+          "post": "alin-1-3",
+          "user": "fan-1-125",
+          "text": "Good sound and great work.",
+          "time": 1796065447534
+        },
+        {
+          "id": "r1-176",
+          "post": "alin-1-3",
+          "user": "fan-0-62",
+          "text": "I was confused by the four-count heel taps.",
+          "time": 1796070185328
+        },
+        {
+          "id": "r1-142",
+          "post": "alin-1-3",
+          "user": "fan-1-116",
+          "text": "For me, I was confused by the four-count heel taps.",
+          "time": 1796072615856
+        },
+        {
+          "id": "r1-136",
+          "post": "alin-1-3",
+          "user": "regular-4",
+          "text": "I kept thinking about the four-count heel taps.",
+          "time": 1796077573749
+        },
+        {
+          "id": "r1-140",
+          "post": "alin-1-3",
+          "user": "fan-1-114",
+          "text": "Când veniți și la Cluj cu echipa?",
+          "time": 1796078552547
+        },
+        {
+          "id": "r1-87",
+          "post": "alin-1-2",
+          "user": "regular-2",
+          "text": "Could you film the heel taps from behind? 👏",
+          "time": 1796079510482
+        },
+        {
+          "id": "r1-161",
+          "post": "alin-1-3",
+          "user": "fan-1-135",
+          "text": "Good sound and great work.",
+          "time": 1796083442640
+        },
+        {
+          "id": "r1-148",
+          "post": "alin-1-3",
+          "user": "fan-1-122",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1796087086196
+        },
+        {
+          "id": "r1-134",
+          "post": "alin-1-3",
+          "user": "regular-2",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1796089062135
+        },
+        {
+          "id": "r1-133",
+          "post": "alin-1-3",
+          "user": "regular-1",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1796089683392
+        },
+        {
+          "id": "r1-93",
+          "post": "alin-1-2",
+          "user": "fan-1-74",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 💜",
+          "time": 1796096171380
+        },
+        {
+          "id": "r1-155",
+          "post": "alin-1-3",
+          "user": "fan-1-129",
+          "text": "Please bring back the video course. 🙏",
+          "time": 1796097536627
+        },
+        {
+          "id": "r1-143",
+          "post": "alin-1-3",
+          "user": "fan-0-32",
+          "text": "I kept thinking about the four-count heel taps.",
+          "time": 1796099345167
+        },
+        {
+          "id": "r1-104",
+          "post": "alin-1-2",
+          "user": "fan-1-85",
+          "text": "I never expected the slow switch between feet.",
+          "time": 1796104897057
+        },
+        {
+          "id": "r1-154",
+          "post": "alin-1-3",
+          "user": "fan-1-128",
+          "text": "A mers mai bine data trecută. L-am trimis mai departe.",
+          "time": 1796113657444
+        },
+        {
+          "id": "r1-120",
+          "post": "alin-1-2",
+          "user": "fan-0-112",
+          "text": "I was confused by the slow switch between feet.",
+          "time": 1796120395521
+        },
+        {
+          "id": "r1-91",
+          "post": "alin-1-2",
+          "user": "fan-1-72",
+          "text": "Good sound and great work.",
+          "time": 1796122209755
+        },
+        {
+          "id": "r1-129",
+          "post": "alin-1-2",
+          "user": "fan-0-232",
+          "text": "Good sound and great work. 💜",
+          "time": 1796126369706
+        },
+        {
+          "id": "r1-96",
+          "post": "alin-1-2",
+          "user": "fan-1-77",
+          "text": "I loved the slow switch between feet. 💜",
+          "time": 1796142021943
+        },
+        {
+          "id": "r1-175",
+          "post": "alin-1-3",
+          "user": "fan-1-149",
+          "text": "I kept thinking about the four-count heel taps. 👏",
+          "time": 1796145660899
+        },
+        {
+          "id": "r1-102",
+          "post": "alin-1-2",
+          "user": "fan-1-83",
+          "text": "Please show us the video course! 🤞",
+          "time": 1796149846600
+        },
+        {
+          "id": "r1-86",
+          "post": "alin-1-2",
+          "user": "regular-1",
+          "text": "Would you show us the video course next week? 🙏",
+          "time": 1796152563297
+        },
+        {
+          "id": "r1-89",
+          "post": "alin-1-2",
+          "user": "regular-4",
+          "text": "I loved the slow switch between feet. 💜",
+          "time": 1796153164120
+        },
+        {
+          "id": "r1-153",
+          "post": "alin-1-3",
+          "user": "fan-0-131",
+          "text": "Could we get a preview of the video course?",
+          "time": 1796160581042
+        },
+        {
+          "id": "r1-135",
+          "post": "alin-1-3",
+          "user": "regular-3",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1796162836601
+        },
+        {
+          "id": "r1-106",
+          "post": "alin-1-2",
+          "user": "fan-1-87",
+          "text": "Honestly, I liked the slow switch between feet. 🙂",
+          "time": 1796164853803
+        },
+        {
+          "id": "r1-156",
+          "post": "alin-1-3",
+          "user": "fan-1-130",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul.",
+          "time": 1796165966939
+        },
+        {
+          "id": "r1-110",
+          "post": "alin-1-2",
+          "user": "fan-1-91",
+          "text": "La ce pas schimbi piciorul de sprijin?",
+          "time": 1796212683234
+        },
+        {
+          "id": "r1-149",
+          "post": "alin-1-3",
+          "user": "fan-1-123",
+          "text": "I liked the last one better.",
+          "time": 1796217251406
+        },
+        {
+          "id": "r1-117",
+          "post": "alin-1-2",
+          "user": "fan-0-174",
+          "text": "Honestly, I never expected the slow switch between feet.",
+          "time": 1796219037561
+        },
+        {
+          "id": "r1-167",
+          "post": "alin-1-3",
+          "user": "fan-1-141",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1796222747972
+        },
+        {
+          "id": "r1-115",
+          "post": "alin-1-2",
+          "user": "fan-1-96",
+          "text": "The middle was too quiet.",
+          "time": 1796229341926
+        },
+        {
+          "id": "r1-162",
+          "post": "alin-1-3",
+          "user": "fan-1-136",
+          "text": "Please bring this to Oradea! 🤞",
+          "time": 1796232444833
+        },
+        {
+          "id": "r1-141",
+          "post": "alin-1-3",
+          "user": "fan-0-230",
+          "text": "Mai încet cu montajul. Aștept continuarea.",
+          "time": 1796261247187
+        },
+        {
+          "id": "r1-103",
+          "post": "alin-1-2",
+          "user": "fan-0-154",
+          "text": "Sunetul e mult mai clar acum. Aștept continuarea. 💜",
+          "time": 1796261616425
+        },
+        {
+          "id": "r1-137",
+          "post": "alin-1-3",
+          "user": "fan-1-111",
+          "text": "Mi-a plăcut finalul. Aștept continuarea.",
+          "time": 1796296701617
+        },
+        {
+          "id": "r1-164",
+          "post": "alin-1-3",
+          "user": "fan-0-90",
+          "text": "Sunetul e mult mai clar acum. 🙂",
+          "time": 1796301387701
+        },
+        {
+          "id": "r1-150",
+          "post": "alin-1-3",
+          "user": "fan-1-124",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1796302765401
+        },
+        {
+          "id": "r1-132",
+          "post": "alin-1-3",
+          "user": "regular-0",
+          "text": "For me, I never expected the four-count heel taps. 🙂",
+          "time": 1796304646653
+        },
+        {
+          "id": "r1-221",
+          "post": "alin-1-4",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1796310001000,
+          "bot": true
+        },
+        {
+          "id": "r1-199",
+          "post": "alin-1-4",
+          "user": "fan-1-166",
+          "text": "Can we review the video course together? 💚",
+          "time": 1796310092791
+        },
+        {
+          "id": "r1-218",
+          "post": "alin-1-4",
+          "user": "fan-0-233",
+          "text": "Mai încet cu montajul.",
+          "time": 1796310147832
+        },
+        {
+          "id": "r1-181",
+          "post": "alin-1-4",
+          "user": "regular-1",
+          "text": "Nu mai veniți la Cluj. Am revăzut episodul. 👏",
+          "time": 1796310349264
+        },
+        {
+          "id": "r1-219",
+          "post": "alin-1-4",
+          "user": "fan-0-63",
+          "text": "For me, I was confused by the side swing into a cross.",
+          "time": 1796310947917
+        },
+        {
+          "id": "r1-109",
+          "post": "alin-1-2",
+          "user": "fan-1-90",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 🙂",
+          "time": 1796311838158
+        },
+        {
+          "id": "r1-198",
+          "post": "alin-1-4",
+          "user": "fan-1-165",
+          "text": "Mai încet cu montajul. Aștept continuarea.",
+          "time": 1796313078645
+        },
+        {
+          "id": "r1-223",
+          "post": "alin-1-4",
+          "user": "ad-1-0",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313600000
+        },
+        {
+          "id": "r1-224",
+          "post": "alin-1-3",
+          "user": "ad-1-1",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313660000
+        },
+        {
+          "id": "r1-222",
+          "post": "alin-1-4",
+          "user": "auto-1",
+          "text": "New episode indexed.",
+          "time": 1796313701000,
+          "bot": true
+        },
+        {
+          "id": "r1-206",
+          "post": "alin-1-4",
+          "user": "fan-1-173",
+          "text": "I loved the side swing into a cross. 💜",
+          "time": 1796313712761
+        },
+        {
+          "id": "r1-225",
+          "post": "alin-1-2",
+          "user": "ad-1-2",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313720000
+        },
+        {
+          "id": "r1-226",
+          "post": "alin-1-4",
+          "user": "ad-1-3",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313780000
+        },
+        {
+          "id": "r1-227",
+          "post": "alin-1-3",
+          "user": "ad-1-4",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313840000
+        },
+        {
+          "id": "r1-228",
+          "post": "alin-1-2",
+          "user": "ad-1-5",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313900000
+        },
+        {
+          "id": "r1-229",
+          "post": "alin-1-4",
+          "user": "ad-1-6",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796313960000
+        },
+        {
+          "id": "r1-230",
+          "post": "alin-1-3",
+          "user": "ad-1-7",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796314020000
+        },
+        {
+          "id": "r1-231",
+          "post": "alin-1-2",
+          "user": "ad-1-8",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796314080000
+        },
+        {
+          "id": "r1-121",
+          "post": "alin-1-2",
+          "user": "fan-0-120",
+          "text": "Când veniți și la Oradea cu echipa? 🤞",
+          "time": 1796318005465
+        },
+        {
+          "id": "r1-232",
+          "post": "alin-1-4",
+          "user": "team-1-0",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1796320800000
+        },
+        {
+          "id": "r1-233",
+          "post": "alin-1-3",
+          "user": "team-1-1",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1796320908000
+        },
+        {
+          "id": "r1-234",
+          "post": "alin-1-2",
+          "user": "team-1-2",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1796321016000
+        },
+        {
+          "id": "r1-235",
+          "post": "alin-1-4",
+          "user": "team-1-3",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1796321124000
+        },
+        {
+          "id": "r1-236",
+          "post": "alin-1-3",
+          "user": "team-1-4",
+          "text": "We are here together for the next episode of Across the Tape",
+          "time": 1796321232000
+        },
+        {
+          "id": "r1-196",
+          "post": "alin-1-4",
+          "user": "fan-0-206",
+          "text": "Prea scurt pentru mine. Am revăzut episodul. 💜",
+          "time": 1796321306793
+        },
+        {
+          "id": "r1-177",
+          "post": "alin-1-3",
+          "user": "fan-0-231",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 👏",
+          "time": 1796322201277
+        },
+        {
+          "id": "r1-205",
+          "post": "alin-1-4",
+          "user": "fan-1-172",
+          "text": "Please host another meetup in Oradea! 💚",
+          "time": 1796330331391
+        },
+        {
+          "id": "r1-217",
+          "post": "alin-1-4",
+          "user": "fan-1-184",
+          "text": "I can do the cross now but the exit still trips me up.",
+          "time": 1796332125783
+        },
+        {
+          "id": "r1-200",
+          "post": "alin-1-4",
+          "user": "fan-0-17",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 👏",
+          "time": 1796335310882
+        },
+        {
+          "id": "r1-145",
+          "post": "alin-1-3",
+          "user": "fan-1-119",
+          "text": "Mi-a plăcut finalul. 💜",
+          "time": 1796339410142
+        },
+        {
+          "id": "r1-189",
+          "post": "alin-1-4",
+          "user": "fan-1-156",
+          "text": "I loved the side swing into a cross.",
+          "time": 1796349821518
+        },
+        {
+          "id": "r1-216",
+          "post": "alin-1-4",
+          "user": "fan-1-183",
+          "text": "Prea scurt pentru mine.",
+          "time": 1796350114504
+        },
+        {
+          "id": "r1-160",
+          "post": "alin-1-3",
+          "user": "fan-1-134",
+          "text": "I never expected the four-count heel taps.",
+          "time": 1796355385755
+        },
+        {
+          "id": "r1-215",
+          "post": "alin-1-4",
+          "user": "fan-1-182",
+          "text": "La ce pas schimbi piciorul de sprijin? 👏",
+          "time": 1796360751332
+        },
+        {
+          "id": "r1-201",
+          "post": "alin-1-4",
+          "user": "fan-0-219",
+          "text": "I can do the cross now but the exit still trips me up. 💜",
+          "time": 1796362231205
+        },
+        {
+          "id": "r1-191",
+          "post": "alin-1-4",
+          "user": "fan-1-158",
+          "text": "Can you host a session in Cluj? 💚",
+          "time": 1796363636536
+        },
+        {
+          "id": "r1-85",
+          "post": "alin-1-2",
+          "user": "regular-0",
+          "text": "Could you film the heel taps from behind? 🙂",
+          "time": 1796367739464
+        },
+        {
+          "id": "r1-98",
+          "post": "alin-1-2",
+          "user": "fan-1-79",
+          "text": "I liked the slow switch between feet. 💜",
+          "time": 1796369225112
+        },
+        {
+          "id": "r1-146",
+          "post": "alin-1-3",
+          "user": "fan-1-120",
+          "text": "Nu mai veniți la Cluj. L-am trimis mai departe. 🙂",
+          "time": 1796376624356
+        },
+        {
+          "id": "r1-157",
+          "post": "alin-1-3",
+          "user": "fan-1-131",
+          "text": "Can we try the video course?",
+          "time": 1796379108163
+        },
+        {
+          "id": "r1-203",
+          "post": "alin-1-4",
+          "user": "fan-1-170",
+          "text": "The middle was too quiet.",
+          "time": 1796384294359
+        },
+        {
+          "id": "r1-180",
+          "post": "alin-1-4",
+          "user": "regular-0",
+          "text": "That was a wonderful surprise!",
+          "time": 1796394484626
+        },
+        {
+          "id": "r1-192",
+          "post": "alin-1-4",
+          "user": "fan-1-159",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat. 🙂",
+          "time": 1796412008032
+        },
+        {
+          "id": "r1-202",
+          "post": "alin-1-4",
+          "user": "fan-0-8",
+          "text": "That was a wonderful surprise!",
+          "time": 1796421536068
+        },
+        {
+          "id": "r1-144",
+          "post": "alin-1-3",
+          "user": "fan-1-118",
+          "text": "I loved the four-count heel taps.",
+          "time": 1796441301168
+        },
+        {
+          "id": "r1-168",
+          "post": "alin-1-3",
+          "user": "fan-0-205",
+          "text": "I tried this at home.",
+          "time": 1796477655303
+        },
+        {
+          "id": "r1-184",
+          "post": "alin-1-4",
+          "user": "regular-4",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1796490999993
+        },
+        {
+          "id": "r1-190",
+          "post": "alin-1-4",
+          "user": "fan-0-211",
+          "text": "Partea a doua e mai bună. Aștept continuarea. 💜",
+          "time": 1796494715190
+        },
+        {
+          "id": "r1-210",
+          "post": "alin-1-4",
+          "user": "fan-1-177",
+          "text": "Honestly, I liked the side swing into a cross. 👏",
+          "time": 1796497419647
+        },
+        {
+          "id": "r1-193",
+          "post": "alin-1-4",
+          "user": "fan-1-160",
+          "text": "I loved the side swing into a cross.",
+          "time": 1796505225333
+        },
+        {
+          "id": "r1-174",
+          "post": "alin-1-3",
+          "user": "fan-0-130",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1796509787270
+        },
+        {
+          "id": "r1-214",
+          "post": "alin-1-4",
+          "user": "fan-0-11",
+          "text": "I loved the side swing into a cross. 🙂",
+          "time": 1796516569698
+        },
+        {
+          "id": "r1-152",
+          "post": "alin-1-3",
+          "user": "fan-1-126",
+          "text": "Numărătoarea cu voce tare chiar m-a ajutat.",
+          "time": 1796520502969
+        },
+        {
+          "id": "r1-170",
+          "post": "alin-1-3",
+          "user": "fan-0-101",
+          "text": "Could we get a preview of the video course?",
+          "time": 1796520835853
+        },
+        {
+          "id": "r1-213",
+          "post": "alin-1-4",
+          "user": "fan-1-180",
+          "text": "Mi-a plăcut ideea.",
+          "time": 1796532208385
+        },
+        {
+          "id": "r1-147",
+          "post": "alin-1-3",
+          "user": "fan-1-121",
+          "text": "Honestly, I never expected the four-count heel taps.",
+          "time": 1796532833767
+        },
+        {
+          "id": "r1-185",
+          "post": "alin-1-4",
+          "user": "fan-1-152",
+          "text": "Good sound and great work. 🙂",
+          "time": 1796580728126
+        },
+        {
+          "id": "r1-169",
+          "post": "alin-1-3",
+          "user": "fan-1-143",
+          "text": "I was confused by the four-count heel taps. 🙂",
+          "time": 1796586740521
+        },
+        {
+          "id": "r1-186",
+          "post": "alin-1-4",
+          "user": "fan-1-153",
+          "text": "Could you film the heel taps from behind? 💜",
+          "time": 1796592854898
+        },
+        {
+          "id": "r1-187",
+          "post": "alin-1-4",
+          "user": "fan-1-154",
+          "text": "Can we try the video course?",
+          "time": 1796596036261
+        },
+        {
+          "id": "r1-195",
+          "post": "alin-1-4",
+          "user": "fan-1-162",
+          "text": "I never expected the side swing into a cross. 👏",
+          "time": 1796617778662
+        },
+        {
+          "id": "r1-183",
+          "post": "alin-1-4",
+          "user": "regular-3",
+          "text": "Partea a doua e mai bună. Aștept continuarea.",
+          "time": 1796653020049
+        },
+        {
+          "id": "r1-204",
+          "post": "alin-1-4",
+          "user": "fan-0-85",
+          "text": "For me, I loved the side swing into a cross. 👏",
+          "time": 1796655713395
+        },
+        {
+          "id": "r1-208",
+          "post": "alin-1-4",
+          "user": "fan-1-175",
+          "text": "I was confused by the side swing into a cross. 👏",
+          "time": 1796670752263
+        },
+        {
+          "id": "r1-182",
+          "post": "alin-1-4",
+          "user": "regular-2",
+          "text": "I loved the side swing into a cross.",
+          "time": 1796717022959
+        },
+        {
+          "id": "r1-194",
+          "post": "alin-1-4",
+          "user": "fan-0-141",
+          "text": "Could you film the heel taps from behind?",
+          "time": 1796739147368
+        },
+        {
+          "id": "r1-197",
+          "post": "alin-1-4",
+          "user": "fan-1-164",
+          "text": "Honestly, I loved the side swing into a cross.",
+          "time": 1796741362112
+        },
+        {
+          "id": "r1-211",
+          "post": "alin-1-4",
+          "user": "fan-0-168",
+          "text": "Could you film the heel taps from behind? 🙂",
+          "time": 1796743630762
+        },
+        {
+          "id": "r1-220",
+          "post": "alin-1-4",
+          "user": "fan-1-187",
+          "text": "For me, I kept thinking about the side swing into a cross.",
+          "time": 1796761905762
+        },
+        {
+          "id": "r1-212",
+          "post": "alin-1-4",
+          "user": "fan-1-179",
+          "text": "Veniți și în Cluj, vă rog!",
+          "time": 1796764940719
+        },
+        {
+          "id": "r1-207",
+          "post": "alin-1-4",
+          "user": "fan-0-96",
+          "text": "For me, I loved the side swing into a cross.",
+          "time": 1796823412180
+        },
+        {
+          "id": "r1-209",
+          "post": "alin-1-4",
+          "user": "fan-0-89",
+          "text": "I was confused by the side swing into a cross. 💜",
+          "time": 1796846924045
+        },
+        {
+          "id": "r1-188",
+          "post": "alin-1-4",
+          "user": "fan-1-155",
+          "text": "Could we get a preview of the video course?",
+          "time": 1796888610858
+        }
+      ],
+      "traffic": {
+        "views": 243614,
+        "seconds": 25,
+        "follows": 560,
+        "shares": 1510,
+        "clicks": 2193,
+        "actions": 230
+      },
+      "feed": [
+        {
+          "id": "work-1-0",
+          "publisher": "channel-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-0",
+          "publisher": "repost-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-1",
+          "publisher": "channel-1",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-1",
+              "text": "Can we try the video course? 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-2",
+          "publisher": "channel-2",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-2",
+              "text": "Can you host a session in Cluj? 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-3",
+          "publisher": "channel-3",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-4",
+          "publisher": "channel-4",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-4",
+              "text": "Mai veniți și în Cluj? 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-5",
+          "publisher": "channel-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Când mai veniți la Cluj?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-5",
+          "publisher": "repost-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Când mai veniți la Cluj?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-6",
+          "publisher": "channel-6",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-7",
+          "publisher": "channel-7",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-7",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-8",
+          "publisher": "channel-8",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-8",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 🙏"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-9",
+          "publisher": "channel-9",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-10",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Could we get a preview of the video course? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-10",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Could we get a preview of the video course? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-11",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-11",
+              "text": "Can we try the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-12",
+          "publisher": "channel-12",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-13",
+          "publisher": "channel-13",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-13",
+              "text": "Please bring this to Cluj!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-14",
+          "publisher": "channel-14",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-14",
+              "text": "Când veniți și la Cluj cu echipa?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-15",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-15",
+          "publisher": "repost-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-16",
+          "publisher": "channel-16",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-16",
+              "text": "Please show us the video course!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-17",
+          "publisher": "channel-17",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-17",
+              "text": "Veniți și în Cluj, vă rog!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-18",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-19",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-19",
+              "text": "Could we get a preview of the video course? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-20",
+          "publisher": "channel-1",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Când mai veniți la Cluj? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-20",
+          "publisher": "repost-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Când mai veniți la Cluj? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-21",
+          "publisher": "channel-2",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-1-22",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-22",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-23",
+          "publisher": "channel-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-23",
+              "text": "Please show us the video course!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-24",
+          "publisher": "channel-5",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-25",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we review the video course together? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-25",
+          "publisher": "repost-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we review the video course together? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-26",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-26",
+              "text": "Can we review the video course together? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-27",
+          "publisher": "channel-8",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-28",
+          "publisher": "channel-9",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-28",
+              "text": "Mai veniți și în Cluj?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-29",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-29",
+              "text": "Can we join a jump rope meetup for first-time skippers in Cluj? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-30",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-30",
+          "publisher": "repost-2",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-31",
+          "publisher": "channel-12",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-31",
+              "text": "Please show us the video course!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-32",
+          "publisher": "channel-13",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-32",
+              "text": "Please bring this to Cluj! 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-33",
+          "publisher": "channel-14",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-34",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-34",
+              "text": "Please bring this to Cluj!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-35",
+          "publisher": "channel-16",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Când veniți și la Cluj cu echipa? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-35",
+          "publisher": "repost-0",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Când veniți și la Cluj cu echipa? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-36",
+          "publisher": "channel-17",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-37",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-37",
+              "text": "Could we get a preview of the video course?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-38",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-38",
+              "text": "Would you show us the video course next week? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-39",
+          "publisher": "channel-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-40",
+          "publisher": "channel-2",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Could we get a preview of the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-40",
+          "publisher": "repost-5",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Could we get a preview of the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-41",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-41",
+              "text": "Could we get a preview of the video course? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-42",
+          "publisher": "channel-4",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-1-43",
+          "publisher": "channel-5",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-43",
+              "text": "Would you show us the video course next week? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-44",
+          "publisher": "channel-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-44",
+              "text": "Veniți și în Cluj, vă rog! 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-45",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-45",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-46",
+          "publisher": "channel-8",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-46",
+              "text": "Când veniți și la Cluj cu echipa?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-47",
+          "publisher": "channel-9",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-47",
+              "text": "Please show us the video course! 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-48",
+          "publisher": "channel-10",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-49",
+          "publisher": "channel-11",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-49",
+              "text": "Can you host a session in Cluj? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-50",
+          "publisher": "channel-12",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-50",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-50",
+          "publisher": "repost-1",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-50",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-51",
+          "publisher": "channel-13",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-52",
+          "publisher": "channel-14",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-52",
+              "text": "Would you show us the video course next week?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-53",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-53",
+              "text": "Can we review the video course together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-54",
+          "publisher": "channel-16",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-55",
+          "publisher": "channel-17",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-55",
+              "text": "Can we try the video course? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-55",
+          "publisher": "repost-6",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-55",
+              "text": "Can we try the video course? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-56",
+          "publisher": "channel-18",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-56",
+              "text": "Could we get a preview of the video course? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-57",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-58",
+          "publisher": "channel-1",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-58",
+              "text": "Could we get a preview of the video course? 🙏"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

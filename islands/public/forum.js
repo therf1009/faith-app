@@ -1,4 +1,5 @@
 import { CAST } from './cast.js'
+import { INKS } from './inks.js'
 import { arrange, colour, hash } from './mosaic.js'
 import { dice } from './kit.js'
 import { THEMES } from './worlds.js'
@@ -17,23 +18,6 @@ const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))}%`
 const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
 const initials = name => name.split(' ').map(w => w[0]).join('').slice(0, 2)
 
-/** Four inks per island, dark to light, and the museum picture that belongs to it. */
-export const INKS = {
-  vlad: { deep: '#12042f', mid: '#5a17d6', pop: '#7dff1f', paper: '#f4ecff', art: 'wave' },
-  alma: { deep: '#1d060b', mid: '#a5122c', pop: '#ffc247', paper: '#fff0d6' },
-  costin: { deep: '#10235f', mid: '#1f46c9', pop: '#ff9a5c', paper: '#ffe6c8', art: 'temple' },
-  mihnea: { deep: '#061242', mid: '#1c48d6', pop: '#9fd0ff', paper: '#f2f7ff', art: 'wave' },
-  mara: { deep: '#170805', mid: '#7c2608', pop: '#ff7a1a', paper: '#ffe6d0', art: 'player' },
-  sandu: { deep: '#070a26', mid: '#2440d8', pop: '#ff9a4d', paper: '#fff2e2' },
-  ada: { deep: '#3a0a4d', mid: '#c2185f', pop: '#ffd60a', paper: '#fff0e6', art: 'angel' },
-  crina: { deep: '#1a0f42', mid: '#5f3fd0', pop: '#8ff5d0', paper: '#f6f2ff', art: 'oud' },
-  luca: { deep: '#081636', mid: '#24549f', pop: '#ffcf5c', paper: '#fff6e0', art: 'king' },
-  teo: { deep: '#22402f', mid: '#48755c', pop: '#e4e9a8', paper: '#fbf3dc', art: 'grove' },
-  tudor: { deep: '#263e33', mid: '#4a7360', pop: '#e8cd86', paper: '#fbf0cc', art: 'bouquet' },
-  cezar: { deep: '#14324d', mid: '#3a5cb8', pop: '#ffb391', paper: '#eaf4da', art: 'parrot' },
-  radu: { deep: '#0c1c2b', mid: '#2f6288', pop: '#ffb27a', paper: '#f6fbff', art: 'cicada' },
-  dinu: { deep: '#14296b', mid: '#2a59d6', pop: '#ffd23f', paper: '#fff4d6', art: 'alexander' },
-}
 const PLAIN = { deep: '#141413', mid: '#3d3e38', pop: '#c6ff1a', paper: '#e9e9df' }
 const inksOf = id => INKS[id] ?? PLAIN
 const NAMES = ['mid', 'pop', 'paper', 'deep']
@@ -116,8 +100,8 @@ const FIGURES = {
     const cols = Math.max(3, Math.round(Math.sqrt(n * ratio * (dy / dx))))
     const rows = Math.ceil(n / cols)
     const roll = dice(hash(seed))
-    const cast = CAST[by] ?? CAST.mara
-    const id = CAST[by] ? by : 'mara'
+    const cast = CAST[by] ?? CAST.sorina
+    const id = CAST[by] ? by : 'sorina'
     const list = []
     for (let i = n - 1; i >= 0; i--) {
       const row = Math.floor(i / cols)
@@ -140,11 +124,13 @@ const FIGURES = {
     `Real answers per post: ${values.join(', ')}. Earlier it was ${num(was)}`]
   },
   back({ back, of }, t, { style }) {
+    const per = Math.ceil(of / 140)
+    const [on, all] = [Math.round(back / per), Math.round(of / per)]
     const ratio = (t.w * 118 - 28) / Math.max(40, t.h * 100 - 104)
-    const cols = Math.max(4, Math.ceil(Math.sqrt(of * ratio)))
-    const rows = Math.ceil(of / cols)
+    const cols = Math.max(4, Math.ceil(Math.sqrt(all * ratio)))
+    const rows = Math.ceil(all / cols)
     return [`<p class="label">Came back</p>${big(`${num(back)}<small> of ${num(of)}</small>`.replace(/<.*/, ''), { ...t, h: t.h * 0.6 }, 0.3).replace('</b>', `<small> of ${num(of)}</small></b>`)}
-      <svg class="dots" viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMinYMax meet">${Array.from({ length: of }, (_, i) => mark(style, (i % cols) * 10 + 5, Math.floor(i / cols) * 10 + 5, 3.7, i < back ? 'on' : 'off')).join('')}</svg>`,
+      <svg class="dots" viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMinYMax meet">${Array.from({ length: all }, (_, i) => mark(style, (i % cols) * 10 + 5, Math.floor(i / cols) * 10 + 5, 3.7, i < on ? 'on' : 'off')).join('')}</svg>${per > 1 ? `<p class="per">1 mark = ${per} accounts</p>` : ''}`,
     `${num(back)} of ${num(of)} earlier accounts came back`]
   },
   growth: ({ raw, real }, t) => [`<p class="label">Growth</p><div class="pair${t.w > t.h * 1.3 ? ' wide' : ''}"><p><s>${signed(raw)}</s><span>all replies</span></p><p><b>${signed(real)}</b><span>only people</span></p></div>`,
@@ -166,7 +152,7 @@ const FIGURES = {
       <p class="keys"><span>Shown</span><span>${num(generated)} generated</span></p>`,
     `Of ${num(all)} similar works, ${num(documented)} show how they were made, ${num(assisted)} are AI-assisted, ${num(unknown)} are unknown and ${num(generated)} are generated`]
   },
-  path: ({ steps }, t) => [`<p class="label">So far</p><ol class="climb${t.h === 1 ? ' flat' : ''}">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`, `Career so far: ${steps.join(', then ')}`],
+  path: ({ steps }, t) => [`<p class="label">Episodes</p><ol class="climb${t.h === 1 ? ' flat' : ''}${steps.join('').length > 70 ? ' long' : ''}">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`, `Episodes: ${steps.join(', then ')}`],
 }
 
 /* ---------------------------------------------------------------- tiles */
@@ -235,6 +221,7 @@ export function talk(s, post) {
   return `<div class="acts"><span data-like="${esc(post.id)}">${like(s, post)}</span>
       <button type="button" class="act" data-do="reviews:${esc(post.id)}" data-key="reviews-${esc(post.id)}" aria-expanded="${open}">
         ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(post.reviews).toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button></div>
+    ${post.voices?.length ? `<div class="voices"><p>Fans wrote</p>${post.voices.map(v => `<blockquote>${esc(v.text)}${v.times > 1 ? `<span> ${num(v.times)} times</span>` : ''}</blockquote>`).join('')}</div>` : ''}
     ${list.length ? `<ul class="reviews">${list.map((r, i) => review(s, post, r, i)).join('')}</ul>` : ''}
     ${open ? `<form class="write" data-review="${esc(post.id)}">
       <fieldset><legend class="sr">Your rating</legend>${[5, 4, 3, 2, 1].map(i => `<input type="radio" name="stars" id="s-${esc(post.id)}-${i}" value="${i}" required><label for="s-${esc(post.id)}-${i}"><span class="sr">${many(i, 'star')}</span><svg aria-hidden="true"><use href="#star"/></svg></label>`).join('')}</fieldset>
@@ -278,8 +265,8 @@ export function forum(s) {
     <aside class="rail" data-glass="rail" data-tone="smoke" data-round="22" data-fixed aria-label="Suggestions">
       <h2>People you may know</h2>
       <ul>${s.feed.people.map(id => person(s, id)).map(p => line(p, p.name, p.role, 'know-' + p.id)).join('')}</ul>
-      <h2>Open jobs</h2>
-      <ul>${s.feed.jobs.map((j, i) => line(person(s, j.by), j.title, j.place, 'job-' + i)).join('')}</ul>
+      <h2>Most wanted next</h2>
+      <ul>${s.feed.plans.map((p, i) => line(person(s, p.by), p.title, p.note, 'plan-' + i)).join('')}</ul>
     </aside>
   </div>`
 }
@@ -302,11 +289,11 @@ export function seek(s, query) {
   const all = text => words.every(w => text.includes(w))
   if (!words.length) return { words, people: [], posts: [] }
   // Names first, then roles and everything else.
-  const people = s.people.map(p => ({ p, name: fold(p.name), rest: fold([p.name, p.role, p.topic, p.goal].join(' ')) }))
+  const people = s.people.map(p => ({ p, name: fold(p.name), rest: fold([p.name, p.role, p.series, p.city, p.product, p.goal].join(' ')) }))
     .filter(x => all(x.rest)).sort((a, b) => all(b.name) - all(a.name)).map(x => x.p)
   const posts = (s.feed?.posts ?? []).filter(post => {
     const who = person(s, post.by)
-    return all(fold([post.text, who.name, who.topic ?? '', ...(post.stats ?? []).filter(x => x.kind === 'ask').map(x => x.text), ...post.reviews.map(r => r.text)].join(' ')))
+    return all(fold([post.text, who.name, who.series ?? '', ...(post.voices ?? []).map(v => v.text), ...(post.stats ?? []).filter(x => x.kind === 'ask').map(x => x.text), ...post.reviews.map(r => r.text)].join(' ')))
   })
   return { words, people: people.slice(0, 4), posts: posts.slice(0, 5) }
 }
@@ -314,14 +301,14 @@ export function seek(s, query) {
 export function results(s, query) {
   const { words, people, posts } = seek(s, query)
   if (!words.length) return ''
-  if (!people.length && !posts.length) return `<p class="none">Nothing for “${esc(query.trim())}”. Try a name, a city or a job.</p>`
+  if (!people.length && !posts.length) return `<p class="none">Nothing for “${esc(query.trim())}”. Try a name, a city or a craft.</p>`
   const row = (act, who, title, note) => `<li><button type="button" data-do="${act}">${stamp(s, who)}<span><b>${lit(title, words)}</b><span>${lit(note, words)}</span></span></button></li>`
   return `${people.length ? `<h2>People</h2><ul>${people.map(p => row('found:' + esc(p.id), p, p.name, p.role)).join('')}</ul>` : ''}
     ${posts.length ? `<h2>Posts</h2><ul>${posts.map(post => {
       const who = person(s, post.by)
       // When the words are not in the post itself, the line below shows where they were found.
       const seen = text => words.every(w => fold(text).includes(w))
-      const quote = seen(post.text + ' ' + who.name) ? null : [...(post.stats ?? []).filter(x => x.kind === 'ask'), ...post.reviews].map(x => x.text).find(seen)
+      const quote = seen(post.text + ' ' + who.name) ? null : [...(post.stats ?? []).filter(x => x.kind === 'ask'), ...(post.voices ?? []), ...post.reviews].map(x => x.text).find(seen)
       return row('found:forum/' + esc(post.id), who, post.text, `${who.name}, ${quote ? `“${quote}”` : post.at}`)
     }).join('')}</ul>` : ''}`
 }

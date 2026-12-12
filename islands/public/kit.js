@@ -5,6 +5,8 @@ import * as THREE from './vendor/three.js'
 export const TAU = Math.PI * 2
 export const lerp = (a, b, t) => a + (b - a) * t
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+/** How many responses one figure stands for, so that a large audience still fits on its island. */
+export const share = ({ observed, perPost }) => Math.max(1, Math.ceil(Math.max(observed / 300, ...perPost.map(p => p.observed / 40))))
 export const ease = t => t * t * (3 - 2 * t)
 
 /** The same "random" arrangement on every visit. */

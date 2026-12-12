@@ -1,0 +1,23 @@
+/** Four inks per island, dark to light, and the museum picture that belongs to it. */
+export const INKS = {
+  sorina: { deep: '#0d2e2c', mid: '#1c6b66', pop: '#f0a07a', paper: '#fbf0dc' },
+  miron: { deep: '#2c1409', mid: '#9c2f1c', pop: '#f0bc6e', paper: '#fdf1d8', art: 'oud' },
+  iulia: { deep: '#131b2b', mid: '#b32a1e', pop: '#f2c078', paper: '#fdf3e2' },
+  flori: { deep: '#16331e', mid: '#2f6e3a', pop: '#f4a274', paper: '#f7f5dd', art: 'bouquet' },
+  alva: { deep: '#3b2416', mid: '#7c4a2c', pop: '#f2b8aa', paper: '#fbf2d8', art: 'angel' },
+  ilinca: { deep: '#2c0a14', mid: '#8a1f36', pop: '#e6bf7c', paper: '#fbf1de', art: 'king' },
+  brina: { deep: '#1c2350', mid: '#3f57ad', pop: '#ffb0c8', paper: '#fff3f5', art: 'cloud' },
+  vlad: { deep: '#0a1434', mid: '#1f3fa0', pop: '#a9c2f6', paper: '#f5f3e8', art: 'alexander' },
+  naia: { deep: '#07302f', mid: '#0f6a70', pop: '#ff9f8a', paper: '#eef8f2', art: 'wave' },
+  silvan: { deep: '#1e2622', mid: '#3d5f4a', pop: '#c9d3a0', paper: '#f4f3e8', art: 'grove' },
+  zenia: { deep: '#3a1226', mid: '#a32c58', pop: '#a6e6cf', paper: '#fdf1f1' },
+  lazar: { deep: '#26260e', mid: '#5e6126', pop: '#e3cd7c', paper: '#f9f4df', art: 'temple' },
+  calin: { deep: '#24130a', mid: '#6e3c1c', pop: '#ff9f4a', paper: '#fcf0dc' },
+  octav: { deep: '#2a1230', mid: '#6b3577', pop: '#e0b184', paper: '#f9f1ee' },
+  nora: { deep: '#101f3d', mid: '#2f5590', pop: '#ffd04a', paper: '#f5f3e6', art: 'player' },
+  corvin: { deep: '#141c38', mid: '#3d4f88', pop: '#ffad6b', paper: '#f4f1ea', art: 'parrot' },
+  petru: { deep: '#0c2b45', mid: '#1c649a', pop: '#ffd53f', paper: '#f3f9fd', art: 'horse' },
+  sabina: { deep: '#2a0736', mid: '#b3186f', pop: '#6fe6f2', paper: '#fdf0fa' },
+  alin: { deep: '#0c1247', mid: '#2336cf', pop: '#ff9078', paper: '#f5f4ff' },
+  felix: { deep: '#0b2d4d', mid: '#1a6199', pop: '#ffae5c', paper: '#f1f8fc', art: 'cicada' },
+}
