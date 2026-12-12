@@ -67,7 +67,8 @@ export function privateCareer(career, account) {
   const scope = [account.platform, account.format, account.distribution].join(' · ')
   const detail = ' ' + scope + ' · ' + prior.posts + ' earlier and ' + current.posts + ' recent posts. '
   if (filteredGrowth == null) return career + detail + reason
-  if (r.promptSensitivity?.directionChanged || r.promptSensitivity?.score === null || fragile) {
+  if (r.promptSensitivity?.directionChanged || r.promptSensitivity?.score === null ||
+      r.disclosureCheck?.directionChanged || r.disclosureCheck?.score === null || fragile) {
     return career + detail + r.guidance.caution
   }
   const amount = Math.abs(filteredGrowth)

@@ -1,5 +1,5 @@
-// Keep raw observations in this tab. The only output to the form is a start
-// date, a fictional flag and two arrays of disjoint anonymous counts.
+// Keep raw observations in this tab. Only a start date, a fictional flag and
+// disjoint anonymous counts leave it, including any optional second count.
 import { classify, sampleAt } from './reply-rules.js'
 
 const DAY = 86400000
@@ -15,7 +15,7 @@ function instant(text) {
   return ms
 }
 
-export function compressPeriod(period) {
+function countPeriod(period) {
   const { rows, posts } = sampleAt(period,period.start,DAY)
   const labels = classify(rows)
   const groups = new Map(Array.from(posts.keys(), id => [id, new Map()]))
@@ -26,14 +26,32 @@ export function compressPeriod(period) {
   for(const row of rows) {
     const seen = groups.get(row.post)
     const flag = bits[labels.get(row.id)] ?? 4
-    seen.set(row.user,(seen.get(row.user) ?? 0) | flag)
+    const pair = seen.get(row.user) ?? { all:0, remaining:null, marked:false }
+    pair.all |= flag
+    // Classify once. A declaration on another reply must not silently change
+    // the repeat labels of the replies that remain. Null means no reply left,
+    // zero means there is still an automatic reply.
+    if (row.disclosedAI === true) pair.marked = true
+    else pair.remaining = (pair.remaining ?? 0) | flag
+    seen.set(row.user,pair)
   }
-  return Array.from(groups.values(), seen => {
+  const bucket = mask => mask & 4 ? 0 : mask + 1
+  const original = [], alternative = []
+  for (const seen of groups.values()) {
     const counts = [0,0,0,0,0]
-    for(const mask of seen.values()) counts[mask & 4 ? 0 : mask + 1]++
-    return counts
-  })
+    const other = [0,0,0,0,0,0]
+    for (const pair of seen.values()) {
+      counts[bucket(pair.all)]++
+      if (pair.marked) other[0]++
+      if (pair.remaining !== null) other[1+bucket(pair.remaining)]++
+    }
+    original.push(counts)
+    alternative.push(other)
+  }
+  return { original, alternative }
 }
+
+export const compressPeriod = period => countPeriod(period).original
 
 export function reduceActivity(input, now = Date.now()) {
   check(fields(input,['version','fictional','start','posts']) && input.version === 1 &&
@@ -56,18 +74,24 @@ export function reduceActivity(input, now = Date.now()) {
     section.posts.push({ id:p.id, at })
     postIds.add(p.id)
     for (const row of p.replies) {
-      check(fields(row,['id','user','time','text','bot']) && alias(row.id) && !replyIds.has(row.id) &&
+      check(fields(row,['id','user','time','text','bot','disclosedAI']) && alias(row.id) && !replyIds.has(row.id) &&
         alias(row.user) && typeof row.text==='string' && row.text.trim() && row.text.length<=2000 &&
-        (row.bot===undefined || typeof row.bot==='boolean'),
-        'Check for duplicate reply IDs, missing author aliases, long or empty text, extra fields or invalid automation flags.')
+        (row.bot===undefined || typeof row.bot==='boolean') &&
+        (row.disclosedAI===undefined || typeof row.disclosedAI==='boolean'),
+        'Check for duplicate reply IDs, missing aliases, empty or long text, extra fields or invalid automation or disclosure flags.')
       const time = instant(row.time)
       check(time>=at,'A reply precedes its post. Check the UTC times.')
-      section.replies.push({ id:row.id, user:row.user, post:p.id, time, text:row.text, bot:row.bot })
+      section.replies.push({ id:row.id, user:row.user, post:p.id, time, text:row.text, bot:row.bot, disclosedAI:row.disclosedAI })
       replyIds.add(row.id)
     }
   }
   check(postIds.size,'Include at least one post, even if it has no replies.')
-  return { start, fictional, prior:compressPeriod(periods[0]), current:compressPeriod(periods[1]) }
+  const [a,b] = periods.map(countPeriod)
+  const data = { start, fictional, prior:a.original, current:b.original }
+  if ([a,b].some(p=>p.alternative.some(row=>row[0]))) {
+    data.disclosures = { prior:a.alternative, current:b.alternative }
+  }
+  return data
 }
 
 export async function localActivity(file) {

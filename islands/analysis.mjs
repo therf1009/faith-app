@@ -50,6 +50,14 @@ function guidance(r) {
     caution: 'The other wording rule leaves too little history to compare.',
     next: 'Gather more comparable posts before drawing a conclusion.',
   }
+  if (r.disclosureCheck?.score === null) return {
+    caution: 'Setting aside disclosed AI-assisted replies leaves too little history to compare.',
+    next: 'Keep both periods complete and gather more comparable posts before drawing a conclusion.',
+  }
+  if (r.disclosureCheck?.directionChanged) return {
+    caution: 'The direction changes when replies with a disclosure are set aside.',
+    next: 'Compare both readings before changing strategy. Unmarked replies have unknown authorship.',
+  }
   if (r.fragile) return {
     caution: r.sensitivity.undefinedChecks ? 'One post supplies the entire earlier baseline.' : 'One post can change the direction of this comparison.',
     next: 'Repeat the measurement across more posts before changing strategy.',
@@ -75,6 +83,47 @@ function countBuckets(rows, promotion, prompt) {
   })
   if (buckets.reduce((n,value) => n + value, 0) > 5000) throw new Refusal(400, 'A local reply file has at most 5,000 replies per period.')
   return { pairs, buckets }
+}
+
+// Each pair can lose types of replies but cannot gain any. An ordinary
+// pair can become any other group. A pair with both repeat types can become
+// either type. Removing all non-automatic replies can leave automation only.
+// Check every upper set of that ordering, not just the current filter choice.
+const possibilities = [[0], [0,4], [0,4,2], [0,4,3], [0,4,2,3], [0,4,2,3,1]]
+const sumAt = (row, keys) => keys.reduce((n, k) => n + row[k], 0)
+function disclosureCheck(input, report, ads, wording, now) {
+  const d = input.disclosures
+  const invalid = () => { throw new Refusal(400, 'Use matching anonymous disclosure counts for each original post.') }
+  if (!d || typeof d !== 'object' || Array.isArray(d) || Object.keys(d).length !== 2) invalid()
+  function one(name) {
+    const original = input[name]
+    if (!Array.isArray(d[name]) || original.length !== d[name].length) invalid()
+    let marked = 0
+    const remaining = d[name].map((row, i) => {
+      if (!Array.isArray(row) || row.length !== 6 || !row.every(count)) invalid()
+      const [tagged, ...rest] = row
+      const before = original[i]
+      const moved = before.reduce((n, value, k) => n + Math.max(0, value - rest[k]), 0)
+      if (tagged < moved || tagged > report[name].perPost[i].observed ||
+          possibilities.some(keys => sumAt(rest,keys) > sumAt(before,keys))) invalid()
+      marked += tagged
+      return rest
+    })
+    return { marked, pairs:countBuckets(remaining, ads, wording).pairs }
+  }
+  const prior = one('prior'), current = one('current')
+  if (!prior.marked && !current.marked) invalid()
+  const other = summary({ ...input, prior:prior.pairs, current:current.pairs }, now)
+  const period = (name, marked) => ({
+    marked, removed:report[name].filtered - other[name].filtered,
+    filtered:other[name].filtered, rate:other[name].rate,
+  })
+  return {
+    prior:period('prior',prior.marked), current:period('current',current.marked),
+    score:other.score, filteredGrowth:other.filteredGrowth, reason:other.reason, fragile:other.fragile,
+    directionChanged:report.score == null || other.score == null ? null :
+      Math.sign(report.filteredGrowth) !== Math.sign(other.filteredGrowth),
+  }
 }
 
 // For one account on one post a single remaining reply is enough to count.
@@ -104,6 +153,7 @@ export function localReport(input, now, controls = {}) {
     alternative: wording ? 'exclude' : 'keep', ...alt,
     directionChanged: report.score==null || alt.score==null ? null : Math.sign(report.filteredGrowth)!==Math.sign(alt.filteredGrowth),
   }
+  if (input.disclosures !== undefined) report.disclosureCheck = disclosureCheck(input, report, ads, wording, now)
   report.guidance = guidance(report)
   return compare(report)
 }
@@ -137,7 +187,7 @@ export function createEvidence(db, version, now) {
   const save = db.prepare(`INSERT INTO channel_evidence(channel_id,source,saved_at,input_json,result_json,revision_key)
     VALUES(?,?,?,?,?,?) ON CONFLICT(channel_id) DO UPDATE SET source=excluded.source, saved_at=excluded.saved_at,
     input_json=excluded.input_json, result_json=excluded.result_json, revision_key=excluded.revision_key`)
-  const key = 'account-v2-' + version
+  const key = 'account-v3-' + version
 
   function report(source, input, at, controls = input.controls) {
     if (source !== 'summary') return calculate(input.scenario, controls)
@@ -182,7 +232,7 @@ export function createEvidence(db, version, now) {
     } else if (source === 'summary') {
       const { complete, start, prior, current } = data
       input = { complete, start, prior, current }
-      if (data.action === 'local') Object.assign(input,{ kind:'local', fictional:data.fictional })
+      if (data.action === 'local') Object.assign(input,{ kind:'local', fictional:data.fictional, disclosures:data.disclosures })
     } else {
       input = { scenario: data.scenario }
     }

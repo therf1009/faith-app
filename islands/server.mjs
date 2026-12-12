@@ -24,8 +24,9 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
   if (TYPES[extname(path)]) files.set('/' + path, path)
 }
 files.set('/', 'index.html')
-// Only this deliberately public example may be downloaded as JSON.
-files.set('/reply-example.json', 'reply-example.json')
+// Only these deliberately fictional files may be downloaded as JSON.
+const replyExamples = new Set(['reply-example.json', 'reply-disclosure-example.json'])
+for (const name of replyExamples) files.set('/'+name, name)
 
 /** A picture named after a creator in public/faces is shown as their photo. */
 function pictured(p) {
@@ -176,7 +177,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       }
       if (!['GET', 'HEAD'].includes(req.method) || !files.has(route)) return json(404, { error: 'Not found.' })
       const path = files.get(route)
-      const type = path === 'reply-example.json' ? 'application/json' : TYPES[extname(path)]
+      const type = replyExamples.has(path) ? 'application/json' : TYPES[extname(path)]
       return await assets(req, res, path, type, headers)
     } catch (error) {
       if (res.headersSent) return res.destroy()

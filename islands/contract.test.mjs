@@ -74,3 +74,22 @@ test('documented file, bucket payload and both result excerpts agree with the ru
     else excerpt(data.accounts[0].result, examples.find(e => e.score === 150))
   }
 })
+
+test('the published disclosure example exactly matches its anonymous counts and alternative', async t => {
+  const {visitor, url} = await local(t)
+  const file = await fetch(url+'/reply-disclosure-example.json')
+  assert.equal(file.status, 200)
+  assert.match(file.headers.get('content-type'), /application\/json/)
+  const reduced = reduceActivity(await file.json())
+  const base = examples.find(e=>e.action==='local')
+  const extra = examples.find(e=>e.disclosures)
+  assert.deepEqual({ ...base, ...extra }, { action:'local', revision:2, id:'ACCOUNT', complete:true, ...reduced })
+  const a = visitor()
+  await a.register('contract-disclosure', 'creator')
+  const [setup,add] = sequence('setup')
+  await a.home(setup)
+  const {primary} = (await a.home(add)).data
+  const {status,data} = await a.home({ ...base, ...extra, id:primary })
+  assert.equal(status, 200)
+  excerpt(data.accounts[0].result, examples.find(e=>e.disclosureCheck))
+})
