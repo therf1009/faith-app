@@ -5,6 +5,7 @@ const info=document.querySelector('#info')
 const statusBox=document.querySelector('#message')
 const safe=s=>String(s??'').replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const num=n=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:1})
+const formatIndex=n=>n==null?'—':n===0?'0':n.toLocaleString('en-US',{signDisplay:'exceptZero',maximumFractionDigits:Math.abs(n)<0.05?8:1})
 const pct=n=>n==null?'—':(n>0?'+':'')+num(n)+'%'
 const day=s=>new Date(s+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})
 const dates=p=>day(p.start)+' – '+day(p.end)+' '+p.end.slice(0,4)
@@ -58,7 +59,7 @@ async function calculate(decisions=defaults,excludeGenerated=true,source=scenari
 }
 
 function report() {
-  const {prior:a,current:b,score,reason,filteredGrowth,observedGrowth,loyalty,rules,excludeGenerated,advice}=data
+  const {prior:a,current:b,score,reason,observedGrowth,loyalty,rules,excludeGenerated,advice}=data
   const max=Math.max(a.observedRate||0,b.observedRate||0,1)
   function bars(p,label){
     return `<div class="bars"><span>${label}<b>${num(p.observedRate)} → ${num(p.rate)}</b></span>
@@ -70,9 +71,9 @@ function report() {
   return `<div class="grid">
     <article class="card score">
       <div class="line"><h2>FAITH index</h2>${inspect('potential','Calculation ↗')}</div>
-      <div class="metric"><strong>${score==null?'—':num(score)}</strong>
-        <span>${score==null?'Insufficient data':pct(filteredGrowth)+' after review'}<small>Observed growth ${pct(observedGrowth)}</small></span></div>
-      <p>${safe(reason)||'100 is your earlier response rate. Each account counts once per post.'}</p>
+      <div class="metric"><strong>${formatIndex(score)}</strong>
+        <span>${score==null?'Insufficient data':score===0?'Stable':score>0?'Growth after review':'Decline after review'}<small>Observed growth ${pct(observedGrowth)}</small></span></div>
+      <p>${safe(reason)||'0 means stable. The index shows percentage change in reviewed responses per post. Each account counts once per post.'}</p>
       <div class="line label">Responses per post <span>Observed → Reviewed</span></div>
       ${bars(a,'Earlier')}${bars(b,'Current')}
       <p>${loyalty.previous?num(loyalty.returning)+' of '+num(loyalty.previous)+' accounts returned ('+num(loyalty.returnRate)+'%).':'No earlier accounts for a return rate.'}</p>
@@ -126,7 +127,7 @@ const engineSummaries=()=>({
   integrity:num(data.current.filtered)+' kept',
   traffic:data.activity.filter(a=>a.flag).length+' flagged',
   market:num(data.current.market.selected)+' works',
-  potential:'Index '+num(data.score),
+  potential:'Index '+formatIndex(data.score),
   matching:data.suggested==null?'No suggestion':safe(data.options[data.suggested].topic),
   faith:safe(data.advice.quality)
 })
