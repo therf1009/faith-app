@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { credentials, local, setup } from './fixtures.mjs'
+import { randomUUID } from 'node:crypto'
+import { join as joinPath } from 'node:path'
+import { credentials, local, setup, temporary } from './fixtures.mjs'
+import { openStorage, openFile } from './storage.mjs'
 
 const route = '/api/forum'
 const post = (who, text, shared = false) => who.send(route, { action: 'post', text, shared })
@@ -92,4 +95,73 @@ test('shared member updates require deliberate publication, support filtering an
   assert.equal((await list(a)).total,12)
   await a.home({ action: 'revoke', revision: 3, confirm: true })
   assert.equal((await list(a)).total,0)
+})
+
+test('a retried post belongs to its author, cannot change its audience and stays deleted', async t => {
+  const app = await local(t)
+  const a=app.visitor(), b=app.visitor()
+  await join(a,'amy')
+  await join(b,'bea')
+  const requestId = randomUUID()
+  const draft = {action:'post',text:'My new print',shared:true,requestId}
+  const create = (p, patch={}) => p.send(route,{...draft,...patch})
+  const [first,again] = await Promise.all([create(a), create(a)])
+  assert.deepEqual(first,again)
+  assert.equal(first.status,200)
+  assert.equal((await list(a)).total,1)
+  assert.ok(!JSON.stringify(await list(b)).includes(requestId))
+  assert.equal((await create(a,{shared:false})).status,409)
+  assert.equal((await create(a,{text:'Something else'})).status,409)
+  for(const key of [null,{},'old','a'.repeat(100)]) assert.equal((await create(a,{requestId:key})).status,400)
+  const theirs=await create(b)
+  assert.equal(theirs.status,200)
+  assert.notEqual(theirs.data.id,first.data.id)
+  const another=await create(a,{requestId:randomUUID()})
+  assert.notEqual(another.data.id,first.data.id)
+  await app.stop()
+  const after = await local(t,{dataDir:app.dataDir})
+  const reader=after.visitor()
+  await reader.send('/api/auth/login',credentials('amy'))
+  assert.deepEqual(await create(reader),first)
+  await erase(reader,first.data.id)
+  assert.equal((await create(reader)).status,409)
+  assert.equal((await list(reader)).total,2)
+  await reader.home({action:'revoke',revision:2,confirm:true})
+  const db=openFile(joinPath(app.dataDir,'faith.sqlite'))
+  try {
+    assert.equal(db.prepare('SELECT count(*) n FROM forum_receipts').get().n,1)
+    assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[])
+  } finally { db.close() }
+})
+
+test('all reviews inform a member rating while the displayed set stays bounded to twenty', t => {
+  const store=openStorage({dir:temporary()})
+  try {
+    function maker(n) {
+      const {id}=store.addUser('creator-'+n+'@example.test','invalid')
+      store.workspace.update(id,{...setup,name:'Maker '+n,revision:0})
+      store.workspace.update(id,{action:'visibility',listed:true,revision:1})
+      return id
+    }
+    const a=maker(0)
+    const {id}=store.forum.change(a,{action:'post',text:'A new idea',shared:true})
+    const item = user=>store.forum.list(user,new URLSearchParams()).items[0]
+    assert.equal(item(a).reviewStats.average,null)
+    const users=Array.from({length:25},(_,i)=>maker(i+1))
+    const rate=(user,stars)=>store.forum.change(user,{id,action:'review',shared:true,stars,text:'A signed review'})
+    users.forEach((user,i)=>rate(user,i===0?1:5))
+    const mine=item(users[0])
+    assert.equal(mine.reviews.length,20)
+    assert.equal(mine.reviews[0].mine,true)
+    assert.equal(mine.reviewStats.count,25)
+    assert.equal(mine.reviewStats.average,121/25)
+    assert.equal(rate(users[0],4).reviewStats.average,124/25)
+    const removed=store.forum.change(users[0],{id,action:'unreview'})
+    assert.equal(removed.reviewStats.average,5)
+    assert.equal(removed.reviewStats.count,24)
+    assert.equal(item(a).reviewStats.count,24)
+    store.workspace.update(users[1],{action:'visibility',listed:false,revision:2})
+    assert.equal(item(a).reviewStats.count,23)
+    assert.equal(item(a).reviews.length,20)
+  } finally { store.close() }
 })

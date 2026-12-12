@@ -183,4 +183,19 @@ export const MIGRATIONS = [
       END;
     `,
   },
+  {
+    version: 6,
+    name: 'scope a Forum retry to its own author and draft',
+    sql: `
+      CREATE TABLE forum_receipts (
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        request_id TEXT NOT NULL,
+        post_id TEXT UNIQUE REFERENCES forum_posts(id) ON DELETE SET NULL,
+        PRIMARY KEY(user_id,request_id)
+      ) STRICT;
+      CREATE TRIGGER forget_forum_receipts AFTER DELETE ON workspaces BEGIN
+        DELETE FROM forum_receipts WHERE user_id=OLD.user_id;
+      END;
+    `,
+  },
 ]
