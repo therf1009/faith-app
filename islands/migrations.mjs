@@ -141,4 +141,46 @@ export const MIGRATIONS = [
       CREATE INDEX followed_member ON follows(member_id);
     `,
   },
+  {
+    version: 5,
+    name: 'private Forum entries and intentionally shared member posts',
+    sql: `
+      CREATE TABLE forum_posts (
+        id TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        -- Only explicitly shared posts have a card. Unlisting removes them.
+        member_id TEXT REFERENCES member_cards(id) ON DELETE CASCADE,
+        body TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      ) STRICT;
+      CREATE INDEX forum_dates ON forum_posts(created_at DESC, id);
+      CREATE INDEX forum_owner ON forum_posts(user_id);
+
+      -- Reactions can also point to a built-in fictional post (by-<id>).
+      CREATE TABLE forum_likes (
+        post_id TEXT NOT NULL,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        PRIMARY KEY(post_id, user_id)
+      ) STRICT;
+      CREATE TABLE forum_reviews (
+        post_id TEXT NOT NULL,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        member_id TEXT REFERENCES member_cards(id) ON DELETE CASCADE,
+        body TEXT NOT NULL,
+        stars INTEGER NOT NULL CHECK(stars BETWEEN 1 AND 5),
+        created_at INTEGER NOT NULL,
+        PRIMARY KEY(post_id,user_id)
+      ) STRICT;
+      CREATE TRIGGER forum_cleanup AFTER DELETE ON forum_posts BEGIN
+        DELETE FROM forum_likes WHERE post_id=OLD.id;
+        DELETE FROM forum_reviews WHERE post_id=OLD.id;
+      END;
+      CREATE TRIGGER workspace_cleanup AFTER DELETE ON workspaces BEGIN
+        DELETE FROM forum_posts WHERE user_id=OLD.user_id;
+        DELETE FROM forum_likes WHERE user_id=OLD.user_id;
+        DELETE FROM forum_reviews WHERE user_id=OLD.user_id;
+        DELETE FROM follows WHERE user_id=OLD.user_id;
+      END;
+    `,
+  },
 ]

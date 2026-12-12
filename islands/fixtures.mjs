@@ -2,11 +2,17 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { after } from 'node:test'
 import { createApp } from './server.mjs'
 
-export function temporary(t) {
+const temporaryDirs = new Set()
+after(() => {
+  for (const dir of temporaryDirs) rmSync(dir, { recursive: true, force: true, maxRetries: 5 })
+})
+
+export function temporary() {
   const dir = mkdtempSync(join(tmpdir(), 'faith-phase2-'))
-  t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5 }))
+  temporaryDirs.add(dir)
   return dir
 }
 
@@ -15,7 +21,7 @@ export const setup = { action: 'setup', consent: true, name: 'Mira', craft: 'Pri
 export const series = { action: 'add', platform: 'YouTube', handle: '@miraprints', format: 'Shorts', distribution: 'organic', genres: ['Printmaking', 'Design'] }
 
 export async function local(t, options = {}) {
-  const dataDir = options.dataDir ?? mkdtempSync(join(tmpdir(), 'faith-phase2-'))
+  const dataDir = options.dataDir ?? temporary()
   const server = createApp({ cost: { N: 1024 }, providers: [], ...options, dataDir })
   await new Promise(done => server.listen(0, '127.0.0.1', done))
   const url = 'http://127.0.0.1:' + server.address().port
@@ -27,7 +33,6 @@ export async function local(t, options = {}) {
     })
   }
   t.after(stop)
-  if (!options.dataDir) t.after(() => rmSync(dataDir, { recursive: true, force: true, maxRetries: 5 }))
   function visitor() {
     let cookie = ''
     async function send(path, data, headers = {}) {

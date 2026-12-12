@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { credentials, local, setup } from './fixtures.mjs'
+
+const route = '/api/forum'
+const post = (who, text, shared = false) => who.send(route, { action: 'post', text, shared })
+const list = async (who, query = '') => (await who.send(route + query)).data
+const react = (who, id, liked = true) => who.send(route, { action: 'like', id, liked })
+const review = (who, id, shared, stars = 4) => who.send(route, { id, action: 'review', shared, stars, text: 'Good idea' })
+const erase = (who, id) => who.send(route, { action: 'delete', id })
+const visibility = (who, revision, listed) => who.home({ action: 'visibility', revision, listed })
+const join = async (who, name) => {
+  await who.register(name)
+  await who.home({ ...setup, name, revision: 0 })
+  await visibility(who, 1, true)
+}
+
+test('Forum reactions and private entries persist per account and cannot alter the engine or demo', async t => {
+  const app = await local(t)
+  const a = app.visitor(), b = app.visitor()
+  assert.equal((await post(a, 'before login')).status, 401)
+  await a.register('writer')
+  await b.register('viewer')
+  const baseline = (await a.send('/api/feed')).data
+  const demo = baseline.posts[0].id
+  for (const text of ['', '    ', 'x'.repeat(281)]) assert.equal((await post(a,text)).status, 400)
+  assert.equal((await post(a,'no listing',true)).status, 403)
+  const { id } = (await post(a,'A private entry')).data
+  assert.ok(id)
+  for (const result of [await react(b,id), await review(b,id,false), await erase(b,id), await erase(a,demo)]) assert.equal(result.status, 404)
+  assert.equal((await review(a,id,false,0)).status, 400)
+  assert.equal((await review(a,demo,true)).status, 400)
+  assert.equal((await review(a,id,false)).status, 200)
+  await react(a, id)
+  await react(a, demo)
+  await review(a, demo, false)
+  const previous = await list(a)
+  assert.equal(previous.items[0].likes, 1)
+  assert.equal(previous.items[0].author, null)
+  assert.equal(previous.demo[0].review.stars, 4)
+  assert.equal((await list(b)).total, 0)
+  assert.deepEqual((await list(b)).demo, [])
+  assert.deepEqual((await a.send('/api/feed')).data, baseline)
+  await app.stop()
+  const after = await local(t, { dataDir: app.dataDir })
+  const signedIn = after.visitor()
+  await signedIn.send('/api/auth/login', credentials('writer'))
+  assert.deepEqual(await list(signedIn), previous)
+  await signedIn.send(route, { action: 'unreview', id: demo })
+  await react(signedIn, demo, false)
+  assert.deepEqual((await list(signedIn)).demo, [])
+  await erase(signedIn, id)
+  assert.equal((await list(signedIn)).total, 0)
+})
+
+test('shared member updates require deliberate publication, support filtering and leave with a listing', async t => {
+  const app = await local(t)
+  const a = app.visitor(), b = app.visitor(), c = app.visitor()
+  await join(a, 'Mira')
+  await join(b, 'Jay')
+  await c.register('other')
+  const { id } = (await post(a,'A shared entry',true)).data
+  const shared = (await list(b)).items[0]
+  assert.deepEqual(Object.keys(shared.author).sort(), ['craft','id','name'])
+  assert.equal(shared.author.name, 'Mira')
+  assert.equal(shared.mine, false)
+  assert.equal((await list(b,'?following=1')).total, 0)
+  await b.send('/api/members/follow', { id: shared.author.id, following: true })
+  assert.equal((await list(b,'?following=1')).total, 1)
+  assert.equal((await erase(b,id)).status, 404)
+  assert.equal((await review(b,id,false)).status, 400)
+  assert.equal((await review(c,id,true)).status, 403)
+  await review(b,id,true)
+  await review(b,id,true,3)
+  await react(c,id)
+  await react(c,id)
+  let current = (await list(a)).items[0]
+  assert.equal(current.likes, 1)
+  assert.equal(current.liked, false)
+  assert.equal(current.reviews.length, 1)
+  assert.equal(current.reviews[0].author.name, 'Jay')
+  assert.equal(current.reviews[0].stars, 3)
+  await visibility(b,2,false)
+  assert.equal((await list(a)).items[0].reviews.length, 0)
+  for (let i = 0; i < 12; i++) await post(a,'Personal ' + i)
+  assert.equal((await list(a)).items.length,10)
+  assert.equal((await list(a,'?page=2')).items.length,3)
+  assert.equal((await list(c)).total,1)
+  await visibility(a,2,false)
+  assert.equal((await list(b)).total,0)
+  assert.equal((await react(c,id)).status,404)
+  assert.equal((await list(a)).total,12)
+  await a.home({ action: 'revoke', revision: 3, confirm: true })
+  assert.equal((await list(a)).total,0)
+})

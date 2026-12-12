@@ -9,6 +9,7 @@ import { MIGRATIONS } from './migrations.mjs'
 import { PLACES } from './places.mjs'
 import { checksum, loadSeed, readText } from './seed.mjs'
 import { createWorkspace } from './workspace.mjs'
+import { createForum } from './forum.mjs'
 
 const PUBLIC = fileURLToPath(new URL('./public/', import.meta.url))
 export const DB_FILE = 'faith.sqlite'
@@ -158,6 +159,7 @@ export function openStorage({ dir = DEFAULT_DIR, seedDir, now = Date.now } = {})
 
   return {
     workspace: createWorkspace(db, work => transact(db, work), now, engineVersion()),
+    forum: createForum(db, now),
     /** The list, in map order. A creator without an island comes last and is never left out. */
     directory: () => all.all().sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
       .map(row => ({ ...describe(row), posts: row.posts, quality: row.quality, trafficReview: row.traffic_review === 1 })),
