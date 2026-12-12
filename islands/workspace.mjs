@@ -9,6 +9,7 @@ const MAX_CHANNELS = 16
 const fields = {
   setup: ['consent', 'name', 'craft', 'goal'],
   add: ['platform', 'handle', 'format', 'distribution', 'genres'],
+  edit: ['id', 'handle', 'genres', 'sameAccount'],
   primary: ['id'], remove: ['id'], revoke: ['confirm'],
   sample: ['id', 'sample'], import: ['id', 'scenario'], clear: ['id'],
   summary: ['id', 'complete', 'start', 'prior', 'current'],
@@ -125,7 +126,22 @@ export function createWorkspace(db, transaction, now, version) {
     }
     const row = rows.find(row => row.id === data.id)
     if (!row) throw new Refusal(404, 'Account unavailable.')
-    if (data.action === 'primary') {
+    if (data.action === 'edit') {
+      // Reuse the immutable scope from the owned record. An edit cannot
+      // move a measured series between platforms, formats or distributions.
+      const {scope,handle,genres} = channel({ ...row, handle:data.handle, genres:data.genres })
+      if (data.sameAccount !== undefined && typeof data.sameAccount !== 'boolean') {
+        throw new Refusal(400, 'Confirm whether this is the same account.')
+      }
+      if (scope !== row.scope && data.sameAccount !== true) {
+        throw new Refusal(400, 'Confirm this is the same account. Add a new account for a different series.')
+      }
+      if (rows.some(other=>other.id!==row.id && other.scope===scope)) {
+        throw new Refusal(409, 'This account and format are already in your workspace.')
+      }
+      db.prepare('UPDATE channels SET scope=?,handle=?,genres=? WHERE user_id=? AND id=?')
+        .run(scope,handle,JSON.stringify(genres),user,row.id)
+    } else if (data.action === 'primary') {
       db.prepare('UPDATE channels SET chosen = 0 WHERE user_id = ?').run(user)
       db.prepare('UPDATE channels SET chosen = 1 WHERE user_id = ? AND id = ?').run(user, row.id)
     } else if (data.action === 'remove') {
@@ -137,7 +153,7 @@ export function createWorkspace(db, transaction, now, version) {
   function update(user, data) {
     return transaction(() => {
       change(user, data)
-      if (['visibility', 'setup', 'add', 'remove', 'design'].includes(data.action)) members.refresh(user)
+      if (['visibility', 'setup', 'add', 'edit', 'remove', 'design'].includes(data.action)) members.refresh(user)
       db.prepare('UPDATE users SET revision = revision + 1 WHERE id = ?').run(user)
       return read(user)
     })
