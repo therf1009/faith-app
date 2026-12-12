@@ -1,47 +1,25 @@
-/* The map of the islands. island.js loads this file together with the 3D code, and map.js sets
-   .on-map while the map is on screen. Every rule here needs that class, except the canvas. */
+/* The wall behind every page, the map, and the island beside a profile or an analysis. island.js
+   loads this file together with the 3D code, and map.js sets .on-map once it draws. */
 
-#stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; }
-.on-map { position: fixed; inset: 0; overflow: hidden; }
-.on-map #view { width: auto; margin: 0; padding: 0; }
-.on-map #view [data-glass] { background: none; border: 0; border-radius: 0; }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; animation: arrive 0.6s; }
+@keyframes arrive { from { opacity: 0; } }
+/* The shapes on the canvas take over from the panels of style.css. */
+.on-map #view [data-glass] { background: none; }
+.on-map #view [data-glass]::after { display: none; }
 /* Text arrives once its glass has. */
-.on-map #view [data-glass] > * { opacity: var(--ready, 0); }
+.on-map #view [data-glass] > * { opacity: var(--ready, 1); }
 
-/* The page's own controls lie over the sea. */
-.on-map #bar, .on-map #pill { position: relative; z-index: 4; pointer-events: none; }
-.on-map #bar > *, .on-map #pill > * { pointer-events: auto; }
-.on-map #pill { background: none; }
-.on-map #pill::after { content: none; }
-.on-map #pill .alert, .on-map .account, .on-map #bar .plain-button { background: var(--ink); }
-.on-map #pill .alert { padding: 10px 18px; }
-.on-map #bar .plain-button { padding: 0 14px; }
-.on-map .account { padding-left: 14px; border-radius: 30px; }
+/* The map fills the window. */
+.on-map[data-stage="map"] { position: fixed; inset: 0; overflow: hidden; }
+.on-map[data-stage="map"] #view { padding: 0; }
 
 .field { position: fixed; inset: 0; cursor: grab; touch-action: none; }
 .aim .field { cursor: pointer; }
 .field:active { cursor: grabbing; }
-/* Where there is little room the page's own controls take one or two short lines. */
-@media (max-width: 620px), (max-height: 560px) {
-  .on-map #bar { gap: 8px; }
-  .on-map .roomy, .on-map .email { display: none; }
-  .on-map .short { display: inline; }
-  .on-map #bar .plain-button { width: 44px; padding: 0; border-radius: 50%; text-align: center; text-decoration: none; font-weight: 800; }
-  .on-map .account { flex: none; padding: 0; }
-  .on-map .account .chip { padding-inline: 13px; }
-  .on-map .sample { padding: 6px 9px; }
-}
-@media (max-width: 620px) {
-  .on-map .sticker { margin-right: auto; }
-  .on-map .places, .on-map .sample { order: 1; }
-}
 .trail { position: fixed; left: var(--edge); bottom: 30px; z-index: 2; display: grid; gap: 8px; justify-items: start; pointer-events: none; }
 .trail p { display: flex; gap: 6px; }
-.crumb { pointer-events: auto; min-height: 44px; padding: 0 14px; background: var(--ink); font-weight: 650; }
-.crumb::before { content: "‹"; margin-right: 9px; font-weight: 800; }
-.crumb:hover { color: var(--acid); }
-.pitch { display: grid; justify-items: start; font-size: clamp(1.15rem, 0.5rem + 1.6vw, 2.4rem); }
-.pitch span { padding: 8px 16px 9px; background: var(--ink); color: var(--bone); clip-path: polygon(0 4%, 99% 0, 100% 93%, 1% 100%); rotate: -1.6deg; }
+.trail .pitch { font-size: clamp(1.15rem, 0.5rem + 1.6vw, 2.4rem); }
+.zone.real b { text-transform: none; }
 
 .tag { position: fixed; left: 0; top: 0; z-index: 1; display: grid; grid-template-columns: auto auto; gap: 0 12px; align-items: center; text-align: left; padding: 7px 20px 7px 8px; line-height: 1.22; white-space: nowrap; will-change: transform; }
 .tag .face { grid-row: span 2; width: 44px; height: 44px; font-size: 0.9375rem; }
@@ -53,6 +31,9 @@
 .zone { display: grid; gap: 3px; justify-items: center; text-align: center; padding: 14px 26px 15px; line-height: 1.25; white-space: nowrap; }
 .zone b { font-size: clamp(1.4rem, 0.9rem + 1.3vw, 2.3rem); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
 .zone em { font: 700 0.875rem var(--mono); color: var(--acid); }
+.zone.real { padding: 10px 20px 11px; }
+.zone.real b { color: #d3bfff; font-size: clamp(1.1rem, 0.8rem + 0.9vw, 1.7rem); }
+.zone.real span { display: none; }
 .card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 20px; align-items: center; max-width: calc(100vw - 24px); padding: 14px 18px; }
 .card .face { width: 64px; height: 64px; font-size: 1.25rem; }
 .card .role { margin: 0; font-size: 1.125rem; }
@@ -62,15 +43,14 @@
 .zoom span { display: flex; gap: 7px; padding: 0 4px; }
 .zoom i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--bone); transition: background-color 0.2s, scale 0.2s; }
 .zoom .on { background: var(--acid); border-color: var(--acid); scale: 1.35; }
-.round { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; border-radius: 50%; }
-.round:hover { color: var(--acid); }
-.round:disabled { color: #8d8d85; }
 
 @media (max-aspect-ratio: 82/100) {
-  .trail { top: calc(var(--bar, 70px) + 6px); bottom: auto; }
+  .trail { top: calc(var(--bar) + 10px); bottom: auto; }
   .trail p { order: 2; }
-  .zoom { bottom: 14px; }
+  .zoom { bottom: calc(8px + var(--menu)); }
   .zone { padding: 8px 18px 9px; gap: 0; }
+  .zone.real { padding: 6px 16px 7px; }
+  .zone.real b { font-size: 1.1rem; }
   .zone b { font-size: 1.2rem; }
   .zone span { display: none; }
   .card { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; padding: 12px; }
@@ -83,20 +63,26 @@
   .tag b { align-self: center; font-size: 1rem; }
   .tag .face { grid-row: auto; width: 34px; height: 34px; font-size: 0.8125rem; }
 }
+/* A small window keeps the names and lets go of the notes, so that the labels stay apart. */
+@media (max-width: 1280px) and (min-aspect-ratio: 82/100), (max-height: 760px) and (min-aspect-ratio: 82/100) {
+  .zone { padding: 10px 20px 11px; }
+  .zone b { font-size: 1.375rem; }
+  .zone span { display: none; }
+  .zone.real { padding: 8px 16px 9px; }
+  .zone.real b { font-size: 1.2rem; }
+}
 /* Wide and very low, such as a phone on its side. */
 @media (max-height: 560px) and (min-aspect-ratio: 82/100) {
-  .trail { top: calc(var(--bar, 64px) - 4px); bottom: auto; }
-  .on-map #bar { padding-block: 8px; }
-  .on-map .sticker { font-size: 1.0625rem; padding: 8px 11px 9px; }
-  .on-map .places a { padding: 0 14px; }
+  .trail { top: calc(var(--bar) + 6px); bottom: auto; }
   .tag span { display: none; }
   .tag { padding: 4px 16px 4px 5px; gap: 0 9px; }
   .tag b { align-self: center; font-size: 1rem; }
   .tag .face { grid-row: auto; width: 34px; height: 34px; font-size: 0.8125rem; }
-  .pitch { font-size: 1.15rem; }
-  .zone { padding: 6px 18px 7px; gap: 0; }
-  .zone b { font-size: 1.2rem; }
-  .zone span { display: none; }
+  .trail .pitch { font-size: 1.15rem; }
+  .zone, .zone.real { padding: 5px 13px 6px; gap: 0; }
+  .zone b, .zone.real b { font-size: 1rem; }
+  .zone:not(.real) em { display: none; }
+  .zone em { font-size: 0.8125rem; }
   .trail p { order: 2; }
   .card { gap: 14px; padding: 8px 12px; }
   .card .face { width: 44px; height: 44px; font-size: 1rem; }

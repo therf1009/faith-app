@@ -9,16 +9,9 @@
   --rose: #3a9bd0;
 }
 .sample.true i { background: var(--acid); }
-.as-is, .zone.real b { text-transform: none; }
-.zone.real { padding: 10px 20px 11px; }
-.zone.real b { color: #d3bfff; font-size: clamp(1.1rem, 0.8rem + 0.9vw, 1.7rem); }
-.zone.real span { display: none; }
 a.text, .paper a, .top a, .links a, dialog a { color: inherit; text-underline-offset: 4px; }
 a.text:hover, .top a:hover, .links a:hover { color: var(--acid); }
 a.plain-button { display: inline-flex; align-items: center; }
-
-#tip { position: fixed; left: 0; top: 0; z-index: 9; max-width: min(300px, calc(100vw - 16px)); padding: 9px 14px; background: var(--bone); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; white-space: pre-line; pointer-events: none; }
-#tip::first-line { font-weight: 850; }
 
 /* Keys and tables */
 .tones { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9375rem; }

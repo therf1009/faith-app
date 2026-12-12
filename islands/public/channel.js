@@ -1,4 +1,4 @@
-import { share } from './kit.js'
+import { share } from './basics.js'
 import { arrow, button, day, esc, next, num } from './views.js'
 
 /**
@@ -91,25 +91,6 @@ function calendar(r) {
   }
   return `<svg class="calendar" viewBox="0 0 ${weeks * 17.4} 142" role="img" aria-label="Uploads per day from May to December 2025, on ${days.size} different days">${names.join('')}${cells.join('')}</svg>`
 }
-
-/* ---------------------------------------------------------------- door */
-
-export const door = (s, who, face) => `
-  <section class="door" data-glass="main">
-    <div class="id">${face(s, who)}<div>
-      <p class="role">${esc(who.role)}</p>
-      <div class="photo"><label><input id="photo" data-key="photo" type="file" accept="image/jpeg,image/png,image/webp"><span>${s.photos[who.id] ? 'Change photo' : 'Add a photo'}</span></label>${s.photos[who.id] ? button('Remove', 'unphoto', { kind: 'text' }) : ''}</div>
-    </div></div>
-    <h1 class="as-is" tabindex="-1" style="--long:${who.name.length}">${esc(who.name)}</h1>
-    <p class="series"><b>${esc(who.series)}</b> ${esc(who.platform)}. ${num(who.followers)} subscribers.</p>
-    <p class="about">${esc(who.background)} A real channel, shown with permission.</p>
-    <div class="reads">
-      <div><h2>We read</h2><ul><li>${num(who.posts)} public uploads</li><li>Views and lengths as shown on ${date(who.asOf)}</li><li>How many people commented on each</li></ul></div>
-      <div><h2>We never read</h2><ul><li>YouTube Studio</li><li>Who the commenters are</li><li>Earnings</li></ul></div>
-    </div>
-    ${s.result ? button('Go back in' + arrow, 'step:0') : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: s.pending })}
-    <a class="text" href="${esc(who.url)}" target="_blank" rel="noopener noreferrer">Watch the channel on YouTube</a>
-  </section>`
 
 /* ---------------------------------------------------------------- 1 channel */
 

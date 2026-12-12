@@ -122,7 +122,7 @@ function lair() {
 
 export const CENTER = {
   notocto: {
-    build: lair, style: 'cut', accent: '#c3a6ff', sky: ['#0d0826', '#4a2bb0', '#c9a0ff'], sun: '#fff4ff', sunAt: [-4, 9, 7],
+    build: lair, sun: '#fff4ff', sunAt: [-4, 9, 7],
     key: 6, corner: 24, lens: { cut: 0, corner: 300, rim: 30, w: 1.12, h: 1.1, wobble: 2.4 }, size: 0.98, large: 1.45, height: 3.4,
     water: { kind: 3, deep: '#24106a', glow: '#b6f03c' }, photo: { at: [2, 0, -0.9], height: 2 },
   },

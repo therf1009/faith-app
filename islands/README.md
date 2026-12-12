@@ -1,6 +1,6 @@
 # FAITH
 
-The product: sign in, find a creator in the list or on a map of islands, read their profile and review their comments. It is plain HTML on Node.js 24, with one SQLite file behind it and a 3D map that is loaded on request. The analysis is the shared `engine.mjs` and its six modules, unchanged.
+The product: sign in, read what creators post, find one in the feed, the list or on a map of islands, and review their comments on their own island. It is plain HTML on Node.js 24, with one SQLite file behind it and liquid glass over a 3D scene in front. The analysis is the shared `engine.mjs` and its six modules, unchanged.
 
 ## Start
 
@@ -12,8 +12,9 @@ On Windows, `start-faith.cmd` in the main folder does the same and opens the bro
 
 1. Open http://127.0.0.1:4318.
 2. Choose **Create account**. Any email works, because nothing is sent to it. The password needs 12 characters. It cannot be recovered, so keep it in a password manager.
-3. You are on **Creators**. Search or filter, open a creator and choose **View analysis**.
-4. **Islands** in the menu shows the same people on a 3D map. **View island** in a profile goes straight to that person's island.
+3. You are on **Feed**. Press `/` anywhere to search people and posts.
+4. **Creators** is the list with its filters, **Islands** the same people on a 3D map. Open a creator and choose **View analysis**.
+5. notOcto, beside the feed and in the middle of the map, is the one real channel. **Open the report** shows its figures.
 
 The first start creates `faith-data/faith.sqlite` and imports the 20 fictional creators. Later starts never import again, so edits and deletions stay. You stay signed in for seven days or until you sign out.
 
@@ -102,10 +103,24 @@ All answers are JSON and are never cached. A `POST` needs `Content-Type: applica
 | `POST /api/auth/login` | `{email, password}`. One message for every wrong combination. |
 | `GET /api/auth/me` | The signed-in account, or 401. |
 | `POST /api/auth/logout` | `{}`. Ends the session on the server. |
-| `GET /api/cases` | The directory, for a session only. |
+| `GET /api/cases` | The directory and the real channel, for a session only. |
+| `GET /api/feed` | The posts, suggestions and plans, for a session only. |
+| `GET /api/channel/notocto` | The report of the real channel, for a session only. |
+| `GET /reports/*.pdf` | Its two printed reports, for a session only. |
 | `POST /api/analyze` | `{id, consent, decisions, excludeGenerated}`, for a session only. |
 
-`/api/feed`, `/api/channel/*` and `/reports/*` are switched off in this release.
+## Pages
+
+| Address | Shows |
+| --- | --- |
+| `#feed`, `#feed/<post>` | The feed, or one post in it |
+| `#list` | Every creator, with search, filters and order |
+| `#map`, `#map/paper`, `#map/paper/vlad` | All regions, one region, one island |
+| `#vlad` | A profile |
+| `#vlad/performance` and the four steps after it | The analysis. The real channel has five steps of its own |
+| `#intro` | The wall of posts and what FAITH does |
+
+On a phone the menu moves to the bottom of the screen.
 
 ## Files
 
@@ -116,67 +131,54 @@ All answers are JSON and are never cached. A `POST` needs `Content-Type: applica
 | `storage.mjs`, `migrations.mjs`, `seed.mjs` | The database, its tables and the one-time import |
 | `backup.mjs` | The portable backup |
 | `places.mjs` | Which creator lives in which region |
+| `creators.mjs` | Loads the creators from `data/synthetic-creators`, for the feed and the tests |
+| `feed.mjs` | Makes the feed from the same event logs |
+| `real.mjs` | Loads the real channel from `data/youtube` |
 | `public/app.js` | State, requests, routes and input |
-| `public/views.js` | Markup of every page |
+| `public/views.js` | The menu, sign-in, the list, profiles and the analysis |
 | `public/directory.js` | Search, filters and order |
-| `public/basics.js`, `public/regions.js` | Helpers and names that the page and the 3D code share |
-| `public/style.css` | Type and layout |
+| `public/forum.js`, `public/forum.css` | The feed: posts, figures, reviews and search |
+| `public/forum-data.js` | Asks the server for the feed and describes its shape |
+| `public/mosaic.js`, `public/inks.js` | The grid of figures in each post, and four inks per creator |
+| `public/channel.js`, `public/channel.css` | The five steps of the real channel, with their charts |
+| `public/basics.js`, `public/regions.js`, `public/looks.js` | Helpers, region names and colours that the page and the 3D code share |
+| `public/stamps/`, `public/wall.webp` | Still pictures of the islands and of the wall |
+| `public/style.css` | Type, layout, and the glass as it looks without 3D |
+| `public/lens.js` | The glass of the menu, which bends the page that slides under it |
 
 # The islands
 
-Nothing on this list is requested until somebody opens the islands. `unfold()` in `app.js` then imports `public/island.js`, which checks for WebGL 2 and loads `map.css`, Three.js and the worlds. The map draws only while it is on screen. Signing out removes it. Without WebGL the page says so, and the list and every analysis work as before.
-
-| Address | Shows |
-| --- | --- |
-| `#map` | All regions |
-| `#map/paper` | One region |
-| `#map/paper/vlad` | One island, with links to the profile and the analysis |
-
-The first version of this page also had the feed, photos and the crowd of figures beside the review. Its controller is `islands/public/app.js` in commit 5ee37a2. The figures are still in `scene.js`, as `show()`.
+Every signed-in page is glass over a 3D scene: the wall of posts behind the feed and the list, the map, and the island beside a profile or an analysis. Nothing on this list is requested before signing in. `unfold()` in `app.js` then imports `public/island.js`, which checks for WebGL 2 and loads `map.css`, Three.js and the worlds. The page can be used at once and stands on a picture of the wall until the scene is ready. Signing out removes the scene. Give an element `data-glass` and `map.js` draws glass behind it. `data-theme` and `data-ink` take the cut and the colour of an island, `data-lazy` is for long lists. Without WebGL the wall and the islands are pictures, the glass is a plain tint, and only the map is missing. Reduced motion removes the movement.
 
 | File | Holds |
 | --- | --- |
 | `public/island.js` | The door: checks for WebGL and loads the rest |
-| `public/map.js` | The map on the page: labels, pointer, wheel, pinch, keys and the drawing loop |
+| `public/map.js` | The 3D on the page: glass behind the panels, labels, pointer, wheel, pinch, keys and the drawing loop |
+| `public/map-views.js`, `public/map.css` | Markup and styles of the map |
 | `public/water.js` | The sea: one surface that each island bends to its own character, with reflections |
 | `public/worlds.js` | The regions and the themes of all 21 worlds |
-| `public/worlds-*.js` | The worlds themselves, one file per region |
+| `public/worlds-*.js` | The worlds themselves, one file per region. `worlds-center.js` is the real channel |
 | `public/parts.js` | Cups, leaves, spools and other parts that several worlds share |
 | `public/craft.js` | The workshop: paper, card models, screens and photo frames |
-| `public/cast.js` | Each island's small cast: its audience, noise, works and doors, drawn as paths |
+| `public/cast.js`, `public/drawings.js` | Each island's small cast: its audience, noise, works and doors, drawn as paths |
 | `public/art/` | Museum cutouts, listed in `CREDITS.md` |
 | `public/liquid.js` | Liquid glass: every panel and bubble is one distance field |
-| `public/scene.js` | Home wall, flood, camera flight and the crowd |
-| `public/map-views.js`, `public/map.css` | Markup and styles of the map |
-| `public/forum.js`, `public/forum.css` | The feed: posts, figures, reviews and search |
-| `public/forum-data.js` | Asks the server for the feed and describes its shape |
-| `public/inks.js` | Four inks per creator, for the posts |
-| `public/mosaic.js` | Composes the grid of figures in each post |
-| `public/stamps.js` | Photographs each island once, for the small pictures beside names |
-| `public/lens.js` | Liquid glass for the menu, which posts slide under |
-| `creators.mjs` | Loads the creators from `data/synthetic-creators`, for the feed and the tests |
-| `real.mjs` | Loads the real channel from `data/youtube` |
-| `public/channel.js`, `public/channel.css` | The five steps of the real channel, with their charts |
-| `public/worlds-center.js` | The island in the middle |
-| `feed.mjs` | Makes the feed from the same event logs |
+| `public/scene.js` | The wall, the flood, the camera flight and the crowd |
+| `public/stamps.js` | The tool that makes the still pictures. No page loads it |
 
-Each figure in the crowd is one response. In a large audience it stands for several.
+Each figure in the crowd is one response. In a large audience it stands for several, and the page says how many.
 
 ## The feed
 
-Switched off in this release. Its code is kept, but no page asks for it.
+The feed shows each creator's work as a post in their island's colours. In place of a photo, a post has a grid of its author's figures. The grid changes with the figures it is sent: three to six of nine kinds, in any mix, most important first. A name or a small island opens that creator's profile, and **Analysis** opens the review. Press `/` or Ctrl+K to search people and posts.
 
-`#forum` shows each creator's work as a post in their island's colours. In place of a photo, a post has a grid of its author's figures. The grid changes with the figures it is sent: three to six of nine kinds, in any mix, most important first. A name or a small island opens that creator's island. Press `/` to search people and posts.
-
-Feed and islands share one source. `feed.mjs` runs the engine on each event log and takes the figures, dates, requests and most repeated fan comments from it. The words of the posts, the likes and the reviews between creators are written by hand. Each island links to its post, and each post links to its island.
+Feed and islands share one source. `feed.mjs` runs the engine on each event log and takes the figures, dates, requests and most repeated fan comments from it. The words of the posts, the likes and the reviews between creators are written by hand. A creator who was deleted from the database does not appear in the feed.
 
 The page gets the feed through `loadFeed()` in `public/forum-data.js`. To connect a recommendation service, replace the body of that one function. The comment at the top of the file describes the data it returns. Likes, reviews and new posts last until the page is reloaded.
 
 ## The real channel
 
-Switched off in this release. It is not in the database, the list or the analysis.
-
-notOcto is a real channel, shown with its owner’s permission. Keep that permission in writing. The figures come from the public snapshot of 12 December 2026 in `data/youtube/notOcto`, described in the README there. `real.mjs` reads that folder and serves it at `/api/channel/notocto`. It is never sent through the engine cases or the feed, and the page marks it as real data.
+notOcto is a real channel, shown with its owner’s permission. Keep that permission in writing. The figures come from the public snapshot of 12 December 2026 in `data/youtube/notOcto`, described in the README there. `real.mjs` reads that folder and serves it at `/api/channel/notocto`. It is not in the database, never sent through the engine cases or the posts, and the page marks it as real data.
 
 Its steps are Channel, Shorts, Comments, Change and Next test. The snapshot has no recent uploads, so there is no monthly trend and the page says so. Nothing is estimated. Next test opens with what he can improve, read from `genre-trends.json`. Commenter names and messages are not in the data.
 
@@ -188,19 +190,21 @@ The map has three depths: all regions, one region, one island. One turn of the w
 
 Region names live in `public/regions.js` and their places in `public/worlds.js`. The sea has room for 21 islands and five regions. A region with `home` holds one island, and the map goes straight to it. `MAX` and `zone` in `public/water.js` set these limits.
 
-## Profile photos
+## Photos
 
-Photos are switched off in this release. The directory and the map show initials. Twenty creators are fictional, so do not use a real person's photo without their agreement.
+Open a profile and choose **Add a photo**. It appears on the profile, on the map and on the island, cut in that island's style, and stays in that browser.
+
+To ship a photo with the project, save a square picture as `public/faces/<id>.jpg` (or `.png`, `.webp`) and restart the server. Use pictures you have the right to use. Twenty creators are fictional, so do not use a real person's photo without their agreement.
 
 ## Adding a creator to the source files
 
 This reaches new data folders only. An existing one keeps what it has.
 
-Add the profile to `data/synthetic-creators/creators.json` and its event log to `datasets/`. A region in `places.mjs` is optional. For the map and the feed it also needs a post in `feed.mjs`, a world in the file of its region, figures in `CAST` and inks in `inks.js`.
+Add the profile to `data/synthetic-creators/creators.json` and its event log to `datasets/`. A region in `places.mjs` is optional. For the map and the feed it also needs a post in `feed.mjs`, a world in the file of its region, figures in `CAST`, colours in `looks.js`, inks in `inks.js` and a picture in `public/stamps/`. The top of `public/stamps.js` says how to make that picture.
 
 ## Disclosure
 
-- Every creator, post and reply in the app is invented. The island of the real channel is switched off, see The real channel. The creators and their event logs are described in `data/synthetic-creators/README.md`.
+- One island shows a real channel, see The real channel. All other creators, posts and replies are invented. The creators and their event logs are described in `data/synthetic-creators/README.md`.
 - The pictures are CC0 works from the Cleveland Museum of Art, listed in `public/art/CREDITS.md`.
 - Three.js 0.187 (MIT), Archivo and Space Mono (OFL 1.1) and Permanent Marker (Apache 2.0) are bundled with their licences.
 - The frontend in this folder was written with Claude Code.

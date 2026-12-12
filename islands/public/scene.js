@@ -192,7 +192,7 @@ export class World {
     /** The part of the screen that panels leave free, as fractions. */
     this.free = { l: 0, r: 1, t: 0, b: 1 }
     this.middle = { t: 0.1, b: 0.78 }
-    /** Where the title ends on a narrow screen, as a fraction. The map starts below it. */
+    /** Where the menu or the title over the map ends, as a fraction. The map starts below it. */
     this.head = 0
     this.liquid.renderer.shadowMap.autoUpdate = false
     this.#environment()
@@ -426,6 +426,14 @@ export class World {
     const island = this.byId.get(this.active)
     if (stage === 'door') this.prepare(id)
     if (island && (stage === 'door' || stage === 'inside')) this.ripple(island.at.x, island.at.z)
+  }
+
+  /** Skips the flight, for a scene that opens over an ordinary page. */
+  cut() {
+    this.flight.key = ''
+    this.flood.set(this.flood.goal)
+    this.env.set(this.env.goal)
+    if (this.stage !== 'home') this.born = -9
   }
 
   ripple(x, z) {
@@ -706,7 +714,7 @@ export class World {
     const size = { x: [Math.min(...xs) - c[0] - pad, Math.max(...xs) - c[0] + pad], y: [0, [3, 7, 7.2][level]], z: [Math.min(...zs) - c[2] - pad * 0.8, Math.max(...zs) - c[2] + pad * (level === 0 ? 1.05 : 0.8)], back: Math.max(...zs) - c[2] - 0.8 }
     const rect = narrow
       ? [{ l: 0.03, r: 0.97, t: Math.max(0.13, this.head), b: 0.89 }, { l: 0.02, r: 0.98, t: Math.max(0.18, this.head), b: 0.86 }, { l: 0.03, r: 0.97, ...this.middle }][level]
-      : [{ l: 0.03, r: 0.97, t: 0.09, b: 0.82 }, { l: 0.05, r: 0.95, t: 0.11, b: 0.88 }, { l: 0.14, r: 0.86, ...this.middle }][level]
+      : [{ l: 0.03, r: 0.97, t: Math.max(0.09, this.head + 0.02), b: 0.82 }, { l: 0.05, r: 0.95, t: Math.max(0.11, this.head + 0.04), b: 0.88 }, { l: 0.14, r: 0.86, ...this.middle }][level]
     return this.#fit(c, size, { az: [0, 0, -0.16][level], el: [1.1, 0.96, 0.6][level], fov: 30 }, rect)
   }
 

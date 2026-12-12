@@ -1,10 +1,18 @@
 import * as THREE from './vendor/three.js'
+import { loadArt } from './craft.js'
+import { Liquid } from './liquid.js'
+import { World } from './scene.js'
 
 /**
- * Photographs each island once, on an empty background. The forum uses the pictures
- * wherever a person is named. An island is borrowed from the map and put back unchanged.
+ * A tool, not a part of any page. It photographs each island on an empty background, for the
+ * pictures in stamps/ that the pages show wherever a person is named. After changing an
+ * island, open the app, sign in and run this in the browser's console:
+ *
+ *   (await import('/stamps.js')).save(await (await fetch('/api/cases')).json())
+ *
+ * It downloads one file per person. An island is borrowed from its world and put back unchanged.
  */
-const SIZE = 232
+const SIZE = 480
 let studio = null
 
 function open(world) {
@@ -29,7 +37,7 @@ function open(world) {
   return { renderer, scene, sun, lamp, camera, target }
 }
 
-export async function stamp(world, id) {
+async function stamp(world, id) {
   const island = world.byId.get(id)
   if (!island) return null
   studio ??= open(world)
@@ -72,6 +80,22 @@ export async function stamp(world, id) {
     image.data[to + 3] = 255 * a
   }
   c.putImageData(image, 0, 0)
-  const blob = await new Promise(done => canvas.toBlob(done, 'image/webp', 0.92))
-  return blob && URL.createObjectURL(blob)
+  return canvas.toDataURL('image/webp', 0.86)
+}
+
+/** One picture per person, as `{ id: data URL }`. */
+export async function photograph(people) {
+  await loadArt()
+  const world = new World(new Liquid(document.createElement('canvas')), people, { still: true })
+  const pictures = {}
+  for (const { id } of people) pictures[id] = await stamp(world, id)
+  world.liquid.renderer.dispose()
+  return pictures
+}
+
+export async function save(people) {
+  for (const [id, href] of Object.entries(await photograph(people))) {
+    Object.assign(document.createElement('a'), { href, download: id + '.webp' }).click()
+    await new Promise(done => setTimeout(done, 300))
+  }
 }

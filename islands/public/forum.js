@@ -1,18 +1,18 @@
-import { fold } from './basics.js'
-import { CAST } from './cast.js'
+import { dice, fold } from './basics.js'
+import { CAST } from './drawings.js'
 import { INKS } from './inks.js'
+import { LOOKS } from './looks.js'
 import { arrange, colour, hash } from './mosaic.js'
-import { dice } from './kit.js'
-import { THEMES } from './worlds.js'
 
 /**
- * Markup of the forum. A post is an island in the form of a post: its glass has the
- * shape of that island, its figures are printed in the island's inks and its crowd is
- * the island's own cast. Nothing here knows where the figures come from.
+ * Markup of the feed. A post is an island in the form of a post: its tiles have the cut
+ * of that island, its figures are printed in the island's inks and its crowd is the
+ * island's own cast. Nothing here knows where the figures come from, or needs the 3D code.
  */
 
 const swaps = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
+const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')
 const num = n => n.toLocaleString('en-GB', { maximumFractionDigits: 1 })
 const short = n => (n < 10000 ? num(n) : Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 }).format(n).toLowerCase())
 const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))}%`
@@ -49,12 +49,12 @@ const figure = (id, cell, height) => {
       ? `<path d="${d}" fill="none" stroke="#14100c" stroke-width="3.6" stroke-linecap="round"/>`
       : `<path d="${d}" fill="${FILLS[role]}"/>`)).join('')}</symbol>`)
 }
-const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')
 const channel = (hexes, i) => hexes.map(hex => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(' ')
 
 /** Figures, the star and one printing filter per island, shared by every post. */
 export const defs = ids => `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
   <symbol id="star" viewBox="0 0 24 24"><path d="${star}"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 21V11M12 21V3M20 21v-7" stroke-linecap="round"/></symbol>
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12.2C.6 9.7 1 5.8 3.8 4.1 6.6 2.4 10 3.2 12 6.3c2-3.1 5.4-3.9 8.2-2.2C23 5.8 23.4 9.7 21 12.2Z"/></symbol>
   ${ids.filter(id => CAST[id]).map(id => {
     const { person, noise } = CAST[id]
@@ -74,7 +74,7 @@ export const defs = ids => `<svg class="defs" width="0" height="0" aria-hidden="
 const big = (text, t, share = 0.5) => {
   const ratio = (t.w * 118) / (t.h * 100) / text.length
   const [stretch, em] = ratio > 0.62 ? [125, 0.8] : ratio > 0.36 ? [100, 0.66] : [72, 0.52]
-  return `<b class="big" style="font-stretch:${stretch}%;font-size:min(${(90 / (text.length * em)).toFixed(1)}cqw, ${(share * 100).toFixed(0)}cqh)">${text}</b>`
+  return `<b class="big" style="font-stretch:${stretch}%;font-size:min((100cqw - 32px) * ${(1 / (text.length * em)).toFixed(3)}, ${(share * 100).toFixed(0)}cqh)">${text}</b>`
 }
 const WHAT = { views: 'Views', seconds: 'Watched for', follows: 'New followers', shares: 'Shares', clicks: 'Clicks' }
 const amount = (what, n) => short(n) + (what === 'seconds' ? 's' : '')
@@ -178,7 +178,7 @@ function board(post, last) {
   const made = arrange(post.stats ?? [], post.id, last)
   if (!made) return { html: '', plan: last }
   const inks = inksOf(post.by)
-  const style = THEMES[post.by]?.style ?? 'round'
+  const style = LOOKS[post.by]?.style ?? 'round'
   const tiles = colour(made.tiles, WISHES, NAMES, post.id)
   // On a phone the grid has two columns. A tile left alone there takes both.
   const narrow = tiles.filter(t => t.w < 4 && !['crowd', 'path'].includes(t.stat.kind))
@@ -195,20 +195,18 @@ function board(post, last) {
 
 /* ---------------------------------------------------------------- posts */
 
-/** The island in small. It is the way to that island wherever a person is named. */
-export const stamp = (s, p, size = '') => `<span class="stamp ${size}" aria-hidden="true"><i>${esc(initials(p.name))}</i><img data-stamp="${esc(p.id)}" alt="" ${s.stamps[p.id] ? `src="${s.stamps[p.id]}"` : 'hidden'}></span>`
+/** The island in small, photographed by stamps.js. It stands wherever a person is named. */
+export const stamp = (p, size = '') => `<span class="stamp ${size}" aria-hidden="true">${LOOKS[p.id] ? `<img src="/stamps/${esc(p.id)}.webp" alt="" loading="lazy" width="480" height="480">` : `<i>${esc(initials(p.name))}</i>`}</span>`
 const stars = n => `<span class="stars" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => `<svg class="${i <= n ? 'on' : ''}" aria-hidden="true"><use href="#star"/></svg>`).join('')}</span>`
 const mean = list => list.reduce((sum, r) => sum + r.stars, 0) / list.length
 
 const YOU = { id: '', name: 'You', role: 'Posted from this browser' }
 const person = (s, id) => s.people.find(p => p.id === id) ?? YOU
-const visit = (p, key, inner, cls) => (p.id
-  ? `<button type="button" class="${cls}" data-do="visit:${esc(p.id)}" data-key="${key}">${inner}<span class="sr">, go to the island of ${esc(p.name)}</span></button>`
-  : `<span class="${cls}">${inner}</span>`)
+const visit = (p, key, inner, cls) => (p.id ? `<a class="${cls}" href="#${esc(p.id)}" data-key="${esc(key)}">${inner}</a>` : `<span class="${cls}">${inner}</span>`)
 
 const review = (s, post, r, i) => {
   const who = person(s, r.by)
-  return `<li>${visit(who, `rev-${post.id}-${i}`, `${stamp(s, who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
+  return `<li>${visit(who, `rev-${post.id}-${i}`, `${stamp(who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
 }
 
 export function like(s, post) {
@@ -221,7 +219,8 @@ export function talk(s, post) {
   const n = post.reviews.length
   return `<div class="acts"><span data-like="${esc(post.id)}">${like(s, post)}</span>
       <button type="button" class="act" data-do="reviews:${esc(post.id)}" data-key="reviews-${esc(post.id)}" aria-expanded="${open}">
-        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(post.reviews).toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button></div>
+        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(post.reviews).toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button>
+      ${post.by ? `<button type="button" class="act" data-do="analysis:${esc(post.by)}" data-key="analysis-${esc(post.id)}"><svg aria-hidden="true"><use href="#chart"/></svg><span>Analysis</span></button>` : ''}</div>
     ${post.voices?.length ? `<div class="voices"><p>Fans wrote</p>${post.voices.map(v => `<blockquote>${esc(v.text)}${v.times > 1 ? `<span> ${num(v.times)} times</span>` : ''}</blockquote>`).join('')}</div>` : ''}
     ${list.length ? `<ul class="reviews">${list.map((r, i) => review(s, post, r, i)).join('')}</ul>` : ''}
     ${open ? `<form class="write" data-review="${esc(post.id)}">
@@ -230,40 +229,53 @@ export function talk(s, post) {
       <button type="submit" class="chip">Publish review</button></form>` : ''}`
 }
 
-function article(s, post, last) {
+/** Attributes of a piece of glass in the colour and the cut of one island. map.js draws it. */
+export function glass(id, key) {
+  const { deep, mid } = inksOf(id)
+  const ink = blend(deep, mid, 0.3)
+  return `data-glass="${esc(key)}" data-lazy data-theme="${esc(id)}" data-ink="${ink}" style="--accent:${LOOKS[id]?.accent ?? '#c6ff1a'};--glass:${ink}"`
+}
+
+/** One post, and the plan of its grid so that the next one looks different. */
+export function article(s, post, last = '') {
   const who = person(s, post.by)
-  const inks = inksOf(post.by)
   const { html, plan } = board(post, last)
-  const theme = THEMES[post.by]
-  return [`<article class="post${html ? '' : ' words'}" id="post-${esc(post.id)}" data-post="${esc(post.id)}" data-glass="post-${esc(post.id)}" data-lazy data-theme="${esc(post.by)}" data-ink="${blend(inks.deep, inks.mid, 0.3)}" style="--accent:${theme?.accent ?? '#c6ff1a'}" aria-labelledby="by-${esc(post.id)}">
-    <header>${visit(who, 'by-' + esc(post.id), `${stamp(s, who)}<span><b id="by-${esc(post.id)}">${esc(who.name)}</b><span>${esc(who.role)}</span></span>`, 'author')}<time>${esc(post.at)}</time></header>
+  return [`<article class="post${html ? '' : ' words'}" id="post-${esc(post.id)}" data-post="${esc(post.id)}" ${glass(post.by, 'post-' + post.id)} aria-labelledby="by-${esc(post.id)}">
+    <header>${visit(who, 'by-' + esc(post.id), `${stamp(who)}<span><b id="by-${esc(post.id)}">${esc(who.name)}</b><span>${esc(who.role)}</span></span>`, 'author')}<time>${esc(post.at)}</time></header>
     <p class="copy">${esc(post.text)}</p>
     ${html}
     <footer data-talk="${esc(post.id)}">${talk(s, post)}</footer>
   </article>`, plan]
 }
 
-export function forum(s) {
-  if (!s.feed) return '<p class="loading">Loading the feed</p>'
+/** One person, or one plan of theirs, in a side column. */
+export const line = (who, title, note, key) => `<li>${visit(who, key, `${stamp(who, 'small')}<span><b>${esc(title)}</b><span>${esc(note)}</span></span>`, 'line')}</li>`
+
+/** The posts, with the real channel on one side and suggestions on the other. */
+export function feed(s) {
   let last = ''
   const posts = s.feed.posts.map(post => {
     const [html, plan] = article(s, post, last)
     last = plan
     return html
   }).join('')
-  const line = (who, title, note, key) => `<li>${visit(who, key, `${stamp(s, who, 'small')}<span><b>${esc(title)}</b><span>${esc(note)}</span></span>`, 'line')}</li>`
+  const real = s.people.find(p => p.real)
   return `${defs(s.people.map(p => p.id))}
-  <div class="forum">
+  <div class="home-page">
     <h1 class="sr" tabindex="-1">Feed</h1>
+    ${real ? `<aside class="channel-card" aria-label="Real channel" ${glass(real.id, 'real').replace('data-lazy ', '')}>
+      <a href="#${esc(real.id)}" data-key="real">${stamp(real, 'large')}<b>${esc(real.name)}</b><span>${esc(real.role)}. ${num(real.followers)} subscribers on ${esc(real.platform)}.</span></a>
+      <p class="badge">Real channel</p>
+    </aside>` : ''}
     <div class="feed">
       <form class="compose" id="compose" data-glass="compose" data-lazy data-round="26">
         <label for="words">What did you make, fix or learn?</label>
         <textarea id="words" name="text" rows="1" maxlength="280" required></textarea>
-        <button type="submit" class="chip">Post</button>
+        <button type="submit" class="chip" data-key="post">Post</button>
       </form>
       ${posts}
     </div>
-    <aside class="rail" data-glass="rail" data-tone="smoke" data-round="22" data-fixed aria-label="Suggestions">
+    <aside class="rail" data-glass="rail" data-tone="smoke" data-round="22" aria-label="Suggestions">
       <h2>People you may know</h2>
       <ul>${s.feed.people.map(id => person(s, id)).map(p => line(p, p.name, p.role, 'know-' + p.id)).join('')}</ul>
       <h2>Most wanted next</h2>
@@ -303,13 +315,13 @@ export function results(s, query) {
   const { words, people, posts } = seek(s, query)
   if (!words.length) return ''
   if (!people.length && !posts.length) return `<p class="none">Nothing for “${esc(query.trim())}”. Try a name, a city or a craft.</p>`
-  const row = (act, who, title, note) => `<li><button type="button" data-do="${act}">${stamp(s, who)}<span><b>${lit(title, words)}</b><span>${lit(note, words)}</span></span></button></li>`
+  const row = (act, who, title, note) => `<li><button type="button" data-do="${act}">${stamp(who)}<span><b>${lit(title, words)}</b><span>${lit(note, words)}</span></span></button></li>`
   return `${people.length ? `<h2>People</h2><ul>${people.map(p => row('found:' + esc(p.id), p, p.name, p.role)).join('')}</ul>` : ''}
     ${posts.length ? `<h2>Posts</h2><ul>${posts.map(post => {
       const who = person(s, post.by)
       // When the words are not in the post itself, the line below shows where they were found.
       const seen = text => words.every(w => fold(text).includes(w))
       const quote = seen(post.text + ' ' + who.name) ? null : [...(post.stats ?? []).filter(x => x.kind === 'ask'), ...(post.voices ?? []), ...post.reviews].map(x => x.text).find(seen)
-      return row('found:forum/' + esc(post.id), who, post.text, `${who.name}, ${quote ? `“${quote}”` : post.at}`)
+      return row('found:feed/' + esc(post.id), who, post.text, `${who.name}, ${quote ? `“${quote}”` : post.at}`)
     }).join('')}</ul>` : ''}`
 }

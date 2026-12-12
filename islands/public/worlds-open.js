@@ -355,27 +355,27 @@ function windyBeach() {
 
 export const OPEN = {
   corvin: {
-    build: park, style: 'tear', accent: '#d3e27a', sky: ['#2f4a34', '#86a860', '#f6ebc0'], sun: '#fff8e0', sunAt: [5, 9, 6],
+    build: park, sun: '#fff8e0', sunAt: [5, 9, 6],
     key: 2, corner: 28, lens: { cut: 0, corner: 300, rim: 30, w: 1.12, h: 1.06, wobble: 2 }, size: 0.98, height: 3,
     water: { kind: 1, deep: '#2c5138', glow: '#d9ec9a' }, photo: { at: [1.9, 0, -1.2], height: 2.2 },
   },
   petru: {
-    build: scent, style: 'round', accent: '#ffc95a', sky: ['#5a2a1a', '#e88a3a', '#ffeabf'], sun: '#fff5e0', sunAt: [-4, 9, 6],
+    build: scent, sun: '#fff5e0', sunAt: [-4, 9, 6],
     key: 3, corner: 30, lens: { cut: 0, corner: 200, rim: 30, w: 1.14, h: 1.02, wobble: 1.6 }, size: 0.95, height: 3,
     water: { kind: 2, deep: '#7a3416', glow: '#ffbe4d' }, photo: { at: [1.9, 0, -1.2], height: 2.1 },
   },
   sabina: {
-    build: rink, style: 'cut', accent: '#ff7abd', sky: ['#160f2e', '#7a2f9e', '#ff7ab8'], sun: '#fff0fa', sunAt: [4, 8, 6],
+    build: rink, sun: '#fff0fa', sunAt: [4, 8, 6],
     key: 8, corner: 22, lens: { cut: 0, corner: 400, rim: 26, w: 1.16, h: 0.98, wobble: 0.8 }, size: 0.95, height: 3,
     water: { kind: 3, deep: '#3a1264', glow: '#ff4da6' }, photo: { at: [-3.1, 0, -1.1], height: 2.1 },
   },
   alin: {
-    build: court, style: 'cut', accent: '#ff9a66', sky: ['#0f1c42', '#2f6ae8', '#ffd08a'], sun: '#fff8ea', sunAt: [-5, 9, 6],
+    build: court, sun: '#fff8ea', sunAt: [-5, 9, 6],
     key: 4, corner: 10, lens: { cut: 1, corner: 70, rim: 22, w: 1.12, h: 1.02, wobble: 0.2 }, size: 0.95, height: 3,
     water: { kind: 4, deep: '#12348c', glow: '#ff8a3d' }, photo: { at: [2.8, 0, -1.1], height: 2 },
   },
   felix: {
-    build: windyBeach, style: 'round', accent: '#7fe3ea', sky: ['#2f8fc4', '#9fdcea', '#fff0cc'], sun: '#fffaf0', sunAt: [5, 9, 6],
+    build: windyBeach, sun: '#fffaf0', sunAt: [5, 9, 6],
     key: 2, corner: 32, lens: { cut: 0, corner: 260, rim: 32, w: 1.14, h: 1.08, wobble: 3 }, size: 0.96, height: 3,
     water: { kind: 5, deep: '#0f6a80', glow: '#fff0b0' }, photo: { at: [1.3, 0, -1.2], height: 2.1 },
   },

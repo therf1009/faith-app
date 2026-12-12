@@ -1,24 +1,12 @@
 import * as THREE from './vendor/three.js'
-import { clamp, share } from './basics.js'
+import { clamp, dice, share } from './basics.js'
 
 /** Small modelling kit shared by the island worlds. */
 
 export const TAU = Math.PI * 2
 export const lerp = (a, b, t) => a + (b - a) * t
-export { clamp, share }
+export { clamp, dice, share }
 export const ease = t => t * t * (3 - 2 * t)
-
-/** The same "random" arrangement on every visit. */
-export function dice(seed) {
-  let s = seed >>> 0
-  return (a = 1, b) => {
-    s = (s + 0x6d2b79f5) >>> 0
-    let t = Math.imul(s ^ (s >>> 15), 1 | s)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    const x = ((t ^ (t >>> 14)) >>> 0) / 4294967296
-    return b === undefined ? x * a : a + x * (b - a)
-  }
-}
 
 export class Spring {
   constructor(x = 0, stiffness = 60, damping = 2 * Math.sqrt(stiffness)) {

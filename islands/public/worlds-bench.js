@@ -344,27 +344,27 @@ function mending() {
 
 export const BENCH = {
   zenia: {
-    build: teaTin, style: 'cut', accent: '#8ff0d2', sky: ['#174a4c', '#5fc0a8', '#ffd9c8'], sun: '#fff6e8', sunAt: [-4, 9, 6],
+    build: teaTin, sun: '#fff6e8', sunAt: [-4, 9, 6],
     key: 4, corner: 24, lens: { cut: 0, corner: 90, rim: 26, w: 1.12, h: 1.02, wobble: 0.6 }, size: 0.96, height: 3,
     water: { kind: 7, deep: '#0f4a4a', glow: '#8ff0d2' }, photo: { at: [0.6, 0, -1.2], height: 2.2 },
   },
   lazar: {
-    build: willow, style: 'tear', accent: '#e6c880', sky: ['#4a3a20', '#b98f4e', '#f3e6bd'], sun: '#fff4dc', sunAt: [5, 9, 6],
+    build: willow, sun: '#fff4dc', sunAt: [5, 9, 6],
     key: 3, corner: 20, lens: { cut: 0, corner: 400, rim: 28, w: 1.12, h: 1.06, wobble: 1.4 }, size: 0.98, height: 3,
     water: { kind: 1, deep: '#4a5a2c', glow: '#e8d79a' }, photo: { at: [0.7, 0, -1.2], height: 2.2 },
   },
   calin: {
-    build: puzzles, style: 'cut', accent: '#ffd35a', sky: ['#1c1440', '#5a3fc0', '#f2a860'], sun: '#fff2dc', sunAt: [-5, 9, 6],
+    build: puzzles, sun: '#fff2dc', sunAt: [-5, 9, 6],
     key: 5, corner: 14, lens: { cut: 1, corner: 50, rim: 24, w: 1.14, h: 1.04, wobble: 0.2 }, size: 0.94, height: 3,
     water: { kind: 0, deep: '#2a1a78', glow: '#ffb04d' }, photo: { at: [-0.9, 0, -1.2], height: 2.2 },
   },
   octav: {
-    build: naps, style: 'soft', accent: '#ffa78f', sky: ['#1f5c6b', '#7fb8bd', '#ffe3c2'], sun: '#fff6e8', sunAt: [-5, 9, 6],
+    build: naps, sun: '#fff6e8', sunAt: [-5, 9, 6],
     key: 3, corner: 36, lens: { cut: 0, corner: 300, rim: 34, w: 1.14, h: 1.06, wobble: 2.4 }, size: 0.98, height: 3,
     water: { kind: 6, deep: '#1a5262', glow: '#ffb59c' }, photo: { at: [-2.6, 0, -1.2], height: 2.1 },
   },
   nora: {
-    build: mending, style: 'cut', accent: '#ff8a94', sky: ['#13254a', '#3f74c0', '#ffd7c4'], sun: '#fff6ea', sunAt: [4, 9, 6],
+    build: mending, sun: '#fff6ea', sunAt: [4, 9, 6],
     key: 4, corner: 12, lens: { cut: 0, corner: 34, rim: 22, w: 1.12, h: 1.02, wobble: 0.5 }, size: 0.95, height: 3,
     water: { kind: 4, deep: '#16367a', glow: '#ff6a7a' }, photo: { at: [-0.3, 0, -1.2], height: 2.2 },
   },

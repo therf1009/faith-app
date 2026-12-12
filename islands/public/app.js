@@ -1,10 +1,17 @@
 import { clamp } from './basics.js'
+import * as channel from './channel.js'
 import { EMPTY, choices, pick, range } from './directory.js'
+import { loadFeed } from './forum-data.js'
+import * as talk from './forum.js'
+import { lens } from './lens.js'
+import { LOOKS } from './looks.js'
+import { REGIONS } from './regions.js'
 import * as views from './views.js'
 
 /**
- * Sign-in, the directory and the review, all in ordinary HTML. The 3D map is loaded by
- * unfold(), the first time somebody opens the islands. Everything else works without it.
+ * Sign-in, the feed, the directory, the profiles and the analysis, all in ordinary HTML. The
+ * glass and the scene behind it are drawn in 3D, which unfold() loads after signing in.
+ * Everything but the map works without it.
  */
 
 const $ = selector => document.querySelector(selector)
@@ -15,7 +22,8 @@ const blank = () => ({
   user: null, people: null, choices: null, stage: 'start', id: null, step: 0,
   result: null, pick: null, reviewed: false, pending: false, leaving: false, error: null, retry: null, news: null,
   filters: { ...EMPTY, sort: 'name' }, more: false, place: { y: 0, key: null },
-  look: { level: 0, region: null, id: null }, island: null, from: '#list',
+  look: { level: 0, region: null, id: null }, island: null, from: '#feed',
+  feed: null, liked: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
 })
 let state = blank()
@@ -26,6 +34,9 @@ let isle = null
 
 const person = () => state.people?.find(p => p.id === state.id)
 const creatorOpen = () => state.stage === 'profile' || state.stage === 'inside'
+/** Invented creators and the real channel have their own steps. */
+const pages = () => (person()?.real ? channel : views)
+const steps = () => pages().STEPS.map(s => s.id)
 
 /* ---------------------------------------------------------------- requests */
 
@@ -78,6 +89,9 @@ function wipe() {
   const info = $('#info')
   if (info.open) info.close()
   info.replaceChildren()
+  if (finder.open) finder.close()
+  $('#seek').value = ''
+  $('#hits').replaceChildren()
   hint.hidden = true
   hint.textContent = $('#status').textContent = ''
   isle?.close()
@@ -92,7 +106,7 @@ function signedOut(notice = null, registration = state.registration) {
   return null
 }
 
-async function enter(account, hash = '#list') {
+async function enter(account, hash = '#feed') {
   wipe()
   state.user = account
   watch()
@@ -104,6 +118,19 @@ async function load() {
   state.stage = 'loading'
   const people = await request('/api/cases')
   if (!people) return
+  const feed = await loadFeed(request)
+  if (!feed) return
+  // Somebody who was removed from the database is not in the feed either.
+  const known = new Set(people.map(p => p.id))
+  state.feed = {
+    posts: feed.posts.filter(p => known.has(p.by)).map(p => ({ ...p, reviews: p.reviews.filter(r => known.has(r.by)) })),
+    people: feed.people.filter(id => known.has(id)), plans: feed.plans.filter(p => known.has(p.by)),
+  }
+  for (const p of people) {
+    let saved = null
+    try { saved = localStorage.getItem(PHOTO + p.id) } catch { /* storage is off */ }
+    if (saved || p.photo) state.photos[p.id] = saved || p.photo
+  }
   state.people = people
   state.choices = choices(people)
   route(location.hash)
@@ -132,7 +159,7 @@ async function begin() {
   wipe()
   paint()
   const { status, data } = await send('/api/auth/me').catch(() => ({}))
-  if (status === 200) return enter(data, location.hash || '#list')
+  if (status === 200) return enter(data, location.hash || '#feed')
   if (status === 401) {
     state.registration = data.registration
     return route(location.hash, false)
@@ -198,6 +225,7 @@ async function enrol(form) {
 
 /** Nothing on screen changes until the new analysis has arrived. */
 async function analyze(changes = {}) {
+  if (person().real) return report()
   const before = state.result
   const { promotion = 'exclude', prompt = 'keep' } = before?.rules ?? {}
   const data = await request('/api/analyze', {
@@ -225,6 +253,15 @@ async function analyze(changes = {}) {
   return data
 }
 
+/** A real channel has a finished report. There is nothing to decide and nothing to send. */
+async function report() {
+  const data = await request('/api/channel/' + state.id)
+  state.retry = data ? null : ACTIONS.start
+  if (data) state.result = data
+  if (data || state.error) paint()
+  return data
+}
+
 function tell(text) {
   state.news = text
   $('#status').textContent = text
@@ -244,7 +281,10 @@ function forget() {
 
 /* ---------------------------------------------------------------- islands */
 
-/** Loads the 3D code on request. Whoever goes elsewhere meanwhile is not called back. */
+/** Every signed-in page has glass, and the wall or an island behind it. */
+const signedIn = () => Boolean(state.user && state.people)
+
+/** Loads the 3D code after signing in. Until it is there the page stands on a picture of the wall. */
 async function unfold() {
   if (isle || state.island === 'loading') return
   const mine = state
@@ -255,14 +295,14 @@ async function unfold() {
     const opened = await openIsland({ people: mine.people, visit, lost })
     if (mine !== state) return opened.close()
     isle = opened
+    for (const [id, source] of Object.entries(state.photos)) isle.face(id, source).catch(() => {})
     mine.island = 'ready'
   } catch (error) {
     mine.island = error.constructor.name === 'NoWebGL' ? 'none' : 'failed'
     if (mine !== state) return
   }
-  if (state.stage !== 'map') return
   paint()
-  if (document.activeElement === document.body) ui.querySelector('h1')?.focus({ preventScroll: true })
+  if (state.stage === 'map' && document.activeElement === document.body) ui.querySelector('h1')?.focus({ preventScroll: true })
 }
 
 /** The graphics card dropped the map. The rest of the page goes on. */
@@ -270,20 +310,24 @@ function lost() {
   isle.close()
   isle = null
   state.island = 'failed'
-  if (state.stage === 'map') paint()
+  paint()
 }
 
 /** Where `#map/region/creator` is on the map. Unknown parts lead to the place above them. */
 function spot(region, id) {
   const who = state.people.find(p => p.id === id && p.region)
   const at = who?.region ?? state.people.find(p => p.region === region)?.region ?? null
-  return { level: who ? 2 : at ? 1 : 0, region: at, id: who?.id ?? null }
+  // A region with a single island opens on that island.
+  const only = who?.id ?? REGIONS.find(r => r.id === at)?.home ?? null
+  return { level: only ? 2 : at ? 1 : 0, region: at, id: only }
 }
 
 /* ---------------------------------------------------------------- routes */
 
-const steps = views.STEPS.map(s => s.id)
-const address = () => (state.stage === 'inside' ? `#${state.id}/${steps[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
+const address = () => (state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
+
+/** `#forum` and `#` are the addresses of the first version. */
+const PLACES = { feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
 
 function route(hash, moveFocus = true) {
   const [id, step, third] = hash.replace(/^#/, '').split('/')
@@ -295,31 +339,41 @@ function route(hash, moveFocus = true) {
     if (last === 'signin' || last === 'create') state.notice = null
   }
   else if (!state.people) return
-  else if (id === 'map' || !state.people.some(p => p.id === id)) {
+  else if (Object.hasOwn(PLACES, id) || !state.people.some(p => p.id === id)) {
     if (state.id) forget()
-    state.stage = id === 'map' ? 'map' : 'list'
-    if (id === 'map') state.look = spot(step, third)
+    state.stage = PLACES[id] ?? 'feed'
+    state.post = state.stage === 'feed' && state.feed.posts.some(p => p.id === step) ? step : null
+    if (state.stage === 'map') state.look = spot(step, third)
   } else {
     if (id !== state.id) {
       forget()
       state.id = id
-      // The way back leads to the list or to the place on the map this person was opened from.
-      state.from = last === 'map' ? before : '#list'
+      // The way back leads to the page this person was opened from, also after a second person.
+      if (['feed', 'list', 'map'].includes(last)) state.from = last === 'feed' ? '#feed' : before
     }
     // The plan needs a choice that both people signed off.
-    const n = steps.indexOf(step)
-    const allowed = n < 4 || (state.reviewed && state.pick !== null)
+    const n = steps().indexOf(step)
+    const allowed = n < 4 || person().real || (state.reviewed && state.pick !== null)
     state.stage = state.result && n >= 0 ? 'inside' : 'profile'
     if (state.stage === 'inside') state.step = allowed ? n : 3
   }
   if (address() !== location.hash) history.replaceState(null, '', address())
-  if (state.stage === 'map' && !isle) unfold()
+  if (signedIn() && !isle && (state.stage === 'map' || !state.island)) unfold()
   paint()
-  const back = state.stage === 'list' && last !== 'list' && last !== 'loading'
-  const row = back && state.place.key && $(`[data-key="${CSS.escape(state.place.key)}"]`)
+  const back = last !== state.stage && last !== 'loading' && !state.post
+  const row = back && state.stage === 'list' && state.place.key && $(`[data-key="${CSS.escape(state.place.key)}"]`)
   if (moveFocus || row) (row || (state.user ? $('#view h1') : $('#email')))?.focus({ preventScroll: true })
-  if (address() !== painted) scrollTo(0, back ? state.place.y : 0)
+  if (address() !== painted) scrollTo(0, !back ? 0 : state.stage === 'list' ? state.place.y : state.stage === 'feed' ? state.scroll : 0)
   painted = address()
+  if (state.post) callUp(state.post)
+}
+/** Brings one post to the middle of the screen, for links and search results. */
+function callUp(id) {
+  const post = $('#post-' + CSS.escape(id))
+  post.scrollIntoView({ block: post.offsetHeight > innerHeight * 0.8 ? 'start' : 'center' })
+  post.classList.remove('called')
+  requestAnimationFrame(() => post.classList.add('called'))
+  post.querySelector('a')?.focus({ preventScroll: true })
 }
 let painted = ''
 
@@ -342,35 +396,76 @@ const replace = (node, html) => {
   if (held && document.activeElement === document.body) node.querySelector(`[data-key="${CSS.escape(held)}"]:not(:disabled)`)?.focus({ preventScroll: true })
 }
 
-const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Creators', signin: 'Sign in', create: 'Create account', list: 'Creators', map: 'Islands' }
+const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
 
 function body() {
   if (state.stage === 'start') return views.loading('Opening FAITH')
   if (state.stage === 'failed') return views.failed('FAITH did not answer. Check that it is running.')
-  if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Loading creators')
+  if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Opening your feed')
   if (!state.user) return views.sign(state)
+  if (state.stage === 'feed') return talk.feed(state)
+  if (state.stage === 'intro') return views.intro()
   if (state.stage === 'list') return views.list(state)
-  if (state.stage === 'map') return isle ? isle.view(state.look) : views.islands(state.island)
-  if (state.stage === 'profile') return views.profile(state, person())
-  return views[steps[state.step]](state, person())
+  if (state.stage === 'map') return isle ? isle.view(state.look, state.photos) : views.islands(state.island)
+  if (state.stage === 'profile') return views.profile(state, person()) + still()
+  return pages()[steps()[state.step]](state, person()) + still()
 }
+/** The picture of the island holds its place until the figures can walk on it. */
+const still = () => `<div class="still">${talk.stamp(person(), 'huge')}</div>`
 
 function paint() {
   document.body.dataset.stage = state.stage
-  document.body.dataset.step = state.stage === 'inside' ? steps[state.step] : ''
+  document.body.dataset.step = state.stage === 'inside' ? steps()[state.step] : ''
+  document.body.dataset.flat = String(['none', 'failed'].includes(state.island))
+  document.documentElement.style.setProperty('--accent', (creatorOpen() && LOOKS[state.id]?.accent) || '#c6ff1a')
   const key = [state.stage, state.id, state.step, ...(state.stage === 'map' ? Object.values(state.look) : [])].join()
   const main = $('#view')
   if (main.dataset.view !== key) held = null
-  main.classList.toggle('same', main.dataset.view === key)
+  const same = main.dataset.view === key
+  main.classList.toggle('same', same)
   main.dataset.view = key
   replace($('#bar'), views.bar(state))
-  replace($('#pill'), state.stage === 'loading' ? '' : views.pill(state, creatorOpen() ? person() : null))
-  replace(main, body())
+  replace($('#pill'), state.stage === 'loading' ? '' : views.pill(state, creatorOpen() ? person() : null, pages().STEPS))
+  measure()
+  // The feed keeps what is being written in it, so it is only drawn again on purpose.
+  if (!same || state.stage !== 'feed') replace(main, body())
   if (state.stage === 'list') refresh()
-  if (state.stage === 'map') isle?.show(state.look)
-  else isle?.hide()
+  bend()
+  isle?.show({ stage: state.stage, look: state.look, id: creatorOpen() ? state.id : null, result: state.result, step: state.step, pick: state.pick })
+  const number = main.querySelector('[data-count]')
+  if (number && !same && !calm.matches) countUp(number)
   const who = creatorOpen() ? person().name : state.stage === 'map' && state.look.level && `${state.people.find(p => p.id === state.look.id)?.name ?? views.regionName(state.look.region)}, Islands`
-  document.title = (state.stage === 'inside' ? `${views.STEPS[state.step].label}, ${who}` : who || TITLES[state.stage]) + ' | FAITH Engine'
+  document.title = (state.stage === 'inside' ? `${pages().STEPS[state.step].label}, ${who}` : who || TITLES[state.stage]) + ' | FAITH Engine'
+}
+
+/** Other parts stick below the bar, whose height depends on the width and the type size. */
+function measure() {
+  document.documentElement.style.setProperty('--bar', $('#bar').offsetHeight + 'px')
+}
+addEventListener('resize', () => {
+  measure()
+  bend()
+})
+/** Glass above the page bends what is under it, and its form depends on its size. */
+const bend = () => document.querySelectorAll('.lens').forEach(node => lens(node))
+document.addEventListener('toggle', bend, true)
+document.fonts.ready.then(bend)
+
+/** The total of the real channel counts up, while its letters grow to their full width. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+function countUp(node) {
+  const end = Number(node.dataset.count)
+  const start = performance.now()
+  const tick = now => {
+    if (!node.isConnected) return
+    const k = clamp((now - start - 350) / 1100)
+    const e = 1 - (1 - k) ** 4
+    node.textContent = views.num(Math.round(end * e))
+    node.style.fontStretch = 62 + 63 * e + '%'
+    if (k < 1) requestAnimationFrame(tick)
+    else node.textContent = views.num(end)
+  }
+  tick(start)
 }
 
 /** Draws the rows, the count and the active filters. The form itself stays as it is. */
@@ -383,7 +478,7 @@ function refresh() {
     low !== null && ['min', `From ${views.num(low)} followers`], high !== null && ['max', `Up to ${views.num(high)} followers`],
     f.quality && ['quality', 'Default result: ' + f.quality], f.traffic && ['traffic', 'Traffic needs review'],
   ].filter(Boolean)
-  replace($('#found'), views.found(found))
+  replace($('#found'), views.found(state, found))
   replace($('#active'), views.active(items))
   const total = views.many(people.length, 'creator')
   const text = found.length === people.length ? total : `${found.length} of ${total}`
@@ -407,12 +502,29 @@ function refilter(changes) {
 /* ---------------------------------------------------------------- actions */
 
 const ACTIONS = {
-  step: arg => visit(`#${state.id}/${steps[arg]}`),
+  step: arg => visit(`#${state.id}/${steps()[arg]}`),
   async start() {
     const id = state.id
-    if ((state.result || await analyze()) && state.id === id) visit(`#${id}/${steps[0]}`)
+    if ((state.result || await analyze()) && state.id === id) visit(`#${id}/${steps()[0]}`)
   },
   visit: hash => visit('#' + hash),
+  like(id) {
+    if (!state.liked.delete(id)) state.liked.add(id)
+    const spot = $(`[data-like="${CSS.escape(id)}"]`)
+    replace(spot, talk.like(state, state.feed.posts.find(p => p.id === id)))
+    if (state.liked.has(id)) spot.querySelector('svg').classList.add('beat')
+  },
+  reviews(id) {
+    if (!state.open.delete(id)) state.open.add(id)
+    retalk(id)
+  },
+  seek,
+  unseek: () => finder.close(),
+  found(where) {
+    finder.close()
+    visit('#' + where)
+  },
+  unphoto: () => photo(state.id, null),
   zoom: way => isle?.zoom(way),
   unfold,
   /** Straight from an island to the analysis. The profile shows the progress, and any problem. */
@@ -430,13 +542,14 @@ const ACTIONS = {
   },
   // The brief is only printed if a fresh analysis still matches what was signed off.
   async print() {
+    if (person().real) return print()
     const signed = JSON.stringify(state.result)
     const data = await analyze()
     if (data && state.reviewed && JSON.stringify(data) === signed) print()
   },
   retry: () => (state.stage === 'failed' ? begin() : state.stage === 'loading' ? load() : state.retry?.()),
   help: () => modal(views.help()),
-  formula: () => modal(views.formula(state.result)),
+  formula: () => modal(person().real ? channel.source(state.result) : views.formula(state.result)),
   close: () => $('#info').close(),
   signout: leave,
   drop: key => refilter({ [key]: EMPTY[key] }),
@@ -455,6 +568,31 @@ const ACTIONS = {
     button.ariaLabel = shown ? 'Hide password' : 'Show password'
     button.ariaPressed = String(shown)
   },
+}
+
+/** Draws the likes and reviews of one post again and leaves the rest of the page alone. */
+function retalk(id) {
+  const spot = $(`[data-talk="${CSS.escape(id)}"]`)
+  drawn.delete(spot)
+  replace(spot, talk.talk(state, state.feed.posts.find(p => p.id === id)))
+}
+
+/** What visitors write is kept on this page only, until it is loaded again. */
+function publish(form) {
+  const data = new FormData(form)
+  const text = String(data.get('text') ?? '').trim()
+  if (!text) return
+  if (form.id === 'compose') {
+    state.feed.posts.unshift({ id: 'mine-' + Date.now(), by: '', at: 'Now', text, likes: 0, stats: [], reviews: [] })
+    $('#view').dataset.view = ''
+    $('#status').textContent = 'Posted'
+    paint()
+  } else {
+    const id = form.dataset.review
+    state.feed.posts.find(p => p.id === id).reviews.unshift({ by: '', stars: Number(data.get('stars')), text })
+    $('#status').textContent = 'Review published'
+    retalk(id)
+  }
 }
 
 function modal(html) {
@@ -477,6 +615,7 @@ document.addEventListener('submit', event => {
   if (event.target.id === 'auth') enrol(event.target)
   // The results are already up to date. On a phone this puts the keyboard away.
   if (event.target.id === 'filters') document.activeElement.blur()
+  if (event.target.id === 'compose' || event.target.dataset.review) publish(event.target)
 })
 ui.addEventListener('input', ({ target }) => {
   if (target.form?.id === 'auth') {
@@ -488,7 +627,9 @@ ui.addEventListener('input', ({ target }) => {
   refresh()
 })
 ui.addEventListener('change', ({ target }) => {
-  if (target.id === 'signed') {
+  if (target.id === 'photo') {
+    if (target.files[0]) addPhoto(state.id, target.files[0])
+  } else if (target.id === 'signed') {
     state.reviewed = target.checked
     paint()
   } else if (target.id === 'generated') {
@@ -499,13 +640,78 @@ ui.addEventListener('change', ({ target }) => {
 })
 /** Shortcuts exist only in the signed-in pages and never while something is being typed. */
 document.addEventListener('keydown', event => {
-  if (!state.user || $('#info').open || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, select, textarea')) return
-  if (event.key === '/' && state.stage === 'list') {
+  if (!state.people || $('#info').open || finder.open) return
+  const writing = event.target.closest('input, select, textarea')
+  if ((event.key === '/' && !writing && !event.ctrlKey && !event.metaKey && !event.altKey) || (event.key === 'k' && (event.ctrlKey || event.metaKey))) {
     event.preventDefault()
-    $('#query').focus()
+    return seek()
   }
-  if (event.key === 'Escape' && creatorOpen()) visit(state.from)
+  if (event.key === 'Escape' && !writing && creatorOpen() && !$('#menu').matches(':popover-open')) visit(state.stage === 'inside' ? '#' + state.id : state.from)
 })
+
+/* ---------------------------------------------------------------- search */
+
+/* Everything behind the search blurs as soon as something is typed. */
+const finder = $('#finder')
+function seek() {
+  if (finder.open || !state.people) return
+  $('#seek').value = ''
+  hits()
+  finder.showModal()
+}
+function hits() {
+  const query = $('#seek').value
+  finder.classList.toggle('typing', Boolean(query.trim()))
+  $('#hits').innerHTML = talk.results(state, query)
+  $('#hits').scrollTop = 0
+}
+$('#seek').addEventListener('input', hits)
+finder.addEventListener('click', event => event.target === finder && finder.close())
+finder.addEventListener('keydown', event => {
+  const rows = [...finder.querySelectorAll('#hits button')]
+  if (event.key === 'Enter' && event.target.id === 'seek') {
+    // Closing gives the focus back to the menu, which must not receive this key as well.
+    event.preventDefault()
+    rows[0]?.click()
+  }
+  const way = { ArrowDown: 1, ArrowUp: -1 }[event.key]
+  if (!way || !rows.length) return
+  event.preventDefault()
+  const at = rows.indexOf(document.activeElement) + way
+  ;(at < 0 ? $('#seek') : rows[Math.min(at, rows.length - 1)]).focus()
+})
+
+/* ---------------------------------------------------------------- photos */
+
+const PHOTO = 'faith:face:'
+/** Shows a photo on the tag, the profile and the island. It is kept in this browser only. */
+async function photo(id, source) {
+  if (source) state.photos[id] = source
+  else delete state.photos[id]
+  isle?.face(id, source).catch(() => {})
+  try {
+    if (source) localStorage.setItem(PHOTO + id, source)
+    else localStorage.removeItem(PHOTO + id)
+  } catch {
+    tell('Photo added, but it will be gone after a refresh')
+  }
+  paint()
+}
+
+async function addPhoto(id, file) {
+  try {
+    const bitmap = await createImageBitmap(file)
+    const side = Math.min(bitmap.width, bitmap.height)
+    const canvas = Object.assign(document.createElement('canvas'), { width: 480, height: 480 })
+    // Faces sit in the upper part of tall photos.
+    canvas.getContext('2d').drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) * 0.25, side, side, 0, 0, 480, 480)
+    await photo(id, canvas.toDataURL('image/jpeg', 0.86))
+  } catch {
+    state.error = 'That file is not a picture we can open. Try a JPG, PNG or WebP.'
+    state.retry = null
+    paint()
+  }
+}
 
 addEventListener('hashchange', () => {
   hint.hidden = true
@@ -533,6 +739,9 @@ function explain(event) {
 }
 addEventListener('pointermove', explain)
 addEventListener('pointerdown', explain)
-addEventListener('scroll', () => { hint.hidden = true }, { passive: true })
+addEventListener('scroll', () => {
+  hint.hidden = true
+  if (state.stage === 'feed' && location.hash.startsWith('#feed')) state.scroll = scrollY
+}, { passive: true })
 
 begin()

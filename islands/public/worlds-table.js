@@ -305,27 +305,27 @@ function dyeworks() {
 
 export const TABLE = {
   sorina: {
-    build: pottery, style: 'round', accent: '#7fd8cf', sky: ['#1f5f5c', '#d9774a', '#f9e3bd'], sun: '#fff4e0', sunAt: [-5, 9, 6],
+    build: pottery, sun: '#fff4e0', sunAt: [-5, 9, 6],
     key: 3, corner: 26, lens: { cut: 0, corner: 400, rim: 28, w: 1.12, h: 1.06, wobble: 1.4 }, size: 0.98, height: 3,
     water: { kind: 1, deep: '#174a48', glow: '#7fd8cf' }, photo: { at: [-1.3, 0, -1.2], height: 2.3 },
   },
   miron: {
-    build: bakery, style: 'tear', accent: '#ffc46b', sky: ['#5a2410', '#d08a3e', '#ffe7b8'], sun: '#fff0d2', sunAt: [5, 9, 6],
+    build: bakery, sun: '#fff0d2', sunAt: [5, 9, 6],
     key: 4, corner: 24, lens: { cut: 0, corner: 130, rim: 28, w: 1.1, h: 1.04, wobble: 1.4 }, size: 0.96, height: 3,
     water: { kind: 5, deep: '#5a2a12', glow: '#ffbe5c' }, photo: { at: [0, 0, -1.1], height: 2.2 },
   },
   iulia: {
-    build: dumplings, style: 'cut', accent: '#ff8d75', sky: ['#10161f', '#b02a22', '#f7c98a'], sun: '#fff2e0', sunAt: [-4, 9, 6],
+    build: dumplings, sun: '#fff2e0', sunAt: [-4, 9, 6],
     key: 7, corner: 20, lens: { cut: 0, corner: 300, rim: 26, w: 1.12, h: 1.04, wobble: 1 }, size: 0.96, height: 3,
     water: { kind: 3, deep: '#4d0f10', glow: '#ff6a4d' }, photo: { at: [0.9, 0, -1.2], height: 2.2 },
   },
   flori: {
-    build: balcony, style: 'soft', accent: '#b5e06a', sky: ['#6fb7dc', '#bfe3c8', '#fff3bf'], sun: '#fffbe6', sunAt: [4, 9, 6],
+    build: balcony, sun: '#fffbe6', sunAt: [4, 9, 6],
     key: 2, corner: 34, lens: { cut: 0, corner: 90, rim: 30, w: 1.12, h: 1.04, wobble: 2 }, size: 0.94, height: 3,
     water: { kind: 6, deep: '#2a6a4a', glow: '#d2ee8a' }, photo: { at: [-0.5, 0, -1.2], height: 2.3 },
   },
   alva: {
-    build: dyeworks, style: 'tear', accent: '#f6b6a6', sky: ['#8a4a5c', '#e79a8c', '#fbe6b4'], sun: '#fff6e6', sunAt: [5, 9, 6],
+    build: dyeworks, sun: '#fff6e6', sunAt: [5, 9, 6],
     key: 3, corner: 30, lens: { cut: 0, corner: 220, rim: 30, w: 1.12, h: 1.06, wobble: 2.4 }, size: 0.98, height: 3,
     water: { kind: 2, deep: '#7a3a44', glow: '#f3bd62' }, photo: { at: [1.4, 0, -1.2], height: 2.2 },
   },

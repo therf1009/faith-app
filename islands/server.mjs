@@ -1,11 +1,13 @@
-// The product server: sign-in, the directory and the shared analysis. No packages. Everything
-// it remembers is in the data folder, see storage.mjs.
+// The product server: sign-in, the directory, the feed, the real channel and the shared analysis.
+// No packages. Everything it remembers is in the data folder, see storage.mjs.
 import { readFile, readdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { analyze } from '../engine.mjs'
 import { Refusal, createAuth } from './auth.mjs'
+import { feed } from './feed.mjs'
+import { papers, real, reports } from './real.mjs'
 import { openStorage } from './storage.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
@@ -20,6 +22,12 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
   if (TYPES[extname(path)]) files.set('/' + path, path)
 }
 files.set('/', 'index.html')
+
+/** A picture named after a creator in public/faces is shown as their photo. */
+function pictured(p) {
+  const photo = ['jpg', 'png', 'webp'].map(type => `/faces/${p.id}.${type}`).find(path => files.has(path))
+  return photo ? { ...p, photo } : p
+}
 
 const HEADERS = {
   'Cache-Control': 'no-store',
@@ -72,10 +80,14 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
 
     if (req.method === 'GET') {
-      if (route !== '/api/auth/me' && route !== '/api/cases') return json(404, { error: 'Not found.' })
+      const report = route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
+      if (!['/api/auth/me', '/api/cases', '/api/feed'].includes(route) && !(report && Object.hasOwn(reports, report))) return json(404, { error: 'Not found.' })
       const account = auth.account(token)
       if (!account) return signIn()
-      return json(200, route === '/api/cases' ? storage.directory() : account)
+      if (report) return json(200, reports[report])
+      if (route === '/api/feed') return json(200, feed)
+      // The real channel stands beside the invented creators. It is not in the database or the engine.
+      return json(200, route === '/api/cases' ? [...storage.directory(), ...real].map(pictured) : account)
     }
 
     const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze']
@@ -116,6 +128,12 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     const route = req.url.split('?')[0]
     try {
       if (route.startsWith('/api/')) return await api(req, route, json)
+      if (req.method === 'GET' && papers.has(route)) {
+        if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
+        if (!auth.account(tokenOf(req))) return json(401, { error: 'Sign in to continue.' })
+        res.writeHead(200, { ...headers, 'Content-Type': 'application/pdf' })
+        return res.end(await readFile(papers.get(route)))
+      }
       if (req.method !== 'GET' || !files.has(route)) return json(404, { error: 'Not found.' })
       const path = files.get(route)
       const data = await readFile(new URL(path, ROOT))

@@ -97,17 +97,19 @@ test('the server serves the page, the creators and the same analysis after signi
   let cookie = ''
   const send = (path, body, type = 'application/json') => fetch(url + path, { method: 'POST', headers: { 'Content-Type': type, Origin: url, 'X-FAITH-Request': '1', cookie }, body })
   const post = (body, type) => send('/api/analyze', body, type)
-  for (const path of ['/', '/style.css', '/app.js', '/views.js', '/directory.js']) assert.equal((await fetch(url + path)).status, 200, path)
-  // The files of the map stay in place for a later release.
-  for (const path of ['/island.js', '/map.js', '/map.css', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
+  for (const path of ['/', '/style.css', '/app.js', '/views.js', '/directory.js', '/forum.js', '/forum.css', '/channel.js', '/channel.css', '/looks.js', '/lens.js', '/wall.webp']) assert.equal((await fetch(url + path)).status, 200, path)
+  for (const path of ['/island.js', '/map.js', '/map.css', '/vendor/three.js', '/art/temple.webp', '/forum-data.js', '/mosaic.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
   for (const path of ['/creators.mjs', '/../server.mjs', '/..%2fserver.mjs', '/fonts']) assert.equal((await fetch(url + path)).status, 404, path)
   assert.equal((await fetch(url + '/api/cases')).status, 401)
   assert.equal((await post('{"consent":true,"id":"vlad"}')).status, 401)
   cookie = (await send('/api/auth/register', '{"email":"islands@example.com","password":"a long enough phrase"}')).headers.get('set-cookie').split(';')[0]
   const list = await (await fetch(url + '/api/cases', { headers: { cookie } })).json()
-  assert.deepEqual(list.map(c => c.id), creators.map(c => c.id))
+  assert.deepEqual(list.map(c => c.id), [...creators, ...real].map(c => c.id))
+  // Every one of them has a picture of the island, for the pages without 3D.
+  for (const { id } of list) assert.equal((await fetch(`${url}/stamps/${id}.webp`)).headers.get('content-type'), 'image/webp', id)
   assert.ok(list.every(c => !c.periods && c.goal))
-  for (const path of ['/api/feed', '/api/channel/notocto', '/api/channel/__proto__', '/reports/notOcto.pdf', '/reports/analysis.json']) assert.equal((await fetch(url + path, { headers: { cookie } })).status, 404, path)
+  for (const path of ['/api/feed', '/api/channel/notocto', '/reports/notOcto.pdf', '/reports/notOcto-trends.pdf']) assert.equal((await fetch(url + path, { headers: { cookie } })).status, 200, path)
+  for (const path of ['/api/channel/__proto__', '/reports/analysis.json']) assert.equal((await fetch(url + path, { headers: { cookie } })).status, 404, path)
   assert.equal((await post('{"consent":true,"id":"notocto"}')).status, 400)
   for (const body of ['{', 'null', '{}', '{"consent":true,"id":"miron","upload":[]}']) assert.equal((await post(body)).status, 400)
   assert.equal((await post('{}', 'text/plain')).status, 415)

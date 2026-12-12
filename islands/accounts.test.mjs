@@ -11,12 +11,15 @@ import { fileURLToPath } from 'node:url'
 import { analyze } from '../engine.mjs'
 import { makeBackup } from './backup.mjs'
 import { creators as original, directory } from './creators.mjs'
+import { feed } from './feed.mjs'
 import { MIGRATIONS } from './migrations.mjs'
 import { PLACES } from './places.mjs'
 import { EMPTY, choices, count, pick, range } from './public/directory.js'
+import * as talk from './public/forum.js'
 import { map } from './public/map-views.js'
 import { REGIONS } from './public/regions.js'
 import * as views from './public/views.js'
+import { real, reports } from './real.mjs'
 import { createApp, settings } from './server.mjs'
 import { DEFAULTS, openStorage } from './storage.mjs'
 
@@ -129,7 +132,7 @@ test('edits and deletions survive a restart and reach the API', async t => {
   await me.post('/api/auth/register', WHO)
   const { data } = await me.get('/api/cases')
   const sorina = data.find(p => p.id === 'sorina')
-  assert.deepEqual([data.length, sorina.city, sorina.followers], [19, 'Târgu Mureș', 85000])
+  assert.deepEqual([data.length, sorina.city, sorina.followers], [19 + real.length, 'Târgu Mureș', 85000])
   // The summary follows the changed log. A creator without an island is still in the list.
   assert.equal(sorina.trafficReview, true)
   assert.equal(data.find(p => p.id === 'nora').region, null)
@@ -306,14 +309,31 @@ test('a page from another address cannot use the API', async t => {
   assert.match(headers.get('content-security-policy'), /default-src 'self'.*frame-ancestors 'none'/)
 })
 
-test('switched-off routes, reports and the database are out of reach, signed in or not', async t => {
+test('the feed, the real channel and its reports need an account', async t => {
   const app = await start(t)
   const me = app.browser()
   await me.post('/api/auth/register', WHO)
-  const closed = ['/api/feed', '/api/channel/notocto', '/reports/notOcto.pdf', '/reports/notOcto-trends.pdf', '/faith.sqlite', '/faith-data/faith.sqlite', '/..%2f..%2ffaith-data/faith.sqlite', '/data/synthetic-creators/creators.json', '/storage.mjs', '/api/', '/.env']
-  for (const who of [app.browser(), me]) for (const path of closed) assert.equal((await who.get(path)).status, 404, path)
+  const pages = ['/api/feed', '/api/channel/notocto', '/reports/notOcto.pdf', '/reports/notOcto-trends.pdf']
+  for (const path of pages) {
+    assert.equal((await app.browser().get(path)).status, 401, path)
+    assert.equal((await me.get(path)).status, 200, path)
+  }
+  assert.deepEqual((await me.get('/api/feed')).data, plain(feed))
+  assert.deepEqual((await me.get('/api/channel/notocto')).data, plain(reports.notocto))
+  const pdf = await fetch(app.url + pages[2], { headers: { cookie: me.cookie } })
+  assert.deepEqual([pdf.headers.get('content-type'), (await pdf.text()).slice(0, 5)], ['application/pdf', '%PDF-'])
+  await me.post('/api/auth/logout', {})
+  for (const path of pages) assert.equal((await me.get(path)).status, 401, path)
+})
+
+test('the database and everything else on the disk are out of reach, signed in or not', async t => {
+  const app = await start(t)
+  const me = app.browser()
+  await me.post('/api/auth/register', WHO)
+  const closed = ['/api/channel/sorina', '/api/channel/__proto__', '/reports/analysis.json', '/reports/..%2fserver.mjs', '/real.mjs', '/faith.sqlite', '/faith-data/faith.sqlite', '/..%2f..%2ffaith-data/faith.sqlite', '/data/synthetic-creators/creators.json', '/storage.mjs', '/api/', '/.env']
+  for (const who of [app.browser(), me]) for (const path of closed) assert.ok([404, ...(who === me ? [] : [401])].includes((await who.get(path)).status), path)
   const { data } = await me.get('/api/cases')
-  for (const p of data) assert.deepEqual(Object.keys(p).sort(), [...Object.keys(directory[0]), 'quality', 'trafficReview'].sort())
+  for (const p of data.filter(p => !p.real)) assert.deepEqual(Object.keys(p).sort(), [...Object.keys(directory[0]), 'quality', 'trafficReview'].sort())
   assert.ok(!/"(periods|options|debug|password_hash|roster_json)"|ana@example/.test(JSON.stringify(data)))
 })
 
@@ -388,7 +408,11 @@ test('search, filters and order find the expected creators', t => {
   const people = storageIn(t).directory()
   const find = (filters, sort) => ids(pick(people, { ...EMPTY, ...filters }, sort))
   assert.deepEqual(choices(people).platform.map(o => [o.value, o.count]), [['Instagram', 7], ['TikTok', 5], ['YouTube', 8]])
-  assert.deepEqual(choices(people).region.map(o => o.value).sort(), ids(REGIONS).sort())
+  // The real channel has no city and no default analysis, so it adds no empty choice.
+  const everyone = [...people, ...real]
+  assert.deepEqual(choices(everyone).region.map(o => o.value).sort(), ids(REGIONS).sort())
+  assert.ok(['platform', 'region', 'city', 'quality'].every(key => choices(everyone)[key].every(o => o.value)))
+  assert.deepEqual(ids(pick(everyone, { ...EMPTY, query: 'notocto' })), ['notocto'])
   assert.deepEqual(find({ platform: 'YouTube', region: 'paper' }), ['silvan', 'vlad'])
   assert.deepEqual(find({ query: 'iasi' }).sort(), ['miron', 'nora', 'vlad'])
   assert.deepEqual(find({ query: ' IAȘI ' }), find({ city: 'Iași' }))
@@ -413,30 +437,39 @@ test('search, filters and order find the expected creators', t => {
 
 test('every page is complete for every creator', t => {
   const storage = storageIn(t)
+  const people = [...storage.directory(), ...real]
+  const common = { people, photos: {}, liked: new Set(), open: new Set(), feed }
   for (const who of storage.directory()) {
     const result = analyze({ id: who.id, ...DEFAULTS }, [storage.profile(who.id)])
-    const s = { result, pick: result.suggested ?? result.options.findIndex(o => !o.blocked), reviewed: true, pending: false }
+    const s = { ...common, result, pick: result.suggested ?? result.options.findIndex(o => !o.blocked), reviewed: true, pending: false }
     const pages = { profile: views.profile(s, who), formula: views.formula(result), ...Object.fromEntries(views.STEPS.map(({ id }) => [id, views[id](s, who)])) }
     for (const [name, html] of Object.entries(pages)) {
       assert.ok(!/undefined|NaN|\[object|>null</i.test(html), `${who.id} ${name}`)
-      // The review stays the same with or without the map. Only the profile has a way to it.
-      assert.equal(/island/i.test(html), name === 'profile', `${who.id} ${name}`)
+      // Only the real channel may call itself real.
+      assert.ok(!/real channel/i.test(html), `${who.id} ${name}`)
     }
   }
-  assert.ok(!/notocto|real channel/i.test(views.help() + views.list({ filters: EMPTY, choices: choices(storage.directory()) })))
+  const [octo] = real
+  const profile = views.profile(common, octo)
+  for (const part of ['Real channel', 'Open the report', '/reports/notOcto.pdf', '/reports/notOcto-trends.pdf', 'href="#map/center/notocto"']) assert.ok(profile.includes(part), part)
+  const all = talk.feed({ ...common, user: WHO })
+  for (const post of feed.posts) for (const part of [`id="post-${post.id}"`, `data-do="like:${post.id}"`, `data-do="reviews:${post.id}"`, `data-do="analysis:${post.by}"`]) assert.ok(all.includes(part), part)
+  assert.ok(all.includes('href="#notocto"') && !/undefined|NaN|\[object|>null</.test(all + profile))
 })
 
 test('text from the database or the visitor is never read as markup', t => {
   const bad = '"><xss>'
   const who = { ...storageIn(t).directory()[0], id: bad, name: bad, role: bad, platform: bad, city: bad, series: bad, episodes: [bad], background: bad, goal: bad, region: bad }
+  const post = { ...feed.posts[0], id: bad, by: bad, text: bad, voices: [{ text: bad, times: 2 }], reviews: [{ by: bad, stars: 3, text: bad }] }
+  const s = { user: { email: bad }, people: [who], photos: { [bad]: bad }, liked: new Set(), open: new Set([bad]), feed: { posts: [post], people: [bad], plans: [{ ...feed.plans[0], by: bad }] } }
   const html = [
-    views.found([who]), views.profile({}, who), views.active([['query', bad]]), views.bar({ user: { email: bad } }), views.pill({ error: bad }),
+    talk.feed(s), talk.results(s, 'xss'), views.found(s, [who]), views.profile(s, who), views.active([['query', bad]]), views.bar({ user: { email: bad } }), views.pill({ error: bad }),
     views.sign({ notice: bad }), views.failed(bad), views.list({ filters: { ...EMPTY, query: bad, min: bad }, choices: choices([{ ...who, quality: bad }]) }),
   ].join('')
   assert.ok(html.includes('&lt;xss&gt;') && !html.includes('<xss'))
 })
 
-test('the 3D code is loaded only when the islands are opened', () => {
+test('the 3D code waits until somebody is signed in', () => {
   const base = new URL('./public/', import.meta.url)
   const seen = new Set()
   const follow = name => {
@@ -447,32 +480,37 @@ test('the 3D code is loaded only when the islands are opened', () => {
     for (const [, next] of text.matchAll(/^(?:import|export)\b[^'"]*?['"]\.\/([^'"]+)['"]/gm)) follow(next)
   }
   follow('app.js')
-  assert.deepEqual([...seen].sort(), ['app.js', 'basics.js', 'directory.js', 'regions.js', 'views.js'])
-  assert.ok(!/canvas|map\.|island|three|forum/i.test(readFileSync(new URL('index.html', base), 'utf8')))
+  for (const name of ['forum.js', 'channel.js', 'views.js']) assert.ok(seen.has(name), name)
+  for (const name of ['kit.js', 'map.js', 'map-views.js', 'scene.js', 'worlds.js', 'stamps.js', 'vendor/three.js']) assert.ok(!seen.has(name), name)
+  assert.ok(!/canvas|map\.|island|three/i.test(readFileSync(new URL('index.html', base), 'utf8')))
+  assert.match(readFileSync(new URL('app.js', base), 'utf8'), /if \(signedIn\(\) && !isle && [^\n]+\) unfold\(\)/)
   // The door asks for WebGL first and imports the rest inside a function.
   const door = readFileSync(new URL('island.js', base), 'utf8')
   assert.ok(/export async function openIsland/.test(door) && !/^import /m.test(door))
   assert.ok(door.indexOf("getContext('webgl2')") < door.indexOf("import('./map.js')"))
-  // The map brings along neither the feed nor the real channel.
+  // Nothing brings the tool that makes the pictures.
   seen.clear()
   follow('map.js')
   assert.ok(seen.has('scene.js') && seen.has('water.js'))
-  for (const name of ['forum.js', 'forum-data.js', 'channel.js', 'stamps.js', 'lens.js']) assert.ok(!seen.has(name), name)
+  assert.ok(!seen.has('stamps.js'))
 })
 
 test('the map shows each creator in their region and links to them', t => {
-  const people = storageIn(t).directory()
+  const people = [...storageIn(t).directory(), ...real]
   const regions = REGIONS.filter(r => people.some(p => p.region === r.id))
-  const at = (region, id) => map({ people, regions, look: { level: id ? 2 : region ? 1 : 0, region, id }, seen: true })
-  assert.deepEqual([...at(null, null).matchAll(/data-do="visit:map\/(\w+)"/g)].map(m => m[1]), ['table', 'paper', 'bench', 'open'])
-  assert.equal(regions.flatMap(r => [...at(r.id, null).matchAll(/data-tag=/g)]).length, 20)
+  const at = (region, id) => map({ people, regions, look: { level: id ? 2 : region ? 1 : 0, region, id }, seen: true, photos: {} })
+  assert.deepEqual([...at(null, null).matchAll(/data-do="visit:map\/([\w/]+)"/g)].map(m => m[1]).sort(), ['bench', 'center/notocto', 'open', 'paper', 'table'])
+  assert.equal(regions.flatMap(r => [...at(r.id, null).matchAll(/data-tag=/g)]).length, 21)
+  const octo = at('center', 'notocto')
+  for (const part of ['href="#notocto"', 'Open the report', 'data-do="visit:map"']) assert.ok(octo.includes(part), part)
   const island = at('paper', 'vlad')
   for (const part of ['href="#vlad"', 'data-do="analysis:vlad"', 'data-do="visit:map/paper"']) assert.ok(island.includes(part), part)
   const bad = '"><xss>'
   const odd = { ...people[0], id: bad, name: bad, role: bad, region: 'paper' }
-  for (const id of [null, bad]) assert.ok(!map({ people: [odd], regions, look: { level: id ? 2 : 1, region: 'paper', id }, seen: true }).includes('<xss'))
-  assert.ok(views.profile({}, people[0]).includes(`href="#map/${people[0].region}/${people[0].id}"`))
-  assert.ok(!views.profile({}, { ...people[0], region: null }).includes('#map'))
+  for (const id of [null, bad]) assert.ok(!map({ people: [odd], regions, look: { level: id ? 2 : 1, region: 'paper', id }, seen: true, photos: {} }).includes('<xss'))
+  const s = { people, photos: {}, liked: new Set(), open: new Set(), feed }
+  assert.ok(views.profile(s, people[0]).includes(`href="#map/${people[0].region}/${people[0].id}"`))
+  assert.ok(!views.profile(s, { ...people[0], region: null }).includes('#map'))
 })
 
 /* ---------------------------------------------------------------- moving */

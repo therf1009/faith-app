@@ -8,7 +8,7 @@ export const EMPTY = { query: '', platform: '', region: '', city: '', min: '', m
 export function choices(people) {
   const of = key => {
     const seen = new Map()
-    for (const p of people) if (p[key] != null) seen.set(p[key], (seen.get(p[key]) ?? 0) + 1)
+    for (const p of people) if (p[key]) seen.set(p[key], (seen.get(p[key]) ?? 0) + 1)
     return [...seen].map(([value, count]) => ({ value, label: value, count })).sort((a, b) => a.label.localeCompare(b.label, 'ro'))
   }
   return { platform: of('platform'), region: of('region'), city: of('city'), quality: of('quality'), traffic: people.filter(p => p.trafficReview).length }
@@ -39,7 +39,7 @@ export function pick(people, filters, sort = 'name') {
   const words = fold(filters.query).split(/\s+/).filter(Boolean)
   const { low, high } = range(filters)
   return people.filter(p => {
-    const text = fold([p.name, p.role, p.city, p.series, ...p.episodes, p.goal].join(' '))
+    const text = fold([p.name, p.role, p.city, p.series, ...(p.episodes ?? []), p.goal].join(' '))
     return words.every(w => text.includes(w))
       && ['platform', 'region', 'city', 'quality'].every(key => !filters[key] || p[key] === filters[key])
       && (low === null || p.followers >= low) && (high === null || p.followers <= high)

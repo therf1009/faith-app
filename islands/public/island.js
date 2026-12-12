@@ -1,5 +1,5 @@
 /**
- * The only door to the 3D code. app.js imports this file when somebody opens the islands,
+ * The only door to the 3D code. app.js imports this file once somebody has signed in,
  * and only then are the map's styles, Three.js and the worlds requested.
  */
 export class NoWebGL extends Error {}

@@ -12,7 +12,7 @@ Use Node.js 24 or newer. There is nothing to install, and it works without an in
 node islands/server.mjs
 ```
 
-On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. You land on the list of 20 fictional creators. Stop with Ctrl+C.
+On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. You land on the feed. Its 20 creators are fictional, and one channel, notOcto, is real. Stop with Ctrl+C.
 
 Run every test with `node --test`. The tests use temporary folders and never touch your data.
 
