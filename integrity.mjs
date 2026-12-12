@@ -13,7 +13,7 @@ function sample(data, i) {
   const posts = new Map(), seen = new Set()
   for (const {id,at} of data.posts) {
     if (!hasKey(id) || !Number.isFinite(at) || at<start || at>=start+28*DAY || posts.has(id)) continue
-    posts.set(id,{at, observed:new Set(), filtered:new Set()})
+    posts.set(id,{at, observed:new Set(), filtered:new Set(), alternative:new Set()})
   }
   const skipped = {invalid:0, outside:0, self:0, duplicate:0}
   const rows = []
@@ -88,6 +88,14 @@ export function integrity(data,i,rules={}) {
   const labels = classify(rows)
   const kept = rows.filter(r=>decisions[labels.get(r.id)]!=='exclude')
   for (const r of kept) posts.get(r.post).filtered.add(r.user)
+  // Only invert the ambiguous repeat rule. A separate set preserves a pair
+  // with another eligible reply, regardless of either rule's value.
+  for (const r of rows) {
+    const label = labels.get(r.id)
+    if (label==='prompt' ? decisions.prompt==='exclude' : decisions[label]!=='exclude') {
+      posts.get(r.post).alternative.add(r.user)
+    }
+  }
   const perPost = Array.from(posts.values(),p=>({
     date:date(p.at), observed:p.observed.size, filtered:p.filtered.size
   }))
@@ -124,5 +132,7 @@ export function integrity(data,i,rules={}) {
     outputs:{eligibleReplies:rows.length,keptReplies:kept.length,posts:posts.size,
       observed,filtered,removed,observedRate:summary.observedRate,rate:summary.rate}
   }
-  return {summary,kept,trace}
+  const alt = Array.from(posts.values()).reduce((n,p)=>n+p.alternative.size,0)
+  const alternative = {posts:posts.size,filtered:alt,rate:posts.size ? alt/posts.size : null}
+  return {summary,kept,trace,alternative}
 }

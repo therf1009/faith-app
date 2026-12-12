@@ -3,12 +3,17 @@ const growth = (a,b) => a && b!=null ? 100*(b-a)/a : null
 const display = n => Number(n.toFixed(3))
 const accounts = rows => new Set(rows.map(r=>r.user).filter(user=>user!=null && user!==''))
 
-export function potential(prior,current,priorKept=[],currentKept=[]) {
+export function performance(prior,current) {
   const reason = prior.posts<5 || current.posts<5 ? 'At least five posts in both periods are needed.' :
     prior.filtered<20 ? 'The earlier period needs at least 20 qualifying responses.' : ''
   const score = reason ? null : 100*current.rate/prior.rate
-  const observedGrowth = growth(prior.observedRate,current.observedRate)
   const filteredGrowth = reason ? null : growth(prior.rate,current.rate)
+  return {score,reason,filteredGrowth}
+}
+
+export function potential(prior,current,priorKept=[],currentKept=[]) {
+  const {score,reason,filteredGrowth} = performance(prior,current)
+  const observedGrowth = growth(prior.observedRate,current.observedRate)
 
   // An account can contribute once per post to performance, but only once per
   // period to retention. Use the same reviewed replies for both calculations.
@@ -28,6 +33,7 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
       display(prior.observedRate)+' = '+display(observedGrowth)+'%.')
 
   let checked=0, changes=0
+  let lowest=null, highest=null, undefinedChecks=0
   if (reason) {
     steps.push(reason+' Skip the score, filtered growth and sensitivity check.')
   } else {
@@ -38,6 +44,15 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
       for (const post of s.perPost) {
         const without = (s.filtered-post.filtered)/(s.posts-1)
         const change = i===0 ? current.rate-without : without-prior.rate
+        const earlier = i===0 ? without : prior.rate
+        const later = i===0 ? current.rate : without
+        // A leave-one-out range is descriptive sensitivity, not a confidence
+        // interval. The full-sample history threshold only gates the original.
+        if (earlier > 0) {
+          const ratio = 100*later/earlier
+          lowest = Math.min(lowest ?? ratio,ratio)
+          highest = Math.max(highest ?? ratio,ratio)
+        } else undefinedChecks++
         checked++
         if (Math.sign(change)!==direction) changes++
       }
@@ -45,7 +60,9 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
     steps.push('Remove one post at a time. Divide the remaining responses by the remaining posts. '+
       changes+' of '+checked+' checks changed the direction of growth, including moves to or from zero.')
   }
-  const fragile = changes>0
+  const fragile = changes>0 || undefinedChecks>0
+  const sensitivity = reason ? null : {checked,directionChanges:changes,undefinedChecks,lowest,highest}
+  if(undefinedChecks) steps.push('Leaving out a post removes the positive baseline in '+undefinedChecks+' checks.')
   steps.push(returnRate==null ? 'No previous active accounts. Return rate unavailable.' :
     'Count each account once per period. Return rate ≈ 100 × '+returning+' returning ÷ '+
       before.size+' previous = '+display(returnRate)+'%.')
@@ -54,8 +71,8 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
       currentObserved:current.observed,previousFiltered:prior.filtered,currentFiltered:current.filtered,
       previousKeptReplies:priorKept.length,currentKeptReplies:currentKept.length},
     steps,
-    outputs:{score,reason,observedGrowth,filteredGrowth,fragile,checks:checked,directionChanges:changes,
+    outputs:{score,reason,observedGrowth,filteredGrowth,fragile,sensitivity,checks:checked,directionChanges:changes,
       previousAccounts:before.size,currentAccounts:after.size,returning,returnRate}
   }
-  return {score,reason,fragile,observedGrowth,filteredGrowth,loyalty,trace}
+  return {score,reason,fragile,sensitivity,observedGrowth,filteredGrowth,loyalty,trace}
 }

@@ -101,4 +101,18 @@ export const MIGRATIONS = [
       CREATE UNIQUE INDEX channel_primary ON channels(user_id) WHERE chosen = 1;
     `,
   },
+  {
+    version: 3,
+    name: 'one replaceable local snapshot per comparable series',
+    sql: `
+      CREATE TABLE channel_evidence (
+        channel_id TEXT PRIMARY KEY REFERENCES channels(id) ON DELETE CASCADE,
+        source TEXT NOT NULL CHECK(source IN ('sample', 'fictional', 'summary')),
+        saved_at INTEGER NOT NULL,
+        input_json TEXT NOT NULL CHECK(json_valid(input_json)),
+        result_json TEXT NOT NULL CHECK(json_valid(result_json)),
+        revision_key TEXT NOT NULL
+      ) STRICT;
+    `,
+  },
 ]

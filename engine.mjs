@@ -2,7 +2,7 @@ import { cases } from './cases.mjs'
 import { integrity } from './integrity.mjs'
 import { traffic } from './traffic.mjs'
 import { market } from './market.mjs'
-import { potential } from './potential.mjs'
+import { performance, potential } from './potential.mjs'
 import { match } from './matching.mjs'
 import { faith } from './faith.mjs'
 
@@ -37,6 +37,15 @@ export function analyze(input,source=cases) {
   const prior=a.summary, current=b.summary
   const signals=traffic(prior.traffic,current.traffic)
   const {trace:personalTrace,...personal}=potential(prior,current,a.replies.kept,b.replies.kept)
+  const alt=performance(a.replies.alternative,b.replies.alternative)
+  const promptSensitivity={
+    alternative:rules.prompt==='keep'?'exclude':'keep', ...alt,
+    directionChanged:alt.score==null || personal.score==null ? null :
+      Math.sign(alt.filteredGrowth)!==Math.sign(personal.filteredGrowth)
+  }
+  personalTrace.outputs.promptSensitivity=promptSensitivity
+  personalTrace.steps.push('Switch only shared wording to '+promptSensitivity.alternative+' in both windows. '+
+    (alt.score==null ? alt.reason : 'Alternative index ≈ '+alt.score.toFixed(2)+'.'))
   const marketGrowth=change(prior.market.selected,current.market.selected)
   const unfilteredGrowth=change(prior.market.works,current.market.works)
   const contextTrace=pair(a.external.trace,b.external.trace)
@@ -54,7 +63,7 @@ export function analyze(input,source=cases) {
     step('matching','Matching',matches.trace),
     step('faith','Faith',guide.trace)
   ]
-  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,
+  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,promptSensitivity,
     activity:signals.activity,rules,excludeGenerated,marketGrowth,unfilteredGrowth,
     options:matches.options,suggested:matches.suggested,advice:guide.advice,debug}
 }

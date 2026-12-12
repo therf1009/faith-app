@@ -167,6 +167,6 @@ const plans = creators.map(c => {
   const r = reviews.get(c.id)
   return { by: c.id, option: r.options[r.suggested] }
 }).filter(p => p.option).sort((a, b) => b.option.own.accounts - a.option.own.accounts).slice(0, 4)
-  .map(({ by, option }) => ({ by, title: option.title, note: `${option.own.accounts} people asked · ${option.partner.split(' · ').at(-1)}` }))
+  .map(({ by, option }) => ({ by, title: option.title, note: `${option.own.accounts} accounts asked · ${option.partner.split(' · ').at(-1)}` }))
 
 export const feed = { posts, people: ['lazar', 'silvan', 'alva'], plans }

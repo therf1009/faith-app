@@ -63,7 +63,7 @@ Each pair is [observed, reviewed] distinct responding accounts on one comparable
 Each nonempty account has a `result`, using these common fields (excerpt from the counts above):
 
 ```json
-{"score":150,"reason":"","fragile":false,"filteredGrowth":50,"observedGrowth":33.333333333333336,
+{"score":150,"reason":"","fragile":false,"filteredGrowth":50,"observedGrowth":33.33333333333335,
  "prior":{"posts":5,"observed":24,"filtered":20,"removed":4,"rate":4,"observedRate":4.8},
  "current":{"posts":5,"observed":32,"filtered":30,"removed":2,"rate":6,"observedRate":6.4},
  "loyalty":null,"activity":[],"marketGrowth":null,"unfilteredGrowth":null,"suggested":null,"options":[]}
@@ -80,3 +80,17 @@ GET /api/cases and /api/feed keep their Phase 1 shapes. The 21 special islands s
 ```
 
 POST /api/members/follow with `{"id":"MEMBER","following":true}` returns `{"following":true}`. GET /api/members?following=1 filters to private follows. Unlisting removes discovery and follows. No email, handle, goal, source data, score or private identifiers in member cards. Public career descriptions use declared fields only.
+
+## Sensitivity and feed provenance · #8
+
+Both /api/analyze and account event reports include a second comparison. This is the actual default result for sorina, rounded here to three decimals.
+
+```json
+{"promptSensitivity":{"alternative":"exclude","score":84.345,"filteredGrowth":-15.655,"reason":"","directionChanged":true}}
+```
+
+This changes the shared wording rule only, preserving the current promotion and source rules across both periods. If either score is unavailable, directionChanged is null. A summary with no replies has promptSensitivity null. Separately, sensitivity reports single-post omissions with checked, directionChanges, undefinedChecks, lowest and highest. That range is descriptive. It is not a statistical confidence interval. A missing baseline after an omission deserves a caution.
+
+Account reports also return observedIndex and reviewGap (observed growth minus reviewed growth in percentage points). These values describe rule effects. No AI causation can be inferred. No score, traffic ratio, disclosure or request share comes from the decorative model.
+
+In GET /api/feed, each fictional post's text, initial likes, reviewer identity, stars and review text are scripted. Post order, suggested people and the choice of figures are editorial. Dates are picked from the event log. Voices are selected repeated phrases with occurrence counts. The path is fictional roster context. Other stats are derived from the default calculations. Plans use the selected fictional opportunity and its supporting account count. Visitor contributions are separate from calculated evidence.

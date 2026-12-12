@@ -13,7 +13,8 @@ export function faith(performance,marketGrowth,traffic,matching) {
   const rationale=winner ? winner.own.accounts+' accounts requested '+winner.topic+' across '+
     winner.own.posts+' posts. '+winner.external+' external accounts also asked.' :
     'No available offer has requests across two of your posts.'
-  const caution=fragile?'One post changes the direction of growth. Collect another period first.':
+  const caution=performance.sensitivity?.undefinedChecks?'One post supplies the entire baseline. Collect another period first.':
+    fragile?'One post changes the direction of growth. Collect another period first.':
     score==null?'Gather a comparable baseline before projecting growth.':
     disparity?'Audience and market trends differ. Check direct interest before committing.':
     traffic.flagged.length?'Check the flagged traffic before treating reach as demand.':

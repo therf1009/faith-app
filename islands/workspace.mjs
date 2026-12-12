@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Refusal } from './auth.mjs'
+import { createEvidence } from './analysis.mjs'
+import { identity, privateCareer } from './design.mjs'
 
 const CONSENT_VERSION = 1
 const MAX_CHANNELS = 16
@@ -7,6 +9,8 @@ const fields = {
   setup: ['consent', 'name', 'craft', 'goal'],
   add: ['platform', 'handle', 'format', 'distribution', 'genres'],
   primary: ['id'], remove: ['id'], revoke: ['confirm'],
+  sample: ['id', 'sample'], import: ['id', 'scenario'], clear: ['id'],
+  summary: ['id', 'complete', 'start', 'prior', 'current'],
 }
 
 export function checkShape(value, allowed) {
@@ -39,7 +43,8 @@ function channel(data) {
   return { scope, platform, handle, format, distribution, genres }
 }
 
-export function createWorkspace(db, transaction, now) {
+export function createWorkspace(db, transaction, now, version) {
+  const evidence = createEvidence(db, version, now)
   const owner = db.prepare('SELECT role, revision FROM users WHERE id = ?')
   const workspace = db.prepare('SELECT * FROM workspaces WHERE user_id = ?')
   const channels = db.prepare('SELECT * FROM channels WHERE user_id = ? ORDER BY rowid')
@@ -51,13 +56,15 @@ export function createWorkspace(db, transaction, now) {
     const rows = channels.all(user)
     const accounts = rows.map(({ id, platform, handle, format, distribution, genres }) => ({
       id, platform, handle, format, distribution, genres: JSON.parse(genres),
-      source: 'empty', sample: null, updatedAt: null, result: null,
+      ...evidence.read(id),
     }))
+    const primary = rows.find(row => row.chosen)?.id ?? null
+    const design = home ? identity(home, accounts) : null
     return {
       role, revision, consentedAt: home?.consented_at ?? null, listed: Boolean(home?.listed),
       profile: home ? { name: home.name, craft: home.craft, goal: home.goal } : null,
-      primary: rows.find(row => row.chosen)?.id ?? null,
-      accounts, career: null, island: null, samples: samples.all(),
+      primary, accounts, samples: samples.all(), island: design?.island ?? null,
+      career: design ? privateCareer(design.career, accounts.find(a => a.id === primary)) : null,
     }
   }
 
@@ -107,7 +114,7 @@ export function createWorkspace(db, transaction, now) {
     } else if (data.action === 'remove') {
       db.prepare('DELETE FROM channels WHERE user_id = ? AND id = ?').run(user, row.id)
       if (row.chosen) db.prepare('UPDATE channels SET chosen = 1 WHERE user_id = ? AND id = (SELECT id FROM channels WHERE user_id = ? ORDER BY rowid LIMIT 1)').run(user, user)
-    }
+    } else evidence.update(row.id, data)
   }
 
   function update(user, data) {
@@ -117,5 +124,13 @@ export function createWorkspace(db, transaction, now) {
       return read(user)
     })
   }
-  return { read, update }
+  function review(user, data) {
+    checkShape(data, ['revision', 'id', 'decisions', 'excludeGenerated'])
+    current(user, data)
+    if (!workspace.get(user)) throw new Refusal(403, 'Allow local processing first.')
+    const row = channels.all(user).find(row => row.id === data.id)
+    if (!row) throw new Refusal(404, 'Account unavailable.')
+    return evidence.review(row.id, data)
+  }
+  return { read, update, review }
 }

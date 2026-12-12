@@ -95,7 +95,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       return json(200, route === '/api/cases' ? [...storage.directory(), ...real].map(pictured) : account)
     }
 
-    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace']
+    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review']
     if (req.method !== 'POST' || !known.includes(route)) return json(404, { error: 'Not found.' })
     if (!route.startsWith('/api/auth/') && !auth.owner(token)) return signIn()
     if (!sameOrigin(req)) return json(403, { error: 'Open FAITH from its own address.' })
@@ -111,9 +111,11 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
     // Re-check the session after the request body arrives. It may have expired
     // or been revoked while the upload was in flight.
-    if (route === '/api/workspace') {
+    if (route === '/api/workspace' || route === '/api/workspace/review') {
       const user = auth.owner(token)
-      return user ? json(200, { ...storage.workspace.update(user, data), providers }) : signIn()
+      if (!user) return signIn()
+      if (route === '/api/workspace/review') return json(200, storage.workspace.review(user, data))
+      return json(200, { ...storage.workspace.update(user, data), providers })
     }
     if (route === '/api/analyze') return analysis(data, json)
     if (route === '/api/auth/register' && !open(req)) return json(403, { error: 'New accounts are closed here.' })
