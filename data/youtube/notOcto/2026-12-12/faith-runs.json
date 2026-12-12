@@ -1,0 +1,3763 @@
+{
+  "version": 1,
+  "fictional": false,
+  "dataKind": "real-public-snapshot",
+  "asOf": "2026-12-12",
+  "channelId": "UCAACLZy-8YxL5FxdARpp-iQ",
+  "modulesSha256": {
+    "calculate.mjs": "6bc66ce3f4464fe14bc64c8cf35fa5de042d00e8775a7cdca79a715387227f7b",
+    "integrity.mjs": "abd7dcc0c6788f987ff31e3204c0578713715e7912625a4c34bd18e353263f9c",
+    "traffic.mjs": "d8d5db1873feed4432672d87a9c53b814493acf3db3dba944f7ab3e5f66e69c7",
+    "market.mjs": "f4c8685b6993926df273d1cd96657f4609ad74fc0676e156fc61221eee4296bf",
+    "potential.mjs": "cfb19430d2fe89ead5e3d4d61f3c2d9936e71451bfa0347511303edf9c43c3bb",
+    "matching.mjs": "a83b59ac20970628495a5c37467518d40ff101f444f9d30f6cd39ccac851c958",
+    "faith.mjs": "269bf2322f24b0d672bfeab8e0e033a8cd1887de4de31d633ff07b81869908ee",
+    "periods.mjs": "f78548e68c25915fcebcbae79ca91146988a55405cb3fa2635664d59d5e335b1",
+    "diagnosis.mjs": "ca27681e7e3a5c9bcc6ce80eb44b0b1da56aa0fdfa86630e613aab53f0697e63"
+  },
+  "description": "Actual FAITH calculations. Null input means unavailable. The engine allows cumulative views only as context. Use the evaluated output fields for real records, never the demo importer.",
+  "runs": [
+    {
+      "key": "current",
+      "format": "short",
+      "periods": [
+        {
+          "from": "2026-10-10",
+          "through": "2026-11-06"
+        },
+        {
+          "from": "2026-11-07",
+          "through": "2026-12-04"
+        }
+      ],
+      "input": {
+        "id": "notOcto-short-current",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "short",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1791590400000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1794009600000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-short-current",
+        "topic": "short",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2026-10-10",
+          "end": "2026-11-06",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2026-11-07",
+          "end": "2026-12-04",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2026-10-10",
+                "end": "2026-11-06",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2026-11-07",
+                "end": "2026-12-04",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · No comparable positive baseline. Test ≥ 2× and seconds < 0.6×. Result → insufficient data.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Views",
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 0,
+              "currentPosts": 0,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "current",
+      "format": "video",
+      "periods": [
+        {
+          "from": "2026-10-10",
+          "through": "2026-11-06"
+        },
+        {
+          "from": "2026-11-07",
+          "through": "2026-12-04"
+        }
+      ],
+      "input": {
+        "id": "notOcto-video-current",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "video",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1791590400000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1794009600000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-video-current",
+        "topic": "video",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2026-10-10",
+          "end": "2026-11-06",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2026-11-07",
+          "end": "2026-12-04",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2026-10-10",
+                "end": "2026-11-06",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2026-11-07",
+                "end": "2026-12-04",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · No comparable positive baseline. Test ≥ 2× and seconds < 0.6×. Result → insufficient data.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Views",
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 0,
+              "currentPosts": 0,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "current",
+      "format": "live",
+      "periods": [
+        {
+          "from": "2026-10-10",
+          "through": "2026-11-06"
+        },
+        {
+          "from": "2026-11-07",
+          "through": "2026-12-04"
+        }
+      ],
+      "input": {
+        "id": "notOcto-live-current",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "live",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1791590400000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1794009600000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-live-current",
+        "topic": "live",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2026-10-10",
+          "end": "2026-11-06",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2026-11-07",
+          "end": "2026-12-04",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2026-10-10",
+                "end": "2026-11-06",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2026-11-07",
+                "end": "2026-12-04",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · No comparable positive baseline. Test ≥ 2× and seconds < 0.6×. Result → insufficient data.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Views",
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 0,
+              "currentPosts": 0,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "last-upload",
+      "format": "short",
+      "periods": [
+        {
+          "from": "2025-10-26",
+          "through": "2025-11-22"
+        },
+        {
+          "from": "2025-11-23",
+          "through": "2025-12-20"
+        }
+      ],
+      "input": {
+        "id": "notOcto-short-last-upload",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "short",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1761436800000,
+            "posts": [
+              {
+                "id": "SzzomjRIPLo",
+                "at": 1762589925000
+              },
+              {
+                "id": "onY3Qx5qyhc",
+                "at": 1763743838000
+              }
+            ],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": 5153,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1763856000000,
+            "posts": [
+              {
+                "id": "tBmVj50dZrI",
+                "at": 1764093780000
+              },
+              {
+                "id": "XUU4krrThwg",
+                "at": 1766253242000
+              }
+            ],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": 2981,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-short-last-upload",
+        "topic": "short",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2025-10-26",
+          "end": "2025-11-22",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 2,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [
+            {
+              "date": "2025-11-08",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-11-21",
+              "observed": null,
+              "filtered": null
+            }
+          ],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": 5153,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2025-11-23",
+          "end": "2025-12-20",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 2,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [
+            {
+              "date": "2025-11-25",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-12-20",
+              "observed": null,
+              "filtered": null
+            }
+          ],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": 2981,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": 5153,
+            "current": 2981,
+            "ratio": 0.578497962352028,
+            "flag": false,
+            "status": "context only",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2025-10-26",
+                "end": "2025-11-22",
+                "postRecords": 2,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2025-11-23",
+                "end": "2025-12-20",
+                "postRecords": 2,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 2 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 2 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 2,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 2,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": 5153,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": 2981,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · 2981 ÷ 5153 = 0.578×. Test ≥ 2× and seconds < 0.6×. Result → context only.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 2,
+              "currentPosts": 2,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "last-upload",
+      "format": "video",
+      "periods": [
+        {
+          "from": "2025-10-26",
+          "through": "2025-11-22"
+        },
+        {
+          "from": "2025-11-23",
+          "through": "2025-12-20"
+        }
+      ],
+      "input": {
+        "id": "notOcto-video-last-upload",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "video",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1761436800000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1763856000000,
+            "posts": [
+              {
+                "id": "FbMyrvCdEkI",
+                "at": 1764235388000
+              },
+              {
+                "id": "tLlk7Iwsi9A",
+                "at": 1764500273000
+              }
+            ],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": 350,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-video-last-upload",
+        "topic": "video",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2025-10-26",
+          "end": "2025-11-22",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2025-11-23",
+          "end": "2025-12-20",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 2,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [
+            {
+              "date": "2025-11-27",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-11-30",
+              "observed": null,
+              "filtered": null
+            }
+          ],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": 350,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": null,
+            "current": 350,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2025-10-26",
+                "end": "2025-11-22",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2025-11-23",
+                "end": "2025-12-20",
+                "postRecords": 2,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 2 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 2,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": 350,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · No comparable positive baseline. Test ≥ 2× and seconds < 0.6×. Result → insufficient data.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Views",
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 0,
+              "currentPosts": 2,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "last-upload",
+      "format": "live",
+      "periods": [
+        {
+          "from": "2025-10-26",
+          "through": "2025-11-22"
+        },
+        {
+          "from": "2025-11-23",
+          "through": "2025-12-20"
+        }
+      ],
+      "input": {
+        "id": "notOcto-live-last-upload",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "live",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1761436800000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1763856000000,
+            "posts": [],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": null,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-live-last-upload",
+        "topic": "live",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2025-10-26",
+          "end": "2025-11-22",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2025-11-23",
+          "end": "2025-12-20",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 0,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": null,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2025-10-26",
+                "end": "2025-11-22",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2025-11-23",
+                "end": "2025-12-20",
+                "postRecords": 0,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 0 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 0,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": null,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · No comparable positive baseline. Test ≥ 2× and seconds < 0.6×. Result → insufficient data.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Views",
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 0,
+              "currentPosts": 0,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "active-shorts",
+      "format": "short",
+      "periods": [
+        {
+          "from": "2025-08-18",
+          "through": "2025-09-14"
+        },
+        {
+          "from": "2025-09-15",
+          "through": "2025-10-12"
+        }
+      ],
+      "input": {
+        "id": "notOcto-short-active-shorts",
+        "fictional": false,
+        "medium": "YouTube",
+        "topic": "short",
+        "trafficScope": "cumulative",
+        "marketComparable": false,
+        "showFeatures": false,
+        "options": [],
+        "periods": [
+          {
+            "start": 1755475200000,
+            "posts": [
+              {
+                "id": "XX3aqUBGctE",
+                "at": 1755506766000
+              },
+              {
+                "id": "N-4wuDagTXk",
+                "at": 1755624290000
+              },
+              {
+                "id": "kFWfUxGOWis",
+                "at": 1755788707000
+              },
+              {
+                "id": "R18h3Fqp-L8",
+                "at": 1755924875000
+              },
+              {
+                "id": "bOlLZfEYizU",
+                "at": 1756024264000
+              },
+              {
+                "id": "tLwlGWvbguc",
+                "at": 1756109258000
+              },
+              {
+                "id": "JvnqIdzmNjg",
+                "at": 1756189777000
+              },
+              {
+                "id": "suSYthH1Zj4",
+                "at": 1756282841000
+              },
+              {
+                "id": "R27ScSMGHMM",
+                "at": 1756366757000
+              },
+              {
+                "id": "JKK3yA9nCfw",
+                "at": 1756453113000
+              },
+              {
+                "id": "wbEB00mduuA",
+                "at": 1756546743000
+              },
+              {
+                "id": "oPS_IDy8cNc",
+                "at": 1756631377000
+              },
+              {
+                "id": "cuWGOWVu6aI",
+                "at": 1756805357000
+              },
+              {
+                "id": "jZ8jpMQI9WY",
+                "at": 1756882064000
+              },
+              {
+                "id": "nnuthNzFBUg",
+                "at": 1756966615000
+              },
+              {
+                "id": "WQl6uTbEXUk",
+                "at": 1757065651000
+              },
+              {
+                "id": "J-ZL9i8Oa2o",
+                "at": 1757146461000
+              },
+              {
+                "id": "4_530NE2oTE",
+                "at": 1757233398000
+              },
+              {
+                "id": "euuWpj8_dkc",
+                "at": 1757352868000
+              },
+              {
+                "id": "wPHrJP4qOVI",
+                "at": 1757438923000
+              },
+              {
+                "id": "daTv3AQDEXs",
+                "at": 1757507875000
+              },
+              {
+                "id": "cTfp-ov3A7E",
+                "at": 1757619495000
+              },
+              {
+                "id": "cH58TFeufQE",
+                "at": 1757787387000
+              },
+              {
+                "id": "oIk-bh4_nlg",
+                "at": 1757870845000
+              }
+            ],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": 64793,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          },
+          {
+            "start": 1757894400000,
+            "posts": [
+              {
+                "id": "ZNhyk9ClvCY",
+                "at": 1757962606000
+              },
+              {
+                "id": "HpV1mTaeFHM",
+                "at": 1758039823000
+              },
+              {
+                "id": "PdGzXCYxZB0",
+                "at": 1758119098000
+              },
+              {
+                "id": "wtCjm_9r-_c",
+                "at": 1758214886000
+              },
+              {
+                "id": "Zgy9ig33kzU",
+                "at": 1758313255000
+              },
+              {
+                "id": "3PdBK7ZEgjo",
+                "at": 1758399785000
+              },
+              {
+                "id": "bZQr1bw35NI",
+                "at": 1758454563000
+              },
+              {
+                "id": "CviTs_LNK4Q",
+                "at": 1758563166000
+              },
+              {
+                "id": "-K_jNDh7BNQ",
+                "at": 1758643687000
+              },
+              {
+                "id": "uq_JUTE7M84",
+                "at": 1758735891000
+              },
+              {
+                "id": "w-Wrdr2xEIU",
+                "at": 1758821257000
+              },
+              {
+                "id": "0pHJDQidzAc",
+                "at": 1758908001000
+              },
+              {
+                "id": "qGpzaUOqj_8",
+                "at": 1759003063000
+              },
+              {
+                "id": "albDDoBK2yc",
+                "at": 1759659329000
+              },
+              {
+                "id": "a2SmCM30aP8",
+                "at": 1760112681000
+              },
+              {
+                "id": "azH2NAKdw7A",
+                "at": 1760170305000
+              },
+              {
+                "id": "b4QnGyXKBoQ",
+                "at": 1760258223000
+              }
+            ],
+            "replies": null,
+            "feed": null,
+            "marketRepliesKnown": false,
+            "traffic": {
+              "views": 31419,
+              "seconds": null,
+              "follows": null,
+              "shares": null,
+              "clicks": null,
+              "actions": null
+            }
+          }
+        ]
+      },
+      "output": {
+        "id": "notOcto-short-active-shorts",
+        "topic": "short",
+        "medium": "YouTube",
+        "prior": {
+          "start": "2025-08-18",
+          "end": "2025-09-14",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 24,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [
+            {
+              "date": "2025-08-18",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-19",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-21",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-23",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-24",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-25",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-26",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-27",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-28",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-29",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-30",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-08-31",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-02",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-03",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-04",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-05",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-06",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-07",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-08",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-09",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-10",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-11",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-13",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-14",
+              "observed": null,
+              "filtered": null
+            }
+          ],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": 64793,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "current": {
+          "start": "2025-09-15",
+          "end": "2025-10-12",
+          "eligibleReplies": null,
+          "keptReplies": null,
+          "posts": 17,
+          "observed": null,
+          "filtered": null,
+          "removed": null,
+          "observedRate": null,
+          "rate": null,
+          "groups": [],
+          "perPost": [
+            {
+              "date": "2025-09-15",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-16",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-17",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-18",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-19",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-20",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-21",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-22",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-23",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-24",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-25",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-26",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-09-27",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-10-05",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-10-10",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-10-11",
+              "observed": null,
+              "filtered": null
+            },
+            {
+              "date": "2025-10-12",
+              "observed": null,
+              "filtered": null
+            }
+          ],
+          "market": {
+            "posts": null,
+            "publishers": null,
+            "works": null,
+            "reposts": null,
+            "generated": null,
+            "assisted": null,
+            "documented": null,
+            "unknown": null,
+            "conflicts": null,
+            "excluded": null,
+            "selected": null,
+            "coveragePct": null,
+            "requests": null,
+            "allRequests": null
+          },
+          "traffic": {
+            "views": 31419,
+            "seconds": null,
+            "follows": null,
+            "shares": null,
+            "clicks": null,
+            "actions": null
+          }
+        },
+        "score": null,
+        "reason": "First-week replies unavailable for one or both windows.",
+        "fragile": null,
+        "observedGrowth": null,
+        "filteredGrowth": null,
+        "loyalty": {
+          "previous": null,
+          "current": null,
+          "returning": null,
+          "returnRate": null
+        },
+        "activity": [
+          {
+            "key": "views",
+            "name": "Views",
+            "prior": 64793,
+            "current": 31419,
+            "ratio": 0.4849134937416079,
+            "flag": false,
+            "status": "context only",
+            "reason": null
+          },
+          {
+            "key": "seconds",
+            "name": "Avg. watch",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "follows",
+            "name": "Follows",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "shares",
+            "name": "Shares",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "clicks",
+            "name": "Link clicks",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          },
+          {
+            "key": "actions",
+            "name": "Sign-ups",
+            "prior": null,
+            "current": null,
+            "ratio": null,
+            "flag": false,
+            "status": "insufficient data",
+            "reason": null
+          }
+        ],
+        "rules": {
+          "automation": "exclude",
+          "promotion": "exclude",
+          "prompt": "keep"
+        },
+        "excludeGenerated": true,
+        "marketGrowth": null,
+        "unfilteredGrowth": null,
+        "options": [],
+        "suggested": null,
+        "advice": {
+          "quality": "limited history",
+          "strength": "First-week replies unavailable for one or both windows.",
+          "context": "External change is unavailable.",
+          "rationale": "No verified offer was supplied.",
+          "caution": "Gather a comparable baseline before projecting growth.",
+          "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+          "title": "Collect more requests",
+          "marketDiverges": false
+        },
+        "debug": [
+          {
+            "id": "integrity",
+            "name": "Human Integrity",
+            "inputs": {
+              "previous": {
+                "start": "2025-08-18",
+                "end": "2025-09-14",
+                "postRecords": 24,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              },
+              "current": {
+                "start": "2025-09-15",
+                "end": "2025-10-12",
+                "postRecords": 17,
+                "replyRecords": null,
+                "automation": "exclude",
+                "promotion": "exclude",
+                "prompt": "keep"
+              }
+            },
+            "steps": [
+              "Earlier · 24 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs.",
+              "Current · 17 posts in this sample. Reply records unavailable. Public comment totals cannot identify account–post pairs."
+            ],
+            "outputs": {
+              "previous": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 24,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              },
+              "current": {
+                "eligibleReplies": null,
+                "keptReplies": null,
+                "posts": 17,
+                "observed": null,
+                "filtered": null,
+                "removed": null,
+                "observedRate": null,
+                "rate": null
+              }
+            }
+          },
+          {
+            "id": "traffic",
+            "name": "Traffic",
+            "inputs": {
+              "previous": {
+                "views": 64793,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "current": {
+                "views": 31419,
+                "seconds": null,
+                "follows": null,
+                "shares": null,
+                "clicks": null,
+                "actions": null
+              },
+              "scope": "cumulative"
+            },
+            "steps": [
+              "Cumulative counters at different post ages. Show ratios as context only. Anomaly tests need aligned reporting periods.",
+              "Views · 31419 ÷ 64793 = 0.485×. Test ≥ 2× and seconds < 0.6×. Result → context only.",
+              "Avg. watch · No comparable positive baseline. Result → insufficient data.",
+              "Follows · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Shares · No comparable positive baseline. Test ≥ 3×. Result → insufficient data.",
+              "Link clicks · No comparable positive baseline. Test ≥ 3× and actions < 2×. Result → insufficient data.",
+              "Sign-ups · No comparable positive baseline. Result → insufficient data."
+            ],
+            "outputs": {
+              "flagged": [],
+              "unavailable": [
+                "Avg. watch",
+                "Follows",
+                "Shares",
+                "Link clicks",
+                "Sign-ups"
+              ],
+              "viewsRemoved": 0,
+              "scoreAdjustment": 0
+            }
+          },
+          {
+            "id": "market",
+            "name": "Market",
+            "inputs": {
+              "previous": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              },
+              "current": {
+                "feedPosts": null,
+                "externalReplyRows": null,
+                "excludeGenerated": true
+              }
+            },
+            "steps": [
+              "Earlier · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Current · No external sample supplied for this period. Demand and work counts are unknown.",
+              "Selected examples only. No comparable external sampling frame, so growth is withheld."
+            ],
+            "outputs": {
+              "previous": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "current": {
+                "posts": null,
+                "publishers": null,
+                "works": null,
+                "reposts": null,
+                "generated": null,
+                "assisted": null,
+                "documented": null,
+                "unknown": null,
+                "conflicts": null,
+                "excluded": null,
+                "selected": null,
+                "coveragePct": null,
+                "requests": null,
+                "allRequests": null
+              },
+              "marketGrowth": null,
+              "unfilteredGrowth": null
+            }
+          },
+          {
+            "id": "potential",
+            "name": "Potential",
+            "inputs": {
+              "previousPosts": 24,
+              "currentPosts": 17,
+              "previousFiltered": null,
+              "currentFiltered": null
+            },
+            "steps": [
+              "First-week replies unavailable for one or both windows.",
+              "Withhold the index, growth, sensitivity and returning-account estimates."
+            ],
+            "outputs": {
+              "score": null,
+              "reason": "First-week replies unavailable for one or both windows.",
+              "fragile": null,
+              "observedGrowth": null,
+              "filteredGrowth": null,
+              "checks": 0,
+              "directionChanges": null,
+              "previousAccounts": null,
+              "currentAccounts": null,
+              "returning": null,
+              "returnRate": null
+            }
+          },
+          {
+            "id": "matching",
+            "name": "Matching",
+            "inputs": {
+              "ownReplies": null,
+              "externalReplies": null,
+              "offers": 0,
+              "training": "Original English and Romanian examples in matching.mjs",
+              "requests": 12,
+              "other": 12,
+              "vocabulary": 73,
+              "threshold": 0.75
+            },
+            "steps": [
+              "Fit multinomial Naive Bayes using unique words per message and add-one smoothing.",
+              "Sum the log prior odds and each known word’s log likelihood ratio.",
+              "No eligible replies to classify.",
+              "Require score ≥ 0.75, no negation and an exact topic phrase. Scores are uncalibrated.",
+              "Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.",
+              "Incomplete owned-channel evidence. No offer ranking."
+            ],
+            "outputs": {
+              "ownIntents": null,
+              "externalIntents": null,
+              "ranking": [],
+              "candidates": [],
+              "suggested": null
+            }
+          },
+          {
+            "id": "faith",
+            "name": "Faith",
+            "inputs": {
+              "score": null,
+              "filteredGrowth": null,
+              "returnRate": null,
+              "fragile": null,
+              "marketGrowth": null,
+              "trafficFlags": [],
+              "offers": 0,
+              "blocked": 0,
+              "selectedByModel": null
+            },
+            "steps": [
+              "First-week replies unavailable for one or both windows. External change is unavailable.",
+              "Growth classification → limited history. No evidence of opposing trends.",
+              "0 offers − 0 blocked = 0 available.",
+              "No verified offer was supplied.",
+              "Prioritize unstable measurements, then limited history, diverging trends and traffic flags.",
+              "Withhold a recommendation and gather evidence."
+            ],
+            "outputs": {
+              "quality": "limited history",
+              "strength": "First-week replies unavailable for one or both windows.",
+              "context": "External change is unavailable.",
+              "rationale": "No verified offer was supplied.",
+              "caution": "Gather a comparable baseline before projecting growth.",
+              "next": "Obtain a permitted first-week reply export and verify coverage before comparing offers.",
+              "title": "Collect more requests",
+              "marketDiverges": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
