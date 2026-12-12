@@ -2,7 +2,7 @@
 // reply-level filters, traffic, return rates or opportunities.
 import { DAY } from '../cases.mjs'
 import { analyze } from '../engine.mjs'
-import { potential } from '../potential.mjs'
+import { performance, potential } from '../potential.mjs'
 import { scenarioError } from '../scenario.mjs'
 import { Refusal } from './auth.mjs'
 
@@ -36,7 +36,76 @@ export function summary(data, now = Date.now()) {
   return {
     ...result, prior, current, loyalty: null, promptSensitivity: null, activity: [], marketGrowth: null, unfilteredGrowth: null,
     options: [], suggested: null, advice: null, rules: null, excludeGenerated: null,
+    guidance: guidance(result),
   }
+}
+
+function guidance(r) {
+  if (r.score == null) return { caution: r.reason, next: 'Collect a complete comparable period before using a direction.' }
+  if (r.promptSensitivity?.directionChanged) return {
+    caution: 'How you count shared wording changes the direction of the result.',
+    next: 'Review the context of repeated phrases before treating this as a trend.',
+  }
+  if (r.promptSensitivity?.score === null) return {
+    caution: 'The other wording rule leaves too little history to compare.',
+    next: 'Gather more comparable posts before drawing a conclusion.',
+  }
+  if (r.fragile) return {
+    caution: r.sensitivity.undefinedChecks ? 'One post supplies the entire earlier baseline.' : 'One post can change the direction of this comparison.',
+    next: 'Repeat the measurement across more posts before changing strategy.',
+  }
+  return {
+    caution: 'These figures describe the supplied posts only.',
+    next: 'Repeat the comparison with the same format and distribution.',
+  }
+}
+
+function countBuckets(rows, promotion, prompt) {
+  if (!Array.isArray(rows) || rows.length > 256 || !rows.every(row =>
+    Array.isArray(row) && row.length === 5 && row.every(count))) {
+    throw new Refusal(400, 'Use the five anonymous pair counts for each post.')
+  }
+  const buckets = [0,0,0,0,0]
+  const pairs = rows.map(row => {
+    row.forEach((value,i) => { buckets[i] += value })
+    const [regular, automation, ads, shared, both] = row
+    const observed = regular + automation + ads + shared + both
+    const kept = regular + (promotion ? ads : 0) + (prompt ? shared : 0) + (promotion || prompt ? both : 0)
+    return [observed, kept]
+  })
+  if (buckets.reduce((n,value) => n + value, 0) > 5000) throw new Refusal(400, 'A local reply file has at most 5,000 replies per period.')
+  return { pairs, buckets }
+}
+
+// For one account on one post a single remaining reply is enough to count.
+// The overlap bucket is added once even when both optional groups are kept.
+export function localReport(input, now, controls = {}) {
+  if (typeof input.fictional !== 'boolean') throw new Refusal(400,'Say whether these are fictional observations.')
+  const { decisions = {} } = controls
+  if (!decisions || Array.isArray(decisions) || typeof decisions !== 'object' ||
+      Object.entries(decisions).some(([k,v])=>!['promotion','prompt'].includes(k) || !['keep','exclude'].includes(v)) ||
+      controls.excludeGenerated !== undefined) throw new Refusal(400,'Choose only the two reply rules for local counts.')
+  const rules = { automation:'exclude', promotion:'exclude', prompt:'keep', ...decisions }
+  const ads = rules.promotion === 'keep', wording = rules.prompt === 'keep'
+  const prior = countBuckets(input.prior, ads, wording)
+  const current = countBuckets(input.current, ads, wording)
+  if (prior.pairs.length + current.pairs.length === 0) throw new Refusal(400, 'Include at least one post.')
+  const report = summary({ ...input, prior:prior.pairs, current:current.pairs }, now)
+  report.prior.buckets = prior.buckets
+  report.current.buckets = current.buckets
+  report.rules = rules
+  const other = rows => {
+    const { pairs } = countBuckets(rows, ads, !wording)
+    const filtered = pairs.reduce((sum,pair) => sum+pair[1],0)
+    return { posts:pairs.length, filtered, rate:pairs.length ? filtered/pairs.length : null }
+  }
+  const alt = performance(other(input.prior),other(input.current))
+  report.promptSensitivity = {
+    alternative: wording ? 'exclude' : 'keep', ...alt,
+    directionChanged: report.score==null || alt.score==null ? null : Math.sign(report.filteredGrowth)!==Math.sign(alt.filteredGrowth),
+  }
+  report.guidance = guidance(report)
+  return compare(report)
 }
 
 // Describe the effect of the review, never a fraction of people classified as AI.
@@ -68,14 +137,44 @@ export function createEvidence(db, version, now) {
   const save = db.prepare(`INSERT INTO channel_evidence(channel_id,source,saved_at,input_json,result_json,revision_key)
     VALUES(?,?,?,?,?,?) ON CONFLICT(channel_id) DO UPDATE SET source=excluded.source, saved_at=excluded.saved_at,
     input_json=excluded.input_json, result_json=excluded.result_json, revision_key=excluded.revision_key`)
-  const key = 'account-v1-' + version
+  const key = 'account-v2-' + version
+
+  function report(source, input, at, controls = input.controls) {
+    if (source !== 'summary') return calculate(input.scenario, controls)
+    if (input.kind === 'local') return localReport(input, at, controls)
+    return compare(summary(input, at))
+  }
+
+  function adjustable(row) {
+    const input = row && JSON.parse(row.input_json)
+    if (!row || (row.source === 'summary' && input.kind !== 'local')) {
+      throw new Refusal(400, 'A reply-level review requires a local reply file or fictional event log.')
+    }
+    return input
+  }
 
   // A named sample is an explicit snapshot. Store the exact input with the
   // result so a later edit to the demo roster cannot silently change a review.
   function update(id, data) {
     if (data.action === 'clear') return db.prepare('DELETE FROM channel_evidence WHERE channel_id = ?').run(id)
-    const source = data.action === 'import' ? 'fictional' : data.action
+    // Both kinds of anonymous counts fit the existing summary record. Mark
+    // the local sub-type explicitly without migrating or storing raw events.
+    const source = data.action === 'import' ? 'fictional' : data.action === 'local' ? 'summary' : data.action
     let input
+    if (data.action === 'rules') {
+      const row = table.get(id)
+      input = adjustable(row)
+      const { decisions, excludeGenerated } = data
+      if (!decisions || !Object.hasOwn(decisions,'promotion') || !Object.hasOwn(decisions,'prompt') ||
+        (input.kind !== 'local' && typeof excludeGenerated !== 'boolean')) {
+        throw new Refusal(400, 'Save both reply choices and the applicable market setting.')
+      }
+      input.controls = { decisions, excludeGenerated }
+      // Changing review rules cannot change the age of the source data.
+      const result = report(row.source, input, row.saved_at)
+      save.run(id, row.source, row.saved_at, JSON.stringify(input), JSON.stringify(result), key)
+      return
+    }
     if (source === 'sample') {
       const row = typeof data.sample === 'string' && seed.get(data.sample)
       if (!row) throw new Refusal(404, 'Select an available fictional sample.')
@@ -83,11 +182,13 @@ export function createEvidence(db, version, now) {
     } else if (source === 'summary') {
       const { complete, start, prior, current } = data
       input = { complete, start, prior, current }
+      if (data.action === 'local') Object.assign(input,{ kind:'local', fictional:data.fictional })
     } else {
       input = { scenario: data.scenario }
     }
-    const result = source === 'summary' ? compare(summary(input, now())) : calculate(input.scenario)
-    save.run(id, source, now(), JSON.stringify(input), JSON.stringify(result), key)
+    const at = now()
+    const result = report(source, input, at)
+    save.run(id, source, at, JSON.stringify(input), JSON.stringify(result), key)
   }
 
   function read(id) {
@@ -98,16 +199,17 @@ export function createEvidence(db, version, now) {
     let result
     if (row.revision_key === key) result = JSON.parse(row.result_json)
     else {
-      result = source === 'summary' ? compare(summary(input, updatedAt)) : calculate(input.scenario)
+      result = report(source, input, updatedAt)
       save.run(id, source, updatedAt, row.input_json, JSON.stringify(result), key)
     }
-    return { source, updatedAt, sample: input.sample ?? null, result }
+    return { source, updatedAt, sample: input.sample ?? null, result,
+      ...(input.kind === 'local' ? { source:'local', fictional:input.fictional } : {}) }
   }
 
   function review(id, data) {
     const row = table.get(id)
-    if (!row || row.source === 'summary') throw new Refusal(400, 'A reply-level review requires a fictional event log.')
-    return calculate(JSON.parse(row.input_json).scenario, data)
+    const input = adjustable(row)
+    return report(row.source,input,row.saved_at,data)
   }
 
   return { read, update, review }

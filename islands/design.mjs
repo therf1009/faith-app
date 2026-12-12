@@ -38,7 +38,8 @@ const words = list => new Intl.ListFormat('en').format(list)
 export function identity(home, accounts) {
   const platforms = distinct(accounts.map(p => p.platform))
   const genres = distinct(accounts.flatMap(p => p.genres))
-  const topics = genres.length ? ' · ' + words(genres.slice(0, 3)) : ''
+  const distinctTopics = genres.filter(g=>g.toLowerCase() !== home.craft.toLowerCase())
+  const topics = distinctTopics.length ? ' · ' + words(distinctTopics.slice(0, 3)) : ''
   const career = home.name + ' · ' + home.craft + topics + (platforms.length ? ' on ' + words(platforms) : '') + '.'
   const hash = createHash('sha256').update(JSON.stringify([home.member_id, home.craft, genres])).digest()
   const seed = hash.readUInt32LE(0)
@@ -54,13 +55,19 @@ export function identity(home, accounts) {
 // Only approved private counts may inform the personal narrative. An example
 // attached to an account is never presented as that creator's history.
 export function privateCareer(career, account) {
-  if (account?.source !== 'summary') return career
-  const { prior, current, filteredGrowth, fragile, reason } = account.result
+  if (account?.source !== 'summary' && !(account?.source === 'local' && !account.fictional)) return career
+  const r = account.result
+  const { prior, current, filteredGrowth, fragile, reason } = r
   const scope = [account.platform, account.format, account.distribution].join(' · ')
-  const direction = filteredGrowth == null ? reason : filteredGrowth === 0 ? 'The reviewed rate held steady.' :
-    'Reviewed responses per post ' + (filteredGrowth > 0 ? 'rose ' : 'fell ') + Math.abs(filteredGrowth).toFixed(1) + '%.'
-  return career + ' ' + scope + ' · ' + prior.posts + ' earlier posts and ' + current.posts + ' recent posts. ' +
-    direction + (fragile ? ' The result depends on one post.' : '')
+  const detail = ' ' + scope + ' · ' + prior.posts + ' earlier and ' + current.posts + ' recent posts. '
+  if (filteredGrowth == null) return career + detail + reason
+  if (r.promptSensitivity?.directionChanged || r.promptSensitivity?.score === null || fragile) {
+    return career + detail + r.guidance.caution
+  }
+  const amount = Math.abs(filteredGrowth)
+  const detailChange = amount < .05 ? 'by less than 0.1%' : amount.toFixed(1)+'%'
+  return career + detail + (filteredGrowth === 0 ? 'The reviewed rate held steady.' :
+    'Reviewed responses per post ' + (filteredGrowth > 0 ? 'rose ' : 'fell ') + detailChange + '.')
 }
 
 // A transport-independent prompt boundary for a future authorised trial.

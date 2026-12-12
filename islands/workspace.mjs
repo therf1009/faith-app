@@ -12,6 +12,8 @@ const fields = {
   primary: ['id'], remove: ['id'], revoke: ['confirm'],
   sample: ['id', 'sample'], import: ['id', 'scenario'], clear: ['id'],
   summary: ['id', 'complete', 'start', 'prior', 'current'],
+  local: ['id', 'complete', 'start', 'fictional', 'prior', 'current'],
+  rules: ['id', 'decisions', 'excludeGenerated'],
   visibility: ['listed'],
 }
 

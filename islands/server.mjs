@@ -24,6 +24,8 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
   if (TYPES[extname(path)]) files.set('/' + path, path)
 }
 files.set('/', 'index.html')
+// Only this deliberately public example may be downloaded as JSON.
+files.set('/reply-example.json', 'reply-example.json')
 
 /** A picture named after a creator in public/faces is shown as their photo. */
 function pictured(p) {
@@ -41,17 +43,21 @@ const HEADERS = {
 }
 
 const loopback = name => /^(localhost|127(\.\d{1,3}){3}|\[?::1\]?|::ffff:127(\.\d{1,3}){3})$/i.test(name ?? '')
-/** The text of a request, or null when it is too long. The rest is then left unread. */
+/** Keep the accepted body bounded. Drain a small overrun before sending 413,
+ * so a socket close cannot overtake the response on a still-running upload.
+ * Never allocate or wait for an arbitrarily large body. */
 async function read(req, limit = LIMIT) {
-  if (Number(req.headers['content-length']) > limit) return null
+  const declared = Number(req.headers['content-length'])
+  const drainLimit = limit + 64 * 1024
+  if (declared > drainLimit) return null
   const parts = []
   let size = 0
   for await (const part of req.iterator({ destroyOnReturn: false })) {
     size += part.length
-    if (size > limit) return null
-    parts.push(part)
+    if (size > drainLimit) return null
+    if (size <= limit && !(declared > limit)) parts.push(part)
   }
-  return Buffer.concat(parts).toString('utf8')
+  return size > limit ? null : Buffer.concat(parts).toString('utf8')
 }
 
 /**
@@ -169,7 +175,8 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       }
       if (!['GET', 'HEAD'].includes(req.method) || !files.has(route)) return json(404, { error: 'Not found.' })
       const path = files.get(route)
-      return await assets(req, res, path, TYPES[extname(path)], headers)
+      const type = path === 'reply-example.json' ? 'application/json' : TYPES[extname(path)]
+      return await assets(req, res, path, type, headers)
     } catch (error) {
       if (res.headersSent) return res.destroy()
       if (error instanceof Refusal) return json(error.status, { error: error.message, field: error.field }, error.wait ? { 'Retry-After': error.wait } : {})

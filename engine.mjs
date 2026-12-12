@@ -54,7 +54,7 @@ export function analyze(input,source=cases) {
     prior.market.selected+' ≈ '+marketGrowth.toFixed(2)+'%. No weight in the personal index.')
   Object.assign(contextTrace.outputs,{marketGrowth,unfilteredGrowth})
   const matches=match(profile.options,b.replies.kept,b.external.retained)
-  const guide=faith(personal,marketGrowth,signals,matches)
+  const guide=faith({...personal,promptSensitivity},marketGrowth,signals,matches)
   const debug=[
     step('integrity','Human Integrity',pair(a.replies.trace,b.replies.trace)),
     step('traffic','Traffic',signals.trace),

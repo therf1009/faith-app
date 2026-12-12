@@ -76,7 +76,8 @@ function seed(db, dir, now) {
 /** Changes whenever the calculation or the default controls do. */
 function engineVersion() {
   const files = ['engine', 'integrity', 'traffic', 'market', 'potential', 'matching', 'faith']
-  return checksum(files.map(name => readText(fileURLToPath(new URL(`../${name}.mjs`, import.meta.url)))).join('\0') + JSON.stringify(DEFAULTS)).slice(0, 16)
+  const paths = [...files.map(name => `../${name}.mjs`), './public/reply-rules.js', './analysis.mjs', '../scenario.mjs']
+  return checksum(paths.map(path => readText(fileURLToPath(new URL(path, import.meta.url)))).join('\0') + JSON.stringify(DEFAULTS)).slice(0, 16)
 }
 
 const CREATOR = `SELECT c.*, i.region_key FROM creators c LEFT JOIN creator_islands i ON i.creator_id = c.id`
