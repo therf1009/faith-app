@@ -177,3 +177,28 @@ A setup profile has a private `islandChoice` (integer 0, 1 or 2) and `islandOpti
 ```
 
 Save the chosen index with `POST /api/workspace` and `{"revision":7,"action":"design","choice":1}`. The response is the full workspace at revision 8. Invalid choices or client-provided styling get 400. A missing profile gets 403, a stale revision gets 409. A listed card updates immediately. Only the chosen design appears in discovery, and the score is unchanged. Cancelling a preview must not save a preference. There is no live model endpoint.
+
+## Explicit AI disclosures in local files · #23
+
+This is an optional sensitivity check. The original index, its history rules and the separate market toggle do not change. Use `disclosedAI: true` on an individual reply only when the author or source explicitly disclosed generative AI assistance for that reply. Omitted or false means no declaration supplied. It cannot establish human authorship. Never infer the flag from wording, repetition, tone or style. An automated reply can also carry a disclosure. Do not remove the same response twice.
+
+`localActivity(file)` still returns `{start, fictional, prior, current}`. When eligible disclosures are present it also returns `disclosures`, which must be passed through on the existing `POST /api/workspace` action `local`. Send only these named fields plus the existing action, revision, account id and confirmation. No reply text, time, aliases, identifiers or file name. Version 1 files without disclosures keep their current shape.
+
+The separate [fictional example](../../islands/public/reply-disclosure-example.json) is served at `/reply-disclosure-example.json`. Its request has the same fields as the earlier local example plus this object. Each row represents one post in the same order. First comes the number of account–post pairs with a disclosure. Then come the five disjoint groups after omitting disclosed replies, with the original repeat classifications held fixed. Count a remaining eligible reply by the same account on the same post once.
+
+```json
+{"disclosures":{
+ "prior":[[0,4,1,0,0,0],[0,4,1,0,0,0],[0,4,1,0,0,0],[0,4,1,0,0,0],[0,4,1,0,0,0]],
+ "current":[[1,4,1,0,0,0],[1,4,1,0,0,0],[1,4,1,0,0,0],[1,4,1,0,0,0],[1,4,1,0,0,0]]}}
+```
+
+`result.disclosureCheck` on the local account and the temporary review returns the following excerpt. This field may be absent or null for files without declarations. Display no comparative claim then. Keep the primary result visible and show the alternate result with its own reason if withheld. Use the same filter choices in both periods.
+
+```json
+{"score":125,"filteredGrowth":25,"disclosureCheck":{
+ "prior":{"marked":0,"removed":0,"filtered":20,"rate":4},
+ "current":{"marked":5,"removed":5,"filtered":20,"rate":4},
+ "score":100,"filteredGrowth":0,"reason":"","directionChanged":true,"fragile":false}}
+```
+
+`marked` counts pairs carrying at least one declared reply. `removed` counts only previously reviewed pairs no longer retained. `filtered` and `rate` are the alternative reviewed count and per-post rate. The alternative uses all original posts, including zeros. If either score is null, `directionChanged` is null. A change to or from flat counts as a change. `fragile` reports single-post sensitivity. This comparison is descriptive and cannot identify who wrote an unmarked reply, quantify the share of AI authors or estimate what would have happened without AI. No disclosure results enter listing, ranking or island design.
