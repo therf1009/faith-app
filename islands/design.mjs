@@ -45,11 +45,17 @@ export function identity(home, accounts) {
   const seed = hash.readUInt32LE(0)
   const motif = chooseMotif([home.craft, ...genres].join(' '), seed)
   const rest = accents.filter(a => a !== detail[motif])
-  const island = {
-    version: 1, seed, motif, palette: palette[hash[4] % palette.length],
-    landform: landforms[hash[5] % landforms.length], accents: [detail[motif], rest[hash[6] % rest.length]], method: 'local',
-  }
-  return { career, island, platforms, genres }
+  // Keep the original result in slot 0. The other slots sample disjoint
+  // palette offsets. Each option has its own silhouette and small accent.
+  const shifts = [0,1+hash[7]%2,3+hash[8]%3]
+  const islandOptions = shifts.map((offset,i) => ({
+    version: 1, seed: i ? hash.readUInt32LE(8+i*4) : seed, motif,
+    palette: palette[(hash[4]+offset) % palette.length],
+    landform: landforms[(hash[5]+i) % landforms.length],
+    accents: [detail[motif], rest[(hash[6]+offset) % rest.length]], method: 'local',
+  }))
+  const island = islandOptions[home.island_choice ?? 0]
+  return { career, island, islandOptions, platforms, genres }
 }
 
 // Only approved private counts may inform the personal narrative. An example
@@ -86,12 +92,16 @@ const schema = {
 export function designRequest(local) {
   if (!motifs.includes(local.motif) || !palette.includes(local.palette)) throw new TypeError('Invalid design context.')
   const context = JSON.stringify({ motif: local.motif, preferredPalette: local.palette })
+  const response = structuredClone(schema)
+  response.properties.motif = choice([local.motif])
   return {
     model: 'gemini-3.1-flash-lite',
-    input: 'Art-direct a handmade FAITH island. Preserve the suggested motif. Pick a coherent palette and silhouette ' +
-      'with two different accents readable at thumbnail size. Decoration only. Never infer identity, success, audience, ' +
-      'provenance or AI authorship. Return only the specified JSON values. Context: ' + context,
-    response_format: { type: 'text', mime_type: 'application/json', schema: structuredClone(schema) },
+    input: 'Choose art direction for one handmade FAITH island on dark glass. Preserve the subject. ' +
+      'Arrange a clear silhouette at 140 pixels. A cove is a curved edge, a terrace is scalloped and a ridge has cut corners. ' +
+      'Pick a palette near the preference and two distinct accents. Use a subject cue such as notes for a stage, ' +
+      'prints for a studio or flags for a trail, plus a contrasting small detail. Decoration only. ' +
+      'Never infer identity, success, audience, provenance or AI authorship. Return just the requested JSON. Context: ' + context,
+    response_format: { type: 'text', mime_type: 'application/json', schema: response },
   }
 }
 
@@ -104,4 +114,17 @@ export function applyDesign(local, output) {
       value.motif !== local.motif || !landforms.includes(value.landform) || !Array.isArray(value.accents) ||
       value.accents.length !== 2 || new Set(value.accents).size !== 2 || !value.accents.every(a => accents.includes(a))) return local
   return { ...local, ...value, method: 'model' }
+}
+
+// An injectable interface for an approved structured-output trial. No provider
+// client, token or network fallback is configured. A test double can exercise
+// both sides of the interface without giving it any personal information.
+export async function designWith(local, complete) {
+  if (typeof complete !== 'function') return local
+  try {
+    const response = await complete(designRequest(local))
+    return applyDesign(local, response?.output_text)
+  } catch {
+    return local
+  }
 }

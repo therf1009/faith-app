@@ -15,6 +15,7 @@ const fields = {
   local: ['id', 'complete', 'start', 'fictional', 'prior', 'current'],
   rules: ['id', 'decisions', 'excludeGenerated'],
   visibility: ['listed'],
+  design: ['choice'],
 }
 
 export function checkShape(value, allowed) {
@@ -69,6 +70,7 @@ export function createWorkspace(db, transaction, now, version) {
       role, revision, consentedAt: home?.consented_at ?? null, listed: Boolean(home?.listed),
       profile: home ? { name: home.name, craft: home.craft, goal: home.goal } : null,
       primary, accounts, samples: samples.all(), island: design?.island ?? null,
+      islandChoice: home?.island_choice ?? null, islandOptions: design?.islandOptions ?? [],
       career: design ? privateCareer(design.career, accounts.find(a => a.id === primary)) : null,
     }
   }
@@ -96,6 +98,11 @@ export function createWorkspace(db, transaction, now, version) {
     }
     const home = workspace.get(user)
     if (!home) throw new Refusal(403, 'Complete creator setup and grant permission first.')
+    if (data.action === 'design') {
+      if (![0,1,2].includes(data.choice)) throw new Refusal(400, 'Choose one of the three island looks.')
+      db.prepare('UPDATE workspaces SET island_choice=? WHERE user_id=?').run(data.choice,user)
+      return
+    }
     if (data.action === 'visibility') {
       if (typeof data.listed !== 'boolean') throw new Refusal(400, 'Choose whether to list your profile.')
       db.prepare('UPDATE workspaces SET listed = ? WHERE user_id = ?').run(Number(data.listed), user)
@@ -130,7 +137,7 @@ export function createWorkspace(db, transaction, now, version) {
   function update(user, data) {
     return transaction(() => {
       change(user, data)
-      if (['visibility', 'setup', 'add', 'remove'].includes(data.action)) members.refresh(user)
+      if (['visibility', 'setup', 'add', 'remove', 'design'].includes(data.action)) members.refresh(user)
       db.prepare('UPDATE users SET revision = revision + 1 WHERE id = ?').run(user)
       return read(user)
     })

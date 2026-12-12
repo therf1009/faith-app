@@ -12,7 +12,7 @@ const pageNumber = (text, max) => {
 export function createMembers(db) {
   // Write an explicit member projection only on profile and listing changes.
   // This service never reads credentials, goals, handles, counts or event logs.
-  const profile = db.prepare('SELECT member_id, name, craft, listed FROM workspaces WHERE user_id = ?')
+  const profile = db.prepare('SELECT member_id, name, craft, listed, island_choice FROM workspaces WHERE user_id = ?')
   const sources = db.prepare('SELECT platform, genres FROM channels WHERE user_id = ? ORDER BY rowid')
   const upsert = db.prepare(`INSERT INTO member_cards (id,user_id,sort_key,search,card) VALUES (?,?,?,?,?)
     ON CONFLICT(id) DO UPDATE SET sort_key=excluded.sort_key, search=excluded.search, card=excluded.card`)
