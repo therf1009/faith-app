@@ -1,11 +1,62 @@
-# FAITH · What are people in my field asking for?
+# FAITH · Is my audience growing, and what should I do next?
 
-**Product proposal for HackStage · 12 December 2026**  
-[Frontend specification with every screen and control](FAITH-Frontend.md)
+**Private creator workspace · HackStage product proposal · 12 December 2026**  
+[Interface and controls](FAITH-Frontend.md) · [Creator team research and commercial opportunities](FAITH-Teams.md)
 
-FAITH helps a creator see which trends in their field are backed by independent audience responses. It studies **other people's posts and public conversations around the creator**. The creator's stated interests and publishing channels guide the search. Their work is never scanned for AI or given an authenticity score.
+A creator authorises analysis of their own accounts. FAITH measures how people respond to their work, checks whether artificial activity changes that picture and identifies an opportunity worth testing. The creator's work never receives an AI-authorship verdict. Fan profiles, public scores and partner access are outside the first release.
 
-## One product for different creators
+## The first screen answers three questions
+
+| Question | What the creator sees | Which data can change it? |
+| --- | --- | --- |
+| Is my own audience responding more? | A personal FAITH score with the underlying counts, previous period and data coverage | Only the creator's own comparable results, using the same measurement rules in both periods |
+| How much does filtering matter? | Observed and adjusted performance side by side, plus separate evidence for synthetic content and artificial activity in the wider market | The creator's engagement affects the first comparison. External posts affect the market view only. |
+| What can I do with this information? | One proposed booking, collaboration, affiliate pilot or creative experiment, with evidence for and against | The creator's goals and constraints, their own audience requests and the surrounding market |
+
+**Design principle.** Someone spamming a creator should not be able to lower their score simply by increasing the share of bad traffic. Count qualifying responses after removing supported invalid activity. Never multiply performance by a “human percentage” or penalise the creator for what others publish.
+
+## A personal score that can be checked by hand
+
+For the first version, measure **audience response per comparable post**. A score of 100 means the creator has maintained their previous response rate. A score of 150 means it grew by 50%. This index has no upper cap. It measures one kind of performance and says nothing about artistic merit or the probability that a person is human.
+
+1. Select the creator's account, platform, format and organic or paid distribution. Keep these fixed. Use two consecutive 28-day publishing windows ending seven days before the last complete observation day. Count only the first seven days after each post. Show the dates and time zone. Exclude posts with partial observation from both the total and the denominator and show their count.
+2. For each eligible post, count distinct source-scoped accounts with at least one substantive on-topic reply. Count the same account once on each post it responded to. Include criticism, questions and requests. Exclude the creator's own replies, duplicate event IDs, obvious off-topic advertising and unintelligible replies from both series. Keep genuine zero-response posts in the denominator.
+3. The **observed** series counts eligible account–post pairs before the automation checks. The **filtered** series removes a pair only when every otherwise qualifying reply for that pair was excluded by a supported automation or coordination rule. Never remove an entire person because of a single suspicious comment. A second valid reply preserves the pair.
+4. In each window divide qualifying pairs by eligible posts. **FAITH score = 100 × current filtered rate ÷ previous filtered rate.** Compute the observed comparison the same way. Show both series, the difference and the exclusion reasons. Use unrounded numbers for arithmetic. Keep raw platform totals separately.
+
+| Fictional example | Previous 28 days | Current 28 days | Change |
+| --- | ---: | ---: | ---: |
+| Eligible posts | 10 | 10 | Same volume |
+| Observed account–post pairs | 100 | 240 | +140% |
+| Pairs set aside under the rules | 20 | 120 | Inspect reasons |
+| Filtered account–post pairs | 80 | 120 | +50% |
+| Filtered responses per post | 8 | 12 | +50% |
+| Personal FAITH score | 100 | **150** | **+50%** |
+
+Here the observed index is 240 and the filtered index is 150. The 90-point gap describes what the rules changed. It cannot establish that AI caused 90 points of growth. Report how many exclusions came from confirmed automation, promotional patterns and any other rules. Keep uncertain signals available in a separate scenario. A stricter scenario recalculates both windows and never silently replaces the default.
+
+**When to abstain.** Show counts without a score if the baseline is zero, account keys are unavailable, the source cannot support this use, collection is incomplete or the windows are materially different. Start the demo with a provisional minimum of five comparable posts per period and 20 qualifying baseline pairs. A complete current period with zero responses can score zero. New creators see “Building your baseline” and a description of what is missing. Check whether removing one exceptional post reverses the direction. If so, label growth fragile and show the outlier.
+
+Keep one score per comparable series. The creator chooses the primary channel. Other channels appear beside it. Never sum audiences across platforms, use another creator as the denominator or change weights when data goes missing. Show returning participation, retention, saves, registrations and sales as corroborating outcomes with their own units. They answer different questions.
+
+## How to separate AI influence from other activity
+
+AI authorship, automation and manipulation are different observations. A fan can use AI to translate a sincere request. A paid human can post spam. A genuine viewer may enjoy a generated video. Record the evidence for each finding separately.
+
+| Channel | Evidence and test | How FAITH uses it |
+| --- | --- | --- |
+| Other creators' posts | Group the same work across reposts. Inspect disclosures and component-specific provenance. Run a tested media model only on permitted external material. | Show trend growth with and without disclosed generated works. Model-only flags are a sensitivity test. Never change the personal score. |
+| Comments and live chat | Remove explicitly identified automated replies and supported promotional clusters. Show repeated templates, timing and spread. A text classifier can prompt review. | Recompute affected account–post pairs. Style, short praise, a translation or an AI writing guess alone never removes a reply. |
+| Views, streams and watch time | Use source-reported invalid traffic where available. For aggregate data compare time-matched views, watch duration, referrals and return behaviour. Check for paid promotion, a release or press coverage. | Display source totals, any documented corrections and anomalies. Never subtract an estimated bot fraction from aggregate views. If the source already corrected a figure, use it once. Views cannot change the response score. |
+| Likes, follows, saves and shares | Look for synchronized bursts and rapid reversals, with source and account evidence where supplied. Distinguish paid delivery from organic activity. | Keep these as context. Aggregate bursts alone get a review note. Do not equate paid reach, viral growth or a giveaway with AI. |
+| Reposts, mentions and hashtag flooding | Track original works, unique publishing accounts and repeated campaigns separately. A hundred copies of one work can drive exposure without a hundred distinct creative contributions. | Report post volume alongside unique works and retained requests. Show when the conclusion depends on one publisher. |
+| Referral clicks, leads and affiliate orders | Deduplicate event IDs. Check for invalid clicks reported by the provider. Reconcile confirmed sign-ups, cancellations, returns and settled orders. | A click spike alone cannot justify a partnership. Show commercial outcomes separately with reporting dates and attribution limits. |
+
+**Illustrative trend check.** Comparable samples contain 80 distinct works in the previous period and 160 now. Of those, 10 and 80 respectively disclose full generation. Observed volume doubled. The remainder rose from 70 to 80, or 14.3%. The 80 remaining works can include unknown or assisted material. This is a comparison of sampled supply, not proof of lost human reach. Show distinct listener or viewer requests separately.
+
+**Operational limit.** [YouTube's engagement documentation](https://support.google.com/youtube/answer/2991785?hl=en) explains why published counts can be revised. [Research on short social posts](https://arxiv.org/abs/2506.09975) illustrates the challenge of identifying generated text. Missing evidence stays unknown.
+
+## Surrounding trends for any creator
 
 The creator picks a goal and tells FAITH where they publish. Three optional filters can work alone or together.
 
@@ -24,40 +75,7 @@ Start with every selected publishing platform. Suggest additional sources when t
 | Streamer | Which community should I approach for a collaboration? | Repeated crossover requests across different channels |
 | Visual artist | Is there interest in a workshop? | Requests for classes, dates and registration, separated from praise for images |
 
-**First demo.** A musician chooses a booking opportunity. Then switch to a food creator and show the same engine finding requests for a tutorial. The second example tests whether the design really works outside music. The creator can choose any topic. The demo must clearly indicate where it has sample coverage.
-
-## The most important design decision
-
-A fan can genuinely love a generated song. Someone can also paste the same promotional comment under twenty live performances. Treating every reply under an AI track as fake would lose useful evidence. Treating every reply under a concert clip as genuine would reward spam.
-
-| Question | Unit of analysis | Effect |
-| --- | --- | --- |
-| What content is circulating? | External posts grouped by work | Identify disclosed generation, flag uncertain media and show which works contribute to a trend. |
-| How independent is the discussion? | Replies, account patterns and timing | Collapse duplicates and optionally set aside coordinated-looking activity. Never declare a person a bot. |
-| What do people actually want? | Evidence in a relevant reply | Separate praise, criticism, requests, concrete intent and uncertainty. |
-| Which opportunity fits? | Compatible options and comparable samples | Recommend an action with counts and limitations. The creator decides. |
-
-## The 60-second demo
-
-Take a fictional indie musician who is available for two shows. A third show conflicts with their calendar. Start with the same observation period and source for both cities. Numbers below are illustrative and come from a single fictional source.
-
-| Measure | Bucharest | Cluj-Napoca |
-| --- | ---: | ---: |
-| All comments on relevant posts | 500 | 300 |
-| Accounts expressing live interest / accounts with a musical opinion, all music and activity | 36 / 100 | 26 / 100 |
-| After excluding posts with disclosed generated music | 18 / 80 | 25 / 90 |
-| After also setting aside coordinated-looking replies | 12 / 60 | 24 / 80 |
-| Share expressing live interest in the filtered sample | 20% | 30% |
-
-1. Select **Indie** and compare the two cities. Bucharest leads by comment volume and by the unfiltered share expressing interest in live music.
-2. Select **Filtered** and open **What changed?** The first step shows what **Exclude disclosed AI content** removed. Open a post whose author describes the song as generated. Its audience's replies are still available in the separate discussion view.
-3. Toggle **Filter repeated promotion** off and back on. Inspect a burst of copied ticket requests and compare it with a genuine discussion after a concert.
-4. Open **Live interest**. “Când mai cântați la Cluj?” asks about a show. “Piesa e superbă” praises the song. “Nu aș plăti pentru asta” is a negative opinion. Only the first is positive evidence of live interest.
-5. Pick the compatible Cluj show. The one-page brief says **24 of 80 distinct accounts discussing indie music in the Cluj sample expressed live interest**. It cannot say that 24 people will buy tickets, live in Cluj or already follow this musician.
-
-The interesting moment is the ranking change. Each result should lead to the posts and replies behind it. If switching filters leaves the answer unchanged, show that too.
-
-## How the filtering works
+## How the market and opinion filters work
 
 ### 1. Find the surrounding conversation
 
@@ -65,7 +83,7 @@ Query the available sources for the selected places, topics and related accounts
 
 Use event listings, geotags, venues and explicit mentions to identify a local discussion. Store the reason. A caption in Romanian does not establish residence. Keep ambiguous locations in topic results but outside city comparisons. Avoid assuming that someone commenting on a scene follows the creator.
 
-Exclude known creator-authored posts and matched reshares of their material. If ownership is unclear, keep the item out of automated media checks until resolved. The creator's own recordings, scripts, captions and portfolio never enter a detection model. An authorised export of replies to the creator may be displayed as a separate feedback group, without classifying the parent work or blending it into the comparison.
+Keep the creator’s account and matched reshares out of the external trend sample. Their authorised performance records and audience replies belong in the private analysis. Never classify the origin of the creator’s own work.
 
 Group reshares by canonical work ID or permitted media fingerprint. Count a work once per topic, source and period to measure how widely a trend appears. Preserve distinct replies across its posts. Keep original post volume visible so users can see when one recording or clip accounts for most of a trend.
 
@@ -87,21 +105,21 @@ For authorised music clips, test an existing [music classifier](https://huggingf
 
 Use a separate evaluator for each media type. For images, video and text, begin with explicit disclosures and available provenance. If a valid model or media access is missing, display **Not analysed** for that check. Never transfer an audio score to a video, person or comment.
 
-### 3. Filter interactions independently
+### 3. Use the same interaction rules on both datasets
 
 - Remove duplicate source IDs before counting. Preserve raw counts before optional filtering. A source must support this analysis and supply the relevant fields.
 - Normalise case, spaces and URLs for matching. Preserve the original language, punctuation and negations for interpretation. Multiple comments from one account can contain different opinions, but that account contributes at most once to each group's request share.
-- As a first test rule, flag an identical promotional message of at least eight words copied by five or more accounts across three or more posts within ten minutes. Show the repeated phrase, account count, post count and elapsed time. Apply the filter only to those replies. A viral burst, an emoji, a polished sentence or a short “Bravo!” alone is insufficient.
-- Keep relevant replies under excluded works in **Wider discussion**. Recalculate this view without the content exclusions, keeping the interaction filter unchanged. A real request under an AI song remains discoverable. Avoid double counting accounts that appear in both views.
+- As a first test rule, flag an identical promotional message of at least eight words copied by five or more accounts across three or more posts within ten minutes. Show the repeated phrase, account count, post count and elapsed time. Apply the filter only to matching promotional replies. If the phrase was requested as part of a fan campaign, label that context and move the cluster to review. Record any correction and recompute both periods. A viral burst, an emoji, a polished sentence or a short “Bravo!” alone is insufficient.
+- Keep relevant replies under excluded works in **Wider discussion**. Recalculate this view without the content exclusions, keeping the interaction filter unchanged. A real request under an AI song remains discoverable. These external filters never modify the personal score. Avoid double counting accounts that appear in both views.
 - Missing account keys prevent deduplication. Retain the comment in raw counts and explain its exclusion from account-level metrics. Do not equate an account with a verified person.
 
 ### 4. Extract opinions and recommend an action
 
 Start with Romanian and English examples. Record the topic, stance, request type, intent and an evidence phrase for each relevant reply. Use rules for explicit requests and negation. A language model may help if the source permits processing. Require structured output and verify the supporting phrase against the reply. Keep criticism visible. Mark sarcasm, ambiguous targets and unsupported inferences uncertain.
 
-**Request share = distinct accounts with explicit intent matching the goal ÷ distinct accounts with an interpretable on-topic contribution.** Compute per group, per platform and per period. Mixed intent stays in the denominator only. Recalculate both counts after each change. Keep likes and views separate. For trends, compare the share in two equal windows and report the change in percentage points. Suppress the change if the earlier sample is missing or too small. For a discovery view, surface themes by distinct contributors and show the change in each theme's share of the same discussion.
+For opportunity and trend comparisons, use a separate measure. **Request share = distinct accounts with explicit intent matching the goal ÷ distinct accounts with an interpretable on-topic contribution.** Compute per group, per platform and per period. Mixed intent stays in the denominator only. Recalculate both counts after each change. Keep likes and views separate. For trends, compare the share in two equal windows and report the change in percentage points. Suppress the change if the earlier sample is missing or too small. For a discovery view, surface themes by distinct contributors and show the change in each theme's share of the same discussion.
 
-For the prototype, require 30 contributing accounts, five distinct works and three distinct publishers per market or topic group. Withhold a winner if one publisher accounts for over half the contributors, the groups are incomparable or evidence is too sparse. For an individual peer's own page, omit the publisher threshold and label the result as specific to that page. These are provisional demo settings. Show the actual counts and let the user inspect the limits.
+For an external market comparison, require 30 contributing accounts, five distinct works and three distinct publishers per market or topic group. Withhold a winner if one publisher accounts for over half the contributors, the groups are incomparable or evidence is too sparse. For an individual peer's own page, omit the publisher threshold and label the result as specific to that page. These are provisional demo settings. Show the actual counts and let the user inspect the limits.
 
 Compare options within each platform. Never add platform audiences or claim to identify the same person across services. Use only sources with adequate comparable coverage on both sides. Show agreement or disagreement across sources. When rankings conflict, display **Mixed evidence** and let the user decide. When only one source qualifies, identify it in the recommendation.
 
@@ -109,22 +127,25 @@ Match opportunities to the creator's goal and constraints first. For a show, che
 
 ## Backend and platform coverage
 
-Use one Next.js and TypeScript application. Keep analysis functions separate from request handling. Validate incoming records and responses with Zod. Begin with reproducible example files and a session in the browser. Add persistent storage and scheduled connectors when there is approved data to refresh. A separate model process is only needed if the selected classifier requires it.
+Start with a single TypeScript application, Next.js routes and Zod validation. Keep the score, source checks and matching algorithms in separate testable functions. A language model may extract opinion labels when permitted. Only deterministic code calculates the score. Model or connector failures must not turn a missing observation into zero.
 
-| Component | Contract |
+### Two data paths, one private workspace
+
+1. **Creator data.** The creator selects an account, reads which fields will be processed and for what purpose, and authorises read-only access or provides a permitted export. Record the account, permissions, time, expiry and revocation. Import post metadata, engagement and available outcomes. Never request private messages or passwords. Keep the creator's creative media outside authorship checks.
+2. **External context.** Use allowed sources for place, topic and related-account research. Record coverage and allowed uses per source. A connection to one creator does not confer access to other accounts' private analytics or blanket permission to analyse third-party material.
+3. **Storage.** Use labelled fictional snapshots for the demo. For live data, enforce creator-specific access on every request, keep credentials server-side, minimise raw text, scope account keys to the source and creator, and apply source-specific refresh and deletion windows. Disconnect stops collection. Deletion removes the selected import and invalidates affected scores and briefs. The only output to a team is a creator-reviewed export.
+
+| Request | Responsibility |
 | --- | --- |
-| Creator context | Goals, publishing platforms, account references to exclude, related accounts, topics, places, language, date window and constraints. No creator media required. |
-| Source connector | Returns permitted post IDs, publisher keys, links, timestamps, context, disclosures, reply IDs, source-scoped account keys and permitted text or media references. Records access limits and freshness. |
-| Analysis | Retains a reason for inclusion, exclusion or uncertainty on each record. Stores media findings separately from interaction flags and opinion labels. |
-| Comparison | Per-source counts and shares before and after each filter, denominators, evidence references, coverage gaps, trend changes and eligibility reasons. |
-| Brief | Selected action, rationale, sample size, period, sources, opposing evidence and limitations. Exclude usernames, raw replies and private notes. |
+| GET /api/sources | Show support for account insights, comments, media checks, trend discovery, derived metrics and export separately. Include permissions and last refresh. |
+| POST /api/imports | Validate ownership, report type, time coverage, post IDs, timestamps, unique event keys and source corrections. A sample is visibly separate from a real import. |
+| GET /api/performance | Return matched windows, post and pair counts, unadjusted and filtered rates, score, coverage, excluded reasons, stability and rule version. |
+| POST /api/scans and POST /api/scans/{id}/compare | Query permitted market context, then recalculate only the external comparison from the snapshot. Reject stale revisions. |
+| GET /api/evidence | Return redacted, paged evidence for an owned score or external comparison. Keep labels, exceptions and source provenance inspectable. |
+| POST /api/opportunities | Check goals, dates and restrictions. Assemble one action and one counterargument with separate creator and market references. Never send it automatically. |
+| DELETE /api/connections/{id} and DELETE /api/imports/{id} | Stop collection or remove saved data respectively. Confirm ownership and report what changed. |
 
-**Proposed requests**
-
-- `GET /api/sources` lists supported functions, coverage, sample profiles and available opportunities.
-- `POST /api/scans` validates the creator's scope and returns a snapshot ID, source states and baseline results. Reject invalid dates and duplicate or broken record references. Keep missing fields unknown.
-- `POST /api/scans/{id}/compare` recalculates from that snapshot using the view, filters, goal and constraints. Return a revision so stale responses cannot overwrite current choices.
-- `GET /api/scans/{id}/evidence` pages through permitted, redacted supporting records for a metric or exclusion reason. Print the current brief from the same comparison response.
+**Access checks before going live.** [Meta documents professional-account and media insights](https://developers.facebook.com/docs/insights/references/). [YouTube's additional analytics policy](https://developers.google.com/youtube/terms/derived-metrics-policy?hl=en) describes conditions for custom scores and sentiment. Verify the applicable amendment and approval before using API data in a derived metric. Keep incompatible sources out of that calculation. The UI labels every FAITH number as an independent calculation.
 
 ### What “all platforms” means in practice
 
@@ -139,16 +160,23 @@ Include every platform relevant to the creator in the source list. Evaluate disc
 
 Use source-specific identifiers, avoid cross-platform identity matching, minimise retention and remove unavailable records on refresh. Keep live, imported and sample results visibly separate. If a connector fails, show partial coverage and let the user retry it without losing successful results.
 
-## Build order after product agreement
+## The 24-hour build after product agreement
 
-| Time budget | Result to prove |
+| Time | Deliverable |
 | --- | --- |
-| Hours 0–3 | Agree on the two examples, define request types and prepare a small labelled dataset. Test access to one relevant source and the feasibility of the audio check early. |
-| Hours 3–8 | Connect a single scan to the actual rules and a working comparison. Changing either filter updates counts independently. |
-| Hours 8–14 | Add evidence inspection, source coverage, opinion grouping and opportunity matching. Run the second creator example without changing the engine. |
-| Hours 14–18 | Finish the brief, mobile layout and accessible transitions. Integrate a tested media check or live source if available. Label actual coverage. |
-| Hours 18–24 | Check false positives and sparse samples, deploy, rehearse and prepare a reliable offline demo. Cut decorative motion before cutting the evidence view. |
+| Hours 0–3 | Define example imports for a musician and a second creator. Verify actual connector permissions, available fields and possible audio checks early. |
+| Hours 3–8 | Compute both response series and reproduce the score by hand. Connect the private home screen and an evidence drawer. |
+| Hours 8–14 | Add the external trend comparison, independent filters for posts and replies, a view anomaly and a missing-data example. |
+| Hours 14–18 | Link one opportunity to both evidence sets. Add a private one-page export. Test a non-music example. |
+| Hours 18–24 | Validate sample coverage, false alarms, mobile use and an offline fallback. Deploy and rehearse. Defer live integrations without verified access. |
 
-**Acceptance tests.** A generated song with an honest request remains visible in wider discussion. A real concert with copied promotions loses only the flagged replies. AI artwork does not exclude a song. A busy release day with varied messages passes. A missing platform never counts as zero. A creator's own work is never scanned. Changing the goal switches intent categories. An unavailable show cannot win. A small or divided sample produces an explicit uncertainty state. The exported brief matches the selected filters and counts.
+**Demo script.** A musician sees 12 qualifying responses per release, up from 8. They inspect why observed response grew faster. A generated-post surge in the wider scene explains most of a trend's apparent growth. A Cluj request, “Când mai cântați la Cluj?”, appears under several of the musician's own releases. Those requests still matter. Compare compatible shows, rule out a date conflict and propose a local waitlist before promising ticket sales. Switch to a food creator with audience requests that contradict a sponsorship offer.
 
-**Decision before implementation.** Identify the first data sources the team can actually use and a small set of examples with known origin. Until those are tested, describe the prototype as filtering observable evidence in a sample. Claims about comprehensive coverage or verified human opinion would exceed the evidence.
+**Acceptance checks**
+
+- Inject 1,000 known automated replies. The observed count can change. The filtered rate stays fixed when clean pairs are unchanged. Add one valid reply to an excluded pair and it counts once.
+- Triple the external generated content. Only the market view changes. Keep genuine replies under those works available for wider discussion.
+- Confirm that a release-day spike alone, AI cover art, legitimate paid distribution and a translated comment do not trigger automatic rejection. A source-corrected view total is never adjusted twice.
+- Test equal rates with different posting frequency, zero and sparse baselines, missing account keys, an unusually successful post, conflicting sources and a withdrawn connection.
+- Hand-label Romanian and English examples across niches. Hold back entire campaigns for evaluation. Report false exclusions of real requests, missed promotional clusters, unknown coverage and how often the recommendation changes. Version and revisit the prototype thresholds before real use.
+- A review scenario cannot silently replace the saved score. An export includes source and dates, excludes usernames and private notes, and cannot publish a fan profile.
