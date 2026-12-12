@@ -1,7 +1,7 @@
 import { clamp } from './basics.js'
 import * as channel from './channel.js'
 import { EMPTY, choices, pick, range } from './directory.js'
-import { loadFeed } from './forum-data.js'
+import { NO_FORUM, forumPage, loadFeed } from './forum-data.js'
 import * as talk from './forum.js'
 import { lens } from './lens.js'
 import { LOOKS } from './looks.js'
@@ -26,7 +26,7 @@ const blank = () => ({
   result: null, pick: null, reviewed: false, pending: false, leaving: false, error: null, retry: null, news: null,
   filters: { ...EMPTY, sort: 'name' }, more: false, place: { y: 0, key: null },
   look: { level: 0, region: null, id: null }, island: null, from: '#feed',
-  feed: null, liked: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
+  feed: null, forum: null, drafts: new Map(), editing: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
   home: null, selected: null, preview: null,
   memberId: null, group: null, memberFilters: members.defaults(),
@@ -132,7 +132,9 @@ async function load() {
   if (!feed) return
   const home = await request('/api/workspace')
   if (!home) return
-  state.home = home
+  const forum = await request(forumPage(1))
+  if (!forum) return
+  Object.assign(state, { home, forum })
   // Somebody who was removed from the database is not in the feed either.
   const known = new Set(people.map(p => p.id))
   state.feed = {
@@ -387,6 +389,8 @@ function route(hash, moveFocus = true) {
   if (address() !== location.hash) history.replaceState(null, '', address())
   if (signedIn() && !isle && (state.stage === 'map' || (!state.island && needsScene()))) unfold()
   paint()
+  // Others may have posted or left since, so the saved posts are asked for again.
+  if (state.stage === 'feed' && !['feed', 'loading'].includes(last)) turnTo()
   const back = last !== state.stage && last !== 'loading' && !state.post
   const row = back && state.stage === 'list' && state.place.key && $(`[data-key="${CSS.escape(state.place.key)}"]`)
   if (moveFocus || row) (row || (state.user ? $('#view h1') : $('#email')))?.focus({ preventScroll: true })
@@ -620,14 +624,42 @@ const ACTIONS = {
     if ((state.result || await analyze()) && state.id === id) visit(`#${id}/${steps()[0]}`)
   },
   visit: hash => visit('#' + hash),
-  like(id) {
-    if (!state.liked.delete(id)) state.liked.add(id)
-    const spot = $(`[data-like="${CSS.escape(id)}"]`)
-    replace(spot, talk.like(state, state.feed.posts.find(p => p.id === id)))
-    if (state.liked.has(id)) spot.querySelector('svg').classList.add('beat')
+  async like(id) {
+    if (busy.has(id)) return
+    const mine = state
+    const liked = !talk.reactions(state, entry(id)).on
+    busy.add(id)
+    setLike(id, liked)
+    if (liked) $(`[data-like="${CSS.escape(id)}"] svg`)?.classList.add('beat')
+    try {
+      await change({ action: 'like', id, liked })
+    } catch (error) {
+      if (mine !== state) return
+      setLike(id, !liked)
+      trouble(id, error.message)
+    } finally {
+      busy.delete(id)
+    }
+  },
+  edit(id) {
+    state.editing.add(id)
+    state.open.add(id)
+    retalk(id)
+    $('#t-' + CSS.escape(id))?.focus()
+  },
+  remove: id => modal(talk.farewell(id, 'post')),
+  unreview: id => modal(talk.farewell(id, 'review')),
+  erase,
+  async page(n) {
+    if (await turnTo(Number(n))) {
+      const title = $('.feed-title')
+      title?.scrollIntoView({ block: 'start' })
+      title?.focus({ preventScroll: true })
+    }
   },
   reviews(id) {
     if (!state.open.delete(id)) state.open.add(id)
+    state.editing.delete(id)
     retalk(id)
   },
   seek,
@@ -682,28 +714,162 @@ const ACTIONS = {
   },
 }
 
+/* ---------------------------------------------------------------- saved posts */
+
+const busy = new Set()
+let turns = 0
+let writes = 0
+const entry = id => state.forum?.items.find(p => p.id === id) ?? state.feed.posts.find(p => p.id === id)
+
+/** Saves one thing. Resolves to null when somebody else is signed in by now. */
+async function change(body) {
+  const mine = state
+  const response = await send('/api/forum', body).catch(() => null)
+  if (mine !== state) return null
+  if (!response) throw new Error('FAITH did not answer, so this may not be saved. Check the connection and try again.')
+  if (response.status === 401) return signedOut('Your session has ended. Sign in again.', response.data.registration)
+  if (!response.ok) throw new Error(response.data.error || 'This was not saved. Try again.')
+  writes++
+  return response.data
+}
+
+/** Loads a page of saved posts. Only the newest request counts, and never one from before a change. */
+async function turnTo(page = state.forum?.page ?? 1) {
+  const mine = state
+  const turn = ++turns
+  const seen = writes
+  const response = await send(forumPage(page)).catch(() => null)
+  if (mine !== state || turn !== turns) return false
+  if (response?.status === 401) return Boolean(signedOut('Your session has ended. Sign in again.', response.data.registration))
+  if (seen !== writes) return turnTo(page)
+  const before = state.forum
+  if (!response?.ok) {
+    state.forum = { ...(before ?? NO_FORUM), loading: false, lost: page }
+    showEntries()
+    return false
+  }
+  // The last post of a page may be gone.
+  if (!response.data.items.length && page > 1) return turnTo(Math.max(1, Math.ceil(response.data.total / response.data.limit)))
+  state.forum = response.data
+  showEntries()
+  const own = (forum, id) => JSON.stringify(forum?.demo.find(d => d.id === id))
+  for (const { id } of [...(before?.demo ?? []), ...state.forum.demo]) if (own(before, id) !== own(state.forum, id)) retalk(id)
+  return true
+}
+
+function showEntries() {
+  const spot = $('[data-entries]')
+  if (!spot) return
+  replace(spot, talk.entries(state))
+  paint()
+}
+
+/** After unlisting or withdrawing, what was on the page is not true any more. */
+function renewForum(everything) {
+  state.forum = { ...NO_FORUM, loading: true }
+  state.editing.clear()
+  if (everything) state.drafts.clear()
+  showEntries()
+  turnTo(1)
+}
+
+/** What this account added to an example. It is made when there is none yet. */
+function added(id) {
+  const { demo } = state.forum
+  return demo.find(d => d.id === id) ?? demo[demo.push({ id, liked: false, review: null }) - 1]
+}
+
+function setLike(id, liked) {
+  const post = entry(id)
+  if (!post) return
+  if (post.by) added(id).liked = liked
+  else if (post.liked !== liked) Object.assign(post, { liked, likes: post.likes + (liked ? 1 : -1) })
+  const spot = $(`[data-like="${CSS.escape(id)}"]`)
+  if (spot) replace(spot, talk.like(state, post))
+}
+
+function setReview(id, review) {
+  const post = entry(id)
+  if (!post) return
+  if (post.by) added(id).review = review
+  else post.reviews = [...(review ? [{ ...review, mine: true, author: null }] : []), ...post.reviews.filter(r => !r.mine)]
+  retalk(id)
+}
+
+function trouble(id, text) {
+  const spot = $(`[data-trouble="${CSS.escape(id)}"]`)
+  if (spot) spot.textContent = text
+}
+
+async function erase(id, what) {
+  if (busy.has('erase')) return
+  const mine = state
+  busy.add('erase')
+  try {
+    if (!await change({ action: what === 'post' ? 'delete' : 'unreview', id })) return
+    state.drafts.delete(id)
+    $('#info').close()
+    if (what === 'post') {
+      await turnTo()
+      if (mine === state) ($('.feed-title') ?? $('#words'))?.focus({ preventScroll: true })
+    } else {
+      setReview(id, null)
+      $(`[data-key="reviews-${CSS.escape(id)}"]`)?.focus({ preventScroll: true })
+    }
+    if (mine === state) $('#status').textContent = what === 'post' ? 'Post deleted' : 'Review deleted'
+  } catch (error) {
+    const problem = mine === state && $('#info .problem')
+    if (problem) problem.textContent = error.message
+  } finally {
+    busy.delete('erase')
+  }
+}
+
 /** Draws the likes and reviews of one post again and leaves the rest of the page alone. */
 function retalk(id) {
   const spot = $(`[data-talk="${CSS.escape(id)}"]`)
+  if (!spot) return
   drawn.delete(spot)
-  replace(spot, talk.talk(state, state.feed.posts.find(p => p.id === id)))
+  replace(spot, talk.talk(state, entry(id)))
 }
 
-/** What visitors write is kept on this page only, until it is loaded again. */
-function publish(form) {
+/** Saves a post or a review. What was typed stays in the form until the server has it. */
+async function publish(form) {
+  if (form.ariaBusy === 'true') return
+  const mine = state
   const data = new FormData(form)
   const text = String(data.get('text') ?? '').trim()
-  if (!text) return
-  if (form.id === 'compose') {
-    state.feed.posts.unshift({ id: 'mine-' + Date.now(), by: '', at: 'Now', text, likes: 0, stats: [], reviews: [] })
-    $('#view').dataset.view = ''
-    $('#status').textContent = 'Posted'
-    paint()
-  } else {
-    const id = form.dataset.review
-    state.feed.posts.find(p => p.id === id).reviews.unshift({ by: '', stars: Number(data.get('stars')), text })
-    $('#status').textContent = 'Review published'
-    retalk(id)
+  const problem = form.querySelector('.problem')
+  problem.textContent = ''
+  if (!text) {
+    problem.textContent = 'Write something first.'
+    return form.elements.text.focus()
+  }
+  const id = form.dataset.review ?? ''
+  const stars = Number(data.get('stars'))
+  const shared = id ? Boolean(entry(id)?.shared) : Boolean(state.home.listed) && data.get('audience') === 'all'
+  form.ariaBusy = 'true'
+  try {
+    if (!await change(id ? { action: 'review', id, stars, text, shared } : { action: 'post', text, shared })) return
+    // Anything typed while this was on its way is a new draft.
+    if (String(new FormData(form).get('text')).trim() === text) state.drafts.delete(id)
+    if (id) {
+      state.editing.delete(id)
+      setReview(id, { stars, text })
+      $(`[data-key="edit-${CSS.escape(id)}"]`)?.focus({ preventScroll: true })
+    } else {
+      if (!state.drafts.has('')) {
+        // reset() would bring back a draft that the page was drawn with.
+        form.elements.text.value = ''
+        if (form.elements.audience) form.elements.audience.value = 'me'
+      }
+      await turnTo(1)
+    }
+    if (mine === state) $('#status').textContent = (id ? 'Review saved. ' : 'Post saved. ') + (shared ? 'Everyone signed in can see it' : 'Only you can see it')
+  } catch (error) {
+    if (mine === state) problem.textContent = error.message
+  } finally {
+    form.ariaBusy = 'false'
   }
 }
 
@@ -745,6 +911,7 @@ async function saveSpace(form) {
     } else {
       state.home = data
       state.preview = null
+      if (['visibility', 'revoke'].includes(body.action)) renewForum(body.action === 'revoke')
       if (body.action === 'add') state.selected = data.accounts.at(-1).id
       else if (!data.accounts.some(a => a.id === state.selected)) state.selected = data.primary
     }
@@ -792,6 +959,11 @@ document.addEventListener('submit', event => {
   // The results are already up to date. On a phone this puts the keyboard away.
   if (event.target.id === 'filters') document.activeElement.blur()
   if (event.target.id === 'compose' || event.target.dataset.review) publish(event.target)
+})
+/** What is being written outlives an error and a look at another page, but not signing out. */
+ui.addEventListener('input', ({ target }) => {
+  const form = target.form
+  if (form?.matches('#compose, .write')) state.drafts.set(form.dataset.review ?? '', Object.fromEntries(new FormData(form)))
 })
 ui.addEventListener('input', ({ target }) => {
   if (target.form?.id === 'auth') {

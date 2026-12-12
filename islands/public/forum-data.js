@@ -21,3 +21,12 @@
  * plan:   { by, title, note }                 the next step with the most requests
  */
 export const loadFeed = get => get('/api/feed')
+
+/**
+ * What people saved in this FAITH, ten posts at a time, newest first.
+ * forum: { page, limit, total, items, demo }
+ * item:  { id, at, text, mine, shared, author, likes, liked, reviews }  likes are counted, never scripted
+ * demo:  { id, liked, review }                what this account added to an example post
+ */
+export const forumPage = page => '/api/forum?page=' + page
+export const NO_FORUM = { page: 1, limit: 10, total: 0, items: [], demo: [] }
