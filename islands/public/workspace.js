@@ -1,6 +1,7 @@
+import { localActivity } from './local-activity.js'
 import { esc, num, many, button, arrow } from './views.js'
 
-const pct = n => n == null ? 'Unavailable' : (n > 0 ? '+' : '') + num(n) + '%'
+const pct = n => n == null ? 'Unavailable' : (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n)) + '%'
 const chip = (title, action, kind = 'chip') => button(title, action, { kind })
 const link = (title, action) => chip(title, action, 'plain-button')
 const field = (name, title, max, value = '', placeholder = '', extra = 'required') => `<div class="field-row">
@@ -8,13 +9,14 @@ const field = (name, title, max, value = '', placeholder = '', extra = 'required
   <input id="own-${name}" name="${name}" maxlength="${max}" placeholder="${esc(placeholder)}" value="${esc(value)}" ${extra}>
 </div>`
 const check = (name, title) => `<label class="check"><input type="checkbox" name="${name}" required><span>${title}</span></label>`
-const submit = label => `<p class="problem" role="alert"></p><button class="main" type="submit">${label}${arrow}</button>`
+const submit = (label, key = '') => `<p class="problem" role="alert"></p><button class="main" type="submit"${key && ` data-key="${key}"`}>${label}${arrow}</button>`
 const pane = (title, content) => `<div class="space-dialog">
   ${link('Close','close')}<h2 id="info-title">${title}</h2>${content}
 </div>`
 const who = p => [p.platform, p.handle, p.format, p.distribution].map(esc).join(' · ')
 const source = (home, p) => {
   if (p.source === 'sample') return 'Fictional example · ' + (home.samples.find(s => s.id === p.sample)?.name ?? p.sample)
+  if (p.source === 'local') return p.fictional ? 'Fictional reply file' : 'Counts from your reply file'
   return { empty: 'No activity yet', summary: 'Your own counts', fictional: 'Fictional file' }[p.source]
 }
 
@@ -82,6 +84,20 @@ function activity(home, account) {
             ${home.samples.map(p => `<option value="${esc(p.id)}"${p.id === (account.sample ?? 'sorina') ? ' selected' : ''}>${esc(p.name)} · ${esc(p.platform)}</option>`).join('')}
           </select></div>${submit('Run example')}
         </form></details>
+      <details><summary>Check my replies on this device</summary>
+        <form data-space="local" class="space-form">
+          <p>Your browser reads the file and applies the filters. Only the first day and the counts for each post are sent and saved. The reply text, labels and times never leave this device.</p>
+          <ul class="file-rules">
+            <li>Two consecutive 28-day periods, with every post you published in them, including posts with no replies.</li>
+            <li>All replies from each post’s first seven days. The last post needs its seven days too.</li>
+            <li>Made-up labels, such as reader-1, in place of names and handles. Use the same label for the same account, and “creator” for your own replies.</li>
+          </ul>
+          <a class="plain-button" href="/reply-example.json" download="faith-reply-example.json">Download a fictional example</a>
+          <p class="quiet">Use it as the template for your own JSON file, up to 2 MiB. Set “fictional” to false for real replies.</p>
+          <input type="file" name="replies" accept=".json,application/json" aria-label="Reply file" required>
+          ${check('complete','I have permission to use these replies, the file has no names or handles, and the first seven days are complete.')}
+          ${submit('Count on this device')}
+        </form></details>
       <details><summary>Enter my post counts</summary>
         <form data-space="summary" class="space-form">
           <p>Use two consecutive 28-day periods. For each post, count distinct responding accounts in its first 168 hours. Count one account once per post. Include posts with no replies as 0/0.</p>
@@ -122,7 +138,7 @@ export function dialogue(home, account, action) {
 function table(r) {
   const row = (title, key) => `<tr><th scope="row">${title}</th><td>${num(r.prior[key])}</td><td>${num(r.current[key])}</td></tr>`
   return `<table><thead><tr><th>Responses</th><th>Earlier</th><th>Current</th></tr></thead><tbody>
-    ${row('Posts','posts')}${row('Observed pairs','observed')}${row('Set aside','removed')}${row('Counted pairs','filtered')}
+    ${row('Posts','posts')}${row('Observed','observed')}${row('Set aside','removed')}${row('Counted','filtered')}
     ${row('Counted per post','rate')}</tbody></table>`
 }
 
@@ -132,6 +148,54 @@ function rates(r) {
     `<div>${i ? 'Current' : 'Earlier'}<span>${num(s.rate)} of ${num(s.observedRate)}</span></div>
     <div class="rate-track" aria-hidden="true"><i style="width:${100 * s.observedRate / max}%"></i><b style="width:${100 * s.rate / max}%"></b></div>`).join('')}
     <small>Counted / observed · same scale</small></div>`
+}
+
+const toggles = (inputs, note) => `<form class="space-form" data-space="review">
+      ${inputs.map(([name,title,checked]) => `<label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}><span>${title}</span></label>`).join('')}
+      <p class="quiet">${note}</p>
+      ${submit('Preview changes','preview-rules')}
+    </form>`
+
+/** Five groups that never overlap, so each account is counted once on each post. */
+function reviewCounts(r) {
+  const ads = r.rules.promotion === 'keep', wording = r.rules.prompt === 'keep'
+  const groups = [
+    ['At least one ordinary reply', true], ['Only automatic replies', false], ['Only repeated ads', ads],
+    ['Only other shared wording', wording], ['Both kinds of repeats', ads || wording],
+  ]
+  return `<section class="space-panel lens">
+    <h2>Review the filters</h2>
+    ${toggles([['promotion','Set aside repeated ads',!ads], ['prompt','Set aside other repeated wording',!wording]],
+      'Replies that your file marks as automatic are always set aside. Repeated wording may be a fan campaign. Changes apply to both periods.')}
+  </section>
+  <section class="space-panel lens">
+    <h2>What the rules found</h2>
+    <table class="buckets"><thead><tr><th scope="col">Accounts on a post, with</th><th scope="col">Earlier</th><th scope="col">Current</th></tr></thead><tbody>
+      ${groups.map(([title, counted], i) => `<tr><th scope="row">${title}<small>${counted ? 'Counted' : 'Set aside'}</small></th><td>${num(r.prior.buckets[i])}</td><td>${num(r.current.buckets[i])}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="quiet">An account with several replies on one post is in one row only. Repetition does not show who or what wrote a reply.</p>
+  </section>`
+}
+
+/** What counts alone can support, and what to measure next. */
+const guide = (p, r) => `<section class="space-panel lens span">
+    <h2>Before you act on this</h2>
+    <p>${esc(r.guidance.caution)}</p>
+    <p><b>Next</b> · ${esc(r.guidance.next)}</p>
+    <p class="quiet">${p.source === 'summary'
+      ? 'These are self-reported counts. They cannot establish automated replies, returning accounts, traffic anomalies or market demand.'
+      : 'These counts cannot show returning accounts, unusual traffic or market demand.'}</p>
+  </section>`
+
+/** How the other choice about shared wording would read, when it matters to the conclusion. */
+function otherWording(r) {
+  const other = r.promptSensitivity
+  if (!other) return ''
+  const act = r.rules.prompt === 'keep' ? 'Setting shared wording aside' : 'Keeping shared wording'
+  if (other.directionChanged) return `<p><b>Direction changes</b> · ${act} gives ${pct(other.filteredGrowth)}.</p>`
+  if (r.score != null && other.score == null) return `<p><b>Baseline at risk</b> · ${act} leaves too little history to compare.</p>`
+  if (r.score == null && other.score != null) return `<p><b>Depends on the rule</b> · ${act} gives ${pct(other.filteredGrowth)}.</p>`
+  return ''
 }
 
 function review(r) {
@@ -144,11 +208,7 @@ function review(r) {
   const winner = r.suggested == null ? null : r.options[r.suggested]
   return `<section class="space-panel lens">
     <h2>Review the filters</h2>
-    <form class="space-form" data-space="review">
-      ${inputs.map(([name,title,checked]) => `<label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}><span>${title}</span></label>`).join('')}
-      <p class="quiet">Source-marked automation is always set aside. Repeated wording may be a fan campaign. Changes apply to both periods for this preview.</p>
-      ${submit('Preview changes')}
-    </form>
+    ${toggles(inputs, 'Source-marked automation is always set aside. Repeated wording may be a fan campaign. Changes apply to both periods.')}
     <details><summary>What the rules found</summary>
       ${current.groups.map((g,i) => `<p><b>${['Automatic replies','Repeated ads','Other shared wording'][i]}</b> · ${num(g.count)} replies from ${many(g.accounts,'account')} across ${many(g.posts,'post')} in the current period.</p>`).join('')}
       <p>${many(r.loyalty.returning,'account')} returned from ${num(r.loyalty.previous)} in the earlier period.</p>
@@ -170,6 +230,19 @@ export function active(s) {
   return home.accounts.find(p => p.id === selected) ?? home.accounts.find(p => p.id === home.primary)
 }
 
+/** The rules of a preview, when they differ from the saved ones. */
+const differs = (preview, saved) => JSON.stringify([preview.rules, preview.excludeGenerated]) !== JSON.stringify([saved.rules, saved.excludeGenerated])
+
+/** Saves the previewed rules, whatever the checkboxes say by now. */
+export function ruling(s) {
+  const { rules, excludeGenerated } = s.preview
+  const account = active(s)
+  return {
+    action: 'rules', revision: s.home.revision, id: account.id, decisions: { promotion: rules.promotion, prompt: rules.prompt },
+    ...(account.source !== 'local' && { excludeGenerated }),
+  }
+}
+
 function performance(home, p, preview) {
   const r = preview ?? p.result
   return `<div class="account-report">
@@ -178,25 +251,27 @@ function performance(home, p, preview) {
       <p>${esc(p.platform)} · ${esc(p.format)} · ${esc(p.distribution)} · ${p.genres.map(esc).join(', ')}</p>
       <div class="space-line">${chip(r ? 'Replace activity' : 'Add activity','space:activity','main')}${r ? link('Clear activity','space:clear') : ''}${link('Remove account','space:remove')}</div>
     </section>
-    ${!r ? `<section class="space-panel lens"><h2>Building your baseline</h2><p>No activity yet. Start with a fictional example or enter comparable counts. FAITH needs at least five posts in both periods and 20 counted responses in the first.</p></section>` :
+    ${!r ? `<section class="space-panel lens"><h2>Building your baseline</h2><p>No activity yet. Start with a fictional example or bring your own replies or counts. FAITH needs at least five posts in both periods and 20 counted responses in the first.</p></section>` :
       `<div class="space-grid">
         <section class="space-panel space-score">
           <p class="source-label">${esc(source(home,p))}${preview ? ' · Preview' : ''}</p>
-          <h2>FAITH index</h2><b class="space-number">${r.score == null ? '—' : num(r.score)}</b>
+          <h2 tabindex="-1">FAITH index</h2><b class="space-number">${r.score == null ? '—' : num(r.score)}</b>
           <p>${r.reason ? esc(r.reason) : `${pct(r.filteredGrowth)} in reviewed responses per post. The earlier rate is 100.`}</p>
-          ${r.promptSensitivity?.directionChanged ? `<p><b>Direction changes</b> · ${r.rules.prompt === 'keep' ? 'Setting shared wording aside' : 'Keeping shared wording'} gives ${pct(r.promptSensitivity.filteredGrowth)}.</p>` : ''}
+          ${otherWording(r)}
           ${r.fragile ? '<p>One post can change this conclusion.</p>' : ''}
           ${r.prior.posts && r.current.posts ? rates(r) : ''}
-          ${preview ? chip('Restore saved result','space:restore') : ''}
+          ${preview ? `<div class="preview-choice"><p>${differs(preview, p.result) ? 'Not saved yet. Your saved result has other rules.' : 'These are the rules you already saved.'}</p>
+            ${differs(preview, p.result) ? chip('Save these rules','space:keep') : ''}${chip('Restore saved result','space:restore')}</div>` : ''}
         </section>
         <section class="space-panel lens">
           <h2>What changed?</h2>
           <p class="quiet">${r.prior.start} – ${r.prior.end}<br>${r.current.start} – ${r.current.end} · UTC</p>
           ${table(r)}
           <p>Observed growth ${pct(r.observedGrowth)} · reviewed ${pct(r.filteredGrowth)}</p>
-          <p class="quiet">One pair means one responding account on one post in its first seven days.</p>
+          <p class="quiet">A response is one account on one post in its first seven days, however often it replied.</p>
         </section>
-        ${p.source === 'summary' ? '<p class="space-panel lens span">These are self-reported counts. They cannot establish automated replies, returning accounts, traffic anomalies or market demand.</p>' : review(r)}
+        ${p.source === 'summary' ? '' : p.source === 'local' ? reviewCounts(r) : review(r)}
+        ${r.guidance ? guide(p, r) : ''}
       </div>`}
   </div>`
 }
@@ -253,7 +328,10 @@ export async function submission(form, home, account) {
   const action = form.dataset.space
   const input = Object.fromEntries(new FormData(form))
   const { revision } = home
-  if (action === 'review') return { revision, id: account.id, decisions: { promotion: input.promotion ? 'exclude' : 'keep', prompt: input.prompt ? 'exclude' : 'keep' }, excludeGenerated: Boolean(input.generated) }
+  if (action === 'review') return {
+    revision, id: account.id, decisions: { promotion: input.promotion ? 'exclude' : 'keep', prompt: input.prompt ? 'exclude' : 'keep' },
+    ...(account.source !== 'local' && { excludeGenerated: Boolean(input.generated) }),
+  }
   const data = { action, revision }
   if (action === 'setup') return { ...data, ...input, consent: Boolean(input.consent) }
   if (action === 'visibility') return { ...data, listed: !home.listed }
@@ -261,6 +339,12 @@ export async function submission(form, home, account) {
   if (action === 'add') return { ...data, ...input, genres: input.genres.split(',').map(g => g.trim()).filter(Boolean) }
   data.id = account.id
   if (action === 'summary') return { ...data, complete: Boolean(input.complete), start: input.start, prior: pairs(input.prior), current: pairs(input.current) }
+  if (action === 'local') {
+    if (!input.complete) throw new Error('Confirm permission, anonymous labels and complete first weeks.')
+    // The file stays here. Only these four fields go on.
+    const { start, fictional, prior, current } = await localActivity(input.replies)
+    return { ...data, complete: true, start, fictional, prior, current }
+  }
   if (action === 'sample') data.sample = input.sample
   if (action === 'import') {
     if (!input.fictional || !input.scenario?.size) throw new Error('Choose a fictional event log and confirm its contents.')
