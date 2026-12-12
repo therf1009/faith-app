@@ -1,7 +1,7 @@
 import { clamp } from './basics.js'
 import * as channel from './channel.js'
 import { EMPTY, choices, pick, range } from './directory.js'
-import { NO_FORUM, forumPage, loadFeed } from './forum-data.js'
+import { NO_FORUM, attempt, forumPage, loadFeed } from './forum-data.js'
 import * as talk from './forum.js'
 import { lens } from './lens.js'
 import { LOOKS } from './looks.js'
@@ -26,7 +26,7 @@ const blank = () => ({
   result: null, pick: null, reviewed: false, pending: false, leaving: false, error: null, retry: null, news: null,
   filters: { ...EMPTY, sort: 'name' }, more: false, place: { y: 0, key: null },
   look: { level: 0, region: null, id: null }, island: null, from: '#feed',
-  feed: null, forum: null, drafts: new Map(), editing: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
+  feed: null, forum: null, following: false, sent: null, drafts: new Map(), editing: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
   home: null, selected: null, preview: null,
   memberId: null, group: null, memberFilters: members.defaults(),
@@ -132,7 +132,7 @@ async function load() {
   if (!feed) return
   const home = await request('/api/workspace')
   if (!home) return
-  const forum = await request(forumPage(1))
+  const forum = await request(forumPage(1, state.following))
   if (!forum) return
   Object.assign(state, { home, forum })
   // Somebody who was removed from the database is not in the feed either.
@@ -659,6 +659,19 @@ const ACTIONS = {
       title?.focus({ preventScroll: true })
     }
   },
+  async following(which) {
+    const key = `[data-key="show-${which}"]`
+    if (state.following === (which === 'only')) return
+    state.following = !state.following
+    state.forum = { ...state.forum, loading: true, lost: undefined }
+    showEntries()
+    $(key)?.focus({ preventScroll: true })
+    const loaded = await turnTo(1)
+    if (state.stage !== 'feed') return
+    // Drawing the posts again removes the button that was used.
+    if (document.activeElement === document.body) ($(key) ?? $('#words'))?.focus({ preventScroll: true })
+    if (loaded) $('#status').textContent = state.following ? views.many(state.forum.total, 'post') + ' by members you follow' : 'All saved posts'
+  },
   reviews(id) {
     if (!state.open.delete(id)) state.open.add(id)
     state.editing.delete(id)
@@ -728,7 +741,11 @@ async function change(body) {
   const mine = state
   const response = await send('/api/forum', body).catch(() => null)
   if (mine !== state) return null
-  if (!response) throw new Error('FAITH did not answer, so this may not be saved. Check the connection and try again.')
+  // Without an answer nobody knows whether it was saved.
+  if (!response || response.status >= 500) {
+    const again = body.requestId ? ' Trying again will not post it twice.' : ''
+    throw Object.assign(new Error('FAITH did not answer, so this may not be saved. Check the connection and try again.' + again), { unsure: true })
+  }
   if (response.status === 401) return signedOut('Your session has ended. Sign in again.', response.data.registration)
   if (!response.ok) throw new Error(response.data.error || 'This was not saved. Try again.')
   writes++
@@ -740,7 +757,7 @@ async function turnTo(page = state.forum?.page ?? 1) {
   const mine = state
   const turn = ++turns
   const seen = writes
-  const response = await send(forumPage(page)).catch(() => null)
+  const response = await send(forumPage(page, state.following)).catch(() => null)
   if (mine !== state || turn !== turns) return false
   if (response?.status === 401) return Boolean(signedOut('Your session has ended. Sign in again.', response.data.registration))
   if (seen !== writes) return turnTo(page)
@@ -770,7 +787,10 @@ function showEntries() {
 function renewForum(everything) {
   state.forum = { ...NO_FORUM, loading: true }
   state.editing.clear()
-  if (everything) state.drafts.clear()
+  if (everything) {
+    state.drafts.clear()
+    Object.assign(state, { sent: null, following: false })
+  }
   showEntries()
   turnTo(1)
 }
@@ -790,11 +810,15 @@ function setLike(id, liked) {
   if (spot) replace(spot, talk.like(state, post))
 }
 
-function setReview(id, review) {
+function setReview(id, review, stats) {
   const post = entry(id)
   if (!post) return
   if (post.by) added(id).review = review
-  else post.reviews = [...(review ? [{ ...review, mine: true, author: null }] : []), ...post.reviews.filter(r => !r.mine)]
+  else {
+    // The page shows twenty reviews, and the numbers from the server cover all of them.
+    post.reviews = [...(review ? [{ ...review, mine: true, author: null }] : []), ...post.reviews.filter(r => !r.mine)].slice(0, 20)
+    if (stats) post.reviewStats = stats
+  }
   retalk(id)
 }
 
@@ -808,14 +832,15 @@ async function erase(id, what) {
   const mine = state
   busy.add('erase')
   try {
-    if (!await change({ action: what === 'post' ? 'delete' : 'unreview', id })) return
+    const saved = await change({ action: what === 'post' ? 'delete' : 'unreview', id })
+    if (!saved) return
     state.drafts.delete(id)
     $('#info').close()
     if (what === 'post') {
       await turnTo()
       if (mine === state) ($('.feed-title') ?? $('#words'))?.focus({ preventScroll: true })
     } else {
-      setReview(id, null)
+      setReview(id, null, saved.reviewStats)
       $(`[data-key="reviews-${CSS.escape(id)}"]`)?.focus({ preventScroll: true })
     }
     if (mine === state) $('#status').textContent = what === 'post' ? 'Post deleted' : 'Review deleted'
@@ -851,13 +876,16 @@ async function publish(form) {
   const stars = Number(data.get('stars'))
   const shared = id ? Boolean(entry(id)?.shared) : Boolean(state.home.listed) && data.get('audience') === 'all'
   form.ariaBusy = 'true'
+  if (!id) state.sent = attempt(state.sent, text, shared)
   try {
-    if (!await change(id ? { action: 'review', id, stars, text, shared } : { action: 'post', text, shared })) return
+    const saved = await change(id ? { action: 'review', id, stars, text, shared } : { action: 'post', ...state.sent })
+    if (!saved) return
+    if (!id) state.sent = null
     // Anything typed while this was on its way is a new draft.
     if (String(new FormData(form).get('text')).trim() === text) state.drafts.delete(id)
     if (id) {
       state.editing.delete(id)
-      setReview(id, { stars, text })
+      setReview(id, { stars, text }, saved.reviewStats)
       $(`[data-key="edit-${CSS.escape(id)}"]`)?.focus({ preventScroll: true })
     } else {
       if (!state.drafts.has('')) {
@@ -865,11 +893,15 @@ async function publish(form) {
         form.elements.text.value = ''
         if (form.elements.audience) form.elements.audience.value = 'me'
       }
+      // Your own posts are not among those of the people you follow.
+      state.following = false
       await turnTo(1)
     }
     if (mine === state) $('#status').textContent = (id ? 'Review saved. ' : 'Post saved. ') + (shared ? 'Everyone signed in can see it' : 'Only you can see it')
   } catch (error) {
-    if (mine === state) problem.textContent = error.message
+    if (mine !== state) return
+    if (!id && !error.unsure) state.sent = null
+    problem.textContent = error.message
   } finally {
     form.ariaBusy = 'false'
   }
@@ -968,6 +1000,8 @@ document.addEventListener('submit', event => {
 ui.addEventListener('input', ({ target }) => {
   const form = target.form
   if (form?.matches('#compose, .write')) state.drafts.set(form.dataset.review ?? '', Object.fromEntries(new FormData(form)))
+  // Words written into an empty field are a new post, even if they are the same ones.
+  if (target.id === 'words' && !target.value.trim()) state.sent = null
 })
 ui.addEventListener('input', ({ target }) => {
   if (target.form?.id === 'auth') {

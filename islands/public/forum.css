@@ -133,6 +133,8 @@ a:hover > .stamp img, button:hover > .stamp img { scale: 1.14; rotate: -3deg; }
 .entries { display: grid; gap: inherit; min-width: 0; }
 .entries:empty { display: none; }
 .feed-title { margin: 0; justify-self: start; padding: 6px 16px; background: var(--ink); scroll-margin: 92px; }
+.entries-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.entries-head .switch { grid-auto-flow: column; background: var(--ink); }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--ink); }
 .sees { font-size: 0.9375rem; line-height: 1.35; color: #deded4; }
 .sees .plain-button { padding: 0 6px; }
