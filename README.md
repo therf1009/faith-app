@@ -24,9 +24,9 @@ For parallel work use `docs/ai-filtering-plan` as the integration branch. The si
 
 | Time | Show | What changes |
 | --- | --- | --- |
-| 0:00–0:40 | Report | Observed responses per post grew from 10 to 24. After review, 8 became 12. The index is 150 and growth is 50%. Of 80 previous accounts, 32 returned. |
-| 0:40–1:20 | Turn off **Set aside repeated ads**, then open **Calculation** | The index becomes 200. Potential shows 100 × 18 ÷ 9. Return to Report and restore defaults. |
-| 1:20–2:00 | Expand the external trend and traffic evidence | Including disclosed generated works changes growth from 14.3% to 100%. The personal index stays 150. A jump in views with falling watch time triggers review. No individual views are subtracted. |
+| 0:00–0:40 | Report | Observed responses per post grew from 10 to 24. After review, 8 became 12. The index is +50 and growth is 50%. Of 80 previous accounts, 32 returned. |
+| 0:40–1:20 | Turn off **Set aside repeated ads**, then open **Calculation** | The index becomes +100. Potential shows 100 × (18 − 9) ÷ 9. Return to Report and restore defaults. |
+| 1:20–2:00 | Expand the external trend and traffic evidence | Including disclosed generated works changes growth from 14.3% to 100%. The personal index stays +50. A jump in views with falling watch time triggers review. No individual views are subtracted. |
 | 2:00–2:50 | Debug console → Matching | Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj”. Inspect recognized terms, score, negation guard and ranking. |
 | 2:50–3:35 | Report → Review opportunities | Cluj has requests from 28 accounts across five posts. Check the calendar conflict. Approve an available option and preview its one-page brief. No outreach occurs. |
 | 3:35–4:00 | Data | Download the editable event log or load a different fictional example. Each run uses the same engines. |
@@ -40,7 +40,7 @@ For parallel work use `docs/ai-filtering-plan` as the integration branch. The si
 | [Human Integrity](integrity.mjs) | Posts, replies, start time, supervisor choices | Remove invalid, late, duplicate and self events. Exclude source-marked automation. Detect normalized repeats of at least eight words from five accounts across three posts in a rolling ten-minute window. Keep possible fan prompts by default. Count each account once per post. Criticism still counts. |
 | [Traffic](traffic.mjs) | Two sets of aggregate counters | Views at least 2× with watch time below 0.6×, follows or shares at least 3×, or clicks at least 3× with sign-ups below 2× prompt review. Missing or zero baselines stay unavailable. |
 | [Market](market.mjs) | External works, publisher keys, component-specific origin, disclosures, requests | Group reposts by work. Exclude generated works only with supporting disclosure when the filter is on. Conflicts and unsupported labels remain unknown. Assisted works remain visible. Show distinct requesting accounts both within the filter and across the wider conversation. |
-| [Potential](potential.mjs) | Reviewed rates and account sets | Index = 100 × current rate ÷ earlier rate. Require at least five posts in both periods and 20 earlier reviewed responses. Check whether omitting any one post changes direction. Count how many earlier accounts returned. |
+| [Potential](potential.mjs) | Reviewed rates and account sets | Index = 100 × (current rate − earlier rate) ÷ earlier rate. Zero means stable, positive means growth and negative means decline. Insufficient history returns `null`. Require at least five posts in both periods and 20 earlier reviewed responses. Check whether omitting any one post changes direction. Count how many earlier accounts returned. |
 | [Matching](matching.mjs) | Reviewed replies, retained external requests, options | Fit a local multinomial Naive Bayes classifier on 24 original bilingual examples at startup. Score request intent, apply a negation guard and require topic match. Require requests on two own posts and an eligible offer. Rank by distinct own requesting accounts, then external support, then input order. |
 | [Faith](faith.mjs) | Potential, external change, traffic flags, top eligible match | Explain growth and evidence quality, flag divergence and choose a measurable experiment from the available offers. Without a qualifying match, recommend gathering more evidence. |
 
