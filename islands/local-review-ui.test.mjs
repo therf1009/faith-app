@@ -14,7 +14,7 @@ const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 const rows = { id: 'one', platform: 'YouTube', handle: '@mira', format: 'Shorts', distribution: 'organic', genres: ['Design'] }
 function state(input, controls, more = {}) {
   const account = { ...rows, source: 'local', fictional: input.fictional, result: localReport(input, now, controls), ...more }
-  return { home: { revision: 3, listed: false, profile: { name: 'Mira', craft: 'Printmaker' }, career: 'Mira', consentedAt: now, primary: 'one', accounts: [account], samples: [], providers: [] } }
+  return { home: { revision: 3, listed: false, profile: { name: 'Mira', craft: 'Printmaker' }, career: 'Mira', consentedAt: now, primary: 'one', accounts: [account], samples: [], providers: [], islandChoice: 0, islandOptions: [] } }
 }
 /** Stands in for a browser form with these fields. */
 async function send(action, fields, home, account) {
