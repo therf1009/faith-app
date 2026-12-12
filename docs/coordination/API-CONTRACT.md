@@ -146,3 +146,17 @@ The response is the full updated workspace. A local account excerpt follows. The
 ```
 
 `POST /api/workspace` with `{"action":"rules","revision":3,"id":"ACCOUNT","decisions":{"promotion":"exclude","prompt":"exclude"}}` deliberately saves a preview. Include `excludeGenerated` for event logs and named examples. These choices persist across sign-in, and use the exact same input as before. Manual counts have no adjustable rules. Unsupported fields, malformed buckets or review switches get 400. A changed revision gets 409.
+
+## Forum reliability and Following · #16
+
+`POST /api/forum` accepts an optional `requestId` for the post action, generated once per draft with `crypto.randomUUID()` on a secure context or loopback. Resend it after a lost response **only** if both the trimmed text and the selected audience have stayed the same. A successful response clears the draft identity. A new post gets a fresh UUID even when the words match an earlier post. Clear unsent state on sign-out and withdrawal.
+
+```json
+{"action":"post","text":"I tried two inks.","shared":false,"requestId":"02af82aa-5609-49d4-bbda-6056359407af"}
+```
+
+An identical retry by the same author returns the original `{"ok":true,"id":"POST"}`. A changed payload or a deleted post returns 409. This identifier is private and is never part of a feed or a public card.
+
+`GET /api/forum?page=1&following=1` returns only posts from listed creators the viewer follows. Default `following=0` returns private posts by the viewer and shared posts from members. Both modes page in groups of ten. Keep the example section distinct. A shared post or review author's `id` names the `#members/<id>` island.
+
+Each saved entry now also has `"reviewStats":{"count":22,"average":4.5}` based on **all** its saved reviews, or `{"count":0,"average":null}` for none. Show this total and average, even if the viewer can see only the latest twenty reviews including their own. State the display limit when relevant. `POST /api/forum` for `review` or `unreview` on a saved post returns `{"ok":true,"reviewStats":{"count":22,"average":4.5}}` to update these fields in place. Example posts keep their separate scripted counts with no member review statistics.
