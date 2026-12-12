@@ -1,0 +1,314 @@
+import { share } from './kit.js'
+import { arrow, button, day, esc, next, num } from './views.js'
+
+/**
+ * The five steps of a real channel. Every figure comes from the published snapshot that
+ * the server sends. The charts are plain SVG and HTML: each mark has a tip, and every
+ * chart has its numbers in a table too.
+ */
+
+export const STEPS = [
+  { id: 'channel', label: 'Channel' },
+  { id: 'shorts', label: 'Shorts' },
+  { id: 'comments', label: 'Comments' },
+  { id: 'change', label: 'Change' },
+  { id: 'test', label: 'Next test' },
+]
+
+const KINDS = [['short', 'Shorts'], ['video', 'Videos'], ['live', 'Live']]
+const kind = format => KINDS.find(([k]) => k === format)[1].replace(/s$/, '')
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const month = key => MONTHS[Number(key.slice(5)) - 1]
+const date = iso => `${day(iso.slice(0, 10))} ${iso.slice(0, 4)}`
+const signed = n => `${n < 0 ? '−' : '+'}${num(Math.abs(n))}%`
+const sum = (list, f) => list.reduce((n, x) => n + f(x), 0)
+const tip = text => ` data-tip="${esc(text)}"`
+const short = views => (views >= 1000 ? num(views / 1000) + 'k' : num(views))
+/** A title without its tags. Some clips have nothing but tags, so they are named after their day. */
+const plain = u => u.title.replace(/\s*#[^\s#]+/g, '').trim() || `Clip of ${day(u.at.slice(0, 10))}`
+const length = s => (s < 60 ? `${num(s)} s` : `${num(Math.round(s / 60))} min`)
+
+const table = (name, heads, rows) => `<details class="data"><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="${esc(name)}"><table>
+  <thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`
+const legend = items => `<p class="tones">${items.map(([cls, label]) => `<span><i class="${cls}"></i>${label}</span>`).join('')}</p>`
+
+/* ---------------------------------------------------------------- charts */
+
+/** One bar cut into parts. A part too thin for its label is named in the legend and the table. */
+const split = (name, parts) => {
+  const total = sum(parts, p => p.value)
+  return `<div class="share-bar" role="img" aria-label="${esc(name + ': ' + parts.map(p => `${p.label} ${num(p.value)}`).join(', '))}">${parts.map(p => {
+    const share = (p.value / total) * 100
+    return `<i class="${p.cls}" style="flex-grow:${p.value}"${tip(`${p.label}: ${num(p.value)}, ${num(share)}%`)}>${share > 12 ? `<b>${p.text ?? num(p.value)}</b>` : ''}</i>`
+  }).join('')}</div>`
+}
+
+/** Columns on one shared baseline. `parts` are stacked from the bottom. */
+const columns = (title, list, { mark = [] } = {}) => {
+  const top = Math.max(...list.map(x => sum(x.parts, p => p.value)))
+  return `<figure class="monthly"><figcaption>${title}</figcaption>
+    <div class="pillars" style="--n:${list.length}">${list.map((x, i) => {
+      const value = sum(x.parts, p => p.value)
+      return `<div class="pillar"${tip(x.tip)}><span>${mark.includes(i) ? short(value) : ''}</span>${[...x.parts].reverse().map(p => `<i class="${p.cls}" style="height:${(p.value / top) * 82}%"></i>`).join('')}</div>`
+    }).join('')}</div>
+    <div class="ticks" style="--n:${list.length}" aria-hidden="true">${list.map(x => `<span>${x.label}</span>`).join('')}</div></figure>`
+}
+
+/** Dots on a field of 640 by 300. Both scales are given as functions from 0 to 1. */
+const field = ({ name, dots, across, up, x, y, lines = '', notes = [] }) => {
+  const [L, R, T, B] = [50, 628, 16, 262]
+  const px = v => (L + x(v) * (R - L)).toFixed(1)
+  const py = v => (B - y(v) * (B - T)).toFixed(1)
+  return `<svg class="field-chart" viewBox="0 0 640 300" role="img" aria-label="${esc(name)}">
+    <g class="grid">${up.map(([v, label]) => `<line x1="${L}" x2="${R}" y1="${py(v)}" y2="${py(v)}"/><text x="${L - 9}" y="${py(v)}" dy=".34em" text-anchor="end">${label}</text>`).join('')}
+    ${across.map(([v, label]) => `<text x="${px(v)}" y="${B + 25}" text-anchor="middle">${label}</text>`).join('')}</g>
+    ${typeof lines === 'function' ? lines(px, py, { L, R, T, B }) : lines}
+    ${dots.map(d => `<g class="dot ${d.cls ?? ''}"${tip(d.tip)}><circle class="reach" cx="${px(d.x)}" cy="${py(d.y)}" r="13"/><circle cx="${px(d.x)}" cy="${py(d.y)}" r="${d.r ?? 4.5}"/></g>`).join('')}
+    ${notes.map(n => `<text class="note" x="${px(n.x)}" y="${py(n.y)}" dx="${n.dx ?? 11}" dy="${n.dy ?? 5}" text-anchor="${n.end ? 'end' : 'start'}">${esc(n.text)}</text>`).join('')}
+  </svg>`
+}
+const log = (from, to) => v => (Math.log10(Math.max(v, from)) - Math.log10(from)) / (Math.log10(to) - Math.log10(from))
+const about = u => `${plain(u)}\n${date(u.at)}, ${num(u.views)} views, ${num(u.accounts)} ${u.accounts === 1 ? 'person' : 'people'} commented`
+
+/** A day per square, a column per week, from January to December 2025. */
+function calendar(r) {
+  const days = new Map()
+  for (const u of r.uploads) {
+    const d = u.at.slice(0, 10)
+    days.set(d, (days.get(d) ?? 0) + 1)
+  }
+  const start = Date.UTC(2025, 3, 28)
+  const weeks = 36
+  const cells = []
+  const names = []
+  for (let w = 0; w < weeks; w++) for (let k = 0; k < 7; k++) {
+    const at = new Date(start + (w * 7 + k) * 864e5)
+    const iso = at.toISOString().slice(0, 10)
+    const n = days.get(iso) ?? 0
+    if (iso.endsWith('-01') && iso < '2026') names.push(`<text x="${w * 17.4}" y="12">${MONTHS[at.getUTCMonth()]}</text>`)
+    if (iso < '2026') cells.push(`<rect x="${(w * 17.4).toFixed(1)}" y="${20 + k * 17.4}" width="15.4" height="15.4" rx="3.5" class="n${Math.min(n, 3)}"${tip(`${date(iso)}: ${n ? `${n} upload${n > 1 ? 's' : ''}` : 'nothing'}`)}/>`)
+  }
+  return `<svg class="calendar" viewBox="0 0 ${weeks * 17.4} 142" role="img" aria-label="Uploads per day from May to December 2025, on ${days.size} different days">${names.join('')}${cells.join('')}</svg>`
+}
+
+/* ---------------------------------------------------------------- door */
+
+export const door = (s, who, face) => `
+  <section class="door" data-glass="main">
+    <div class="id">${face(s, who)}<div>
+      <p class="role">${esc(who.role)}</p>
+      <div class="photo"><label><input id="photo" data-key="photo" type="file" accept="image/jpeg,image/png,image/webp"><span>${s.photos[who.id] ? 'Change photo' : 'Add a photo'}</span></label>${s.photos[who.id] ? button('Remove', 'unphoto', { kind: 'text' }) : ''}</div>
+    </div></div>
+    <h1 class="as-is" tabindex="-1" style="--long:${who.name.length}">${esc(who.name)}</h1>
+    <p class="series"><b>${esc(who.series)}</b> ${esc(who.platform)}. ${num(who.followers)} subscribers.</p>
+    <p class="about">${esc(who.background)} A real channel, shown with permission.</p>
+    <div class="reads">
+      <div><h2>We read</h2><ul><li>${num(who.posts)} public uploads</li><li>Views and lengths as shown on ${date(who.asOf)}</li><li>How many accounts commented on each</li></ul></div>
+      <div><h2>We never read</h2><ul><li>YouTube Studio</li><li>Who the commenters are</li><li>Earnings</li></ul></div>
+    </div>
+    ${s.result ? button('Go back in' + arrow, 'step:0') : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: s.pending })}
+    <a class="text" href="${esc(who.url)}" target="_blank" rel="noopener noreferrer">Watch the channel on YouTube</a>
+  </section>`
+
+/* ---------------------------------------------------------------- 1 channel */
+
+export function channel({ result: r }) {
+  const f = r.formats
+  const parts = (key, text) => KINDS.map(([k, label]) => ({ cls: 'c-' + k, label, value: f[k][key], text: text?.(f[k][key]) }))
+  const tall = Math.max(...r.tags.map(t => t.count))
+  return `<div class="panels channel">
+    <section class="score" data-glass="main" data-tone="acid">
+      <h1 tabindex="-1" class="sr">${num(r.channel.totalViews)} views</h1>
+      <p class="number long" data-count="${r.channel.totalViews}" aria-hidden="true">${num(r.channel.totalViews)}</p>
+      <p class="lead">views on ${num(r.channel.publicUploads)} uploads</p>
+      <p>${num(r.channel.subscribers)} subscribers. Joined in January 2025.</p>
+    </section>
+    <section class="truth" data-glass="side" data-late="90">
+      <h2>No FAITH index yet</h2>
+      <p class="number none">Unavailable</p>
+      <p>The last upload was ${num(r.channel.daysSinceLastUpload)} days ago, on ${date(r.channel.mostRecentPublicationUtc)}. An index needs five comparable posts in each of two recent periods. Both are empty.</p>
+      <p class="quiet">Nothing was filled in.</p>
+    </section>
+    <section data-glass="wide" data-late="170">
+      <div class="row"><h2>Shorts carry the channel</h2>${legend(KINDS.map(([k, label]) => ['c-' + k, label]))}</div>
+      <div class="pair-of"><p>Uploads</p>${split('Uploads', parts('uploads'))}<p>Views</p>${split('Views', parts('views', v => `${num((v / r.channel.totalViews) * 100)}%`))}</div>
+      ${table('Uploads by format', ['Format', 'Uploads', 'Views', 'Median views', 'Median length'], KINDS.map(([k, label]) => [label, num(f[k].uploads), num(f[k].views), num(f[k].medianViews), length(f[k].medianDurationSeconds)]))}
+    </section>
+    <section data-glass="group-0" data-late="240">
+      <div class="row"><h2>${num(new Set(r.uploads.map(u => u.at.slice(0, 10))).size)} days with an upload</h2><p class="tones steps"><span>None <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i> 3 or more</span></p></div>
+      ${calendar(r)}
+      <p>Almost daily through the summer. From October it goes quiet.</p>
+      <p class="quiet">On the island, each tower is a month and each figure is ${share(r.current)} comments.</p>
+    </section>
+    <section data-glass="group-1" data-late="300">
+      <h2>His own tags</h2>
+      <ul class="lines">${r.tags.map(t => `<li${tip(`${t.tag} is in ${t.count} of ${r.channel.publicUploads} titles`)}><span>${esc(t.tag)}</span><i style="width:${(t.count / tall) * 100}%"></i><b>${t.count}</b></li>`).join('')}</ul>
+    </section>
+    <footer>${button('Where this comes from', 'formula', { kind: 'plain-button' })}${next('Look at the Shorts', 1)}</footer>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- 2 shorts */
+
+export function shorts({ result: r }) {
+  const list = r.uploads.filter(u => u.format === 'short')
+  const { topTwoShorts: two, mostViewedShorts: best, shortsByDuration: by } = r.highlights
+  const median = r.formats.short.medianViews
+  const [first, last] = [Date.UTC(2025, 4, 1), Date.UTC(2025, 11, 31)]
+  const leaders = new Set(best.map(b => b.id))
+  const sizes = [['10 s or shorter', by.through10Seconds], ['Longer than 10 s', by.over10Seconds]]
+  const peak = r.months.reduce((at, m, i) => (m.views > r.months[at].views ? i : at), 0)
+  const high = r.months.reduce((at, m, i) => (m.medianViews > r.months[at].medianViews ? i : at), 0)
+  const busy = r.months.reduce((at, m, i) => (m.uploads > r.months[at].uploads ? i : at), 0)
+  const named = id => list.find(u => u.id === id)
+  return `<div class="panels shorts">
+    <section class="title" data-glass="main"><h1 tabindex="-1">Two clips, a fifth of the views</h1>
+      <p>The two biggest made ${num(two.shareOfShortViewsPct)}% of all Shorts views. A typical Short gets ${num(median)}.</p></section>
+    <section data-glass="wide" data-late="90">
+      <h2>Every Short, by day and views</h2>
+      ${field({
+        name: `${list.length} Shorts. Half are above ${num(median)} views. The highest has ${num(best[0].views)}.`,
+        x: v => (v - first) / (last - first), y: log(100, 40000),
+        across: r.months.map(m => [Date.UTC(2025, Number(m.month.slice(5)) - 1, 15), month(m.month)]), up: [[100, '100'], [1000, '1k'], [10000, '10k'], [40000, '40k']],
+        lines: (px, py, { L, R }) => `<line class="median" x1="${L}" x2="${R}" y1="${py(median)}" y2="${py(median)}"/><text class="note" x="${px(Date.UTC(2025, 9, 31))}" y="${py(median)}" dy="-8" text-anchor="middle">${num(median)}</text>`,
+        dots: list.map(u => ({ x: Date.parse(u.at), y: u.views, cls: leaders.has(u.id) ? 'lead-dot' : '', r: leaders.has(u.id) ? 6 : 4.5, tip: about(u) })),
+        notes: best.slice(0, 1).map(b => ({ x: Date.parse(b.publishedUtc), y: b.views, text: plain(named(b.id)), dx: -11, end: true })),
+      })}
+      <p class="quiet">The dashed line is the median. Each step up is ten times more views. Counts are lifetime totals. On the island each card is a Short, and the bright half is above the median.</p>
+    </section>
+    <section data-glass="group-0" data-late="160">
+      <div class="row"><h2>Month by month</h2>${legend([['c-short', 'Shorts'], ['c-lead', 'Best clip of the month']])}</div>
+      <div class="three">
+        ${columns('Uploads', r.months.map(m => ({ label: month(m.month)[0], tip: `${month(m.month)}: ${m.uploads} Shorts`, parts: [{ cls: 'c-short', value: m.uploads }] })), { mark: [busy] })}
+        ${columns('Views', r.months.map(m => ({ label: month(m.month)[0], tip: `${month(m.month)}: ${num(m.views)} views, ${num(m.views - m.viewsWithoutTop)} from the best clip`, parts: [{ cls: 'c-short', value: m.viewsWithoutTop }, { cls: 'c-lead', value: m.views - m.viewsWithoutTop }] })), { mark: [peak] })}
+        ${columns('Median views', r.months.map(m => ({ label: month(m.month)[0], tip: `${month(m.month)}: half the Shorts got more than ${num(m.medianViews)} views`, parts: [{ cls: 'c-short', value: m.medianViews }] })), { mark: [high] })}
+      </div>
+      ${table('Shorts by month', ['2025', 'Shorts', 'Views', 'Best clip', 'Median'], r.months.map(m => [month(m.month), num(m.uploads), num(m.views), num(m.views - m.viewsWithoutTop), num(m.medianViews)]))}
+    </section>
+    <section class="half" data-glass="group-1" data-late="230">
+      <h2>Shorter did better</h2>
+      <ul class="lines wide-name">${sizes.map(([name, x]) => `<li${tip(`${name}: ${x.uploads} Shorts, median ${num(x.medianViews)} views`)}><span>${name}</span><i style="width:${(x.medianViews / sizes[0][1].medianViews) * 100}%"></i><b>${num(x.medianViews)}</b></li>`).join('')}</ul>
+      <p class="quiet">Median views, ${sizes[0][1].uploads} and ${sizes[1][1].uploads} Shorts. This is a pattern, not a cause.</p>
+    </section>
+    <section class="half" data-glass="side" data-late="290">
+      <h2>Most watched</h2>
+      <ol class="top">${best.map(b => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(plain(named(b.id)))}</a><b>${num(b.views)}</b></li>`).join('')}</ol>
+    </section>
+    <footer>${next('See who answered', 2)}</footer>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- 3 comments */
+
+export function comments({ result: r }) {
+  const m = r.messages
+  const list = r.uploads.filter(u => u.format === 'short')
+  const { mostDiscussedShorts: talked, mostViewedShorts: watched } = r.highlights
+  const named = id => list.find(u => u.id === id)
+  const [loud, quiet] = [named(talked[0].id), named(watched[0].id)]
+  const marked = new Set([loud.id, quiet.id])
+  const most = talked[0].commentingAccounts
+  return `<div class="panels comments">
+    <section class="title" data-glass="main"><h1 tabindex="-1">Watched is not discussed</h1>
+      <p>“${esc(plain(loud))}” got ${num(loud.views)} views and ${num(loud.accounts)} people talking. “${esc(plain(quiet))}” got ${num(quiet.views)} views and one.</p></section>
+    <section data-glass="wide" data-late="90">
+      <h2>People talking, against views</h2>
+      ${field({
+        name: `${list.length} Shorts by views and by how many accounts commented. The most discussed has ${loud.accounts} accounts and ${num(loud.views)} views. The most watched has ${quiet.accounts} and ${num(quiet.views)} views.`,
+        x: log(100, 45000), y: v => v / (most + 1), across: [[100, '100'], [1000, '1k'], [10000, '10k'], [40000, '40k views']], up: [[0, '0'], [5, '5'], [10, '10'], [15, '15']],
+        dots: list.map(u => ({ x: u.views, y: u.accounts, cls: marked.has(u.id) ? 'lead-dot' : '', r: marked.has(u.id) ? 7 : 4.5, tip: about(u) })),
+        notes: [{ x: loud.views, y: loud.accounts, text: plain(loud) }, { x: quiet.views, y: quiet.accounts, text: plain(quiet), dx: 4, dy: -15, end: true }],
+      })}
+      <p class="quiet">Each dot is one Short. Higher means more different people commented.</p>
+    </section>
+    <section data-glass="group-0" data-late="160">
+      <div class="row"><h2>${num(m.total)} comments, sorted</h2>${legend([['c-short', 'Counted'], ['c-video', 'His own'], ['c-live', 'Repeats']])}</div>
+      ${split('Comments', [{ cls: 'c-short', label: 'Counted', value: m.counted }, { cls: 'c-video', label: 'His own replies', value: m.own }, { cls: 'c-live', label: 'Repeats by the same account', value: m.repeats }])}
+      <p>Each person counts once per upload, so ${num(m.counted)} stay. He wrote ${num(m.own)} himself, which is a creator answering his audience.</p>
+      <p class="quiet">On the island, the comments that do not count float above the rest. Only ${num(m.kinds.request)} messages look like a request. ${num(m.kinds.uncertain)} were too short or too much slang to tell.</p>
+    </section>
+    <section data-glass="group-1" data-late="230">
+      <h2>Most discussed Shorts</h2>
+      <ul class="lines links">${talked.map(t => `<li${tip(about(named(t.id)))}><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(plain(named(t.id)))}</a><i style="width:${(t.commentingAccounts / most) * 100}%"></i><b>${t.commentingAccounts}</b></li>`).join('')}</ul>
+      ${table('Most discussed and most watched Shorts', ['Short', 'People', 'Views'], [...new Set([...talked, ...watched].map(t => t.id))].map(id => [esc(plain(named(id))), num(named(id).accounts), num(named(id).views)]))}
+    </section>
+    <footer>${next('Compare two periods', 3)}</footer>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- 4 change */
+
+export function change({ result: r }) {
+  const { prior: a, current: b, changePct: c, commenterOverlap: o, windows } = r.compare
+  const span = w => `${day(w.from)} to ${day(w.through)}`
+  const rows = [
+    ['Uploads', a.uploads, b.uploads, c.uploads], ['Total views', a.views, b.views, c.views], ['Median views', a.medianViews, b.medianViews, c.medianViews],
+    ['Average without the best clip', a.meanViewsWithoutTop, b.meanViewsWithoutTop, c.meanViewsWithoutTop], ['People commenting per Short', a.visibleComments.pairsPerPost, b.visibleComments.pairsPerPost, c.pairsPerPost],
+  ]
+  const widest = Math.max(...rows.map(x => Math.abs(x[3])))
+  const show = n => (n < 10 ? n.toFixed(2) : num(Math.round(n)))
+  const strip = windows.map(w => r.uploads.filter(u => u.format === 'short' && u.at.slice(0, 10) >= w.from && u.at.slice(0, 10) <= w.through))
+  return `<div class="panels change">
+    <section class="title" data-glass="main"><h1 tabindex="-1">Fewer views, higher median</h1>
+      <p>His last two active periods, 28 days each. One hit made ${num(a.top.pct)}% of the earlier views. The Short in the middle still got more views than before.</p></section>
+    <section data-glass="wide" data-late="90">
+      <div class="row"><h2>What moved</h2>${legend([['c-fell', 'Down'], ['c-rose', 'Up']])}</div>
+      <ul class="swing">${rows.map(([name, x, y, n]) => `<li${tip(`${name}: ${show(x)} before, ${show(y)} after`)}><span>${name}</span><div class="${n < 0 ? 'fell' : 'rose'}"><i style="width:${(Math.abs(n) / widest) * 50}%"></i></div><b>${signed(n)}</b></li>`).join('')}</ul>
+      ${table('Two periods', ['2025', span(windows[0]), span(windows[1])], rows.map(([name, x, y]) => [name, show(x), show(y)]))}
+    </section>
+    <section data-glass="group-0" data-late="160">
+      <h2>Each Short in both periods</h2>
+      ${field({
+        name: `Views per Short. Earlier median ${num(a.medianViews)}, later median ${num(b.medianViews)}.`,
+        x: v => v, y: log(300, 40000), across: [[0.25, `${span(windows[0])}, ${a.uploads} Shorts`], [0.75, `${span(windows[1])}, ${b.uploads} Shorts`]], up: [[300, '300'], [1000, '1k'], [10000, '10k'], [40000, '40k']],
+        lines: (px, py) => [[a, 0.25, -1], [b, 0.75, 1]].map(([x, at]) => `<line class="median" x1="${px(at - 0.21)}" x2="${px(at + 0.21)}" y1="${py(x.medianViews)}" y2="${py(x.medianViews)}"/>`).join(''),
+        dots: strip.flatMap((list, w) => list.map((u, i) => ({ x: 0.25 + w * 0.5 + ((i + 0.5) / list.length - 0.5) * 0.38, y: u.views, tip: about(u) }))),
+        notes: [[a, 0.46], [b, 0.96]].map(([x, at]) => ({ x: at, y: x.medianViews, text: num(x.medianViews), dx: 4, dy: -8, end: true })),
+      })}
+      <p class="quiet">The dashed lines are medians. Older clips had longer to collect views.</p>
+    </section>
+    <section data-glass="group-1" data-late="230">
+      <h2>Who came back to comment</h2>
+      <div class="gates"><p><b>${o.earlierAccounts - o.accountsInBoth}</b>only before</p><p><b>${o.accountsInBoth}</b>in both</p><p><b>${o.laterAccounts - o.accountsInBoth}</b>only after</p></div>
+      <p>These are the three gates on the island. One account commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts, then on ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
+      <p class="quiet">Comments only. Nobody can see here who came back to watch.</p>
+    </section>
+    <footer>${next('Plan the next test', 4)}</footer>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- 5 test */
+
+export function test({ result: r }, who) {
+  const { asmr, other, asmrMedianAfterRemovingBest: rest } = r.highlights.regularVideoComparison
+  return `<div class="panels brief test">
+    <article class="paper" data-glass="main" data-tone="paper">
+      <header><b>FAITH ENGINE</b><span>Real public data, ${date(r.asOf)}</span></header>
+      <h1 tabindex="-1">Ask one clear question</h1>
+      <p>${esc(who.name)}, ${esc(who.role)}. An idea to test, not a forecast.</p>
+      <section class="do"><h2>Do this next</h2><p>Post two similar Shorts a week for eight weeks. One asks “${esc(r.test.example)}” The other asks nothing.</p></section>
+      <h2>Eight weeks, sixteen Shorts</h2>
+      <ol class="weeks">${Array.from({ length: 8 }, (_, i) => `<li><span>${i + 1}</span>${(i % 2 ? ['plain', 'ask'] : ['ask', 'plain']).map(k => `<i class="${k}">${k === 'ask' ? '?' : ''}</i>`).join('')}</li>`).join('')}</ol>
+      <p class="tones"><span><i class="ask"></i>With the question</span><span><i class="plain"></i>Without. The order swaps every week.</span></p>
+      <div class="cols">
+        <section><h2>After seven days, compare</h2><ul><li>How many different people commented</li><li>Views on each Short</li><li>How many weeks the question won</li></ul></section>
+        <section><h2>Keep in mind</h2><ul><li>Same topic, length and posting time.</li><li>Check that one loyal fan does not decide it.</li><li>The clip with 17 people talking was called “Use this sound”. One clip proves nothing yet.</li></ul></section>
+      </div>
+      <section class="second"><h2>Second idea: more keyboard ASMR</h2>
+        <ul class="lines wide-name">${[['ASMR videos', asmr], ['Other videos', other]].map(([name, x]) => `<li${tip(`${name}: ${x.uploads} videos, median ${num(x.medianViews)} views`)}><span>${name}</span><i style="width:${(x.medianViews / asmr.medianViews) * 100}%"></i><b>${num(x.medianViews)}</b></li>`).join('')}</ul>
+        <p>Median views of ${asmr.uploads} and ${other.uploads} long videos. Without the best one, ASMR still gets ${num(rest)}.</p></section>
+      <footer>Read from public pages of <a href="${esc(r.channel.url)}" target="_blank" rel="noopener noreferrer">${esc(r.channel.handle)}</a> on ${date(r.asOf)}. Views are lifetime totals. No Studio data, no commenter names.</footer>
+    </article>
+    <footer><a class="plain-button" href="/reports/notOcto.pdf" target="_blank" rel="noopener">Open the full report</a>${button('Print or save PDF' + arrow, 'print')}</footer>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- sources */
+
+export const source = r => `${button('Close', 'close', { kind: 'plain-button' })}<h2 id="info-title">Where this comes from</h2>
+  <p>The public pages of <a href="${esc(r.channel.url)}" target="_blank" rel="noopener noreferrer">${esc(r.channel.handle)}</a>, read without signing in on ${date(r.asOf)}. The channel is shown with its owner’s permission.</p>
+  <p>The views of the ${num(r.channel.publicUploads)} uploads add up to the total the channel shows. Comments were counted per account and upload. Names and messages were not kept.</p>
+  <h3>Why there is no index</h3>
+  <p>It needs five comparable posts in each of two recent periods, and exact times for the replies. The periods ${r.index.windows.map(w => `${day(w.from)} to ${day(w.through)}`).join(' and ')} 2026 had no uploads.</p>
+  <p><a href="/reports/notOcto.pdf" target="_blank" rel="noopener">Open the full report (PDF)</a></p>`

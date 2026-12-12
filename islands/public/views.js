@@ -11,16 +11,16 @@ export const STEPS = [
 ]
 
 const swaps = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
+export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
 export const num = n => (n == null ? '—' : n.toLocaleString('en-GB', { maximumFractionDigits: 1 }))
 const pct = n => (n == null ? 'No data' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(Math.round(n)))}%`)
-const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+export const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const period = s => `${day(s.start)} to ${day(s.end)}`
 const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
 export const index = r => (r.score == null ? 'pending' : num(r.score))
 
-const arrow = '<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 9h22M15 1.5 23 9l-8 7.5"/></svg>'
-const button = (label, action, { key = action, kind = 'main', off = false, more = '' } = {}) =>
+export const arrow = '<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 9h22M15 1.5 23 9l-8 7.5"/></svg>'
+export const button = (label, action, { key = action, kind = 'main', off = false, more = '' } = {}) =>
   `<button type="button" class="${kind}" data-do="${action}" data-key="${key}"${off ? ' disabled' : ''}${more}>${label}</button>`
 const burst = '<svg class="burst" viewBox="0 0 48 48" stroke="currentColor" stroke-width="7" aria-hidden="true"><path d="M24 0v48M0 24h48M7 7l34 34M41 7 7 41"/></svg>'
 
@@ -28,14 +28,22 @@ const burst = '<svg class="burst" viewBox="0 0 48 48" stroke="currentColor" stro
 
 const out = s => ['map', 'home', 'list', 'forum'].includes(s.stage)
 const magnifier = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>'
-export const bar = (s, who) => `
+/** Says whether what is on screen is invented or real. The map and the list show both. */
+function origin(s, who) {
+  if (out(s)) {
+    if (s.stage === 'map' && s.look.level) return s.people.find(p => p.id === s.look.id)?.real ? ['true', 'Real', ' data'] : ['', 'Fictional', ' data']
+    return s.stage === 'forum' || s.stage === 'home' ? ['', 'Fictional', ' data'] : ['', 'Fictional', ', 1 real channel']
+  }
+  return who?.real ? ['true', 'Real', ' data'] : ['', 'Fictional', ' data']
+}
+export const bar = (s, who, [tone, kind, rest] = origin(s, who)) => `
   <a class="sticker" href="#" aria-label="FAITH Engine, home">FAITH ENGINE<sup>®</sup></a>
-  <p class="sample"><i></i><span>Fictional<span class="roomy"> data</span></span>${who && out(s) === false ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
+  <p class="sample ${tone}"><i></i><span>${kind}<span class="roomy">${rest}</span></span>${who && out(s) === false ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
   ${out(s)
     ? button('<i class="short" aria-hidden="true">?</i><span class="roomy">How it works</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })
     : button('Leave', 'leave', { kind: 'plain-button', more: ' aria-label="Leave this creator"' })}`
 
-export function pill(s) {
+export function pill(s, who, steps = STEPS) {
   if (s.error) return `<div class="pill alert" data-glass="pill" data-fixed data-round="30" role="alert"><span>${esc(s.error)}</span>${button('Retry', 'retry', { kind: 'chip' })}</div>`
   if (s.stage === 'map' || s.stage === 'list' || s.stage === 'forum') {
     const side = (id, label) => `<li>${button(label, id, { kind: 'step', more: s.stage === id ? ' aria-current="page"' : '' })}</li>`
@@ -44,16 +52,16 @@ export function pill(s) {
     return `<nav ${glass} aria-label="Main"><ol>${side('forum', 'Feed')}${side('map', 'People')}${s.stage === 'forum' ? '' : side('list', 'List')}</ol>${button(magnifier, 'seek', { kind: 'round find', more: ' aria-label="Search" aria-keyshortcuts="/"' })}</nav>`
   }
   if (s.stage !== 'inside') return ''
-  const locked = s.pick === null || !s.reviewed
+  const locked = !who.real && (s.pick === null || !s.reviewed)
   return `<nav class="pill" data-glass="pill" data-fixed data-round="30" aria-label="Review steps">
     ${s.pending ? '<span class="busy" role="status"><i></i><i></i><i></i> Counting again</span>' : s.news ? `<span class="news">${esc(s.news)}</span>` : ''}
-    <ol${s.pending || s.news ? ' class="folded"' : ''}>${STEPS.map((step, i) => `<li>${button(`<span>${i + 1}</span> <b>${step.label}</b>`, 'step:' + i, {
+    <ol${s.pending || s.news ? ' class="folded"' : ''}>${steps.map((step, i) => `<li>${button(`<span>${i + 1}</span> <b>${step.label}</b>`, 'step:' + i, {
       kind: 'step', off: i === 4 && locked, more: `${s.step === i ? ' aria-current="step"' : ''} aria-label="${i + 1} ${step.label}"`,
     })}</li>`).join('')}</ol></nav>`
 }
 
 /** The creator's photo, or their initials until there is one. */
-const face = (s, p) => s.photos[p.id]
+export const face = (s, p) => s.photos[p.id]
   ? `<img class="face" src="${esc(s.photos[p.id])}" alt="">`
   : `<i class="face" aria-hidden="true">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</i>`
 
@@ -75,16 +83,17 @@ export function map(s) {
   const { level, region: at, id } = s.look
   const region = s.regions.find(r => r.id === at)
   const who = s.people.find(p => p.id === id)
+  const home = r => (r.home ? `map/${r.id}/${r.home}` : 'map/' + r.id)
   const back = (label, where) => button(label, 'visit:' + where, { kind: 'crumb' })
   return `
   <div class="field" data-field></div>
   <div class="trail">
-    ${level ? `<p>${back('All regions', 'map')}${level === 2 ? back(esc(region.name), 'map/' + region.id) : ''}</p>` : ''}
-    <h1 class="pitch" tabindex="-1"><span>${level === 0 ? 'Pick a region' : level === 1 ? esc(region.name) : esc(who.name)}</span></h1>
+    ${level ? `<p>${back('All regions', 'map')}${level === 2 && !region.home ? back(esc(region.name), 'map/' + region.id) : ''}</p>` : ''}
+    <h1 class="pitch${who?.real ? ' as-is' : ''}" tabindex="-1"><span>${level === 0 ? 'Pick a region' : level === 1 ? esc(region.name) : esc(who.name)}</span></h1>
   </div>
   ${level === 0 ? `<ul aria-label="Regions">${s.regions.map((r, i) => `
-    <li><button type="button" class="zone" data-zone="${r.id}" data-glass="zone-${r.id}" data-tone="smoke" data-round="26" data-late="${s.seen ? i * 50 : 1500 + i * 200}" data-do="visit:map/${r.id}" data-key="zone-${r.id}">
-      <b>${esc(r.name)}</b><span>${esc(r.note)}</span><em>${many(members(s, r).length, 'creator')}</em></button></li>`).join('')}</ul>` : ''}
+    <li><button type="button" class="zone${r.home ? ' real' : ''}" data-zone="${r.id}" data-glass="zone-${r.id}" data-tone="smoke" data-round="26" data-late="${s.seen ? i * 50 : 1500 + i * 200}" data-do="visit:${home(r)}" data-key="zone-${r.id}">
+      <b>${esc(r.name)}</b><span>${esc(r.note)}</span><em>${r.home ? 'Real channel' : many(members(s, r).length, 'creator')}</em></button></li>`).join('')}</ul>` : ''}
   ${level === 1 ? `<ul aria-label="Creators in ${esc(region.name)}">${members(s, region).map((p, i) => `
     <li><button type="button" class="tag" data-tag="${esc(p.id)}" data-glass="tag-${esc(p.id)}" data-tone="smoke" data-round="24" data-late="${160 + i * 60}" data-do="visit:map/${region.id}/${esc(p.id)}" data-key="tag-${esc(p.id)}">
       ${face(s, p)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></button></li>`).join('')}</ul>` : ''}
@@ -142,7 +151,7 @@ export const door = (s, who, post = s.feed?.posts.find(p => p.by === who.id)) =>
 
 /* ---------------------------------------------------------------- steps */
 
-const next = (label, i, off = false) => button(label + arrow, 'step:' + i, { key: 'next', off })
+export const next = (label, i, off = false) => button(label + arrow, 'step:' + i, { key: 'next', off })
 
 export function performance({ result: r }) {
   const { prior: a, current: b } = r
@@ -296,7 +305,8 @@ export function brief({ result: r, pick, pending }, who) {
 
 const close = button('Close', 'close', { kind: 'plain-button' })
 export const help = () => `${close}<h2 id="info-title">How it works</h2>
-  <p>Every creator here is invented. Pick one, sit with them, and check together which replies come from real interest.</p>
+  <p>Twenty creators here are invented. Pick one, sit with them, and check together which replies come from real interest.</p>
+  <p>The island in the middle is real: the YouTube channel notOcto, shown with permission and read only from public pages. It is never mixed with the invented ones.</p>
   <p>FAITH compares creators only with their own past. Each account counts once per post, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
   <p>Nothing is sent to anyone. Leaving an island clears what you decided there. A photo you add stays in this browser. Use your own, or one you may use.</p>
   <h3>Pictures</h3>

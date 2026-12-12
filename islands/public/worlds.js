@@ -2,25 +2,28 @@ import { TABLE } from './worlds-table.js'
 import { PAPER_WORLDS } from './worlds-paper.js'
 import { BENCH } from './worlds-bench.js'
 import { OPEN } from './worlds-open.js'
+import { CENTER } from './worlds-center.js'
 
 /**
  * The worlds and the map. Each creator has a world about what they make, in the file of
  * their region. A theme holds its builder and its light: `lens` shapes the island's glass,
  * `sky` is the light inside, and `water` is how the sea behaves around it.
  */
-export const THEMES = { ...TABLE, ...PAPER_WORLDS, ...BENCH, ...OPEN }
+export const THEMES = { ...TABLE, ...PAPER_WORLDS, ...BENCH, ...OPEN, ...CENTER }
 
 /**
  * The map has three depths: all regions, one region, one island. A creator belongs to
  * the region named in creators.mjs and takes the next free place there. `at` and `tall`
- * are the centres on wide and narrow screens. The sea in water.js has room for four
- * regions and twenty islands.
+ * are the centres on wide and narrow screens. `home` marks a region that is a single
+ * island: the map goes straight to it. `reach` is its size, wide and narrow. The sea in
+ * water.js has room for five regions and 21 islands.
  */
 export const REGIONS = [
-  { id: 'table', name: 'Kitchen table', note: 'Clay, dough, herbs and dye', at: [-32, -25], tall: [0, -66] },
-  { id: 'paper', name: 'Paper & ink', note: 'Books, pens, cards and sketches', at: [32, -26], tall: [0, -22] },
-  { id: 'bench', name: 'Workbench', note: 'Wood, willow, thread and tins', at: [-32, 26], tall: [0, 22] },
-  { id: 'open', name: 'Open air', note: 'Birds, dogs, courts and wind', at: [32, 25], tall: [0, 66] },
+  { id: 'table', name: 'Kitchen table', note: 'Clay, dough, herbs and dye', at: [-41, -25], tall: [0, -88] },
+  { id: 'paper', name: 'Paper & ink', note: 'Books, pens, cards and sketches', at: [41, -26], tall: [0, -45] },
+  { id: 'bench', name: 'Workbench', note: 'Wood, willow, thread and tins', at: [-41, 26], tall: [0, 43] },
+  { id: 'open', name: 'Open air', note: 'Birds, dogs, courts and wind', at: [41, 25], tall: [0, 86] },
+  { id: 'center', name: 'notOcto', note: 'Fortnite Shorts and loud keyboards', at: [0, 0], tall: [0, 0], home: 'notocto', reach: [14, 11] },
 ]
 const PLACES = {
   at: [[[0, 0]], [[-9.4, 1.6], [9.4, -1.6]], [[-15, 1.6], [0.6, -3], [15.4, 2.4]], [[-10, -8.5], [10.5, -9.5], [-10.5, 10], [10, 9]], [[-18, -5.5], [0, -11], [18, -6], [-9.8, 11], [9.8, 11]]],

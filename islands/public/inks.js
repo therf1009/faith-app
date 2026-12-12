@@ -19,5 +19,6 @@ export const INKS = {
   petru: { deep: '#0c2b45', mid: '#1c649a', pop: '#ffd53f', paper: '#f3f9fd', art: 'horse' },
   sabina: { deep: '#2a0736', mid: '#b3186f', pop: '#6fe6f2', paper: '#fdf0fa' },
   alin: { deep: '#0c1247', mid: '#2336cf', pop: '#ff9078', paper: '#f5f4ff' },
+  notocto: { deep: '#1a0f3d', mid: '#4b2fb0', pop: '#b6f03c', paper: '#f4f1ff' },
   felix: { deep: '#0b2d4d', mid: '#1a6199', pop: '#ffae5c', paper: '#f1f8fc', art: 'cicada' },
 }

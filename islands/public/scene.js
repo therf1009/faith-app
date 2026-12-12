@@ -316,7 +316,7 @@ export class World {
       const holder = new THREE.Group()
       holder.add(world.group)
       this.scene.add(holder)
-      return { id: person.id, name: person.name, region: REGIONS.find(r => r.id === person.region) ?? REGIONS[0], spot: [0, 0], theme, world, holder, phase: i * 1.37, swell: new Spring(0, 90, 11), show: new Spring(0, 34, 8), away: new Spring(0, 30), at: new THREE.Vector3() }
+      return { id: person.id, name: person.name, region: REGIONS.find(r => r.id === person.region) ?? REGIONS[0], spot: [0, 0], theme, world, holder, phase: i * 1.37, swell: new Spring(0, 90, 11), show: new Spring(0, 34, 8), large: new Spring(theme.large ?? 1, 30), away: new Spring(0, 30), at: new THREE.Vector3() }
     })
     this.byId = new Map(this.islands.map(i => [i.id, i]))
     // One coloured lamp for all of them. The number of lights may never change: a new
@@ -441,7 +441,8 @@ export class World {
     const island = this.byId.get(this.active)
     const fresh = !this.result
     this.result = result
-    this.step = step
+    // A report may show the same five scenes in another order.
+    this.step = step = result.order?.[step] ?? step
     this.pick = pick
     if (fresh) {
       const { current } = result
@@ -616,7 +617,7 @@ export class World {
     REGIONS.forEach((region, i) => {
       const [x, z] = this.portrait ? region.tall : region.at
       const u = w.zone.value[i]
-      u.set(x, z, this.portrait ? 18.5 : 29, lerp(u.w, this.coast * (this.zone === region.id ? 2.2 : 0.7), still ? 1 : Math.min(1, dt * 9)))
+      u.set(x, z, region.reach?.[this.portrait ? 1 : 0] ?? (this.portrait ? 18.5 : 29), lerp(u.w, this.coast * (this.zone === region.id ? 2.2 : 0.7), still ? 1 : Math.min(1, dt * 9)))
     })
     this.#drift(t, flood)
     this.#people(dt, t, still)
@@ -653,6 +654,9 @@ export class World {
       const near = this.stage === 'door' ? front : this.stage === 'map' && this.look.level === 2 ? this.byId.get(this.look.id) : null
       const blocks = near && near !== island && (this.portrait || (z > near.spot[1] + 4 && Math.abs(x - near.spot[0]) < 26))
       island.away.goal = !open && (this.stage === 'inside' || blocks) ? 1 : 0
+      // Seen from far away, the island in the middle is the largest one.
+      island.large.goal = this.stage === 'map' && this.look.level === 0 ? theme.large ?? 1 : 1
+      const large = island.large.step(dt, this.still)
       const swell = island.swell.step(dt, this.still)
       const show = island.show.step(dt, this.still)
       const away = island.away.step(dt, this.still)
@@ -664,7 +668,7 @@ export class World {
       holder.rotation.z = open ? 0 : Math.cos(t * 0.6 + phase) * 0.014
       // The other islands shrink away while one world takes over.
       const room = this.active === island.id ? 1 : clamp(1 - env * 1.7) * clamp(1.08 - away * 1.08)
-      holder.scale.setScalar(Math.max(0.001, theme.size * show * room * (1 + swell * 0.05)))
+      holder.scale.setScalar(Math.max(0.001, theme.size * large * show * room * (1 + swell * 0.05)))
       holder.visible = room > 0 && show > 0.01
       // Seen from above the pieces lean back, at eye level they stand up.
       if (holder.visible) island.world.update(t + phase * 4, dt, { up: show, lean: clamp((this.view.el - 0.36) * 0.75, 0.1, 0.52), size: lerp(1.3, 1.06, clamp(env)), still: this.still })
@@ -985,7 +989,7 @@ export class World {
       tmp.set(x + dx, 0, z + dz).project(this.camera)
       return { x: (tmp.x * 0.5 + 0.5) * this.width, y: (0.5 - tmp.y * 0.5) * this.height }
     }
-    return { ...corner(0, 0), low: corner(0, this.portrait ? 18 : 20).y }
+    return { ...corner(0, 0), low: corner(0, region.reach ? region.reach[this.portrait ? 1 : 0] * 0.8 : this.portrait ? 18 : 20).y }
   }
 
   /** The region or island closest to a point on the sea. */

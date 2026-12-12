@@ -4,6 +4,8 @@ import test from 'node:test'
 import { analyze } from '../engine.mjs'
 import { creators } from './creators.mjs'
 import { createApp } from './server.mjs'
+import { real, reports } from './real.mjs'
+import * as channel from './public/channel.js'
 import { feed, figure } from './feed.mjs'
 import { CAST } from './public/cast.js'
 import { contrast, fold, textOn } from './public/forum.js'
@@ -34,8 +36,26 @@ test('every creator has an island, a cast, inks and a place in one of four regio
     assert.ok(REGIONS.some(r => r.id === c.region), c.id)
     assert.ok(c.name && c.series && c.background && c.city && c.episodes.length, c.id)
   }
-  assert.equal(Object.keys(THEMES).length, creators.length)
-  for (const r of REGIONS) assert.equal(creators.filter(c => c.region === r.id).length, 5, r.id)
+  assert.equal(Object.keys(THEMES).length, creators.length + real.length)
+  for (const r of REGIONS.filter(r => !r.home)) assert.equal(creators.filter(c => c.region === r.id).length, 5, r.id)
+})
+
+test('the real channel stays apart from the invented creators and fills nothing in', () => {
+  const [who] = real
+  const r = reports.notocto
+  assert.ok(who.real && r.fictional === false && THEMES.notocto && CAST.notocto && INKS.notocto)
+  assert.equal(REGIONS.find(x => x.id === who.region).home, who.id)
+  assert.ok(!creators.some(c => c.id === who.id) && !feed.posts.some(p => p.by === who.id))
+  assert.equal(r.index.value, null)
+  assert.equal(r.uploads.length, r.channel.publicUploads)
+  assert.equal(r.uploads.reduce((n, u) => n + u.views, 0), r.channel.totalViews)
+  const { own, repeats, counted, total } = r.messages
+  assert.equal(own + repeats + counted, total)
+  assert.equal(r.current.perPost.reduce((n, p) => n + p.observed, 0), total)
+  for (const { id } of channel.STEPS) {
+    const html = channel[id]({ result: r }, who)
+    assert.ok(!/undefined|NaN|null|\[object/.test(html), id)
+  }
 })
 
 test('what the posts say about a month is what the engine finds', () => {
@@ -68,8 +88,12 @@ test('the server serves the map, the creators and the same analysis', async t =>
   for (const path of ['/', '/style.css', '/app.js', '/vendor/three.js', '/art/temple.webp', '/forum.js', '/forum.css', '/forum-data.js', '/mosaic.js', '/lens.js', '/stamps.js', '/inks.js', '/worlds-open.js']) assert.equal((await fetch(url + path)).status, 200, path)
   for (const path of ['/creators.mjs', '/../server.mjs', '/..%2fserver.mjs', '/fonts']) assert.equal((await fetch(url + path)).status, 404, path)
   const list = await (await fetch(url + '/api/cases')).json()
-  assert.deepEqual(list.map(c => c.id), creators.map(c => c.id))
+  assert.deepEqual(list.map(c => c.id), [...creators, ...real].map(c => c.id))
   assert.ok(list.every(c => !c.periods && c.goal))
+  assert.deepEqual(await (await fetch(url + '/api/channel/notocto')).json(), reports.notocto)
+  assert.equal((await fetch(url + '/reports/notOcto.pdf')).headers.get('content-type'), 'application/pdf')
+  for (const path of ['/api/channel/sorina', '/api/channel/__proto__', '/reports/analysis.json']) assert.equal((await fetch(url + path)).status, 404, path)
+  assert.equal((await post('{"consent":true,"id":"notocto"}')).status, 400)
   assert.deepEqual(await (await fetch(url + '/api/feed')).json(), feed)
   for (const body of ['{', 'null', '{}', '{"consent":true,"id":"miron","upload":[]}']) assert.equal((await post(body)).status, 400)
   assert.equal((await post('{}', 'text/plain')).status, 415)

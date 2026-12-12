@@ -419,8 +419,8 @@ dialog :focus-visible { outline-color: var(--ink); }
   @page { size: A4; margin: 15mm; }
   :root { color-scheme: light; }
   body, html { background: #fff; color: #000; font-size: 11pt; }
-  #stage, #bar, #pill, .panels > footer, dialog { display: none !important; }
-  body:not([data-step="brief"]) #view { display: none; }
+  #stage, #bar, #pill, #tip, .panels > footer, dialog { display: none !important; }
+  body:not([data-step="brief"], [data-step="test"]) #view { display: none; }
   #view { padding: 0 !important; }
   .panels { width: 100%; display: block; }
   .paper { padding: 0 !important; }

@@ -4,6 +4,7 @@ import { World } from './scene.js'
 import { loadArt } from './craft.js'
 import { REGIONS, THEMES } from './worlds.js'
 import * as views from './views.js'
+import * as channel from './channel.js'
 import * as talk from './forum.js'
 import { loadFeed } from './forum-data.js'
 import { lens } from './lens.js'
@@ -15,7 +16,6 @@ import { stamp } from './stamps.js'
  * stretch, split and merge while the text stays real, selectable HTML.
  */
 
-const STEPS = views.STEPS.map(s => s.id)
 const $ = selector => document.querySelector(selector)
 const ui = $('#ui')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -34,6 +34,9 @@ let world = null
 let liquid = null
 
 const person = () => state.people.find(p => p.id === state.id)
+/** Invented creators and the real channel have their own pages and steps. */
+const pages = () => (person()?.real ? channel : views)
+const steps = () => pages().STEPS.map(s => s.id)
 
 /* ---------------------------------------------------------------- requests */
 
@@ -72,6 +75,7 @@ function cancel() {
 
 /** Nothing on screen changes until the new analysis has arrived. */
 async function analyze(changes = {}) {
+  if (person().real) return report()
   const before = state.result
   const { promotion = 'exclude', prompt = 'keep' } = before?.rules ?? {}
   retry = () => analyze(changes)
@@ -95,6 +99,17 @@ async function analyze(changes = {}) {
   return data
 }
 
+/** A real channel has a finished report. There is nothing to decide and nothing to send. */
+async function report() {
+  retry = report
+  const data = await request('/api/channel/' + state.id)
+  if (!data) return null
+  retry = null
+  state.result = data
+  paint()
+  return data
+}
+
 let newsTimer = 0
 function tell(text) {
   state.news = text
@@ -108,7 +123,7 @@ function tell(text) {
 
 /* ---------------------------------------------------------------- routes */
 
-const url = () => (state.stage === 'home' ? '#' : state.stage === 'forum' ? '#forum' + (state.post ? '/' + state.post : '') : state.stage === 'list' ? '#list' : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.id + (state.stage === 'inside' ? '/' + STEPS[state.step] : ''))
+const url = () => (state.stage === 'home' ? '#' : state.stage === 'forum' ? '#forum' + (state.post ? '/' + state.post : '') : state.stage === 'list' ? '#list' : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.id + (state.stage === 'inside' ? '/' + steps()[state.step] : ''))
 
 function route(hash, moveFocus = true) {
   held = null
@@ -120,16 +135,18 @@ function route(hash, moveFocus = true) {
     state.stage = id === 'forum' ? 'forum' : id === 'list' || (id === 'map' && !world) ? 'list' : id === 'map' ? 'map' : 'home'
     state.post = state.stage === 'forum' && state.feed?.posts.some(p => p.id === step) ? step : null
     const who = state.people.find(p => p.id === third)
-    const region = who?.region ?? REGIONS.find(r => r.id === step)?.id ?? null
-    state.look = { level: who ? 2 : region ? 1 : 0, region, id: who?.id ?? null }
+    const place = REGIONS.find(r => r.id === (who?.region ?? step))
+    // A region with a single island opens on that island.
+    const at = who?.id ?? place?.home ?? null
+    state.look = { level: at ? 2 : place ? 1 : 0, region: place?.id ?? null, id: at }
   } else {
     if (id !== state.id) {
       forget()
       state.from = lastStage === 'list' ? '#list' : lastStage === 'forum' ? '#forum' : '#map/' + state.people.find(p => p.id === id).region
       state.id = id
     }
-    const n = STEPS.indexOf(step)
-    const ready = state.result && n >= 0 && (n < 4 || (state.reviewed && state.pick !== null))
+    const n = steps().indexOf(step)
+    const ready = state.result && n >= 0 && (n < 4 || person().real || (state.reviewed && state.pick !== null))
     state.stage = ready ? 'inside' : state.result && n === 4 ? 'inside' : 'door'
     if (state.stage === 'inside') state.step = ready ? n : 3
   }
@@ -190,7 +207,7 @@ const replace = (node, html) => {
 
 function paint() {
   document.body.dataset.stage = state.stage
-  document.body.dataset.step = state.stage === 'inside' ? STEPS[state.step] : ''
+  document.body.dataset.step = state.stage === 'inside' ? steps()[state.step] : ''
   document.body.dataset.island = outside() ? '' : state.id
   const theme = THEMES[state.id]
   document.documentElement.style.setProperty('--accent', outside() || !theme ? '#c6ff1a' : theme.accent)
@@ -201,11 +218,11 @@ function paint() {
   main.dataset.view = key
   main.classList.toggle('same', same)
   // The feed keeps what is being written in it, so it is only drawn again on purpose.
-  if (state.stage !== 'forum' || !same || !main.querySelector('.forum')) replace(main, state.stage === 'forum' ? talk.forum(state) : outside() ? views[state.stage](state) : state.stage === 'door' ? views.door(state, person()) : views[STEPS[state.step]](state, person()))
-  replace($('#pill'), views.pill(state, person()))
+  if (state.stage !== 'forum' || !same || !main.querySelector('.forum')) replace(main, state.stage === 'forum' ? talk.forum(state) : outside() ? views[state.stage](state) : state.stage === 'door' ? pages().door(state, person(), person().real ? views.face : undefined) : pages()[steps()[state.step]](state, person()))
+  replace($('#pill'), views.pill(state, person(), pages().STEPS))
   if (state.stage === 'forum') lens($('#pill .lens'))
   if (state.stage === 'list') search()
-  document.title = (state.stage === 'home' ? 'Who’s really here?' : state.stage === 'map' ? 'The map' : state.stage === 'list' ? 'Creators' : state.stage === 'forum' ? 'Feed' : state.stage === 'door' ? person().name : `${views.STEPS[state.step].label}, ${person().name}`) + ' | FAITH Engine'
+  document.title = (state.stage === 'home' ? 'Who’s really here?' : state.stage === 'map' ? 'The map' : state.stage === 'list' ? 'Creators' : state.stage === 'forum' ? 'Feed' : state.stage === 'door' ? person().name : `${pages().STEPS[state.step].label}, ${person().name}`) + ' | FAITH Engine'
   fit()
   clear()
   const number = main.querySelector('[data-count]')
@@ -313,9 +330,9 @@ const ACTIONS = {
     paint()
   },
   unphoto: () => photo(state.id, null),
-  step: arg => visit(`#${state.id}/${STEPS[arg]}`),
+  step: arg => visit(`#${state.id}/${steps()[arg]}`),
   async start() {
-    if (await analyze()) visit(`#${state.id}/${STEPS[0]}`)
+    if (await analyze()) visit(`#${state.id}/${steps()[0]}`)
   },
   rule: (group, value) => analyze({ decisions: { promotion: state.result.rules.promotion, prompt: state.result.rules.prompt, [group]: value } }),
   defaults: () => analyze({ decisions: {} }),
@@ -327,13 +344,14 @@ const ACTIONS = {
   },
   // The brief is only printed if a fresh analysis still matches what was signed off.
   async print() {
+    if (person().real) return print()
     const signed = JSON.stringify(state.result)
     const data = await analyze()
     if (data && state.reviewed && JSON.stringify(data) === signed) print()
   },
   retry: () => retry?.(),
   help: () => modal(views.help()),
-  formula: () => modal(views.formula(state.result)),
+  formula: () => modal(person().real ? channel.source(state.result) : views.formula(state.result)),
   close: () => $('#info').close(),
   zoom: way => zoom(way),
 }
@@ -441,6 +459,22 @@ document.addEventListener('keydown', event => {
   if (state.stage === 'map' && !event.ctrlKey && !event.metaKey && '+=-'.includes(event.key)) zoom(event.key === '-' ? 'out' : 'in')
 })
 addEventListener('hashchange', () => state.feed && route(location.hash))
+
+/* ---------------------------------------------------------------- chart tips */
+
+const hint = $('#tip')
+/** Every mark of a chart says what it stands for, under a mouse, a finger or a pen. */
+function explain(event) {
+  const mark = event.target.closest?.('[data-tip]')
+  hint.hidden = !mark
+  if (!mark) return
+  hint.textContent = mark.dataset.tip
+  hint.style.translate = `${clamp(event.clientX - hint.offsetWidth / 2, 8, innerWidth - hint.offsetWidth - 8)}px ${event.clientY > hint.offsetHeight + 30 ? event.clientY - hint.offsetHeight - 18 : event.clientY + 22}px`
+}
+addEventListener('pointermove', explain)
+addEventListener('pointerdown', explain)
+addEventListener('scroll', () => { hint.hidden = true }, { passive: true })
+addEventListener('hashchange', () => { hint.hidden = true })
 
 /* ---------------------------------------------------------------- photos */
 
@@ -642,7 +676,7 @@ function zoom(way, from) {
   if (!world || state.stage !== 'map') return
   const { level, region } = state.look
   if (way === 'out') {
-    if (level) visit(level === 2 ? '#map/' + region : '#map')
+    if (level) visit(level === 2 && !REGIONS.find(r => r.id === region).home ? '#map/' + region : '#map')
     return
   }
   if (level === 2) return
@@ -658,7 +692,7 @@ function islandAt(x, y) {
 function target(x, y) {
   if (state.look.level) return islandAt(x, y)
   const near = world.nearest(REGIONS, world.ground(x, y))
-  return near.d < (world.portrait ? 18 : 27) ? near.item : null
+  return near.d < (near.item.reach?.[world.portrait ? 1 : 0] ?? (world.portrait ? 18 : 27)) ? near.item : null
 }
 function point(id) {
   const far = state.look.level === 0

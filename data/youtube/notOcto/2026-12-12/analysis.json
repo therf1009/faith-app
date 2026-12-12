@@ -1,0 +1,1090 @@
+{
+  "version": 1,
+  "dataKind": "real-public-snapshot",
+  "fictional": false,
+  "asOf": "2026-12-12",
+  "generatedUtc": "2026-12-12T16:21:34.447Z",
+  "channel": {
+    "handle": "@notOcto",
+    "channelId": "UCAACLZy-8YxL5FxdARpp-iQ",
+    "url": "https://www.youtube.com/@notOcto",
+    "name": "notOcto",
+    "platform": "YouTube",
+    "joined": "Jan 26, 2025",
+    "subscribers": 724,
+    "publicUploads": 151,
+    "totalViews": 337067,
+    "mostRecentUpload": "XUU4krrThwg",
+    "mostRecentPublicationUtc": "2025-12-20T17:54:02.000Z",
+    "daysSinceLastUpload": 357,
+    "aboutUrl": "https://www.youtube.com/@notOcto/about",
+    "observedUtc": "2026-12-12T16:13:48.936Z"
+  },
+  "counterScope": "Cumulative public counts observed on the snapshot date. Publication cohorts are not traffic earned in those weeks.",
+  "capture": {
+    "sourceTabs": [
+      {
+        "source": "https://www.youtube.com/@notOcto/shorts",
+        "format": "short",
+        "uploads": 123
+      },
+      {
+        "source": "https://www.youtube.com/@notOcto/videos",
+        "format": "video",
+        "uploads": 15
+      },
+      {
+        "source": "https://www.youtube.com/@notOcto/streams",
+        "format": "live",
+        "uploads": 13
+      }
+    ],
+    "playlist": "https://www.youtube.com/playlist?list=UUAACLZy-8YxL5FxdARpp-iQ",
+    "playlistCrossCheck": 100,
+    "countersMatchAboutPage": true,
+    "startUtc": "2026-12-12T16:12:04.079Z",
+    "endUtc": "2026-12-12T16:15:17.804Z",
+    "commentsPagesWithCompletedRead": 151,
+    "commentsUnresolved": [],
+    "titleTagsMasked": 2
+  },
+  "metrics": {
+    "uploads": 151,
+    "daysPublished": 130,
+    "views": 337067,
+    "meanViews": 2232.2317880794703,
+    "medianViews": 1208,
+    "viewsWithoutTop": 301142,
+    "meanViewsWithoutTop": 2007.6133333333332,
+    "top": {
+      "post": "yt:vJ9GliY3pZ8",
+      "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+      "views": 35925,
+      "title": "Bro waited for the doll #fortnite #gaming #squidgame",
+      "pct": 10.658118415626566
+    },
+    "likesKnown": 2706,
+    "likesCoverage": 139,
+    "displayedCommentsKnown": 485,
+    "displayedCommentsCoverage": 117,
+    "medianDurationSeconds": 11,
+    "visibleComments": {
+      "postsRead": 151,
+      "totalVisible": 485,
+      "creatorMessages": 133,
+      "otherMessages": 352,
+      "accountPostPairs": 284,
+      "otherMessagesBeyondFirstPerAccountPerPost": 68,
+      "pairsPerPost": 1.880794701986755,
+      "pairsPerThousandViews": 0.8425624579089617,
+      "classifier": {
+        "request": 6,
+        "uncertain": 253,
+        "other": 93
+      },
+      "timestampPrecision": {
+        "relative": 352
+      }
+    }
+  },
+  "formats": {
+    "short": {
+      "uploads": 123,
+      "daysPublished": 119,
+      "views": 334224,
+      "meanViews": 2717.268292682927,
+      "medianViews": 1389,
+      "viewsWithoutTop": 298299,
+      "meanViewsWithoutTop": 2445.0737704918033,
+      "top": {
+        "post": "yt:vJ9GliY3pZ8",
+        "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+        "views": 35925,
+        "title": "Bro waited for the doll #fortnite #gaming #squidgame",
+        "pct": 10.748779261812437
+      },
+      "likesKnown": 2560,
+      "likesCoverage": 111,
+      "displayedCommentsKnown": 432,
+      "displayedCommentsCoverage": 102,
+      "medianDurationSeconds": 10,
+      "visibleComments": {
+        "postsRead": 123,
+        "totalVisible": 432,
+        "creatorMessages": 121,
+        "otherMessages": 311,
+        "accountPostPairs": 259,
+        "otherMessagesBeyondFirstPerAccountPerPost": 52,
+        "pairsPerPost": 2.105691056910569,
+        "pairsPerThousandViews": 0.7749293886734645,
+        "classifier": {
+          "request": 4,
+          "uncertain": 222,
+          "other": 85
+        },
+        "timestampPrecision": {
+          "relative": 311
+        }
+      },
+      "shareOfViewsPct": 99.15654751132564
+    },
+    "video": {
+      "uploads": 15,
+      "daysPublished": 15,
+      "views": 2500,
+      "meanViews": 166.66666666666666,
+      "medianViews": 118,
+      "viewsWithoutTop": 2044,
+      "meanViewsWithoutTop": 146,
+      "top": {
+        "post": "yt:IxHU-TemLYI",
+        "url": "https://www.youtube.com/watch?v=IxHU-TemLYI",
+        "views": 456,
+        "title": "SteelSeries Apex Pro TKL ASMR ⭐ Fortnite Ranked Reload 😴 Satisfying Keyboard Fortnite",
+        "pct": 18.24
+      },
+      "likesKnown": 110,
+      "likesCoverage": 15,
+      "displayedCommentsKnown": 48,
+      "displayedCommentsCoverage": 13,
+      "medianDurationSeconds": 411,
+      "visibleComments": {
+        "postsRead": 15,
+        "totalVisible": 48,
+        "creatorMessages": 11,
+        "otherMessages": 37,
+        "accountPostPairs": 23,
+        "otherMessagesBeyondFirstPerAccountPerPost": 14,
+        "pairsPerPost": 1.5333333333333334,
+        "pairsPerThousandViews": 9.2,
+        "classifier": {
+          "request": 1,
+          "uncertain": 28,
+          "other": 8
+        },
+        "timestampPrecision": {
+          "relative": 37
+        }
+      },
+      "shareOfViewsPct": 0.7416923044973255
+    },
+    "live": {
+      "uploads": 13,
+      "daysPublished": 11,
+      "views": 343,
+      "meanViews": 26.384615384615383,
+      "medianViews": 15,
+      "viewsWithoutTop": 264,
+      "meanViewsWithoutTop": 22,
+      "top": {
+        "post": "yt:6Z6BKXc2cCU",
+        "url": "https://www.youtube.com/watch?v=6Z6BKXc2cCU",
+        "views": 79,
+        "title": "🔴 Fortnite Reload Unreal Grind Live  | controller gameplay | ADDING SUBSCRIBERS & playing🔴",
+        "pct": 23.03206997084548
+      },
+      "likesKnown": 36,
+      "likesCoverage": 13,
+      "displayedCommentsKnown": 5,
+      "displayedCommentsCoverage": 2,
+      "medianDurationSeconds": 2893,
+      "visibleComments": {
+        "postsRead": 13,
+        "totalVisible": 5,
+        "creatorMessages": 1,
+        "otherMessages": 4,
+        "accountPostPairs": 2,
+        "otherMessagesBeyondFirstPerAccountPerPost": 2,
+        "pairsPerPost": 0.15384615384615385,
+        "pairsPerThousandViews": 5.830903790087463,
+        "classifier": {
+          "request": 1,
+          "uncertain": 3,
+          "other": 0
+        },
+        "timestampPrecision": {
+          "relative": 4
+        }
+      },
+      "shareOfViewsPct": 0.10176018417703306
+    }
+  },
+  "monthlyShorts": [
+    {
+      "month": "2025-05",
+      "uploads": 14,
+      "daysPublished": 14,
+      "views": 31916,
+      "meanViews": 2279.714285714286,
+      "medianViews": 1434,
+      "viewsWithoutTop": 20500,
+      "meanViewsWithoutTop": 1576.923076923077,
+      "top": {
+        "post": "yt:8AcY2p_Ttks",
+        "url": "https://www.youtube.com/shorts/8AcY2p_Ttks",
+        "views": 11416,
+        "title": "Responding to haters part 2 #fortnite #fortniteclips",
+        "pct": 35.768893345030705
+      },
+      "likesKnown": 236,
+      "likesCoverage": 14,
+      "displayedCommentsKnown": 60,
+      "displayedCommentsCoverage": 13,
+      "medianDurationSeconds": 12,
+      "visibleComments": {
+        "postsRead": 14,
+        "totalVisible": 60,
+        "creatorMessages": 17,
+        "otherMessages": 43,
+        "accountPostPairs": 34,
+        "otherMessagesBeyondFirstPerAccountPerPost": 9,
+        "pairsPerPost": 2.4285714285714284,
+        "pairsPerThousandViews": 1.0652964030580274,
+        "classifier": {
+          "request": 0,
+          "uncertain": 30,
+          "other": 13
+        },
+        "timestampPrecision": {
+          "relative": 43
+        }
+      }
+    },
+    {
+      "month": "2025-06",
+      "uploads": 25,
+      "daysPublished": 25,
+      "views": 64417,
+      "meanViews": 2576.68,
+      "medianViews": 1810,
+      "viewsWithoutTop": 56213,
+      "meanViewsWithoutTop": 2342.2083333333335,
+      "top": {
+        "post": "yt:IZu8UD2knwE",
+        "url": "https://www.youtube.com/shorts/IZu8UD2knwE",
+        "views": 8204,
+        "title": "Dame un grrr #fortnite",
+        "pct": 12.735768508313022
+      },
+      "likesKnown": 670,
+      "likesCoverage": 25,
+      "displayedCommentsKnown": 120,
+      "displayedCommentsCoverage": 20,
+      "medianDurationSeconds": 7,
+      "visibleComments": {
+        "postsRead": 25,
+        "totalVisible": 120,
+        "creatorMessages": 24,
+        "otherMessages": 96,
+        "accountPostPairs": 67,
+        "otherMessagesBeyondFirstPerAccountPerPost": 29,
+        "pairsPerPost": 2.68,
+        "pairsPerThousandViews": 1.040098110747163,
+        "classifier": {
+          "request": 1,
+          "uncertain": 63,
+          "other": 32
+        },
+        "timestampPrecision": {
+          "relative": 96
+        }
+      }
+    },
+    {
+      "month": "2025-07",
+      "uploads": 23,
+      "daysPublished": 22,
+      "views": 50360,
+      "meanViews": 2189.5652173913045,
+      "medianViews": 1463,
+      "viewsWithoutTop": 40959,
+      "meanViewsWithoutTop": 1861.7727272727273,
+      "top": {
+        "post": "yt:JNbpdFxjErw",
+        "url": "https://www.youtube.com/shorts/JNbpdFxjErw",
+        "views": 9401,
+        "title": "Could I get 1 🥺 #fortniteclips #fortnite",
+        "pct": 18.667593328038127
+      },
+      "likesKnown": 690,
+      "likesCoverage": 23,
+      "displayedCommentsKnown": 123,
+      "displayedCommentsCoverage": 19,
+      "medianDurationSeconds": 9,
+      "visibleComments": {
+        "postsRead": 23,
+        "totalVisible": 123,
+        "creatorMessages": 47,
+        "otherMessages": 76,
+        "accountPostPairs": 72,
+        "otherMessagesBeyondFirstPerAccountPerPost": 4,
+        "pairsPerPost": 3.130434782608696,
+        "pairsPerThousandViews": 1.4297061159650517,
+        "classifier": {
+          "request": 3,
+          "uncertain": 58,
+          "other": 15
+        },
+        "timestampPrecision": {
+          "relative": 76
+        }
+      }
+    },
+    {
+      "month": "2025-08",
+      "uploads": 28,
+      "daysPublished": 25,
+      "views": 132365,
+      "meanViews": 4727.321428571428,
+      "medianViews": 1308.5,
+      "viewsWithoutTop": 96440,
+      "meanViewsWithoutTop": 3571.8518518518517,
+      "top": {
+        "post": "yt:vJ9GliY3pZ8",
+        "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+        "views": 35925,
+        "title": "Bro waited for the doll #fortnite #gaming #squidgame",
+        "pct": 27.140860499376725
+      },
+      "likesKnown": 617,
+      "likesCoverage": 27,
+      "displayedCommentsKnown": 59,
+      "displayedCommentsCoverage": 21,
+      "medianDurationSeconds": 9.5,
+      "visibleComments": {
+        "postsRead": 28,
+        "totalVisible": 59,
+        "creatorMessages": 21,
+        "otherMessages": 38,
+        "accountPostPairs": 35,
+        "otherMessagesBeyondFirstPerAccountPerPost": 3,
+        "pairsPerPost": 1.25,
+        "pairsPerThousandViews": 0.2644203528122993,
+        "classifier": {
+          "request": 0,
+          "uncertain": 31,
+          "other": 7
+        },
+        "timestampPrecision": {
+          "relative": 38
+        }
+      }
+    },
+    {
+      "month": "2025-09",
+      "uploads": 25,
+      "daysPublished": 25,
+      "views": 36978,
+      "meanViews": 1479.12,
+      "medianViews": 1237,
+      "viewsWithoutTop": 31706,
+      "meanViewsWithoutTop": 1321.0833333333333,
+      "top": {
+        "post": "yt:CviTs_LNK4Q",
+        "url": "https://www.youtube.com/shorts/CviTs_LNK4Q",
+        "views": 5272,
+        "title": "#fortnite #fortniteclips #gaming #fortnitebr #fortnitebattleroyale",
+        "pct": 14.257125858618638
+      },
+      "likesKnown": 311,
+      "likesCoverage": 20,
+      "displayedCommentsKnown": 53,
+      "displayedCommentsCoverage": 22,
+      "medianDurationSeconds": 10,
+      "visibleComments": {
+        "postsRead": 25,
+        "totalVisible": 53,
+        "creatorMessages": 10,
+        "otherMessages": 43,
+        "accountPostPairs": 39,
+        "otherMessagesBeyondFirstPerAccountPerPost": 4,
+        "pairsPerPost": 1.56,
+        "pairsPerThousandViews": 1.0546811617718643,
+        "classifier": {
+          "request": 0,
+          "uncertain": 30,
+          "other": 13
+        },
+        "timestampPrecision": {
+          "relative": 43
+        }
+      }
+    },
+    {
+      "month": "2025-10",
+      "uploads": 4,
+      "daysPublished": 4,
+      "views": 10054,
+      "meanViews": 2513.5,
+      "medianViews": 2251,
+      "viewsWithoutTop": 6381,
+      "meanViewsWithoutTop": 2127,
+      "top": {
+        "post": "yt:a2SmCM30aP8",
+        "url": "https://www.youtube.com/shorts/a2SmCM30aP8",
+        "views": 3673,
+        "title": "#fortnite #gaming #fortniteclips",
+        "pct": 36.53272329421126
+      },
+      "likesKnown": 36,
+      "likesCoverage": 2,
+      "displayedCommentsKnown": 10,
+      "displayedCommentsCoverage": 4,
+      "medianDurationSeconds": 10,
+      "visibleComments": {
+        "postsRead": 4,
+        "totalVisible": 10,
+        "creatorMessages": 0,
+        "otherMessages": 10,
+        "accountPostPairs": 9,
+        "otherMessagesBeyondFirstPerAccountPerPost": 1,
+        "pairsPerPost": 2.25,
+        "pairsPerThousandViews": 0.8951661030435647,
+        "classifier": {
+          "request": 0,
+          "uncertain": 7,
+          "other": 3
+        },
+        "timestampPrecision": {
+          "relative": 10
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "uploads": 3,
+      "daysPublished": 3,
+      "views": 6490,
+      "meanViews": 2163.3333333333335,
+      "medianViews": 1974,
+      "viewsWithoutTop": 3311,
+      "meanViewsWithoutTop": 1655.5,
+      "top": {
+        "post": "yt:SzzomjRIPLo",
+        "url": "https://www.youtube.com/shorts/SzzomjRIPLo",
+        "views": 3179,
+        "title": "#fortnite #fortniteclips #fortnitesimpsons",
+        "pct": 48.983050847457626
+      },
+      "likesKnown": null,
+      "likesCoverage": 0,
+      "displayedCommentsKnown": 2,
+      "displayedCommentsCoverage": 2,
+      "medianDurationSeconds": 10,
+      "visibleComments": {
+        "postsRead": 3,
+        "totalVisible": 2,
+        "creatorMessages": 1,
+        "otherMessages": 1,
+        "accountPostPairs": 1,
+        "otherMessagesBeyondFirstPerAccountPerPost": 0,
+        "pairsPerPost": 0.3333333333333333,
+        "pairsPerThousandViews": 0.15408320493066255,
+        "classifier": {
+          "request": 0,
+          "uncertain": 1,
+          "other": 0
+        },
+        "timestampPrecision": {
+          "relative": 1
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "uploads": 1,
+      "daysPublished": 1,
+      "views": 1644,
+      "meanViews": 1644,
+      "medianViews": 1644,
+      "viewsWithoutTop": 0,
+      "meanViewsWithoutTop": null,
+      "top": {
+        "post": "yt:XUU4krrThwg",
+        "url": "https://www.youtube.com/shorts/XUU4krrThwg",
+        "views": 1644,
+        "title": "Winterfest is finally here #fortnite",
+        "pct": 100
+      },
+      "likesKnown": null,
+      "likesCoverage": 0,
+      "displayedCommentsKnown": 5,
+      "displayedCommentsCoverage": 1,
+      "medianDurationSeconds": 17,
+      "visibleComments": {
+        "postsRead": 1,
+        "totalVisible": 5,
+        "creatorMessages": 1,
+        "otherMessages": 4,
+        "accountPostPairs": 2,
+        "otherMessagesBeyondFirstPerAccountPerPost": 2,
+        "pairsPerPost": 2,
+        "pairsPerThousandViews": 1.2165450121654502,
+        "classifier": {
+          "request": 0,
+          "uncertain": 2,
+          "other": 2
+        },
+        "timestampPrecision": {
+          "relative": 4
+        }
+      }
+    }
+  ],
+  "highlights": {
+    "mostViewedShorts": [
+      {
+        "id": "vJ9GliY3pZ8",
+        "views": 35925,
+        "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+        "durationSeconds": 8,
+        "publishedUtc": "2025-08-08T16:04:31.000Z",
+        "commentingAccounts": 1
+      },
+      {
+        "id": "R18h3Fqp-L8",
+        "views": 33946,
+        "url": "https://www.youtube.com/shorts/R18h3Fqp-L8",
+        "durationSeconds": 8,
+        "publishedUtc": "2025-08-23T04:54:35.000Z",
+        "commentingAccounts": 2
+      },
+      {
+        "id": "hmr6Ev_WYac",
+        "views": 17460,
+        "url": "https://www.youtube.com/shorts/hmr6Ev_WYac",
+        "durationSeconds": 5,
+        "publishedUtc": "2025-08-01T18:13:19.000Z",
+        "commentingAccounts": 10
+      },
+      {
+        "id": "56jV3E-K51Q",
+        "views": 16491,
+        "url": "https://www.youtube.com/shorts/56jV3E-K51Q",
+        "durationSeconds": 11,
+        "publishedUtc": "2025-08-02T06:04:59.000Z",
+        "commentingAccounts": 1
+      },
+      {
+        "id": "8AcY2p_Ttks",
+        "views": 11416,
+        "url": "https://www.youtube.com/shorts/8AcY2p_Ttks",
+        "durationSeconds": 6,
+        "publishedUtc": "2025-05-24T04:52:23.000Z",
+        "commentingAccounts": 3
+      }
+    ],
+    "mostDiscussedShorts": [
+      {
+        "id": "rJ8HwFmNVyA",
+        "views": 1600,
+        "url": "https://www.youtube.com/shorts/rJ8HwFmNVyA",
+        "durationSeconds": 28,
+        "publishedUtc": "2025-07-11T15:16:01.000Z",
+        "commentingAccounts": 17
+      },
+      {
+        "id": "JNbpdFxjErw",
+        "views": 9401,
+        "url": "https://www.youtube.com/shorts/JNbpdFxjErw",
+        "durationSeconds": 12,
+        "publishedUtc": "2025-07-03T12:11:36.000Z",
+        "commentingAccounts": 11
+      },
+      {
+        "id": "4ltUEVUgtQ0",
+        "views": 3072,
+        "url": "https://www.youtube.com/shorts/4ltUEVUgtQ0",
+        "durationSeconds": 6,
+        "publishedUtc": "2025-06-18T03:25:31.000Z",
+        "commentingAccounts": 10
+      },
+      {
+        "id": "hmr6Ev_WYac",
+        "views": 17460,
+        "url": "https://www.youtube.com/shorts/hmr6Ev_WYac",
+        "durationSeconds": 5,
+        "publishedUtc": "2025-08-01T18:13:19.000Z",
+        "commentingAccounts": 10
+      },
+      {
+        "id": "u3NUDaxX1Uk",
+        "views": 7371,
+        "url": "https://www.youtube.com/shorts/u3NUDaxX1Uk",
+        "durationSeconds": 7,
+        "publishedUtc": "2025-06-16T03:37:19.000Z",
+        "commentingAccounts": 7
+      }
+    ],
+    "topTwoShorts": {
+      "uploads": 2,
+      "daysPublished": 2,
+      "views": 69871,
+      "meanViews": 34935.5,
+      "medianViews": 34935.5,
+      "viewsWithoutTop": 33946,
+      "meanViewsWithoutTop": 33946,
+      "top": {
+        "post": "yt:vJ9GliY3pZ8",
+        "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+        "views": 35925,
+        "title": "Bro waited for the doll #fortnite #gaming #squidgame",
+        "pct": 51.41618124830044
+      },
+      "likesKnown": 203,
+      "likesCoverage": 2,
+      "displayedCommentsKnown": 4,
+      "displayedCommentsCoverage": 2,
+      "medianDurationSeconds": 8,
+      "visibleComments": {
+        "postsRead": 2,
+        "totalVisible": 4,
+        "creatorMessages": 1,
+        "otherMessages": 3,
+        "accountPostPairs": 3,
+        "otherMessagesBeyondFirstPerAccountPerPost": 0,
+        "pairsPerPost": 1.5,
+        "pairsPerThousandViews": 0.04293626826580412,
+        "classifier": {
+          "request": 0,
+          "uncertain": 2,
+          "other": 1
+        },
+        "timestampPrecision": {
+          "relative": 3
+        }
+      },
+      "shareOfShortViewsPct": 20.90544066254967
+    },
+    "remainingShorts": {
+      "uploads": 121,
+      "daysPublished": 117,
+      "views": 264353,
+      "meanViews": 2184.7355371900826,
+      "medianViews": 1379,
+      "viewsWithoutTop": 246893,
+      "meanViewsWithoutTop": 2057.4416666666666,
+      "top": {
+        "post": "yt:hmr6Ev_WYac",
+        "url": "https://www.youtube.com/shorts/hmr6Ev_WYac",
+        "views": 17460,
+        "title": "How much do you play? 🤔 #fortnite #fortniteclips #gaming #subscribe",
+        "pct": 6.6048049388507035
+      },
+      "likesKnown": 2357,
+      "likesCoverage": 109,
+      "displayedCommentsKnown": 428,
+      "displayedCommentsCoverage": 100,
+      "medianDurationSeconds": 10,
+      "visibleComments": {
+        "postsRead": 121,
+        "totalVisible": 428,
+        "creatorMessages": 120,
+        "otherMessages": 308,
+        "accountPostPairs": 256,
+        "otherMessagesBeyondFirstPerAccountPerPost": 52,
+        "pairsPerPost": 2.115702479338843,
+        "pairsPerThousandViews": 0.9684020987089232,
+        "classifier": {
+          "request": 4,
+          "uncertain": 220,
+          "other": 84
+        },
+        "timestampPrecision": {
+          "relative": 308
+        }
+      }
+    },
+    "topFourShareOfAugustShortViewsPct": 78.43614248479582,
+    "regularVideoComparison": {
+      "asmr": {
+        "uploads": 6,
+        "daysPublished": 6,
+        "views": 1658,
+        "meanViews": 276.3333333333333,
+        "medianViews": 264.5,
+        "viewsWithoutTop": 1202,
+        "meanViewsWithoutTop": 240.4,
+        "top": {
+          "post": "yt:IxHU-TemLYI",
+          "url": "https://www.youtube.com/watch?v=IxHU-TemLYI",
+          "views": 456,
+          "title": "SteelSeries Apex Pro TKL ASMR ⭐ Fortnite Ranked Reload 😴 Satisfying Keyboard Fortnite",
+          "pct": 27.503015681544028
+        },
+        "likesKnown": 45,
+        "likesCoverage": 6,
+        "displayedCommentsKnown": 24,
+        "displayedCommentsCoverage": 6,
+        "medianDurationSeconds": 502,
+        "visibleComments": {
+          "postsRead": 6,
+          "totalVisible": 24,
+          "creatorMessages": 4,
+          "otherMessages": 20,
+          "accountPostPairs": 10,
+          "otherMessagesBeyondFirstPerAccountPerPost": 10,
+          "pairsPerPost": 1.6666666666666667,
+          "pairsPerThousandViews": 6.031363088057901,
+          "classifier": {
+            "request": 0,
+            "uncertain": 17,
+            "other": 3
+          },
+          "timestampPrecision": {
+            "relative": 20
+          }
+        }
+      },
+      "other": {
+        "uploads": 9,
+        "daysPublished": 9,
+        "views": 842,
+        "meanViews": 93.55555555555556,
+        "medianViews": 69,
+        "viewsWithoutTop": 607,
+        "meanViewsWithoutTop": 75.875,
+        "top": {
+          "post": "yt:gvEl3IXoaEE",
+          "url": "https://www.youtube.com/watch?v=gvEl3IXoaEE",
+          "views": 235,
+          "title": "NEW *BEST* Controller Fortnite Settings/Sensitivity! *UPDATED* Settings - Xbox/PS5/PC",
+          "pct": 27.909738717339668
+        },
+        "likesKnown": 65,
+        "likesCoverage": 9,
+        "displayedCommentsKnown": 24,
+        "displayedCommentsCoverage": 7,
+        "medianDurationSeconds": 308,
+        "visibleComments": {
+          "postsRead": 9,
+          "totalVisible": 24,
+          "creatorMessages": 7,
+          "otherMessages": 17,
+          "accountPostPairs": 13,
+          "otherMessagesBeyondFirstPerAccountPerPost": 4,
+          "pairsPerPost": 1.4444444444444444,
+          "pairsPerThousandViews": 15.439429928741093,
+          "classifier": {
+            "request": 1,
+            "uncertain": 11,
+            "other": 5
+          },
+          "timestampPrecision": {
+            "relative": 17
+          }
+        }
+      },
+      "medianRatio": 3.8333333333333335,
+      "asmrMedianAfterRemovingBest": 258
+    },
+    "shortsByDuration": {
+      "through10Seconds": {
+        "uploads": 72,
+        "daysPublished": 72,
+        "views": 239151,
+        "meanViews": 3321.5416666666665,
+        "medianViews": 1635,
+        "viewsWithoutTop": 203226,
+        "meanViewsWithoutTop": 2862.3380281690143,
+        "top": {
+          "post": "yt:vJ9GliY3pZ8",
+          "url": "https://www.youtube.com/shorts/vJ9GliY3pZ8",
+          "views": 35925,
+          "title": "Bro waited for the doll #fortnite #gaming #squidgame",
+          "pct": 15.021889935647353
+        },
+        "likesKnown": 1558,
+        "likesCoverage": 61,
+        "displayedCommentsKnown": 244,
+        "displayedCommentsCoverage": 60,
+        "medianDurationSeconds": 7.5,
+        "visibleComments": {
+          "postsRead": 72,
+          "totalVisible": 244,
+          "creatorMessages": 61,
+          "otherMessages": 183,
+          "accountPostPairs": 145,
+          "otherMessagesBeyondFirstPerAccountPerPost": 38,
+          "pairsPerPost": 2.013888888888889,
+          "pairsPerThousandViews": 0.6063114935751889,
+          "classifier": {
+            "request": 2,
+            "uncertain": 127,
+            "other": 54
+          },
+          "timestampPrecision": {
+            "relative": 183
+          }
+        }
+      },
+      "over10Seconds": {
+        "uploads": 51,
+        "daysPublished": 50,
+        "views": 95073,
+        "meanViews": 1864.1764705882354,
+        "medianViews": 1259,
+        "viewsWithoutTop": 78582,
+        "meanViewsWithoutTop": 1571.64,
+        "top": {
+          "post": "yt:56jV3E-K51Q",
+          "url": "https://www.youtube.com/shorts/56jV3E-K51Q",
+          "views": 16491,
+          "title": "I need better luck #fortnite",
+          "pct": 17.345618629894922
+        },
+        "likesKnown": 1002,
+        "likesCoverage": 50,
+        "displayedCommentsKnown": 188,
+        "displayedCommentsCoverage": 42,
+        "medianDurationSeconds": 14,
+        "visibleComments": {
+          "postsRead": 51,
+          "totalVisible": 188,
+          "creatorMessages": 60,
+          "otherMessages": 128,
+          "accountPostPairs": 114,
+          "otherMessagesBeyondFirstPerAccountPerPost": 14,
+          "pairsPerPost": 2.235294117647059,
+          "pairsPerThousandViews": 1.1990786027578808,
+          "classifier": {
+            "request": 2,
+            "uncertain": 95,
+            "other": 31
+          },
+          "timestampPrecision": {
+            "relative": 128
+          }
+        }
+      }
+    }
+  },
+  "faith": {
+    "index": null,
+    "returnRate": null,
+    "marketGrowth": null,
+    "suggestedOffer": null,
+    "trafficAnomalyAssessment": null,
+    "status": "insufficient_evidence",
+    "reason": "No uploads in the current release windows. Precise first-week reply dates, comparable first-week traffic, outside works and offers are unavailable.",
+    "asOfReleaseWindows": [
+      {
+        "from": "2026-10-10",
+        "through": "2026-11-06"
+      },
+      {
+        "from": "2026-11-07",
+        "through": "2026-12-04"
+      }
+    ],
+    "currentByFormat": [
+      {
+        "format": "short",
+        "posts": [
+          0,
+          0
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      },
+      {
+        "format": "video",
+        "posts": [
+          0,
+          0
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      },
+      {
+        "format": "live",
+        "posts": [
+          0,
+          0
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      }
+    ],
+    "lastReleaseWindows": [
+      {
+        "from": "2025-10-26",
+        "through": "2025-11-22"
+      },
+      {
+        "from": "2025-11-23",
+        "through": "2025-12-20"
+      }
+    ],
+    "lastUploadByFormat": [
+      {
+        "format": "short",
+        "posts": [
+          2,
+          2
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      },
+      {
+        "format": "video",
+        "posts": [
+          0,
+          2
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      },
+      {
+        "format": "live",
+        "posts": [
+          0,
+          0
+        ],
+        "score": null,
+        "reason": "At least five comparable posts in each window are needed. First-week replies unavailable for one or both windows."
+      }
+    ],
+    "activeShorts": {
+      "selection": "Most recent Short publication date closing two 28-day periods with at least five Shorts each. Selected only by dates and number of uploads.",
+      "windows": [
+        {
+          "from": "2025-08-18",
+          "through": "2025-09-14"
+        },
+        {
+          "from": "2025-09-15",
+          "through": "2025-10-12"
+        }
+      ],
+      "prior": {
+        "uploads": 24,
+        "daysPublished": 24,
+        "views": 64793,
+        "meanViews": 2699.7083333333335,
+        "medianViews": 1265.5,
+        "viewsWithoutTop": 30847,
+        "meanViewsWithoutTop": 1341.1739130434783,
+        "top": {
+          "post": "yt:R18h3Fqp-L8",
+          "url": "https://www.youtube.com/shorts/R18h3Fqp-L8",
+          "views": 33946,
+          "title": "#fortnite #fortniteclips #gaming",
+          "pct": 52.39146204065254
+        },
+        "likesKnown": 369,
+        "likesCoverage": 23,
+        "displayedCommentsKnown": 40,
+        "displayedCommentsCoverage": 21,
+        "medianDurationSeconds": 10,
+        "visibleComments": {
+          "postsRead": 24,
+          "totalVisible": 40,
+          "creatorMessages": 8,
+          "otherMessages": 32,
+          "accountPostPairs": 29,
+          "otherMessagesBeyondFirstPerAccountPerPost": 3,
+          "pairsPerPost": 1.2083333333333333,
+          "pairsPerThousandViews": 0.4475792138039603,
+          "classifier": {
+            "request": 0,
+            "uncertain": 26,
+            "other": 6
+          },
+          "timestampPrecision": {
+            "relative": 32
+          }
+        }
+      },
+      "current": {
+        "uploads": 17,
+        "daysPublished": 17,
+        "views": 31419,
+        "meanViews": 1848.1764705882354,
+        "medianViews": 1567,
+        "viewsWithoutTop": 26147,
+        "meanViewsWithoutTop": 1634.1875,
+        "top": {
+          "post": "yt:CviTs_LNK4Q",
+          "url": "https://www.youtube.com/shorts/CviTs_LNK4Q",
+          "views": 5272,
+          "title": "#fortnite #fortniteclips #gaming #fortnitebr #fortnitebattleroyale",
+          "pct": 16.779655622394092
+        },
+        "likesKnown": 179,
+        "likesCoverage": 10,
+        "displayedCommentsKnown": 41,
+        "displayedCommentsCoverage": 16,
+        "medianDurationSeconds": 10,
+        "visibleComments": {
+          "postsRead": 17,
+          "totalVisible": 41,
+          "creatorMessages": 6,
+          "otherMessages": 35,
+          "accountPostPairs": 32,
+          "otherMessagesBeyondFirstPerAccountPerPost": 3,
+          "pairsPerPost": 1.8823529411764706,
+          "pairsPerThousandViews": 1.0184919952894744,
+          "classifier": {
+            "request": 0,
+            "uncertain": 23,
+            "other": 12
+          },
+          "timestampPrecision": {
+            "relative": 35
+          }
+        }
+      },
+      "changePct": {
+        "uploads": -29.166666666666668,
+        "views": -51.50865062583921,
+        "meanViews": -31.541624412949478,
+        "medianViews": 23.824575266693007,
+        "meanViewsWithoutTop": 21.847545952604793,
+        "pairsPerPost": 55.78093306288033
+      },
+      "commenterOverlap": {
+        "earlierAccounts": 11,
+        "laterAccounts": 18,
+        "accountsInBoth": 2,
+        "pctOfEarlier": 18.181818181818183,
+        "earlierMaxPostsPerAccount": 19,
+        "laterMaxPostsPerAccount": 10,
+        "sameMostFrequentAccount": true,
+        "earlierMultiPostAccounts": 1,
+        "laterMultiPostAccounts": 4
+      },
+      "note": "Account overlap refers to currently visible comments on two groups of uploads. It is not viewer retention or a first-week return rate."
+    },
+    "intentScope": "Uncalibrated English/Romanian classifier on visible non-creator messages. A predicted request is a review candidate only.",
+    "diagnosis": "The separate channel diagnosis requires matched first-week impressions, click and watch evidence. That fictional replay was not run."
+  },
+  "nextTest": {
+    "type": "editorial proposal",
+    "status": "proposed",
+    "hypothesis": "A specific invitation to participate may attract more distinct commenters per Short.",
+    "design": "Publish two similar Fortnite Shorts a week for eight weeks. Give one a concrete prompt and the other no prompt. Alternate which goes first. Hold topic, length and posting times as steady as possible.",
+    "example": "Which sound should I use in the next clip?",
+    "measures": [
+      "First 168 hours per upload",
+      "Distinct non-creator responding accounts per Short",
+      "Views per Short",
+      "Number of pairs in which the prompt drew more accounts"
+    ],
+    "guardrail": "Compare median views and look for dependence on a single frequent account. Do not mix formats or infer sales.",
+    "prerequisites": "For an official personal index, collect authorized timestamped first-week comments for both 28-day periods. Require at least 5 comparable posts in each and at least 20 reviewed responses in the first."
+  },
+  "excluded": [
+    "Raw comment text",
+    "Author identifiers",
+    "Private Studio metrics",
+    "Inferred earnings",
+    "Unverified offers"
+  ],
+  "files": {
+    "uploads": "uploads.json",
+    "traces": "faith-runs.json",
+    "guide": "README.md",
+    "brief": "FAITH-notOcto.pdf"
+  }
+}
