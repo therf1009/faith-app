@@ -95,7 +95,7 @@ function memberCard(p,pending) {
 
 function detail(s,p) {
   return `<div class="community one-member">
-    <div class="space-line"><a class="chip" href="#members">‹ All members</a><a class="plain-button" href="#list">Creator examples</a></div>
+    <div class="space-line"><a class="chip" href="#members">‹ ${filtered(s.memberFilters) || s.memberFilters.page > 1 ? 'Back to results' : 'All members'}</a><a class="plain-button" href="#list">Creator examples</a></div>
     ${!p ? `<section class="space-panel lens">
       <h1 tabindex="-1">Island unavailable</h1>
       <p>This creator has no listed island. Their profile may be private.</p>
@@ -106,7 +106,7 @@ function detail(s,p) {
         <h1 tabindex="-1">${esc(p.name)}</h1>
         <p>${esc(p.career.replace(p.name+' · ',''))}</p>
         ${p.genres.length ? `<ul class="topic-tags" aria-label="Genres">${p.genres.map((g,i)=>`<li>${button(esc(g),'topic:'+i,{kind:'chip'})}</li>`).join('')}</ul>` : ''}
-        <div class="space-line">${follow(p,s.pending)}<a class="plain-button" href="#members">Back to results</a></div>
+        <div class="space-line">${follow(p,s.pending)}</div>
       </div>
       ${portrait(p.island)}
     </section>`}
