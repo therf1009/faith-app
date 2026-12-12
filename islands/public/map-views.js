@@ -16,6 +16,7 @@ export function map({ people, regions, look, seen, photos }) {
   <div class="field" data-field></div>
   <div class="trail">
     ${level ? `<p>${back('All regions', 'map')}${level === 2 && !region.home ? back(esc(region.name), 'map/' + region.id) : ''}</p>` : ''}
+    ${!level ? '<a href="#members" class="member-link">Member islands ↗</a>' : ''}
     <h1 class="pitch${who?.real ? ' as-is' : ''}" tabindex="-1"><span>${level === 0 ? 'Pick a region' : level === 1 ? esc(region.name) : esc(who.name)}</span></h1>
   </div>
   ${level === 0 ? `<ul aria-label="Regions">${regions.map((r, i) => `

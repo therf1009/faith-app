@@ -50,13 +50,14 @@ export function bar(s) {
   <div id="menu" class="lens" popover>
     <p class="email" title="${esc(s.user.email)}">${esc(s.user.email)}</p>
     <a href="#me">My space</a>
+    <a href="#members">Member islands</a>
     <a href="#intro">What FAITH does</a>
     ${button('How it works', 'help', { key: 'help-menu', kind: 'item' })}
     ${button('Sign out', 'signout', { kind: 'item', off: s.leaving })}
   </div>` : ''}`
 }
 
-const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${s.stage === id ? ' aria-current="page"' : ''}>${label}</a></li>`
+const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${(s.stage === id || (s.stage === 'members' && id === 'list')) ? ' aria-current="page"' : ''}>${label}</a></li>`
 
 /** The menu, or the five steps of an analysis. The page slides under it, so lens.js makes its glass. */
 export function pill(s, who, steps = STEPS) {
@@ -159,7 +160,7 @@ export function list({ filters: f, choices, more }) {
     </form>
     <div class="results">
       <header class="tools" data-glass="tools" data-round="26">
-        <div class="heading"><h1 tabindex="-1">Creators</h1><p id="count" role="status"></p></div>
+        <div class="heading"><h1 tabindex="-1">Creators</h1><p id="count" role="status"></p><a class="member-link" href="#members">Member islands ${arrow}</a></div>
         ${select('sort', 'Sort by', f.sort, [{ value: 'name', label: 'Name' }, { value: 'most', label: 'Most followers' }, { value: 'fewest', label: 'Fewest followers' }])}
         <div id="active"></div>
       </header>
@@ -185,9 +186,9 @@ export const found = (s, people) => people.length
 
 /** What stands here until the map is ready, or instead of it. The map itself is in map-views.js. */
 export const islands = status => status === 'none'
-  ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">No 3D here</h1><p>The islands need WebGL, and this browser has it switched off. Every creator and analysis is also in the list.</p><a class="chip" href="#list">Open Creators</a></section>`
+  ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">Map unavailable</h1><p>This map needs WebGL. Member islands and the creator list still work here.</p><a class="chip" href="#members">Member islands</a><a class="chip" href="#list">Open Creators</a></section>`
   : status === 'failed'
-    ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">The islands did not load</h1><p>Try again. Every creator and analysis is also in the list.</p>${button('Try again', 'unfold')}<a class="chip" href="#list">Open Creators</a></section>`
+    ? `<section class="failed" data-glass="failed"><h1 tabindex="-1">The islands did not load</h1><p>Try again. Every creator and analysis is also in the list.</p>${button('Try again', 'unfold')}<a class="chip" href="#members">Member islands</a><a class="chip" href="#list">Open Creators</a></section>`
     : loading('Loading the islands')
 
 /* ---------------------------------------------------------------- profile */
@@ -274,7 +275,7 @@ export function performance({ result: r }) {
     </section>
     <section class="known" data-glass="side" data-late="90">
       <h2>This month <span>vs the month before</span></h2>
-      <ul>${tile('Views', now.views)}${tile('Counted pairs', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
+      <ul>${tile('Views', now.views)}${tile('Counted responses', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
       </section>
     <section class="posts" data-glass="wide" data-late="170">
       <div class="row"><h2>Responses per post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} responses</span>` : ''}</p></div>
@@ -322,7 +323,7 @@ export function review({ result: r, pending }) {
       const [name, why] = GROUPS[g.id]
       const before = a.groups[i]
       return `<article class="group ${rules[g.id] === 'exclude' ? 'is-out' : 'is-in'}" data-glass="group-${i}" data-late="${80 + i * 80}" aria-labelledby="g-${g.id}">
-        <p class="count">${num(g.count)}</p>
+        <p class="count${g.count >= 1000 ? ' long' : g.count >= 100 ? ' triple' : ''}">${num(g.count)}</p>
         <div><h2 id="g-${g.id}">${name}</h2>
           ${g.example ? `<blockquote>${esc(g.example)}</blockquote>` : ''}
           <p>${g.count ? `From ${many(g.accounts, 'account')} on ${many(g.posts, 'post')}.` : 'None this month.'} ${before.count ? num(before.count) : 'None'} the month before.</p>
@@ -387,7 +388,7 @@ export function opportunities({ result: r, pick, reviewed, pending }, who) {
       ${button(o.blocked ? 'Cannot be chosen' : pick === i ? 'Chosen' : 'Choose this', 'pick:' + i, { kind: 'chip', off: Boolean(o.blocked) || pending, more: ` aria-pressed="${pick === i}"` })}
     </article>`).join('')}
     <section class="sign" data-glass="wide" data-late="330">
-      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>Choose an available idea and confirm your review to unlock the plan.</span></label>
+      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>We checked the filters, the replies and this choice together.${pick === null ? '<small class="review-hint">Choose an available idea to confirm your review.</small>' : ''}</span></label>
       ${next('Make the plan', 4, !reviewed || pick === null)}
     </section>
   </div>`

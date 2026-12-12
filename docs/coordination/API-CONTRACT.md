@@ -116,3 +116,33 @@ POST /api/forum accepts one of the following objects and returns `{"ok":true}`. 
 ```
 
 Post and review text are 1–280 characters. A shared post requires a listed profile and explicit sharing. Reviews on shared posts also require a listed profile and shared=true. Reviews on samples and private posts must use shared=false. Only the author can delete a post. Unlisting deletes shared posts and shared reviews together with incoming follows. Revocation also removes the owner's private Forum records and outgoing follows. Confirm these consequences in the interface.
+
+## Browser-only reply review · #12
+
+This is an additional input for My space. No live platform, model or external endpoint is used. Import only with permission. The [downloadable fictional example](../../islands/public/reply-example.json) is served as `/reply-example.json`. An example stays visibly fictional and cannot supply career claims.
+
+The browser helper `await localActivity(file)` in `public/local-activity.js` returns only `{start, fictional, prior, current}` or throws an explanatory error. It accepts a 2 MiB maximum JSON file with `version:1`, Boolean `fictional`, UTC `start` (YYYY-MM-DD) and `posts`. Each post has a unique alias `id`, UTC ISO publication time `at`, and a `replies` array including zero-length arrays. Each reply has a unique `id`, `user` alias, UTC ISO `time`, `text` and optional Boolean `bot` for a source-confirmed automatic reply. Use `creator` for self replies. Use aliases, omit names, URLs and handles. The two 28-day periods require seven complete days of follow-up. Neither the file, identifiers, times, text nor per-account histories go to the server. Require explicit permission before calling the helper. Send the resulting counts only.
+
+`POST /api/workspace` with the signed-in session and existing request header. The example reduces to
+
+```json
+{"action":"local","revision":2,"id":"ACCOUNT","complete":true,"fictional":true,"start":"2026-10-10",
+ "prior":[[4,1,0,0,0],[4,1,0,0,0],[4,1,0,0,0],[4,1,0,0,0],[4,1,0,0,0]],
+ "current":[[5,1,0,0,0],[5,1,0,0,0],[5,1,0,0,0],[5,1,0,0,0],[5,1,0,0,0]]}
+```
+
+Each row counts unique responding accounts on one post in five disjoint groups. In order these are **has an ordinary reply**, **only source-marked automation**, **ads only**, **other repeated wording only**, **both kinds of repeated wording**. The last three groups ignore any additional automated replies. A pair with an ordinary reply always counts. A pair in the final group counts if either rule keeps it. An account never counts twice on the same post. Repetition describes behaviour, never authorship.
+
+The response is the full updated workspace. A local account excerpt follows. The five totals in `buckets` are pairs, not individual messages. Retention, traffic, market and opportunity evidence are unavailable from these counts. `guidance` gives a short caution and next measurement for both local and manual counts. The existing `POST /api/workspace/review` accepts this source with `{revision,id,decisions:{promotion:"exclude",prompt:"keep"}}` and returns the recalculated result only. Preview never changes the saved career or island. Hide the market toggle for local counts.
+
+```json
+{"source":"local","fictional":true,"result":{"score":125,"filteredGrowth":25,"observedGrowth":20,
+ "rules":{"automation":"exclude","promotion":"exclude","prompt":"keep"},
+ "prior":{"posts":5,"observed":25,"filtered":20,"buckets":[20,5,0,0,0]},
+ "current":{"posts":5,"observed":30,"filtered":25,"buckets":[25,5,0,0,0]},
+ "promptSensitivity":{"alternative":"exclude","directionChanged":false,"score":125},
+ "guidance":{"caution":"These figures describe the supplied posts only.","next":"Repeat the comparison with the same format and distribution."},
+ "loyalty":null,"activity":[],"marketGrowth":null,"options":[],"suggested":null}}
+```
+
+`POST /api/workspace` with `{"action":"rules","revision":3,"id":"ACCOUNT","decisions":{"promotion":"exclude","prompt":"exclude"}}` deliberately saves a preview. Include `excludeGenerated` for event logs and named examples. These choices persist across sign-in, and use the exact same input as before. Manual counts have no adjustable rules. Unsupported fields, malformed buckets or review switches get 400. A changed revision gets 409.

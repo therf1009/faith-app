@@ -8,6 +8,8 @@ import { LOOKS } from './looks.js'
 import { REGIONS } from './regions.js'
 import * as views from './views.js'
 import * as space from './workspace.js'
+import * as members from './members.js'
+import { closePrints, showPrints } from './member-display.js'
 
 /**
  * Sign-in, the feed, the directory, the profiles and the analysis, all in ordinary HTML. The
@@ -27,6 +29,7 @@ const blank = () => ({
   feed: null, forum: null, drafts: new Map(), editing: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
   home: null, selected: null, preview: null,
+  memberId: null, group: null, memberFilters: members.defaults(),
 })
 let state = blank()
 let sequence = 0
@@ -101,6 +104,7 @@ function wipe() {
   hint.hidden = true
   hint.textContent = $('#status').textContent = ''
   isle?.close()
+  closePrints()
   isle = null
   state = blank()
 }
@@ -258,7 +262,7 @@ async function analyze(changes = {}) {
     const signed = state.reviewed
     state.reviewed = false
     if (changes.decisions) state.pick = data.suggested
-    const score = views.change(before) === views.change(data) ? `Comments per post: still ${views.change(data)}` : `Comments per post: ${views.change(before)} → ${views.change(data)}`
+    const score = views.change(before) === views.change(data) ? `Responses per post: still ${views.change(data)}` : `Responses per post: ${views.change(before)} → ${views.change(data)}`
     tell(score + (signed ? '. Sign off again' : ''))
   }
   paint()
@@ -295,6 +299,8 @@ function forget() {
 
 /** Every signed-in page has glass, and the wall or an island behind it. */
 const signedIn = () => Boolean(state.user && state.people)
+const scenes = () => import('./island.js')
+const localPrint = async () => (await scenes()).printModule()
 
 /** Loads the 3D code after signing in. Until it is there the page stands on a picture of the wall. */
 async function unfold() {
@@ -303,7 +309,7 @@ async function unfold() {
   mine.island = 'loading'
   paint()
   try {
-    const { openIsland } = await import('./island.js')
+    const { openIsland } = await scenes()
     const opened = await openIsland({ people: mine.people, visit, lost })
     if (mine !== state) return opened.close()
     isle = opened
@@ -336,14 +342,20 @@ function spot(region, id) {
 
 /* ---------------------------------------------------------------- routes */
 
-const address = () => (state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
+const address = () => (state.stage === 'members' && state.memberId ? '#members/' + state.memberId : state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
 
 /** `#forum` and `#` are the addresses of the first version. */
-const PLACES = { me: 'me', feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
+const PLACES = { me: 'me', members: 'members', feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
 
 function route(hash, moveFocus = true) {
   const [id, step, third] = hash.replace(/^#/, '').split('/')
   const last = state.stage
+  const previousMember = state.memberId
+  if (last === 'members') {
+    cancel()
+    state.group = null
+    state.memberId = null
+  }
   if (last === 'me' && id !== 'me') {
     state.preview = null
     if ($('#info').open) $('#info').close()
@@ -360,6 +372,7 @@ function route(hash, moveFocus = true) {
     state.stage = Object.hasOwn(PLACES, id) ? PLACES[id] : 'feed'
     state.post = state.stage === 'feed' && state.feed.posts.some(p => p.id === step) ? step : null
     if (state.stage === 'map') state.look = spot(step, third)
+    if (state.stage === 'members') state.memberId = members.isMemberId(step) ? step : null
   } else {
     if (id !== state.id) {
       forget()
@@ -384,6 +397,7 @@ function route(hash, moveFocus = true) {
   if (address() !== painted) scrollTo(0, !back ? 0 : state.stage === 'list' ? state.place.y : state.stage === 'feed' ? state.scroll : 0)
   painted = address()
   if (state.post) callUp(state.post)
+  if (state.stage === 'members') findMembers(state.memberFilters, previousMember)
 }
 /** Brings one post to the middle of the screen, for links and search results. */
 function callUp(id) {
@@ -414,7 +428,7 @@ const replace = (node, html) => {
   if (held && document.activeElement === document.body) node.querySelector(`[data-key="${CSS.escape(held)}"]:not(:disabled)`)?.focus({ preventScroll: true })
 }
 
-const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', me: 'My space', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
+const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', me: 'My space', members: 'Member islands', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
 
 // Keep the full wall on capable devices. A still is instant on lighter pages
 // for reduced motion and software rendering. The map is always available.
@@ -434,7 +448,8 @@ function body() {
   if (state.stage === 'failed') return views.failed('FAITH did not answer. Check that it is running.')
   if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Opening your feed')
   if (!state.user) return views.sign(state)
-  if (state.stage === 'me') return space.workspace(state)
+  if (state.stage === 'me') return space.workspace(state, members.portrait(state.home.island))
+  if (state.stage === 'members') return members.browse(state)
   if (state.stage === 'feed') return talk.feed(state)
   if (state.stage === 'intro') return views.intro()
   if (state.stage === 'list') return views.list(state)
@@ -463,8 +478,14 @@ function paint() {
   if (!same || state.stage !== 'feed') replace(main, body())
   if (state.stage === 'list') refresh()
   bend()
-  if (state.stage === 'me' || state.stage === 'members') isle?.pause()
-  else isle?.show({ stage: state.stage, look: state.look, id: creatorOpen() ? state.id : null, result: state.result, step: state.step, pick: state.pick })
+  if (state.stage === 'me' || state.stage === 'members') {
+    isle?.pause()
+    const designs = state.stage === 'me' ? [state.home.island] : state.group?.items.map(p => p.island) || []
+    showPrints(main, designs, localPrint)
+  } else {
+    closePrints()
+    isle?.show({ stage: state.stage, look: state.look, id: creatorOpen() ? state.id : null, result: state.result, step: state.step, pick: state.pick })
+  }
   const number = main.querySelector('[data-count]')
   if (number && !same && !calm.matches) countUp(number)
   const who = creatorOpen() ? person().name : state.stage === 'map' && state.look.level && `${state.people.find(p => p.id === state.look.id)?.name ?? views.regionName(state.look.region)}, Islands`
@@ -534,7 +555,53 @@ function refilter(changes) {
 
 /* ---------------------------------------------------------------- actions */
 
+/** Fetch one group, or the one island named by the address. */
+async function findMembers(filters, previous = null) {
+  if (state.stage !== 'members') return
+  const mine = state
+  const id = mine.memberId
+  mine.group = null
+  mine.memberFilters = filters
+  const data = await request('/api/members' + members.query(filters,id))
+  if (!data || state !== mine || mine.stage !== 'members' || mine.memberId !== id) return
+  // An unfollow or an unlisting can remove the last result on this page.
+  if (!id && !data.items.length && data.page > 1) {
+    return findMembers({ ...filters, page: Math.max(1,Math.ceil(data.total/data.limit)) })
+  }
+  mine.group = data
+  paint()
+  const back = !id && previous && $(`[data-key="member-${CSS.escape(previous)}"]`)
+  const focus = back || $('#view h1')
+  focus?.focus({ preventScroll: true })
+  if (back) back.scrollIntoView({ block: 'center' })
+  else scrollTo(0,0)
+}
+
 const ACTIONS = {
+  memberMore() {
+    const open = $('#member-extra').classList.toggle('expanded')
+    $('.member-more').ariaExpanded = String(open)
+  },
+  clearMembers: () => findMembers(members.defaults()),
+  retryMembers: () => findMembers(state.memberFilters),
+  memberPage: page => findMembers({ ...state.memberFilters, page: Number(page) }),
+  topic(index) {
+    const genre = state.group?.items[0]?.genres[Number(index)]
+    if (!genre) return
+    state.memberFilters = { ...members.defaults(), genre }
+    visit('#members')
+  },
+  async follow(id) {
+    const mine = state
+    const person = mine.group?.items.find(p => p.id === id)
+    if (!person || person.mine || mine.pending) return
+    const result = await request('/api/members/follow', { id, following: !person.following })
+    if (!result || state !== mine || mine.stage !== 'members') return
+    person.following = result.following
+    $('#status').textContent = (result.following ? 'Following ' : 'Unfollowed ') + person.name
+    if (!mine.memberId && mine.memberFilters.following) return findMembers(mine.memberFilters)
+    paint()
+  },
   account(id) {
     if (!state.home.accounts.some(a => a.id === id)) return
     Object.assign(state, { selected: id, preview: null })
@@ -887,6 +954,7 @@ document.addEventListener('click', event => {
 document.addEventListener('submit', event => {
   event.preventDefault()
   if (event.target.id === 'auth') enrol(event.target)
+  if (event.target.id === 'member-filters') findMembers(members.read(event.target))
   if (event.target.dataset.space) saveSpace(event.target)
   // The results are already up to date. On a phone this puts the keyboard away.
   if (event.target.id === 'filters') document.activeElement.blur()
@@ -926,6 +994,7 @@ document.addEventListener('keydown', event => {
     event.preventDefault()
     return seek()
   }
+  if (event.key === 'Escape' && !writing && state.stage === 'members' && state.memberId && !$('#menu').matches(':popover-open')) visit('#members')
   if (event.key === 'Escape' && !writing && creatorOpen() && !$('#menu').matches(':popover-open')) visit(state.stage === 'inside' ? '#' + state.id : state.from)
 })
 

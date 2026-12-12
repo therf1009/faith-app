@@ -25,3 +25,6 @@ export async function openIsland(options) {
   const [{ openMap }] = await Promise.all([import('./map.js'), styles()])
   return openMap(options)
 }
+
+/** A worker normally makes the member prints. Load the same small painter here if workers are disabled. */
+export const printModule = () => import('./member-print.js')

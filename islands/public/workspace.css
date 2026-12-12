@@ -147,3 +147,14 @@
 @media (max-width: 860px) {
   .opening .space-lead .chip { display: none; }
 }
+
+/* A short instruction leaves the review statement itself intact. */
+.review-hint { display: block; color: var(--soft); margin-top: 6px; font-size: .9rem; font-weight: 450; }
+.known li span { white-space: normal; }
+
+.group .count.triple { font-stretch: 105%; font-size: 2.45rem; }
+.group .count.long { font-stretch: 100%; font-size: 1.65rem; }
+@media (max-width: 760px) {
+  .group .count.triple { font-size: 1.9rem; }
+  .group .count.long { font-size: 1.25rem; }
+}
