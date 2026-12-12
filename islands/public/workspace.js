@@ -192,9 +192,9 @@ function disclosed(r) {
   return `<section class="space-panel lens span disclosed">
     <h2>Without replies marked as AI-assisted</h2>
     <div>${result}
-      <p>${r.score == null ? 'The main index is unavailable, so there is nothing to compare this with.' : `The main index stays ${num(r.score)}. It includes these replies.`}</p>
+      <p>${r.score == null ? 'The main index is unavailable, so there is nothing to compare this with.' : `The main index stays ${num(r.score)} under your usual filters.`}</p>
       ${d.directionChanged ? `<p><b>Direction changes</b> · ${pct(r.filteredGrowth)} with them, ${pct(d.filteredGrowth)} without.</p>` : ''}
-      ${d.fragile ? '<p>One post can change the direction without them.</p>' : ''}
+      ${d.fragile ? '<p>Without these replies, the comparison depends on one post.</p>' : ''}
       <p class="quiet">Only replies that your file marks are set aside. Who wrote the others is unknown, so this is not the share of AI replies.</p></div>
     <table><thead><tr><th scope="col">Accounts on a post</th><th scope="col">Earlier</th><th scope="col">Current</th></tr></thead><tbody>
       ${row('With a marked reply','marked')}${row('No longer counted','removed')}${row('Still counted','filtered')}${row('Still counted per post','rate')}

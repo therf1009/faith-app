@@ -48,7 +48,7 @@ test('the second example keeps 125 and shows 100 beside it, also after a reload'
   const { data } = await mira.send('/api/workspace')
   const page = plain(workspace({ home: data }))
   assert.match(page, /Fictional reply file FAITH index 125/)
-  assert.match(page, /Index 100 · 0% in reviewed responses per post\. The main index stays 125/)
+  assert.match(page, /Index 100 · 0% in reviewed responses per post\. The main index stays 125 under your usual filters/)
   assert.match(page, /Direction changes · \+25% with them, 0% without/)
   assert.match(page, /With a marked reply 0 5 No longer counted 0 5 Still counted 20 20 Still counted per post 4 4/)
   assert.doesNotMatch(page, /AI-generated|written by AI|AI percentage|undefined|NaN/)
@@ -58,6 +58,21 @@ test('marked and removed are separate, because an account may have another reply
   // Two accounts per post have a marked reply. One of them also wrote an ordinary one.
   const text = panel(report(five([6, 0, 0, 0, 0]), five([6, 0, 0, 0, 0]), { prior: five([2, 5, 0, 0, 0, 0]), current: five([0, 6, 0, 0, 0, 0]) }))
   assert.match(text, /With a marked reply 10 0 No longer counted 5 0 Still counted 25 30/)
+})
+
+test('marked replies that were set aside before change nothing, and the page does not say they were counted', () => {
+  // One automatic reply on each post carries the mark.
+  const result = report(five([4, 1, 0, 0, 0]), five([5, 1, 0, 0, 0]), { prior: five([1, 4, 0, 0, 0, 0]), current: five([1, 5, 0, 0, 0, 0]) })
+  const text = panel(result)
+  assert.match(text, /With a marked reply 5 5 No longer counted 0 0 Still counted 20 25/)
+  assert.match(text, /Index 125 · \+25% [\s\S]*main index stays 125 under your usual filters/)
+  assert.doesNotMatch(text, /includes these|Direction changes/)
+})
+
+test('a comparison that depends on one post says so', () => {
+  const result = report(five([6, 0, 0, 0, 0]), five([6, 0, 0, 0, 0]), { prior: five([0, 6, 0, 0, 0, 0]), current: [[1, 5, 0, 0, 0, 0], ...Array(4).fill([0, 6, 0, 0, 0, 0])] })
+  assert.equal(result.disclosureCheck.fragile, true)
+  assert.match(panel(result), /Without these replies, the comparison depends on one post/)
 })
 
 test('a missing baseline gives its reason, and a true zero stays a zero', () => {
