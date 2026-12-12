@@ -32,6 +32,7 @@ const magnifier = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 
 /** Says whether what is on screen is invented or real. The map and the list show both. */
 function origin(s) {
+  if (s.temporary) return ['', 'Demo', ' · temporary']
   if (s.stage === 'me') return ['', 'Private', ' space']
   if (s.stage === 'members') return ['', 'Members', '']
   if (!s.people) return ['', 'Offline', '']
@@ -91,13 +92,14 @@ const promise = `<h1 class="pitch"><span>The feed is full.</span> <span>Who’s 
     <p class="intro-text">See how your audience responds, what changes when you filter repeated replies, and which ideas are worth a try.</p>`
 
 /** One form for both. Errors are written into it later, so nothing typed is ever lost. */
-export function sign({ stage, registration, notice }) {
+export function sign({ stage, registration, notice, temporary }) {
   const fresh = stage === 'create'
   return `<div class="welcome">
   <section class="promise" aria-label="What FAITH does">${promise.replaceAll('h1', 'p')}</section>
   <section class="sign-in lens">
     <h1 tabindex="-1">${fresh ? 'Create account' : 'Sign in'}</h1>
-    ${fresh ? '<p>The account is kept in this app’s own data folder. A lost password cannot be recovered.</p>' : ''}
+    ${temporary ? '<p>Temporary demo. Use invented details only. This account disappears when the demo stops.</p>' :
+      fresh ? '<p>The account is kept in this app’s own data folder. A lost password cannot be recovered.</p>' : ''}
     <form id="auth" method="post" action="/api/auth/${fresh ? 'register' : 'login'}" novalidate>
       <p id="auth-error" class="problem" role="alert">${esc(notice ?? '')}</p>
       ${fresh ? `<fieldset class="role-choice"><legend>How will you use FAITH?</legend>

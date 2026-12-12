@@ -1,0 +1,24 @@
+# Local browser checks
+
+[CHATGPT-LEAD] The standard regression suite runs from the repository root with `node --test`. It uses Node 24, built-in modules and temporary SQLite databases. The app itself and the standard suite need no npm packages.
+
+The optional browser checks use an existing local Playwright JS installation and an installed Chrome browser. Set `FAITH_PLAYWRIGHT_PATH` to the absolute path of Playwright's `index.mjs` if it is outside normal package resolution. A different installed Playwright browser channel can be selected with `FAITH_BROWSER_CHANNEL`. These commands start their own loopback servers. They never use an existing FAITH server, the owner's provider settings or normal data directory.
+
+```sh
+node qa/browser.mjs all 1366 850
+node qa/browser.mjs all 390 844
+node qa/browser.mjs discovery 320 720
+node qa/browser.mjs discovery 1366 850 on
+```
+
+The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on` enables the browser's WebGL implementation and retains reduced motion. `motion` also allows normal scene animation. The WebGL check requires a capable driver. The first three commands test the fallback independently. A real device and assistive technology still merit separate review.
+
+| Check | What it exercises |
+|---|---|
+| me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, reload, removal and withdrawal |
+| discovery | 38 listed test profiles, four bounded pages, direct islands, arrow keys, focus on return, persistent follows, filtering, missing members and sign-out |
+| forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
+| analysis | A complete review and plan with changed rules, followed by the five pages of the existing historical report |
+| walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |
+
+Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis check also visits the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.

@@ -106,7 +106,7 @@ function wipe() {
   isle?.close()
   closePrints()
   isle = null
-  state = blank()
+  state = { ...blank(), temporary:state.temporary }
 }
 
 function signedOut(notice = null, registration = state.registration) {
@@ -174,6 +174,7 @@ async function begin() {
   wipe()
   paint()
   const { status, data } = await send('/api/auth/me').catch(() => ({}))
+  state.temporary = Boolean(data?.temporary)
   if (status === 200) return enter(data, location.hash)
   if (status === 401) {
     state.registration = data.registration

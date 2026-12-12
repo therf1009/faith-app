@@ -125,9 +125,12 @@ export function createAuth(storage, { now = Date.now, cost = {}, sessionMs = 7 *
       tries.email.take(email.slice(0, 254))
       tries.pair.take(pair.slice(0, 320))
       const user = storage.user(email)
-      const stored = user?.password_hash ?? await nobody
+      // Only a sign-in credential can start a session. Walkthrough fixtures
+      // have no such credential and take the ordinary unknown-address path.
+      const enabled = user?.password_hash?.startsWith('scrypt$')
+      const stored = enabled ? user.password_hash : await nobody
       const right = [...password].length <= PASSWORD.max && await slot(() => verify(password, stored))
-      if (!user || !right) throw new Refusal(401, 'The email or the password is not right.')
+      if (!enabled || !right) throw new Refusal(401, 'The email or the password is not right.')
       tries.pair.clear(pair.slice(0, 320))
       return start(user, token)
     },

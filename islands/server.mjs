@@ -65,13 +65,13 @@ async function read(req, limit = LIMIT) {
  * With `origin` it is a deployment behind HTTPS, and only pages from there may send data.
  * The other options are for tests.
  */
-export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), fictionalOnly = false, ...options } = {}) {
+export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), fictionalOnly = false, temporary = false, ...options } = {}) {
   const storage = openStorage({ dir: dataDir, seedDir, now })
   const assets = staticAssets(ROOT)
   const auth = createAuth(storage, { now, ...options })
   const secure = Boolean(origin?.startsWith('https:'))
   // The prefix makes browsers refuse this cookie unless it is Secure and tied to one host.
-  const cookie = secure ? '__Host-faith' : 'faith'
+  const cookie = secure ? '__Host-faith' : temporary ? 'faith-demo' : 'faith'
   const headers = secure ? { ...HEADERS, 'Strict-Transport-Security': 'max-age=31536000' } : HEADERS
 
   const local = req => loopback(req.socket.remoteAddress) && loopback(req.headers.host?.replace(/:\d+$/, ''))
@@ -85,7 +85,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
 
   async function api(req, route, json) {
     const token = tokenOf(req)
-    const signIn = () => json(401, { error: 'Sign in to continue.', registration: open(req) })
+    const signIn = () => json(401, { error: 'Sign in to continue.', registration: open(req), ...(temporary ? {temporary} : {}) })
     if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
 
     if (req.method === 'GET') {
@@ -107,6 +107,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       if (!['/api/auth/me', '/api/cases', '/api/feed'].includes(route) && !(report && Object.hasOwn(reports, report))) return json(404, { error: 'Not found.' })
       const account = auth.account(token)
       if (!account) return signIn()
+      if (temporary && route === '/api/auth/me') return json(200, { ...account, temporary })
       if (report) return json(200, reports[report])
       if (route === '/api/feed') return json(200, feed)
       // The real channel stands beside the invented creators. It is not in the database or the engine.
