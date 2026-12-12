@@ -200,7 +200,7 @@ export const stamp = (p, size = '') => `<span class="stamp ${size}" aria-hidden=
 const stars = n => `<span class="stars" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => `<svg class="${i <= n ? 'on' : ''}" aria-hidden="true"><use href="#star"/></svg>`).join('')}</span>`
 const mean = list => list.reduce((sum, r) => sum + r.stars, 0) / list.length
 
-const YOU = { id: '', name: 'You', role: 'Posted from this browser' }
+const YOU = { id: '', name: 'You', role: '' }
 const person = (s, id) => s.people.find(p => p.id === id) ?? YOU
 const visit = (p, key, inner, cls) => (p.id ? `<a class="${cls}" href="#${esc(p.id)}" data-key="${esc(key)}">${inner}</a>` : `<span class="${cls}">${inner}</span>`)
 
@@ -209,25 +209,64 @@ const review = (s, post, r, i) => {
   return `<li>${visit(who, `rev-${post.id}-${i}`, `${stamp(who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
 }
 
-export function like(s, post) {
-  const on = s.liked.has(post.id)
-  return `<button type="button" class="act${on ? ' on' : ''}" data-do="like:${esc(post.id)}" data-key="like-${esc(post.id)}" aria-pressed="${on}" aria-label="Like, ${many(post.likes + on, 'like')}"><svg aria-hidden="true"><use href="#heart"/></svg>${num(post.likes + on)}</button>`
+/** An example keeps its scripted numbers apart from what this account added. A saved post has only counted ones. */
+export function reactions(s, post) {
+  if (post.by) {
+    const own = s.forum?.demo.find(d => d.id === post.id)
+    return { example: true, on: Boolean(own?.liked), mine: own?.review ?? null, others: post.reviews, rated: post.reviews }
+  }
+  return { example: false, on: post.liked, mine: post.reviews.find(r => r.mine) ?? null, others: post.reviews.filter(r => !r.mine), rated: post.reviews }
 }
+/** Reviews of a post that others can read are signed, so they need a listed profile. */
+const mayReview = (s, post) => !post.shared || Boolean(s.home?.listed)
+const ONLY_YOU = 'Only you can see this'
+const EVERYONE = 'Everyone signed in can see this'
+const small = (label, act, key) => `<button type="button" class="plain-button" data-do="${esc(act)}" data-key="${esc(key)}">${label}</button>`
+
+export function like(s, post) {
+  const { on, example } = reactions(s, post)
+  const said = example ? `Like, ${many(post.likes, 'example like')}${on ? ' and yours' : ''}` : `Like, ${many(post.likes, 'like')}`
+  return `<button type="button" class="act${on ? ' on' : ''}" data-do="like:${esc(post.id)}" data-key="like-${esc(post.id)}" aria-pressed="${on}" aria-label="${said}"><svg aria-hidden="true"><use href="#heart"/></svg>${num(post.likes)}${example && on ? ' <span>+ you</span>' : ''}</button>`
+}
+
+/** What this account wrote about a post. It is shown once, and written again only on request. */
+const yours = (post, mine) => `<div class="yours"><p><b>Your review</b>${stars(mine.stars)}</p><p>${esc(mine.text)}</p>
+  <p class="sees">${post.shared ? EVERYONE : ONLY_YOU}. ${small('Edit', 'edit:' + post.id, 'edit-' + post.id)} ${small('Delete', 'unreview:' + post.id, 'unreview-' + post.id)}</p></div>`
+
+function write(s, post, mine) {
+  if (!mayReview(s, post)) return '<p class="sees">To review posts by members, first list your island in <a href="#me">My space</a>.</p>'
+  const { stars: given, text = '' } = s.drafts?.get(post.id) ?? mine ?? {}
+  return `<form class="write" data-review="${esc(post.id)}">
+      <fieldset><legend class="sr">Your rating</legend>${[5, 4, 3, 2, 1].map(i => `<input type="radio" name="stars" id="s-${esc(post.id)}-${i}" value="${i}" required${Number(given) === i ? ' checked' : ''}><label for="s-${esc(post.id)}-${i}"><span class="sr">${many(i, 'star')}</span><svg aria-hidden="true"><use href="#star"/></svg></label>`).join('')}</fieldset>
+      <label class="sr" for="t-${esc(post.id)}">Your review</label><textarea id="t-${esc(post.id)}" name="text" rows="2" maxlength="280" required data-key="write-${esc(post.id)}" aria-describedby="w-${esc(post.id)}" placeholder="What worked, what did not?">${esc(text)}</textarea>
+      <button type="submit" class="chip" data-key="send-${esc(post.id)}">${mine ? 'Update review' : 'Save review'}</button>
+      <p class="sees" id="w-${esc(post.id)}">${post.shared ? 'Everyone signed in will see this review with your name and craft.' : 'Only you will see this review.'}</p>
+      <p class="problem" role="alert"></p></form>`
+}
+
 export function talk(s, post) {
   const open = s.open.has(post.id)
-  const list = open ? post.reviews : post.reviews.slice(0, 1)
-  const n = post.reviews.length
+  const { example, mine, others, rated } = reactions(s, post)
+  const list = open ? others : others.slice(0, 1)
+  const n = rated.length
+  // The server sends the latest twenty reviews of a saved post.
+  const count = !example && n === 20 ? 'latest 20 reviews' : many(n, 'review')
   return `<div class="acts"><span data-like="${esc(post.id)}">${like(s, post)}</span>
       <button type="button" class="act" data-do="reviews:${esc(post.id)}" data-key="reviews-${esc(post.id)}" aria-expanded="${open}">
-        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(post.reviews).toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button>
-      ${post.by ? `<button type="button" class="act" data-do="analysis:${esc(post.by)}" data-key="analysis-${esc(post.id)}"><svg aria-hidden="true"><use href="#chart"/></svg><span>Analysis</span></button>` : ''}</div>
-    ${post.by ? '<p class="scripted">Example likes and reviews</p>' : ''}
+        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(rated).toFixed(1)} <span>${count}</span>` : '<span>Write the first review</span>'}</button>
+      ${post.by ? `<button type="button" class="act" data-do="analysis:${esc(post.by)}" data-key="analysis-${esc(post.id)}"><svg aria-hidden="true"><use href="#chart"/></svg><span>Analysis</span></button>` : ''}
+      ${post.mine ? `<button type="button" class="act" data-do="remove:${esc(post.id)}" data-key="remove-${esc(post.id)}"><span>Delete post</span></button>` : ''}</div>
+    <p class="problem" role="alert" data-trouble="${esc(post.id)}"></p>
+    ${example ? '<p class="scripted">Example likes and reviews</p>' : ''}
     ${post.voices?.length ? `<div class="voices"><p>Fans wrote</p>${post.voices.map(v => `<blockquote>${esc(v.text)}${v.times > 1 ? `<span> ${num(v.times)} times</span>` : ''}</blockquote>`).join('')}</div>` : ''}
-    ${list.length ? `<ul class="reviews">${list.map((r, i) => review(s, post, r, i)).join('')}</ul>` : ''}
-    ${open ? `<form class="write" data-review="${esc(post.id)}">
-      <fieldset><legend class="sr">Your rating</legend>${[5, 4, 3, 2, 1].map(i => `<input type="radio" name="stars" id="s-${esc(post.id)}-${i}" value="${i}" required><label for="s-${esc(post.id)}-${i}"><span class="sr">${many(i, 'star')}</span><svg aria-hidden="true"><use href="#star"/></svg></label>`).join('')}</fieldset>
-      <label class="sr" for="t-${esc(post.id)}">Your review</label><textarea id="t-${esc(post.id)}" name="text" rows="2" maxlength="280" required placeholder="What worked, what did not?"></textarea>
-      <button type="submit" class="chip">Publish review</button></form>` : ''}`
+    ${list.length ? `<ul class="reviews">${list.map((r, i) => (example ? review(s, post, r, i) : signedReview(r))).join('')}</ul>` : ''}
+    ${mine && !s.editing?.has(post.id) ? yours(post, mine) : open ? write(s, post, mine) : ''}`
+}
+
+/** Members are named as they listed themselves. They have no page among the examples. */
+const signedReview = r => {
+  const who = { id: '', name: r.author?.name ?? 'A member' }
+  return `<li>${visit(who, '', `${stamp(who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
 }
 
 /** Attributes of a piece of glass in the colour and the cut of one island. map.js draws it. */
@@ -249,6 +288,56 @@ export function article(s, post, last = '') {
   </article>`, plan]
 }
 
+const when = at => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+/** A post that somebody saved here. It carries no figures, because nothing about it was analysed. */
+export function entry(s, post) {
+  const who = post.mine ? YOU : { id: '', name: post.author?.name ?? 'A member' }
+  const role = post.mine ? (post.shared ? EVERYONE : ONLY_YOU) : 'Member' + (post.author?.craft ? ', ' + post.author.craft : '')
+  const id = esc(post.id)
+  return `<article class="post words entry" id="post-${id}" data-post="${id}" ${glass('', 'post-' + post.id)} aria-labelledby="by-${id}">
+    <header><span class="author">${stamp(who)}<span><b id="by-${id}">${esc(who.name)}</b><span>${esc(role)}</span></span></span><time datetime="${new Date(post.at).toISOString()}">${when(post.at)}</time></header>
+    <p class="copy">${esc(post.text)}</p>
+    <footer data-talk="${id}">${talk(s, post)}</footer>
+  </article>`
+}
+
+/** Saved posts, apart from the examples. Nothing is shown until there is something to show. */
+export function entries(s) {
+  const f = s.forum
+  if (!f) return ''
+  if (f.lost) return `<p class="about-feed" role="alert">Saved posts did not load. ${small('Try again', 'page:' + f.lost, 'page-again')}</p>`
+  if (f.loading) return '<p class="about-feed" role="status">Loading saved posts</p>'
+  if (!f.total) return ''
+  const pages = Math.ceil(f.total / f.limit)
+  const turn = (label, page, off) => `<button type="button" class="chip" data-do="page:${page}" data-key="${label}"${off ? ' disabled' : ''}>${label}</button>`
+  return `<h2 class="feed-title" tabindex="-1">Saved posts</h2>
+    ${f.items.map(post => entry(s, post)).join('')}
+    ${pages > 1 ? `<nav class="pager" aria-label="Saved posts">${turn('Newer', f.page - 1, f.page === 1)}<span>Page ${num(f.page)} of ${num(pages)}</span>${turn('Older', f.page + 1, f.page === pages)}</nav>` : ''}`
+}
+
+/** Who will read a new post is said and chosen before it is saved. It is private unless somebody decides otherwise. */
+function compose(s) {
+  const { text = '', audience } = s.drafts?.get('') ?? {}
+  const share = Boolean(s.home?.listed)
+  const choice = (value, label, on) => `<label><input type="radio" name="audience" value="${value}" data-key="to-${value}"${on ? ' checked' : ''}><span>${label}</span></label>`
+  return `<form class="compose" id="compose" data-glass="compose" data-lazy data-round="26">
+        <label for="words">What did you make, fix or learn?</label>
+        <textarea id="words" name="text" rows="1" maxlength="280" required data-key="words" aria-describedby="sees">${esc(text)}</textarea>
+        <button type="submit" class="chip" data-key="post">Post</button>
+        ${share ? `<fieldset class="audience" id="sees"><legend>Who can see it?</legend>${choice('me', 'Only me', audience !== 'all')}${choice('all', 'Everyone signed in, with my name and craft', audience === 'all')}</fieldset>`
+          : '<p class="sees" id="sees">Only you will see this. To share posts, list your island in <a href="#me">My space</a>.</p>'}
+        <p class="problem" role="alert"></p>
+      </form>`
+}
+
+/** Asks once more, because a deleted text cannot be brought back. */
+export const farewell = (id, what) => `<h2 id="info-title">Delete this ${what}?</h2>
+  <p>${what === 'post' ? 'Its likes and reviews are deleted too.' : 'Its stars and its text are deleted.'} This cannot be undone.</p>
+  <p class="problem" role="alert"></p>
+  <div class="farewell"><button type="button" class="main" data-do="erase:${esc(id)}:${what}">Delete ${what}</button>
+  <button type="button" class="plain-button" data-do="close" autofocus>Keep it</button></div>`
+
 /** One person, or one plan of theirs, in a side column. */
 export const line = (who, title, note, key) => `<li>${visit(who, key, `${stamp(who, 'small')}<span><b>${esc(title)}</b><span>${esc(note)}</span></span>`, 'line')}</li>`
 
@@ -269,12 +358,9 @@ export function feed(s) {
       <p class="badge">Real channel</p>
     </aside>` : ''}
     <div class="feed">
-      <form class="compose" id="compose" data-glass="compose" data-lazy data-round="26">
-        <label for="words">What did you make, fix or learn?</label>
-        <textarea id="words" name="text" rows="1" maxlength="280" required></textarea>
-        <button type="submit" class="chip" data-key="post">Post</button>
-      </form>
-      <p class="about-feed">The creators posting here are fictional. Their posts, likes and reviews are written for the demo, and the figures come from the analysis of fictional data.</p>
+      ${compose(s)}
+      <section class="entries" data-entries aria-label="Saved posts">${entries(s)}</section>
+      <p class="about-feed"><b>Example posts.</b> These creators are fictional. Their posts, likes and reviews are written for the demo, and the figures come from the analysis of fictional data. Only you can see what you add to them.</p>
       ${posts}
     </div>
     <aside class="rail" data-glass="rail" data-tone="smoke" data-round="22" aria-label="Suggestions">

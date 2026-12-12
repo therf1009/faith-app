@@ -4,10 +4,10 @@ import { feed } from './feed.mjs'
 import { creators, directory } from './creators.mjs'
 import { real, reports } from './real.mjs'
 import * as channel from './public/channel.js'
-import { article } from './public/forum.js'
+import { article, entry } from './public/forum.js'
 
 const text = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-const state = () => ({ people: [...directory, ...real], feed, liked: new Set(), open: new Set() })
+const state = () => ({ people: [...directory, ...real], feed, open: new Set() })
 const draw = post => article(state(), post)[0]
 /** The figures only. What fans and creators wrote keeps its own words. */
 const figures = post => text(draw(post).split('<footer')[0].split('class="copy"')[1].replace(/^[\s\S]*?<\/p>/, ''))
@@ -35,7 +35,7 @@ test('one account or one response is not written as several', () => {
 
 test('scripted likes and reviews say so, and a post of the visitor does not', () => {
   for (const post of feed.posts) assert.match(draw(post), /Example likes and reviews/, post.by)
-  assert.doesNotMatch(draw({ id: 'mine-1', by: '', at: 'Now', text: 'Mine', likes: 0, stats: [], reviews: [] }), /Example likes/)
+  assert.doesNotMatch(entry(state(), { id: 'mine-1', at: 0, text: 'Mine', mine: true, shared: false, author: null, likes: 0, liked: false, reviews: [] }), /Example likes/)
 })
 
 test('the real channel counts accounts, because nobody checked who is behind them', () => {
