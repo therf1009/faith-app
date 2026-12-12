@@ -28,9 +28,14 @@ const short = views => (views >= 1000 ? num(views / 1000) + 'k' : num(views))
 const plain = u => u.title.replace(/\s*#[^\s#]+/g, '').trim() || `Clip of ${day(u.at.slice(0, 10))}`
 const length = s => (s < 60 ? `${num(s)} s` : `${num(Math.round(s / 60))} min`)
 
-const table = (name, heads, rows) => `<details class="data"><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="${esc(name)}"><table>
+/**
+ * What the tips say, for a keyboard, a finger and a screen reader. A long one scrolls in its own box,
+ * so that a chart never adds more than two stops for the Tab key.
+ */
+const table = (name, heads, rows) => `<details class="data"><summary>Show the numbers<span class="sr">: ${esc(name)}</span></summary><div class="scroll" tabindex="0" role="region" aria-label="${esc(name)}"><table>
   <thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`
+const part = (value, total) => `${num(value)} (${num((value / total) * 100)}%)`
 const legend = items => `<p class="tones">${items.map(([cls, label]) => `<span><i class="${cls}"></i>${label}</span>`).join('')}</p>`
 
 /* ---------------------------------------------------------------- charts */
@@ -69,15 +74,21 @@ const field = ({ name, dots, across, up, x, y, lines = '', notes = [] }) => {
   </svg>`
 }
 const log = (from, to) => v => (Math.log10(Math.max(v, from)) - Math.log10(from)) / (Math.log10(to) - Math.log10(from))
+/** One row for each dot, with the same facts as its tip. */
+const clips = (name, list) => table(name, ['Short', 'Views', 'Accounts'], list.map(u => [`${esc(plain(u))} <small>${date(u.at)}</small>`, num(u.views), num(u.accounts)]))
+const inOrder = list => [...list].sort((a, b) => a.at.localeCompare(b.at))
 const about = u => `${plain(u)}\n${date(u.at)}, ${num(u.views)} views, ${num(u.accounts)} ${u.accounts === 1 ? 'account' : 'accounts'} commented`
 
-/** A day per square, a column per week, from January to December 2025. */
-function calendar(r) {
+/** How many uploads each day had. Days without any are left out. */
+function perDay(r) {
   const days = new Map()
-  for (const u of r.uploads) {
-    const d = u.at.slice(0, 10)
-    days.set(d, (days.get(d) ?? 0) + 1)
-  }
+  for (const { at } of inOrder(r.uploads)) days.set(at.slice(0, 10), (days.get(at.slice(0, 10)) ?? 0) + 1)
+  return days
+}
+
+/** A day per square, a column per week, from the end of April to December 2025. */
+function calendar(r) {
+  const days = perDay(r)
   const start = Date.UTC(2025, 3, 28)
   const weeks = 36
   const cells = []
@@ -114,17 +125,20 @@ export function channel({ result: r }) {
     <section data-glass="wide" data-late="170">
       <div class="row"><h2>Shorts carry the channel</h2>${legend(KINDS.map(([k, label]) => ['c-' + k, label]))}</div>
       <div class="pair-of"><p>Uploads</p>${split('Uploads', parts('uploads'))}<p>Views</p>${split('Views', parts('views', v => `${num((v / r.channel.totalViews) * 100)}%`))}</div>
-      ${table('Uploads by format', ['Format', 'Uploads', 'Views', 'Typical views', 'Typical length'], KINDS.map(([k, label]) => [label, num(f[k].uploads), num(f[k].views), num(f[k].medianViews), length(f[k].medianDurationSeconds)]))}
+      ${table('Uploads by format', ['Format', 'Uploads', 'Views', 'Typical views', 'Typical length'], KINDS.map(([k, label]) => [label, part(f[k].uploads, sum(KINDS, ([x]) => f[x].uploads)), part(f[k].views, sum(KINDS, ([x]) => f[x].views)), num(f[k].medianViews), length(f[k].medianDurationSeconds)]))}
     </section>
     <section data-glass="group-0" data-late="240">
       <div class="row"><h2>${num(new Set(r.uploads.map(u => u.at.slice(0, 10))).size)} days with an upload</h2><p class="tones steps"><span>None <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i> 3 or more</span></p></div>
       ${calendar(r)}
       <p>Almost daily through the summer. From October it goes quiet.</p>
       <p class="quiet">On the island, each tower is a month and each figure is ${share(r.current)} comments.</p>
+      ${table('Uploads by day', ['Day', 'Uploads'], [...perDay(r)].map(([d, n]) => [date(d), num(n)]))}
+      <p class="quiet">The table lists the days with an upload. All other days until 31 December 2025 had none.</p>
     </section>
     <section data-glass="group-1" data-late="300">
       <h2>His own tags</h2>
       <ul class="lines">${r.tags.map(t => `<li${tip(`${t.tag} is in ${t.count} of ${r.channel.publicUploads} titles`)}><span>${esc(t.tag)}</span><i style="width:${(t.count / tall) * 100}%"></i><b>${t.count}</b></li>`).join('')}</ul>
+      <p class="quiet">Titles with each tag, out of ${num(r.channel.publicUploads)}.</p>
     </section>
     <footer>${button('Where this comes from', 'formula', { kind: 'plain-button' })}${next('Look at the Shorts', 1)}</footer>
   </div>`
@@ -157,6 +171,7 @@ export function shorts({ result: r }) {
         notes: best.slice(0, 1).map(b => ({ x: Date.parse(b.publishedUtc), y: b.views, text: plain(named(b.id)), dx: -11, end: true })),
       })}
       <p class="quiet">The dashed line is a typical Short: half got more views, half got fewer. Each step up is ten times more views. Counts are lifetime totals. On the island each card is a Short, and the bright half got more than that.</p>
+      ${clips('Every Short, oldest first', inOrder(list))}
     </section>
     <section data-glass="group-0" data-late="160">
       <div class="row"><h2>Month by month</h2>${legend([['c-short', 'Shorts'], ['c-lead', 'Best clip of the month']])}</div>
@@ -202,17 +217,19 @@ export function comments({ result: r }) {
         notes: [{ x: loud.views, y: loud.accounts, text: plain(loud) }, { x: quiet.views, y: quiet.accounts, text: plain(quiet), dx: 4, dy: -15, end: true }],
       })}
       <p class="quiet">Each dot is one Short. Higher means more different accounts commented.</p>
+      ${clips('Every Short, most accounts first', [...list].sort((a, b) => b.accounts - a.accounts || b.views - a.views))}
     </section>
     <section data-glass="group-0" data-late="160">
       <div class="row"><h2>${num(m.total)} comments, sorted</h2>${legend([['c-short', 'Counted'], ['c-video', 'His own'], ['c-live', 'Repeats']])}</div>
       ${split('Comments', [{ cls: 'c-short', label: 'Counted', value: m.counted }, { cls: 'c-video', label: 'His own replies', value: m.own }, { cls: 'c-live', label: 'Repeats by the same account', value: m.repeats }])}
+      ${table('Comments, sorted', ['Kind', 'Comments'], [['Counted', m.counted], ['His own replies', m.own], ['Repeats by the same account', m.repeats]].map(([name, n]) => [name, part(n, m.total)]))}
       <p>Each account counts once per upload, so ${num(m.counted)} stay. He wrote ${num(m.own)} himself, which is a creator answering his audience.</p>
       <p class="quiet">On the island, the comments that do not count float above the rest. Only ${num(m.kinds.request)} messages look like a request. ${num(m.kinds.uncertain)} were too short or too much slang to tell.</p>
     </section>
     <section data-glass="group-1" data-late="230">
       <h2>Most discussed Shorts</h2>
       <ul class="lines links">${talked.map(t => `<li${tip(about(named(t.id)))}><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(plain(named(t.id)))}</a><i style="width:${(t.commentingAccounts / most) * 100}%"></i><b>${t.commentingAccounts}</b></li>`).join('')}</ul>
-      ${table('Most discussed and most watched Shorts', ['Short', 'Accounts', 'Views'], [...new Set([...talked, ...watched].map(t => t.id))].map(id => [esc(plain(named(id))), num(named(id).accounts), num(named(id).views)]))}
+      ${clips('Most discussed and most watched Shorts', [...new Set([...talked, ...watched].map(t => t.id))].map(named))}
     </section>
     <footer>${next('Compare two periods', 3)}</footer>
   </div>`
@@ -248,6 +265,7 @@ export function change({ result: r }) {
         notes: [[a, 0.46], [b, 0.96]].map(([x, at]) => ({ x: at, y: x.medianViews, text: num(x.medianViews), dx: 4, dy: -8, end: true })),
       })}
       <p class="quiet">The dashed lines show a typical Short. Older clips had longer to collect views.</p>
+      ${strip.map((list, w) => `<h3>${span(windows[w])}</h3>${clips(`Shorts from ${span(windows[w])}`, inOrder(list))}`).join('')}
     </section>
     <section data-glass="group-1" data-late="230">
       <h2>Who came back to comment</h2>
