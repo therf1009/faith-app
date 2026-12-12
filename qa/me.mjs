@@ -34,7 +34,7 @@ export default async ({page,register,click,fill,wait,visit,snap,assert})=>{
  await fill('#start-day','2026-10-10')
  await fill('#own-prior','5/4,4/4,5/4,4/4,6/4')
  await fill('#own-current','7/6,6/6,6/6,7/6,6/6')
- await click('[name=complete]')
+ await click('[data-space=summary] [name=complete]')
  await click('[data-space=summary] button[type=submit]')
  await wait('.space-grid .span')
  assert.match(await page.locator('.space-score').innerText(),/150/)

@@ -1,0 +1,67 @@
+export default async ({page,url,register,click,fill,wait,visit,snap,assert})=>{
+ const post=async(p,path,data)=>{
+   const response=await p.request.post(url+'/api/'+path,{headers:{origin:url,'x-faith-request':'1'},data})
+   assert.ok(response.ok(),await response.text())
+   return response.json()
+ }
+ await register()
+ await wait('#compose')
+ const attempts=[]
+ await page.route('**/api/forum',async route=>{
+   const request=route.request()
+   if(request.method()==='POST'&&request.postDataJSON().action==='post'){
+     attempts.push(request.postDataJSON().requestId)
+     if(attempts.length===1){
+       const result=await route.fetch()
+       assert.equal(result.ok(),true)
+       return route.abort('failed')
+     }
+   }
+   await route.continue()
+ })
+ await fill('#words','Please keep one copy')
+ await click('#compose [type=submit]')
+ await wait('#compose :text("Trying again will not post it twice")')
+ await snap('retry')
+ await click('#compose [type=submit]')
+ await wait('.entry:has-text("keep one copy")')
+ assert.equal(attempts.length,2)
+ assert.ok(attempts[0]&&attempts[0]===attempts[1])
+ await page.reload()
+ await wait('.entry')
+ assert.equal(await page.locator('.entry').count(),1)
+ await click('[data-do="following:only"]')
+ await wait('a:has-text("Find members to follow")')
+ assert.equal(await page.locator('.entry').count(),0)
+ await snap('empty')
+ const other=await page.context().browser().newPage({reducedMotion:'reduce'})
+ try{
+   await post(other,'auth/register',{email:'another-creator@example.test',password:'An unrelated synthetic test login'})
+   await post(other,'workspace',{action:'setup',revision:0,consent:true,name:'Fern Studio',craft:'Photographer'})
+   await post(other,'workspace',{action:'visibility',revision:1,listed:true})
+   await post(other,'forum',{action:'post',text:'Ferns in the shade',shared:true})
+   await click('a:has-text("Find members to follow")')
+   await wait('.member-tile .follow')
+   await fill('#member-q','Fern Studio')
+   await click('#member-filters [type=submit]')
+   await click('.member-tile:has-text("Fern Studio") .follow')
+   await wait('.follow[aria-pressed=true]:enabled')
+   await visit('feed')
+   await wait('.entry:has-text("Ferns in the shade")')
+   assert.equal(await page.locator('[data-do="following:only"]').getAttribute('aria-pressed'),'true')
+   assert.equal(await page.locator('.entry').count(),1)
+   await snap('following')
+   await click('.entry a.author')
+   await wait('.one-member [data-ready]')
+   await page.goBack()
+   await wait('.entry:has-text("Ferns in the shade")')
+   assert.equal(await page.locator('.entry').count(),1)
+   await click('[data-do="following:all"]')
+   await wait('.entry:has-text("keep one copy")')
+   assert.equal(await page.locator('.entry').count(),2)
+   await fill('#words','Please keep one copy')
+   await click('#compose [type=submit]')
+   await page.waitForFunction(()=>document.querySelectorAll('.entry').length===3)
+   assert.notEqual(attempts[0],attempts[2])
+ }finally{ await other.close() }
+}

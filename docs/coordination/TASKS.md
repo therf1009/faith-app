@@ -7,9 +7,8 @@
 | Priority | Task and owner | Dependency and files |
 |---|---|---|
 | P1 | [#7 ChatGPT · integration and evidence](https://github.com/therf1009/faith-app/issues/7) | All features. Lead owns QA, disclosure, review and release notes. |
-| P1 | [#17 Claude · Following and review totals](https://github.com/therf1009/faith-app/issues/17) | #16. Forum UI, state and tests. |
-| P1 | [#19 Claude · island chooser](https://github.com/therf1009/faith-app/issues/19) | #18, after #17. Workspace presentation and choice handling. |
-| P2 | [#21 Claude · keyboard chart detail](https://github.com/therf1009/faith-app/issues/21) | #8 and #11, after #19. Historical chart and associated tests. |
+| P2 | [#21 Claude · keyboard chart detail](https://github.com/therf1009/faith-app/issues/21) | #8 and #11. Historical chart and associated tests. |
+| P1 | [#24 Claude · optional disclosure comparison](https://github.com/therf1009/faith-app/issues/24) | #23 after the chart task. My space file dialogue, result and tests. |
 
 ## Integrated
 
@@ -27,4 +26,8 @@
 | P1 | [#12 Local processing](https://github.com/therf1009/faith-app/issues/12) | ChatGPT · `92f3df6` after #3. Shared reply rules and anonymous reduction. |
 | P1 | [#14 Review controls](https://github.com/therf1009/faith-app/issues/14) | Claude · [PR #20](https://github.com/therf1009/faith-app/pull/20) after #12. Browser file, previews and saved decisions. |
 | P1 | [#16 Forum reliability](https://github.com/therf1009/faith-app/issues/16) | ChatGPT · `331e4a3` after #9. Retry receipts, Following and complete review totals. |
+| P1 | [#17 Following and totals](https://github.com/therf1009/faith-app/issues/17) | Claude · [PR #22](https://github.com/therf1009/faith-app/pull/22) after #16. Safe retries, filter and visible readings. |
 | P1 | [#18 Three island looks](https://github.com/therf1009/faith-app/issues/18) | ChatGPT · `486e18b` contract and `f4f88fc` implementation after #3 and #4. |
+| P1 | [#19 Island picker](https://github.com/therf1009/faith-app/issues/19) | Claude · [PR #25](https://github.com/therf1009/faith-app/pull/25) after #18. Reversible choices and one turntable. |
+| P1 | [#23 Disclosure check](https://github.com/therf1009/faith-app/issues/23) | ChatGPT · `fc03731` contract and `f2a007e` after #12. Optional second reading and anonymous validation. |
+| P1 | [#26 Career summary](https://github.com/therf1009/faith-app/issues/26) | ChatGPT · `486e87d` after #18 and #23. English and Romanian terms, scoped comparison and in-place listing refresh. |
