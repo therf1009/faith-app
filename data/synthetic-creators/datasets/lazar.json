@@ -1,0 +1,1586 @@
+{
+  "id": "demo",
+  "fictional": true,
+  "name": "Lazăr Răchitaru",
+  "role": "Basket weaver",
+  "format": "YouTube Shorts",
+  "goal": "Would beginners buy a tray weaving kit with willow cut to length?",
+  "topic": "Willow by the Inch",
+  "medium": "video",
+  "options": [
+    [
+      "Oradea",
+      "Oradea · a willow weaving workshop for small trays",
+      "Demo workshop 4 · 16 Jan 2027",
+      "Check travel and venue costs before committing.",
+      "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking."
+    ],
+    [
+      "tray weaving kit",
+      "Tray weaving kit pilot",
+      "Willow by the Inch · 23 Jan 2027",
+      "People asking for a preview may not be willing to pay.",
+      "Show a price for the tray weaving kit and count opt-ins over 7 days. Aim for 5 before funding a pilot."
+    ],
+    [
+      "Timișoara",
+      "Timișoara · second session",
+      "Demo venue B · 30 Jan 2027",
+      "The host cannot move this date.",
+      "Request another date.",
+      "The 30 Jan slot overlaps a recording for Willow by the Inch."
+    ]
+  ],
+  "periods": [
+    {
+      "start": 1791590400000,
+      "posts": [
+        {
+          "id": "lazar-0-0",
+          "at": 1791648000000
+        },
+        {
+          "id": "lazar-0-1",
+          "at": 1792504800000
+        },
+        {
+          "id": "lazar-0-2",
+          "at": 1793383200000
+        },
+        {
+          "id": "lazar-0-3",
+          "at": 1793642400000
+        },
+        {
+          "id": "lazar-0-4",
+          "at": 1793890800000
+        }
+      ],
+      "replies": [
+        {
+          "id": "r0-1",
+          "post": "lazar-0-0",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1791648001000,
+          "bot": true
+        },
+        {
+          "id": "r0-26",
+          "post": "lazar-0-0",
+          "user": "creator",
+          "text": "Mulțumesc!",
+          "time": 1791651600000
+        },
+        {
+          "id": "r0-0",
+          "post": "lazar-0-0",
+          "user": "fan-0-0",
+          "text": "I was confused by the wedge basket for a corner shelf.",
+          "time": 1791822049583
+        },
+        {
+          "id": "r0-0",
+          "post": "lazar-0-0",
+          "user": "fan-0-0",
+          "text": "I was confused by the wedge basket for a corner shelf.",
+          "time": 1791822049583
+        },
+        {
+          "id": "r0-25",
+          "post": "lazar-0-0",
+          "user": "fan-0-0",
+          "text": "Și lumina e bună.",
+          "time": 1792244160000
+        },
+        {
+          "id": "r0-24",
+          "post": "lazar-0-0",
+          "user": "missed",
+          "text": "Am văzut abia azi.",
+          "time": 1792339200000
+        },
+        {
+          "id": "r0-5",
+          "post": "lazar-0-1",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1792504801000,
+          "bot": true
+        },
+        {
+          "id": "r0-3",
+          "post": "lazar-0-1",
+          "user": "fan-0-2",
+          "text": "Can you host a session in Oradea?",
+          "time": 1792551525329
+        },
+        {
+          "id": "r0-4",
+          "post": "lazar-0-1",
+          "user": "fan-0-3",
+          "text": "The ending felt rushed.",
+          "time": 1792660272506
+        },
+        {
+          "id": "r0-2",
+          "post": "lazar-0-1",
+          "user": "fan-0-1",
+          "text": "Cât timp ții nuielele în apă?",
+          "time": 1792965402866
+        },
+        {
+          "id": "r0-7",
+          "post": "lazar-0-2",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793383201000,
+          "bot": true
+        },
+        {
+          "id": "r0-9",
+          "post": "lazar-0-3",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793642401000,
+          "bot": true
+        },
+        {
+          "id": "r0-8",
+          "post": "lazar-0-3",
+          "user": "fan-0-5",
+          "text": "Mai veniți și în Oradea? 💚",
+          "time": 1793643129896
+        },
+        {
+          "id": "r0-6",
+          "post": "lazar-0-2",
+          "user": "fan-0-4",
+          "text": "Good sound and great work. 💜",
+          "time": 1793732988381
+        },
+        {
+          "id": "r0-12",
+          "post": "lazar-0-4",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1793890801000,
+          "bot": true
+        },
+        {
+          "id": "r0-13",
+          "post": "lazar-0-4",
+          "user": "ad-0-0",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793894400000
+        },
+        {
+          "id": "r0-14",
+          "post": "lazar-0-3",
+          "user": "ad-0-1",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793894508000
+        },
+        {
+          "id": "r0-15",
+          "post": "lazar-0-2",
+          "user": "ad-0-2",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793894616000
+        },
+        {
+          "id": "r0-16",
+          "post": "lazar-0-4",
+          "user": "ad-0-3",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793894724000
+        },
+        {
+          "id": "r0-17",
+          "post": "lazar-0-3",
+          "user": "ad-0-4",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1793894832000
+        },
+        {
+          "id": "r0-18",
+          "post": "lazar-0-4",
+          "user": "team-0-0",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1793901600000
+        },
+        {
+          "id": "r0-19",
+          "post": "lazar-0-3",
+          "user": "team-0-1",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1793901708000
+        },
+        {
+          "id": "r0-20",
+          "post": "lazar-0-2",
+          "user": "team-0-2",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1793901816000
+        },
+        {
+          "id": "r0-21",
+          "post": "lazar-0-4",
+          "user": "team-0-3",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1793901924000
+        },
+        {
+          "id": "r0-22",
+          "post": "lazar-0-3",
+          "user": "team-0-4",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1793902032000
+        },
+        {
+          "id": "r0-11",
+          "post": "lazar-0-4",
+          "user": "fan-0-7",
+          "text": "Când veniți și la Oradea cu echipa? 💚",
+          "time": 1793959797903
+        },
+        {
+          "id": "r0-10",
+          "post": "lazar-0-4",
+          "user": "fan-0-6",
+          "text": "Can you host a session in Oradea?",
+          "time": 1794343347440
+        }
+      ],
+      "traffic": {
+        "views": 10573,
+        "seconds": 28,
+        "follows": 24,
+        "shares": 66,
+        "clicks": 95,
+        "actions": 10
+      },
+      "feed": [
+        {
+          "id": "work-0-0",
+          "publisher": "channel-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-0",
+          "publisher": "repost-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-1",
+          "publisher": "channel-1",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-1",
+              "text": "Please host another meetup in Oradea!"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-2",
+          "publisher": "channel-2",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-2",
+              "text": "Could we get a preview of the tray weaving kit?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-3",
+          "publisher": "channel-3",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-4",
+          "publisher": "channel-4",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-4",
+              "text": "Please show us the tray weaving kit! 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-0-5",
+          "publisher": "channel-5",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Please bring this to Oradea!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-5",
+          "publisher": "repost-5",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Please bring this to Oradea!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-6",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-7",
+          "publisher": "channel-7",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-7",
+              "text": "Mai veniți și în Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-8",
+          "publisher": "channel-8",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-8",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-9",
+          "publisher": "channel-9",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-10",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Veniți și în Oradea, vă rog!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-10",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Veniți și în Oradea, vă rog!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-11",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-11",
+              "text": "Would you show us the tray weaving kit next week? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-12",
+          "publisher": "channel-12",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-0-13",
+          "publisher": "channel-13",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-13",
+              "text": "Please host another meetup in Oradea!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-14",
+          "publisher": "channel-14",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-14",
+              "text": "Can you host a session in Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-15",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-15",
+          "publisher": "repost-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-16",
+          "publisher": "channel-16",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-16",
+              "text": "Could we get a preview of the tray weaving kit? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-17",
+          "publisher": "channel-17",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-17",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-18",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-19",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-19",
+              "text": "Can we try the tray weaving kit? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-20",
+          "publisher": "channel-1",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Please bring back the tray weaving kit. 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-20",
+          "publisher": "repost-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Please bring back the tray weaving kit. 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-21",
+          "publisher": "channel-2",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-0-22",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-22",
+              "text": "Could we get a preview of the tray weaving kit? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-23",
+          "publisher": "channel-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-23",
+              "text": "Would you show us the tray weaving kit next week? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-0-24",
+          "publisher": "channel-5",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-0-25",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we join a willow weaving workshop for small trays in Oradea? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-25",
+          "publisher": "repost-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we join a willow weaving workshop for small trays in Oradea? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-0-26",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-26",
+              "text": "Mai veniți și în Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-0-27",
+          "publisher": "channel-8",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-28",
+          "publisher": "channel-9",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-28",
+              "text": "Please bring this to Oradea!"
+            }
+          ]
+        },
+        {
+          "id": "work-0-29",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-29",
+              "text": "Please host another meetup in Oradea! 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-0-30",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-30",
+          "publisher": "repost-2",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-0-31",
+          "publisher": "channel-12",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-31",
+              "text": "Mai veniți și în Oradea? 🙏"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1794009600000,
+      "posts": [
+        {
+          "id": "lazar-1-0",
+          "at": 1794078000000
+        },
+        {
+          "id": "lazar-1-1",
+          "at": 1794585600000
+        },
+        {
+          "id": "lazar-1-2",
+          "at": 1795186800000
+        },
+        {
+          "id": "lazar-1-3",
+          "at": 1795802400000
+        },
+        {
+          "id": "lazar-1-4",
+          "at": 1796054400000
+        },
+        {
+          "id": "lazar-1-5",
+          "at": 1796320800000
+        }
+      ],
+      "replies": [
+        {
+          "id": "r1-6",
+          "post": "lazar-1-0",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1794078001000,
+          "bot": true
+        },
+        {
+          "id": "r1-61",
+          "post": "lazar-1-0",
+          "user": "creator",
+          "text": "Mulțumesc!",
+          "time": 1794081600000
+        },
+        {
+          "id": "r1-3",
+          "post": "lazar-1-0",
+          "user": "fan-1-3",
+          "text": "The middle was too quiet. 👏",
+          "time": 1794090121989
+        },
+        {
+          "id": "r1-0",
+          "post": "lazar-1-0",
+          "user": "fan-1-0",
+          "text": "Cât timp ții nuielele în apă? 🙂",
+          "time": 1794100523798
+        },
+        {
+          "id": "r1-0",
+          "post": "lazar-1-0",
+          "user": "fan-1-0",
+          "text": "Cât timp ții nuielele în apă? 🙂",
+          "time": 1794100523798
+        },
+        {
+          "id": "r1-5",
+          "post": "lazar-1-0",
+          "user": "fan-1-5",
+          "text": "I kept thinking about the split handle on the onion basket.",
+          "time": 1794121476363
+        },
+        {
+          "id": "r1-2",
+          "post": "lazar-1-0",
+          "user": "fan-1-2",
+          "text": "For me, I loved the split handle on the onion basket.",
+          "time": 1794305275852
+        },
+        {
+          "id": "r1-1",
+          "post": "lazar-1-0",
+          "user": "fan-1-1",
+          "text": "Good sound and great work.",
+          "time": 1794362820096
+        },
+        {
+          "id": "r1-4",
+          "post": "lazar-1-0",
+          "user": "fan-1-4",
+          "text": "I'd try the oval tray first if it came with a template.",
+          "time": 1794430139944
+        },
+        {
+          "id": "r1-12",
+          "post": "lazar-1-1",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1794585601000,
+          "bot": true
+        },
+        {
+          "id": "r1-11",
+          "post": "lazar-1-1",
+          "user": "fan-1-10",
+          "text": "Could we get a preview of the tray weaving kit? 💚",
+          "time": 1794603509781
+        },
+        {
+          "id": "r1-60",
+          "post": "lazar-1-0",
+          "user": "fan-1-0",
+          "text": "Și lumina e bună.",
+          "time": 1794674160000
+        },
+        {
+          "id": "r1-7",
+          "post": "lazar-1-1",
+          "user": "fan-1-6",
+          "text": "I'd try the oval tray first if it came with a template.",
+          "time": 1794742634341
+        },
+        {
+          "id": "r1-59",
+          "post": "lazar-1-0",
+          "user": "missed",
+          "text": "Am văzut abia azi.",
+          "time": 1794769200000
+        },
+        {
+          "id": "r1-10",
+          "post": "lazar-1-1",
+          "user": "fan-1-9",
+          "text": "Mi-ar încăpea și mie coșul acela între rafturi. 👏",
+          "time": 1794873013223
+        },
+        {
+          "id": "r1-8",
+          "post": "lazar-1-1",
+          "user": "fan-1-7",
+          "text": "Partea a doua e mai bună. Am revăzut episodul. 🙂",
+          "time": 1794873944198
+        },
+        {
+          "id": "r1-9",
+          "post": "lazar-1-1",
+          "user": "fan-1-8",
+          "text": "Loved the close-up.",
+          "time": 1795101465210
+        },
+        {
+          "id": "r1-23",
+          "post": "lazar-1-2",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1795186801000,
+          "bot": true
+        },
+        {
+          "id": "r1-17",
+          "post": "lazar-1-2",
+          "user": "fan-1-15",
+          "text": "Când mai veniți la Oradea? 💚",
+          "time": 1795188068189
+        },
+        {
+          "id": "r1-15",
+          "post": "lazar-1-2",
+          "user": "fan-1-13",
+          "text": "Honestly, I kept thinking about the lidded basket under the stairs. 👏",
+          "time": 1795188925815
+        },
+        {
+          "id": "r1-14",
+          "post": "lazar-1-2",
+          "user": "fan-1-12",
+          "text": "Honestly, I never expected the lidded basket under the stairs. 🙂",
+          "time": 1795200485226
+        },
+        {
+          "id": "r1-18",
+          "post": "lazar-1-2",
+          "user": "fan-1-16",
+          "text": "I'd try the oval tray first if it came with a template. 🙂",
+          "time": 1795251711468
+        },
+        {
+          "id": "r1-19",
+          "post": "lazar-1-2",
+          "user": "fan-1-17",
+          "text": "I was confused by the lidded basket under the stairs.",
+          "time": 1795288668417
+        },
+        {
+          "id": "r1-16",
+          "post": "lazar-1-2",
+          "user": "fan-0-5",
+          "text": "Can we join a willow weaving workshop for small trays in Timișoara? 💚",
+          "time": 1795332144280
+        },
+        {
+          "id": "r1-20",
+          "post": "lazar-1-2",
+          "user": "fan-1-18",
+          "text": "Mi-ar încăpea și mie coșul acela între rafturi. 👏",
+          "time": 1795381057814
+        },
+        {
+          "id": "r1-21",
+          "post": "lazar-1-2",
+          "user": "fan-1-19",
+          "text": "I'd try the oval tray first if it came with a template. 🙂",
+          "time": 1795531392001
+        },
+        {
+          "id": "r1-13",
+          "post": "lazar-1-2",
+          "user": "fan-1-11",
+          "text": "The ending felt rushed.",
+          "time": 1795688819895
+        },
+        {
+          "id": "r1-22",
+          "post": "lazar-1-2",
+          "user": "fan-0-3",
+          "text": "Partea a doua e mai bună. L-am trimis mai departe.",
+          "time": 1795696431350
+        },
+        {
+          "id": "r1-31",
+          "post": "lazar-1-3",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1795802401000,
+          "bot": true
+        },
+        {
+          "id": "r1-27",
+          "post": "lazar-1-3",
+          "user": "fan-1-24",
+          "text": "The ending felt rushed.",
+          "time": 1795805381050
+        },
+        {
+          "id": "r1-29",
+          "post": "lazar-1-3",
+          "user": "fan-1-26",
+          "text": "I liked the last one better.",
+          "time": 1795870883643
+        },
+        {
+          "id": "r1-28",
+          "post": "lazar-1-3",
+          "user": "fan-1-25",
+          "text": "I'd try the oval tray first if it came with a template. 💜",
+          "time": 1795956076334
+        },
+        {
+          "id": "r1-25",
+          "post": "lazar-1-3",
+          "user": "fan-1-22",
+          "text": "Veniți și în Oradea, vă rog! 🤞",
+          "time": 1795963308856
+        },
+        {
+          "id": "r1-41",
+          "post": "lazar-1-4",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1796054401000,
+          "bot": true
+        },
+        {
+          "id": "r1-32",
+          "post": "lazar-1-4",
+          "user": "fan-1-28",
+          "text": "Mi-ar încăpea și mie coșul acela între rafturi. 💜",
+          "time": 1796086585205
+        },
+        {
+          "id": "r1-39",
+          "post": "lazar-1-4",
+          "user": "fan-1-35",
+          "text": "Când mai veniți la Oradea?",
+          "time": 1796099541267
+        },
+        {
+          "id": "r1-36",
+          "post": "lazar-1-4",
+          "user": "fan-1-32",
+          "text": "I'd try the oval tray first if it came with a template. 👏",
+          "time": 1796100219591
+        },
+        {
+          "id": "r1-24",
+          "post": "lazar-1-3",
+          "user": "fan-1-21",
+          "text": "I'd try the oval tray first if it came with a template.",
+          "time": 1796207120491
+        },
+        {
+          "id": "r1-33",
+          "post": "lazar-1-4",
+          "user": "fan-0-2",
+          "text": "I liked the split handle on the onion basket. 🙂",
+          "time": 1796263430681
+        },
+        {
+          "id": "r1-26",
+          "post": "lazar-1-3",
+          "user": "fan-1-23",
+          "text": "Când veniți și la Oradea cu echipa?",
+          "time": 1796264762685
+        },
+        {
+          "id": "r1-35",
+          "post": "lazar-1-4",
+          "user": "fan-1-31",
+          "text": "Sunetul e mult mai clar acum. Aștept continuarea. 🙂",
+          "time": 1796268355659
+        },
+        {
+          "id": "r1-30",
+          "post": "lazar-1-3",
+          "user": "fan-1-27",
+          "text": "Can you host a session in Oradea?",
+          "time": 1796301375068
+        },
+        {
+          "id": "r1-37",
+          "post": "lazar-1-4",
+          "user": "fan-1-33",
+          "text": "A mers mai bine data trecută. Aștept continuarea. 👏",
+          "time": 1796319916051
+        },
+        {
+          "id": "r1-47",
+          "post": "lazar-1-5",
+          "user": "auto-0",
+          "text": "Added to the weekly digest.",
+          "time": 1796320801000,
+          "bot": true
+        },
+        {
+          "id": "r1-48",
+          "post": "lazar-1-5",
+          "user": "ad-1-0",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796324400000
+        },
+        {
+          "id": "r1-49",
+          "post": "lazar-1-4",
+          "user": "ad-1-1",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796324508000
+        },
+        {
+          "id": "r1-50",
+          "post": "lazar-1-3",
+          "user": "ad-1-2",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796324616000
+        },
+        {
+          "id": "r1-51",
+          "post": "lazar-1-5",
+          "user": "ad-1-3",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796324724000
+        },
+        {
+          "id": "r1-52",
+          "post": "lazar-1-4",
+          "user": "ad-1-4",
+          "text": "Visit our page for free followers and instant promotion today",
+          "time": 1796324832000
+        },
+        {
+          "id": "r1-42",
+          "post": "lazar-1-5",
+          "user": "fan-1-37",
+          "text": "The middle was too quiet. 💜",
+          "time": 1796329560956
+        },
+        {
+          "id": "r1-53",
+          "post": "lazar-1-5",
+          "user": "team-1-0",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1796331600000
+        },
+        {
+          "id": "r1-54",
+          "post": "lazar-1-4",
+          "user": "team-1-1",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1796331708000
+        },
+        {
+          "id": "r1-55",
+          "post": "lazar-1-3",
+          "user": "team-1-2",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1796331816000
+        },
+        {
+          "id": "r1-56",
+          "post": "lazar-1-5",
+          "user": "team-1-3",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1796331924000
+        },
+        {
+          "id": "r1-57",
+          "post": "lazar-1-4",
+          "user": "team-1-4",
+          "text": "We are here together for the next episode of Willow by the Inch",
+          "time": 1796332032000
+        },
+        {
+          "id": "r1-34",
+          "post": "lazar-1-4",
+          "user": "fan-1-30",
+          "text": "I liked the split handle on the onion basket.",
+          "time": 1796353664599
+        },
+        {
+          "id": "r1-46",
+          "post": "lazar-1-5",
+          "user": "fan-1-41",
+          "text": "I was confused by the oval tray for a narrow sill. 👏",
+          "time": 1796364849343
+        },
+        {
+          "id": "r1-45",
+          "post": "lazar-1-5",
+          "user": "fan-1-40",
+          "text": "Can we try the tray weaving kit? 🤞",
+          "time": 1796402669517
+        },
+        {
+          "id": "r1-44",
+          "post": "lazar-1-5",
+          "user": "fan-1-39",
+          "text": "Please bring this to Timișoara!",
+          "time": 1796432399205
+        },
+        {
+          "id": "r1-38",
+          "post": "lazar-1-4",
+          "user": "fan-1-34",
+          "text": "Prea scurt pentru mine. Aștept continuarea. 👏",
+          "time": 1796444951656
+        },
+        {
+          "id": "r1-40",
+          "post": "lazar-1-4",
+          "user": "fan-1-36",
+          "text": "For me, I kept thinking about the split handle on the onion basket. 👏",
+          "time": 1796558268226
+        },
+        {
+          "id": "r1-43",
+          "post": "lazar-1-5",
+          "user": "fan-1-38",
+          "text": "For me, I kept thinking about the oval tray for a narrow sill. 👏",
+          "time": 1796796645257
+        }
+      ],
+      "traffic": {
+        "views": 19243,
+        "seconds": 31,
+        "follows": 44,
+        "shares": 119,
+        "clicks": 173,
+        "actions": 18
+      },
+      "feed": [
+        {
+          "id": "work-1-0",
+          "publisher": "channel-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-0",
+          "publisher": "repost-0",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-1",
+          "publisher": "channel-1",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-1",
+              "text": "Can we join a willow weaving workshop for small trays in Oradea? 💚"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-2",
+          "publisher": "channel-2",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-2",
+              "text": "Can we try the tray weaving kit? 🙏"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-3",
+          "publisher": "channel-3",
+          "origin": "generated",
+          "requests": [],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-4",
+          "publisher": "channel-4",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-4",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-5",
+          "publisher": "channel-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Can you host a session in Oradea? 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-5",
+          "publisher": "repost-5",
+          "origin": "generated",
+          "requests": [
+            {
+              "user": "viewer-5",
+              "text": "Can you host a session in Oradea? 🤞"
+            }
+          ],
+          "disclosure": "The entire video was generated with AI."
+        },
+        {
+          "id": "work-1-6",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-7",
+          "publisher": "channel-7",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-7",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-8",
+          "publisher": "channel-8",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-8",
+              "text": "Veniți și în Oradea, vă rog!"
+            }
+          ]
+        },
+        {
+          "id": "work-1-9",
+          "publisher": "channel-9",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-10",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Când veniți și la Oradea cu echipa?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-10",
+          "publisher": "repost-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-10",
+              "text": "Când veniți și la Oradea cu echipa?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-11",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-11",
+              "text": "Could we get a preview of the tray weaving kit? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-12",
+          "publisher": "channel-12",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-13",
+          "publisher": "channel-13",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-13",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-14",
+          "publisher": "channel-14",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-14",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-15",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-15",
+          "publisher": "repost-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-16",
+          "publisher": "channel-16",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-16",
+              "text": "Can we join a willow weaving workshop for small trays in Oradea? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-17",
+          "publisher": "channel-17",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-17",
+              "text": "Could we get a preview of the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-18",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-19",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-19",
+              "text": "Please host another meetup in Oradea! 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-20",
+          "publisher": "channel-1",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-20",
+          "publisher": "repost-6",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-20",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-21",
+          "publisher": "channel-2",
+          "origin": "assisted",
+          "requests": []
+        },
+        {
+          "id": "work-1-22",
+          "publisher": "channel-3",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-22",
+              "text": "Când veniți și la Oradea cu echipa? 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-23",
+          "publisher": "channel-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-23",
+              "text": "Can we review the tray weaving kit together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-24",
+          "publisher": "channel-5",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-25",
+          "publisher": "channel-6",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-25",
+          "publisher": "repost-4",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-25",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-26",
+          "publisher": "channel-7",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-26",
+              "text": "Mai veniți și în Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-27",
+          "publisher": "channel-8",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-28",
+          "publisher": "channel-9",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-28",
+              "text": "Can we review the tray weaving kit together? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-29",
+          "publisher": "channel-10",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-29",
+              "text": "Can we review the tray weaving kit together? 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-30",
+          "publisher": "channel-11",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-30",
+          "publisher": "repost-2",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-31",
+          "publisher": "channel-12",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-31",
+              "text": "Când mai veniți la Oradea?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-32",
+          "publisher": "channel-13",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-32",
+              "text": "Can we try the tray weaving kit?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-33",
+          "publisher": "channel-14",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-34",
+          "publisher": "channel-15",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-34",
+              "text": "Please bring back the tray weaving kit."
+            }
+          ]
+        },
+        {
+          "id": "work-1-35",
+          "publisher": "channel-16",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Please bring this to Oradea! 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-35",
+          "publisher": "repost-0",
+          "origin": "assisted",
+          "requests": [
+            {
+              "user": "viewer-35",
+              "text": "Please bring this to Oradea! 🤞"
+            }
+          ]
+        },
+        {
+          "id": "work-1-36",
+          "publisher": "channel-17",
+          "origin": "unknown",
+          "requests": []
+        },
+        {
+          "id": "work-1-37",
+          "publisher": "channel-18",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-37",
+              "text": "Please bring this to Oradea! 💚"
+            }
+          ]
+        },
+        {
+          "id": "work-1-38",
+          "publisher": "channel-0",
+          "origin": "documented",
+          "requests": [
+            {
+              "user": "viewer-38",
+              "text": "Can we review the tray weaving kit together?"
+            }
+          ]
+        },
+        {
+          "id": "work-1-39",
+          "publisher": "channel-1",
+          "origin": "documented",
+          "requests": []
+        },
+        {
+          "id": "work-1-40",
+          "publisher": "channel-2",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Can we review the tray weaving kit together? 🙏"
+            }
+          ]
+        },
+        {
+          "id": "work-1-40",
+          "publisher": "repost-5",
+          "origin": "unknown",
+          "requests": [
+            {
+              "user": "viewer-40",
+              "text": "Can we review the tray weaving kit together? 🙏"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
