@@ -6,7 +6,7 @@ import { REGIONS } from './regions.js'
 
 export const STEPS = [
   { id: 'performance', label: 'Overview' },
-  { id: 'review', label: 'Spam' },
+  { id: 'review', label: 'Filters' },
   { id: 'market', label: 'Others' },
   { id: 'opportunities', label: 'Ideas' },
   { id: 'brief', label: 'Plan' },
@@ -20,7 +20,7 @@ export const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { da
 const period = s => `${day(s.start)} to ${day(s.end)}`
 export const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
 const tip = text => ` data-tip="${esc(text)}"`
-/** How much the comments on each post changed since the month before. */
+/** How much the responses on each post changed since the month before. */
 export const change = r => (r.score == null ? 'Too early' : pct(r.filteredGrowth))
 
 export const arrow = '<svg class="arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 9h22M15 1.5 23 9l-8 7.5"/></svg>'
@@ -32,9 +32,13 @@ const magnifier = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 
 /** Says whether what is on screen is invented or real. The map and the list show both. */
 function origin(s) {
+  if (s.stage === 'me') return ['', 'Private', ' space']
+  if (s.stage === 'members') return ['', 'Members', '']
+  if (!s.people) return ['', 'Offline', '']
+  if (s.stage === 'feed') return s.people.some(p => p.real) ? ['', 'Mixed', ' · 1 real channel'] : ['', 'Demo feed', '']
   const who = s.people?.find(p => p.id === (s.stage === 'map' ? s.look.id : s.id))
   if (who?.real) return ['true', 'Real', ' data']
-  return ['', 'Fictional', !who && (s.stage === 'list' || s.stage === 'map') ? ', 1 real channel' : ' data']
+  return !who && s.people.some(p => p.real) ? ['', 'Mixed', ' · 1 real channel'] : ['', 'Fictional', ' data']
 }
 
 export function bar(s) {
@@ -45,6 +49,7 @@ export function bar(s) {
   <button type="button" class="me" popovertarget="menu" data-key="me" aria-label="Your account"><i class="face" aria-hidden="true">${esc(s.user.email[0])}</i></button>
   <div id="menu" class="lens" popover>
     <p class="email" title="${esc(s.user.email)}">${esc(s.user.email)}</p>
+    <a href="#me">My space</a>
     <a href="#intro">What FAITH does</a>
     ${button('How it works', 'help', { key: 'help-menu', kind: 'item' })}
     ${button('Sign out', 'signout', { kind: 'item', off: s.leaving })}
@@ -57,7 +62,7 @@ const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-
 export function pill(s, who, steps = STEPS) {
   if (!s.user) return ''
   const alert = s.error ? `<div class="toast alert" role="alert"><span>${esc(s.error)}</span>${s.retry ? button('Try again', 'retry', { kind: 'chip' }) : ''}</div>` : ''
-  if (s.stage !== 'inside') return `<nav class="pill places lens" aria-label="Main"><ol>${place(s, 'feed', 'Feed')}${place(s, 'list', 'Creators')}${place(s, 'map', 'Islands')}</ol>${button(magnifier, 'seek', { kind: 'round', more: ' aria-label="Search" aria-keyshortcuts="/"' })}</nav>${alert}`
+  if (s.stage !== 'inside') return `<nav class="pill places lens" aria-label="Main"><ol>${place(s, 'me', 'My space')}${place(s, 'feed', 'Feed')}${place(s, 'list', 'Creators')}${place(s, 'map', 'Islands')}</ol>${button(magnifier, 'seek', { kind: 'round', more: ' aria-label="Search" aria-keyshortcuts="/"' })}</nav>${alert}`
   const locked = !who.real && (s.pick === null || !s.reviewed)
   return `<nav class="pill steps lens" aria-label="Review steps"><a class="round back" href="#${esc(who.id)}" data-key="back" aria-label="Back to ${esc(who.name)}">‹</a>
     <ol>${steps.map((step, i) => `<li>${button(`<span>${i + 1}</span> <b>${step.label}</b>`, 'step:' + i, {
@@ -82,7 +87,7 @@ export const failed = text => `<section class="failed" data-glass="failed"><h1 t
 /* ---------------------------------------------------------------- sign in */
 
 const promise = `<h1 class="pitch"><span>The feed is full.</span> <span>Who’s really here?</span></h1>
-    <p class="intro-text">A creator gets thousands of comments. Some are from people, some are spam. FAITH sits down with the creator and works out which is which.</p>`
+    <p class="intro-text">See how your audience responds, what changes when you filter repeated replies, and which ideas are worth a try.</p>`
 
 /** One form for both. Errors are written into it later, so nothing typed is ever lost. */
 export function sign({ stage, registration, notice }) {
@@ -94,6 +99,10 @@ export function sign({ stage, registration, notice }) {
     ${fresh ? '<p>The account is kept in this app’s own data folder. A lost password cannot be recovered.</p>' : ''}
     <form id="auth" method="post" action="/api/auth/${fresh ? 'register' : 'login'}" novalidate>
       <p id="auth-error" class="problem" role="alert">${esc(notice ?? '')}</p>
+      ${fresh ? `<fieldset class="role-choice"><legend>How will you use FAITH?</legend>
+        <label><input type="radio" name="role" value="explorer" checked>Explore creators</label>
+        <label><input type="radio" name="role" value="creator">I’m a creator</label>
+      </fieldset>` : ''}
       <div class="field-row">
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="email-error">
@@ -220,7 +229,7 @@ export function profile(s, who) {
     ${peers.length ? `<section class="half" data-glass="peers" data-late="210"><h2>${others.length ? `More from ${esc(regionName(who.region))}` : 'People you may know'}</h2><ul>${peers.map(p => line(p, p.name, p.role, 'peer-' + p.id)).join('')}</ul></section>` : ''}
     ${post ? article(s, post)[0] : ''}
     <section class="reads" data-glass="reads" data-lazy>${who.real
-      ? list2('We read', [`${num(who.posts)} public uploads`, `Views and lengths as shown on ${date(who.asOf)}`, 'How many people commented on each']) + list2('We never read', ['YouTube Studio', 'Who the commenters are', 'Earnings'])
+      ? list2('We read', [`${num(who.posts)} public uploads`, `Views and lengths as shown on ${date(who.asOf)}`, 'How many accounts commented on each']) + list2('We never read', ['YouTube Studio', 'Who the commenters are', 'Earnings'])
       : list2('We read', [`${who.posts == null ? 'Posts' : many(who.posts, 'post')} from two months`, 'Comments from each post’s first seven days', 'Views, shares, new followers and watch time', 'Other people’s posts on similar subjects']) + list2('We never read', ['The work itself, or what made it', 'Private messages', 'Who the commenters are'])}</section>
   </article>${post ? defs([...new Set([who.id, ...post.reviews.map(r => r.by)])]) : ''}`
 }
@@ -237,7 +246,7 @@ const trend = n => (n == null ? '' : `<em class="${n > 0 ? 'up' : n < 0 ? 'down'
 /** Why there is no comparison, with the creator's own numbers. */
 const early = ({ prior: a, current: b }) => (Math.min(a.posts, b.posts) < 5
   ? `There were only ${many(Math.min(a.posts, b.posts), 'post')} in ${a.posts < b.posts ? 'the month before' : 'this month'}. We compare two months once both have five.`
-  : `The month before had only ${many(a.filtered, 'comment')}. We need 20 to compare fairly.`)
+  : `The month before had only ${many(a.filtered, 'response')}. We need 20 to compare fairly.`)
 
 /** One headline, the numbers everyone knows, and the comments under each post. */
 export function performance({ result: r }) {
@@ -249,37 +258,39 @@ export function performance({ result: r }) {
     <span>${name}</span><b>${brief3(m.current)}${m.current == null ? '' : unit}</b>${compare ? trend(rise(m.prior, m.current)) : ''}${m.flag ? '<small>Unusual jump</small>' : ''}</li>`
   const chart = (s, name, cls) => `
     <figure class="${cls}"><figcaption><b>${name}</b> <span>${period(s)}</span><span class="avg">Average <b>${num(Math.round(s.rate))}</b></span></figcaption>
-      <div class="bars" style="--n:${s.perPost.length};--avg:${(s.rate / top) * 100}%" role="img" aria-label="${name}: ${many(s.filtered, 'comment')} on ${many(s.posts, 'post')}, ${num(Math.round(s.rate))} on average">
-        ${s.perPost.map((p, i) => `<div style="--i:${i}"${tip(`Post from ${day(p.date)}\n${many(p.filtered, 'comment')}${p.observed > p.filtered ? `\n${num(p.observed - p.filtered)} more left out as spam` : ''}`)}><i class="out" style="height:${((p.observed - p.filtered) / top) * 100}%"></i><i class="in" style="height:${(p.filtered / top) * 100}%"><b>${p.filtered}</b></i></div>`).join('')}
+      <div class="bars" style="--n:${s.perPost.length};--avg:${(s.rate / top) * 100}%" role="img" aria-label="${name}: ${many(s.filtered, 'response')} on ${many(s.posts, 'post')}, ${num(Math.round(s.rate))} on average">
+        ${s.perPost.map((p, i) => `<div style="--i:${i}"${tip(`Post from ${day(p.date)}\n${many(p.filtered, 'response')}${p.observed > p.filtered ? `\n${num(p.observed - p.filtered)} more set aside by the filters` : ''}`)}><i class="out" style="height:${((p.observed - p.filtered) / top) * 100}%"></i><i class="in" style="height:${(p.filtered / top) * 100}%"><b>${p.filtered}</b></i></div>`).join('')}
         <hr>
       </div><div class="dates" style="--n:${s.perPost.length}" aria-hidden="true">${s.perPost.map(p => `<span>${day(p.date).split(' ')[0]}</span>`).join('')}</div></figure>`
   return `<div class="panels performance">
     <section class="score" data-glass="main" data-tone="acid">
       ${change == null
         ? `<h1 tabindex="-1" class="small">Too early to compare</h1><p>${early(r)}</p>`
-        : `<h1 tabindex="-1" class="sr">${pct(change)} comments per post</h1>
+        : `<h1 tabindex="-1" class="sr">${pct(change)} responses per post</h1>
            <p class="number share" aria-hidden="true">${pct(change)}</p>
-           <p class="lead">${change > 0 ? 'More comments on each post' : change < 0 ? 'Fewer comments on each post' : 'As many comments on each post'}</p>
+           <p class="lead">${change > 0 ? 'More responses per post' : change < 0 ? 'Fewer responses per post' : 'The same response rate'}</p>
            <p>About ${num(Math.round(b.rate))} per post this month. It was ${num(Math.round(a.rate))} the month before.</p>`}
+      ${r.promptSensitivity?.directionChanged ? `<p class="sensitivity">${r.promptSensitivity.alternative === 'exclude' ? 'Setting shared wording aside' : 'Counting shared wording'} gives <b>${pct(r.promptSensitivity.filteredGrowth)}</b> instead. ${button('Review replies', 'step:1', { kind: 'plain-button', key: 'compare-prompts' })}</p>` : ''}
     </section>
     <section class="known" data-glass="side" data-late="90">
       <h2>This month <span>vs the month before</span></h2>
-      <ul>${tile('Views', now.views)}${tile('Total comments', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
+      <ul>${tile('Views', now.views)}${tile('Counted pairs', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
       </section>
     <section class="posts" data-glass="wide" data-late="170">
-      <div class="row"><h2>Comments on each post</h2><p class="key"><i class="in"></i>Comments <i class="out"></i>Spam${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} comments</span>` : ''}</p></div>
+      <div class="row"><h2>Responses per post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} responses</span>` : ''}</p></div>
       <div class="charts" style="grid-template-columns:${a.posts}fr ${b.posts}fr">${chart(a, 'Month before', 'before')}${chart(b, 'This month', '')}</div>
-      ${r.fragile ? `<p class="warn">${change ? 'One post decides this result. Without it, the trend would turn around.' : 'The two months are very close. One post could tip it either way.'}</p>` : ''}
-      ${r.loyalty.returnRate == null ? '' : `<p class="came">${r.loyalty.returning ? `<b>${many(r.loyalty.returning, 'person', 'people')}</b> came back to comment again, out of ${num(r.loyalty.previous)} the month before.` : `None of the ${num(r.loyalty.previous)} people who commented the month before came back.`}</p>`}
+      ${r.fragile ? '<p class="warn">Removing one post can change the trend or leave no baseline.</p>' : ''}
+      <p class="came">${num(b.observed)} account–post pairs observed · ${num(b.removed)} set aside · ${num(b.filtered)} counted</p>
+      ${r.loyalty.returnRate == null ? '' : `<p class="came">${r.loyalty.returning ? `<b>${many(r.loyalty.returning, 'account')}</b> came back to comment again, out of ${num(r.loyalty.previous)} the month before.` : `None of the ${num(r.loyalty.previous)} accounts that commented the month before came back.`}</p>`}
     </section>
-    <footer>${button('How we count', 'formula', { kind: 'plain-button' })}${next(b.removed ? `See the ${many(b.removed, 'spam comment')}` : 'Check for spam', 1)}</footer>
+    <footer>${button('How we count', 'formula', { kind: 'plain-button' })}${next(b.removed ? `See the ${many(b.removed, 'exclusion')}` : 'Review replies', 1)}</footer>
   </div>`
 }
 
 const GROUPS = {
-  automation: ['Bots', 'The platform marks these accounts as automatic. They never count.'],
+  automation: ['Marked automatic', 'The source marks these replies as automatic. They never count.'],
   promotion: ['Copied adverts', 'The same advert from many accounts, within ten minutes.'],
-  prompt: ['Copied by fans?', 'The same words from many accounts. It could be a fan challenge, so you decide.'],
+  prompt: ['Shared wording', 'The same words from many accounts. It could be a fan challenge, so you decide.'],
 }
 const NAMES = { views: 'Views', seconds: 'Watch time', follows: 'New followers', shares: 'Shares', clicks: 'Link clicks', actions: 'Sign-ups' }
 /** The engine's reasons and cautions, in everyday words. */
@@ -303,8 +314,8 @@ export function review({ result: r, pending }) {
   const touched = rules.promotion !== 'exclude' || rules.prompt !== 'keep'
   return `<div class="panels review">
     <section class="title" data-glass="main">
-      <h1 tabindex="-1">Which comments are spam?</h1>
-      <div class="live"><p><b>${num(b.filtered)}</b> comments count</p><p><b>${change(r)}</b> ${r.score == null ? 'to compare' : 'per post'}</p>
+      <h1 tabindex="-1">Which replies count?</h1>
+      <div class="live"><p><b>${num(b.filtered)}</b> responses count</p><p><b>${change(r)}</b> ${r.score == null ? 'to compare' : 'per post'}</p>
       ${button('Undo changes', 'defaults', { kind: 'chip', off: !touched || pending })}</div>
     </section>
     ${b.groups.map((g, i) => {
@@ -323,7 +334,7 @@ export function review({ result: r, pending }) {
       </article>`
     }).join('')}
     <section class="signals" data-glass="wide" data-late="330">
-      <h2>${activity.some(m => m.flag) ? 'Something jumped' : 'No unusual jumps'}</h2>
+      <h2>${activity.some(m => m.flag) ? 'Something jumped' : activity.every(m => m.ratio == null) ? 'No comparable traffic' : 'No jumps flagged'}</h2>
       <ul>${activity.map(m => `<li class="${m.flag ? 'flag' : ''}"><span>${NAMES[m.key] ?? esc(m.name)}</span><b>${num(m.current)}${m.key === 'seconds' && m.current != null ? 's' : ''}</b><small>was ${num(m.prior)}${m.flag ? ', unusual' : ''}</small></li>`).join('')}</ul>
       ${activity.some(m => m.flag) ? `<details><summary>Why these look unusual</summary>${activity.filter(m => m.flag).map(m => `<p><b>${NAMES[m.key] ?? esc(m.name)}.</b> ${WHY[m.key] ?? esc(m.reason)}</p>`).join('')}</details>` : ''}
       <p class="quiet">A jump here never changes which comments count.</p>
@@ -334,7 +345,7 @@ export function review({ result: r, pending }) {
 
 export function market({ result: r, pending }, who) {
   const [a, b] = [r.prior.market, r.current.market]
-  const kinds = [['documented', b.documented, 'Shows how it was made'], ['assisted', b.assisted, 'Made with some AI'], ['unknown', b.unknown, 'Does not say'], ['generated', b.generated, 'Made entirely by AI']]
+  const kinds = [['documented', b.documented, 'Shows how it was made'], ['assisted', b.assisted, 'Made with some AI'], ['unknown', b.unknown, 'Unknown origin'], ['generated', b.generated, 'Disclosed as AI-generated']]
   return `<div class="panels market">
     <section class="title" data-glass="main">
       <h1 tabindex="-1">What are others posting?</h1>
@@ -342,20 +353,20 @@ export function market({ result: r, pending }, who) {
     </section>
     <section class="score" data-glass="side" data-late="80">
       <p class="number mid">${pct(r.marketGrowth)}</p>
-      <p class="lead">${r.marketGrowth > 0 ? 'More posts' : r.marketGrowth < 0 ? 'Fewer posts' : 'As many posts'} on this subject</p>
+      <p class="lead">${r.marketGrowth == null ? 'No baseline for posts' : r.marketGrowth > 0 ? 'More posts' : r.marketGrowth < 0 ? 'Fewer posts' : 'As many posts'} on this subject</p>
       <p>${num(b.selected)} this month, ${num(a.selected)} the month before.</p>
-      <p>${r.excludeGenerated ? `With AI posts included it is ${pct(r.unfilteredGrowth)}.` : 'Posts made entirely by AI are included.'}</p>
+      <p>${r.excludeGenerated ? `With disclosed AI works included it is ${pct(r.unfilteredGrowth)}.` : 'Works disclosed as AI-generated are included.'}</p>
     </section>
     <section class="sort" data-glass="group-0" data-late="140">
-      <label class="check"><input type="checkbox" id="generated" data-key="generated"${r.excludeGenerated ? ' checked' : ''}${pending ? ' disabled' : ''}><span>Leave out posts made entirely by AI</span></label>
+      <label class="check"><input type="checkbox" id="generated" data-key="generated"${r.excludeGenerated ? ' checked' : ''}${pending ? ' disabled' : ''}><span>Leave out works disclosed as AI-generated</span></label>
       <div class="stack" aria-hidden="true">${kinds.map(([k, n]) => `<i class="${k}${k === 'generated' && r.excludeGenerated ? ' off' : ''}" style="flex-grow:${n}"></i>`).join('')}</div>
       <ul class="legend">${kinds.map(([k, n, label]) => `<li><i class="${k}"></i>${label} <b>${num(n)}</b></li>`).join('')}</ul>
       <p class="quiet">Posts with some AI, or that do not say, always stay in.</p>
     </section>
-    <section class="stays" data-glass="group-1" data-late="200"><p>${esc(who.name)}, comments per post</p><p class="number ${r.score == null ? 'none' : 'mid'}">${change(r)}</p><p class="quiet">What others post does not change this.</p></section>
+    <section class="stays" data-glass="group-1" data-late="200"><p>${esc(who.name)}, responses per post</p><p class="number ${r.score == null ? 'none' : 'mid'}">${change(r)}</p><p class="quiet">What others post does not change this.</p></section>
     <section class="requests" data-glass="wide" data-late="260">
-      <h2>${many(b.requests, 'person', 'people')} asked other creators for something</h2>
-      <p>${b.allRequests > b.requests ? `${num(b.allRequests - b.requests)} more asked under posts made entirely by AI.` : 'This includes every post on the subject.'}</p>
+      <h2>${many(b.requests, 'account')} asked other creators for something</h2>
+      <p>${b.allRequests > b.requests ? `${num(b.allRequests - b.requests)} more asked under works disclosed as AI-generated.` : 'This includes every post on the subject.'}</p>
       ${b.reply ? `<details><summary>Open one example</summary><p><b>The post says</b> ${esc(b.disclosure)}</p><p><b>A comment asks</b> ${esc(b.reply)}</p></details>` : ''}
     </section>
     <footer>${next('See what to try', 3)}</footer>
@@ -370,13 +381,13 @@ export function opportunities({ result: r, pick, reviewed, pending }, who) {
       <h2 id="o-${i}">${esc(o.title)}</h2><p>${esc(o.partner)}</p>
       ${o.blocked
         ? `<p>${esc(o.blocked)}</p>`
-        : `<p><b>${many(o.own.accounts, 'person', 'people')}</b> asked for it in your comments, on ${many(o.own.posts, 'post')}. ${num(o.external)} asked other creators.</p>
+        : `<p><b>${many(o.own.accounts, 'account')}</b> asked for it in your comments, on ${many(o.own.posts, 'post')}. ${num(o.external)} asked other creators.</p>
            ${o.own.example ? `<blockquote>${esc(o.own.example)}</blockquote>` : ''}
            <p class="quiet"><b>But</b> ${esc(o.caution.charAt(0).toLowerCase() + o.caution.slice(1))}</p>`}
       ${button(o.blocked ? 'Cannot be chosen' : pick === i ? 'Chosen' : 'Choose this', 'pick:' + i, { kind: 'chip', off: Boolean(o.blocked) || pending, more: ` aria-pressed="${pick === i}"` })}
     </article>`).join('')}
     <section class="sign" data-glass="wide" data-late="330">
-      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>We checked the spam, the comments and this choice together.</span></label>
+      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>Choose an available idea and confirm your review to unlock the plan.</span></label>
       ${next('Make the plan', 4, !reviewed || pick === null)}
     </section>
   </div>`
@@ -393,13 +404,13 @@ export function brief({ result: r, pick, pending }, who) {
       <section class="do"><h2>Do this next</h2><p>${esc(o.action)}</p></section>
       <div class="cols">
         <section><h2>What we saw</h2><ul>
-          <li>${many(o.own.accounts, 'person', 'people')} asked for it in the comments, on ${many(o.own.posts, 'post')}.</li>
-          <li>About ${num(Math.round(b.rate))} comments on each post${r.score == null ? '. It is too early to compare months.' : `, and ${num(Math.round(a.rate))} the month before (${pct(r.filteredGrowth)}).`}</li>
-          ${r.loyalty.returnRate == null ? '' : `<li>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)} people who commented the month before came back.</li>`}
-          <li>${many(o.external, 'person', 'people')} asked other creators for it${r.excludeGenerated ? ', not counting posts made entirely by AI' : ''}.</li></ul></section>
+          <li>${many(o.own.accounts, 'account')} asked for it in the comments, on ${many(o.own.posts, 'post')}.</li>
+          <li>About ${num(Math.round(b.rate))} responses on each post${r.score == null ? '. It is too early to compare months.' : `, and ${num(Math.round(a.rate))} the month before (${pct(r.filteredGrowth)}).`}</li>
+          ${r.loyalty.returnRate == null ? '' : `<li>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)} accounts that commented the month before came back.</li>`}
+          <li>${many(o.external, 'account')} asked other creators for it${r.excludeGenerated ? ', not counting works disclosed as AI-generated' : ''}.</li></ul></section>
         <section><h2>Keep in mind</h2><ul><li>${esc(o.caution)}</li><li>${care(r.advice.caution)}</li><li>One person can have several accounts.</li></ul></section>
       </div>
-      <footer>${esc(who.format)}. ${period(a)} and ${period(b)} 2026, comments from each post’s first seven days. This month ${num(b.filtered)} comments counted and ${num(b.removed)} did not. Copied adverts ${r.rules.promotion === 'keep' ? 'counted' : 'left out'}, comments copied by fans ${r.rules.prompt === 'keep' ? 'counted' : 'left out'}.</footer>
+      <footer>${esc(who.format)}. ${period(a)} and ${period(b)} 2026, comments from each post’s first seven days. This month ${num(b.filtered)} responses counted and ${num(b.removed)} did not. Copied adverts ${r.rules.promotion === 'keep' ? 'counted' : 'left out'}, shared wording ${r.rules.prompt === 'keep' ? 'counted' : 'left out'}.</footer>
     </article>
     <footer>${button('Change the choice', 'step:3', { kind: 'plain-button' })}${button((pending ? 'Checking' : 'Print or save PDF') + arrow, 'print', { off: pending })}</footer>
   </div>`
@@ -408,23 +419,23 @@ export function brief({ result: r, pick, pending }, who) {
 /* ---------------------------------------------------------------- dialogs */
 
 const close = button('Close', 'close', { kind: 'plain-button' })
-export const help = () => `${close}<h2 id="info-title">How it works</h2>
-  <p>Twenty creators here are invented, with invented posts and comments. Pick one, read their profile, and check together which comments come from real people.</p>
-  <p>notOcto is real: a YouTube channel, shown with permission and read only from public pages. It is never mixed with the invented ones.</p>
+export const help = (hasReport = true) => `${close}<h2 id="info-title">How it works</h2>
+  <p>The 20 example creators and their replies are fictional. Post text, likes and star reviews in the examples are scripted. Analytical figures come from their event logs.</p>
+  ${hasReport ? '<p>notOcto is a separate historical YouTube snapshot, shown with permission. Its first-week response score is unavailable.</p>' : ''}
   <p>Islands shows everybody on a 3D map. Scroll, pinch or press + and − to move closer, and drag to look around. In an analysis, each figure on the island is one comment, or a few. Press / to search.</p>
-  <p>FAITH compares creators only with their own past. Several comments by one person on the same post count once, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
-  <p>Nothing is sent to anyone. What you decide in an analysis lasts until you leave that creator. Likes, reviews and posts of yours last until you reload or sign out. A photo you add stays in this browser. Use your own, or one you may use.</p>
+  <p>FAITH compares creators only with their own past. Each responding account counts once per post, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
+  <p>A review scenario lasts until you leave that creator. Account analysis stays private. A member can choose to share a profile and individual posts. A photo you add stays in this browser. Use your own, or one you may use.</p>
   <h3>Pictures</h3>
   <p>The islands are cut from works in the Cleveland Museum of Art, all released as CC0. The full list is in the README.</p>`
 
 export function formula(r) {
   const row = (s, name) => `<tr><th scope="row">${name}<small>${period(s)}</small></th><td>${s.posts}</td><td>${num(s.observed)}</td><td>${num(s.removed)}</td><td>${num(s.filtered)}</td><td>${num(s.rate)}</td></tr>`
   return `${close}<h2 id="info-title">How we count</h2>
-    ${r.score == null ? `<p>${early(r)}</p>` : `<p class="sum">${num(r.prior.rate)} → ${num(r.current.rate)} comments per post = <b>${pct(r.filteredGrowth)}</b></p>`}
-    <p>A comment counts if it came in a post’s first seven days and is not spam. Several comments by one person on the same post count once.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Counts for both periods"><table><thead><tr><th scope="col">2026</th><th scope="col">Posts</th><th scope="col">All comments</th><th scope="col">Spam</th><th scope="col">Counted</th><th scope="col">Per post</th></tr></thead><tbody>${row(r.prior, 'Month before')}${row(r.current, 'This month')}</tbody></table></div>
-    <p>A month here is 28 days. We compare two months when both have at least five posts and the first has at least 20 comments.${r.score == null ? '' : ` The FAITH index is the same result written another way: the month before is 100, so this month is ${num(r.score)}.`}</p>
-    <p>Likes are not in this data, so they are not shown.</p>
+    ${r.score == null ? `<p>${early(r)}</p>` : `<p class="sum">${num(r.prior.rate)} → ${num(r.current.rate)} responses per post = <b>${pct(r.filteredGrowth)}</b></p>`}
+    <p>We count eligible responses from each post’s first seven days before and after the filters. Each responding account counts once per post.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Counts for both periods"><table><thead><tr><th scope="col">2026</th><th scope="col">Posts</th><th scope="col">Observed pairs</th><th scope="col">Set aside</th><th scope="col">Counted</th><th scope="col">Per post</th></tr></thead><tbody>${row(r.prior, 'Month before')}${row(r.current, 'This month')}</tbody></table></div>
+    <p>A month here is 28 days. We compare two months when both have at least five posts and the first has at least 20 counted responses.${r.score == null ? '' : ` The FAITH index is the same result written another way: the month before is 100, so this month is ${num(r.score)}.`}</p>
+    <p>Likes in example posts are scripted and have no effect on the index.</p>
     <h3>Every step, for the curious</h3>
     ${r.debug.map(d => `<details><summary>${esc(d.name)}</summary><ol>${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`).join('')}`
 }

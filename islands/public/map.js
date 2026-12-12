@@ -84,6 +84,15 @@ export async function openMap({ people: everyone, visit, lost }) {
 
   const same = (a, b) => a && a.region === b.region && a.id === b.id
 
+  function pause() {
+    if (!open) return
+    cancelAnimationFrame(frame)
+    open = false
+    stage.hidden = true
+    document.body.classList.remove('on-map', 'aim')
+    shapes.clear()
+  }
+
   function view(next, photos) {
     if (look && !same(look, next)) seen = true
     return map({ people, regions, look: next, seen, photos })
@@ -489,5 +498,5 @@ export async function openMap({ people: everyone, visit, lost }) {
     liquid.render(world, list, world.time, list.behind)
   }
 
-  return { view, show, close, zoom, face: hang }
+  return { view, show, close, pause, zoom, face: hang }
 }

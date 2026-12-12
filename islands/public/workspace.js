@@ -1,0 +1,271 @@
+import { esc, num, many, button, arrow } from './views.js'
+
+const pct = n => n == null ? 'Unavailable' : (n > 0 ? '+' : '') + num(n) + '%'
+const chip = (title, action, kind = 'chip') => button(title, action, { kind })
+const link = (title, action) => chip(title, action, 'plain-button')
+const field = (name, title, max, value = '', placeholder = '', extra = 'required') => `<div class="field-row">
+  <label for="own-${name}">${title}</label>
+  <input id="own-${name}" name="${name}" maxlength="${max}" placeholder="${esc(placeholder)}" value="${esc(value)}" ${extra}>
+</div>`
+const check = (name, title) => `<label class="check"><input type="checkbox" name="${name}" required><span>${title}</span></label>`
+const submit = label => `<p class="problem" role="alert"></p><button class="main" type="submit">${label}${arrow}</button>`
+const pane = (title, content) => `<div class="space-dialog">
+  ${link('Close','close')}<h2 id="info-title">${title}</h2>${content}
+</div>`
+const who = p => [p.platform, p.handle, p.format, p.distribution].map(esc).join(' · ')
+const source = (home, p) => {
+  if (p.source === 'sample') return 'Fictional example · ' + (home.samples.find(s => s.id === p.sample)?.name ?? p.sample)
+  return { empty: 'No activity yet', summary: 'Your own counts', fictional: 'Fictional file' }[p.source]
+}
+
+function setupForm(profile) {
+  return `<form class="space-form" data-space="setup">
+    ${field('name', 'Display name', 48, profile?.name, 'Your name or studio')}
+    ${field('craft', 'What do you make?', 64, profile?.craft, 'Illustrator, musician, food creator…')}
+    ${field('goal', 'What do you want to try? (optional)', 180, profile?.goal, 'Host a workshop', '')}
+    ${check('consent','I allow FAITH to store my profile and analyse the activity I add on this server. I can withdraw permission and erase it in My space.')}
+    ${submit(profile ? 'Save profile' : 'Create my island')}
+  </form>`
+}
+
+function providers(rows) {
+  return `<aside class="space-panel sources lens">
+    <h2>Platform access</h2>
+    <ul>${rows.map(p => `<li><b>${esc(p.platform)}</b><span>${p.configured ? 'Configured · offline' : 'Offline'}</span></li>`).join('')}</ul>
+    <p class="quiet">Settings are checked locally. No connection is active and no account data is fetched.</p>
+  </aside>`
+}
+
+function start(home) {
+  return `<div class="private-home opening">
+    <div class="space-lead">
+      <h1 class="pitch" tabindex="-1"><span>Your work.</span><span>Your island.</span></h1>
+      <p class="intro-text">Group your accounts, see how responses change and decide what to try next. Your analysis stays private.</p>
+      <a class="chip" href="#list">Browse creators instead</a>
+      ${providers(home.providers)}
+    </div>
+    <section class="space-panel lens">
+      <h2>Creator setup</h2>
+      <p>Start with your craft. Your island is private until you choose to list it.</p>
+      ${setupForm(null)}
+    </section>
+  </div>`
+}
+
+function addAccount(home) {
+  return pane('Add an account', `<form class="space-form" data-space="add">
+    <p>Each account, format and distribution gets its own comparison. No sign-in or connection to a platform is required.</p>
+    <div class="pair-fields">
+      ${field('platform','Platform',32,'','YouTube','list="platforms" required')}
+      <datalist id="platforms">${home.providers.map(p => `<option value="${esc(p.platform)}"></option>`).join('')}</datalist>
+      ${field('handle','Account handle',64,'','@studio')}
+      ${field('format','Format',32,'','Shorts, Reels, posts…')}
+      <div class="field-row"><label for="distribution">Distribution</label><select name="distribution" id="distribution"><option value="organic">Organic</option><option value="paid">Paid</option></select></div>
+    </div>
+    ${field('genres','Genres, separated by commas',270,'','Illustration, printmaking')}
+    ${home.listed ? '<p>Your listed profile will show the platform and genres. Your handle stays private.</p>' : ''}
+    ${submit('Add account')}
+  </form>`)
+}
+
+function activity(home, account) {
+  const prior = '5/4, 4/4, 5/4, 4/4, 6/4'
+  const current = '7/6, 6/6, 6/6, 7/6, 6/6'
+  const last = new Date(Date.now() - 63 * 86400000).toISOString().slice(0, 10)
+  return pane('Add activity', `<p><b>${who(account)}</b></p>
+    ${account.result ? '<p class="replace-warning">Saving new activity replaces the current report for this account.</p>' : ''}
+    <div class="activity-options">
+      <details open><summary>Try a fictional example</summary>
+        <form class="space-form" data-space="sample">
+          <p>Explore the filters with a fictional creator’s data. These figures never become your career history.</p>
+          <div class="field-row"><label for="sample">Example</label><select name="sample" id="sample">
+            ${home.samples.map(p => `<option value="${esc(p.id)}"${p.id === (account.sample ?? 'sorina') ? ' selected' : ''}>${esc(p.name)} · ${esc(p.platform)}</option>`).join('')}
+          </select></div>${submit('Run example')}
+        </form></details>
+      <details><summary>Enter my post counts</summary>
+        <form data-space="summary" class="space-form">
+          <p>Use two consecutive 28-day periods. For each post, count distinct responding accounts in its first 168 hours. Count one account once per post. Include posts with no replies as 0/0.</p>
+          <p>Enter observed/reviewed pairs separated by commas. For example, 5/4 means five accounts replied and four remained after review. Only remove pairs with supported exclusions.</p>
+          <div class="field-row"><label for="start-day">First day of earlier period (UTC)</label><input id="start-day" type="date" name="start" min="1970-01-01" max="${last}" required></div>
+          ${field('prior','Earlier 28 days',6000,'',prior)}
+          ${field('current','Next 28 days',6000,'',current)}
+          ${check('complete','I have permission to use these comparable counts and have complete first-week coverage.')}
+          ${submit('Calculate my index')}
+        </form></details>
+      <details><summary>Import a fictional event log</summary>
+        <form data-space="import" class="space-form">
+          <p>Choose an original JSON file from data/synthetic-creators/datasets or an edited fictional template. Limit 1 MiB. Keep real comments and personal exports out.</p>
+          <input type="file" name="scenario" accept=".json,application/json" aria-label="Fictional JSON file" required>
+          ${check('fictional','I confirm that every event in this file is fictional.')}
+          ${submit('Run file')}
+        </form></details>
+    </div>`)
+}
+
+export function dialogue(home, account, action) {
+  if (action === 'setup') return pane('Your profile', (home.listed ? '<p>Members can see your name and craft. Your goal stays private.</p>' : '') + setupForm(home.profile))
+  if (action === 'add') return addAccount(home)
+  if (action === 'activity') return activity(home, account)
+  const [title, body, label] = {
+    revoke: ['Withdraw permission?', 'This erases your profile, island, accounts, activity, follows, Forum posts, likes and reviews on this server. You keep your sign-in. Private backups are separate.', 'Withdraw and erase'],
+    remove: ['Remove account?', 'Remove this series and its report from your workspace. Other accounts stay in place.', 'Remove account'],
+    clear: ['Clear activity?', 'Delete the saved input and calculation for this series. The account stays in place.', 'Clear activity'],
+    visibility: home.listed
+      ? ['Leave the directory?', 'Your card, incoming follows and shared posts and reviews will be removed. Private activity stays in My space.', 'Unlist my profile']
+      : ['List my island?', 'Signed-in members will see your display name, craft, platforms, genres and island. These update when you edit them. Your goal, handles, activity and scores stay private.', 'List my island'],
+  }[action]
+  return pane(title, `<form class="space-form" data-space="${action}">
+    ${['remove','clear'].includes(action) ? `<p><b>${who(account)}</b></p>` : ''}
+    <p>${body}</p>${submit(label)}${link('Cancel','close')}</form>`)
+}
+
+function table(r) {
+  const row = (title, key) => `<tr><th scope="row">${title}</th><td>${num(r.prior[key])}</td><td>${num(r.current[key])}</td></tr>`
+  return `<table><thead><tr><th>Responses</th><th>Earlier</th><th>Current</th></tr></thead><tbody>
+    ${row('Posts','posts')}${row('Observed pairs','observed')}${row('Set aside','removed')}${row('Counted pairs','filtered')}
+    ${row('Counted per post','rate')}</tbody></table>`
+}
+
+function rates(r) {
+  const max = Math.max(1, r.prior.observedRate, r.current.observedRate)
+  return `<div class="response-bars"><b>Responses per post</b>${[r.prior, r.current].map((s, i) =>
+    `<div>${i ? 'Current' : 'Earlier'}<span>${num(s.rate)} of ${num(s.observedRate)}</span></div>
+    <div class="rate-track" aria-hidden="true"><i style="width:${100 * s.observedRate / max}%"></i><b style="width:${100 * s.rate / max}%"></b></div>`).join('')}
+    <small>Counted / observed · same scale</small></div>`
+}
+
+function review(r) {
+  const inputs = [
+    ['promotion','Set aside repeated ads',r.rules.promotion === 'exclude'],
+    ['prompt','Set aside other repeated wording',r.rules.prompt === 'exclude'],
+    ['generated','Hide disclosed AI-generated works in the market',r.excludeGenerated],
+  ]
+  const current = r.current
+  const winner = r.suggested == null ? null : r.options[r.suggested]
+  return `<section class="space-panel lens">
+    <h2>Review the filters</h2>
+    <form class="space-form" data-space="review">
+      ${inputs.map(([name,title,checked]) => `<label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}><span>${title}</span></label>`).join('')}
+      <p class="quiet">Source-marked automation is always set aside. Repeated wording may be a fan campaign. Changes apply to both periods for this preview.</p>
+      ${submit('Preview changes')}
+    </form>
+    <details><summary>What the rules found</summary>
+      ${current.groups.map((g,i) => `<p><b>${['Automatic replies','Repeated ads','Other shared wording'][i]}</b> · ${num(g.count)} replies from ${many(g.accounts,'account')} across ${many(g.posts,'post')} in the current period.</p>`).join('')}
+      <p>${many(r.loyalty.returning,'account')} returned from ${num(r.loyalty.previous)} in the earlier period.</p>
+    </details>
+  </section>
+  <section class="space-panel lens">
+    <h2>Beyond your posts</h2>
+    <p><b>External works · ${pct(r.marketGrowth)}</b><br>${num(current.market.selected)} of ${num(current.market.works)} distinct works retained. ${num(current.market.excluded)} disclosed generated works set aside. ${num(current.market.unknown)} have unknown origin. Growth with all works is ${pct(r.unfilteredGrowth)}.</p>
+    <details><summary>Traffic checks</summary>${r.activity.map(m => `<p><b>${esc(m.name)}</b> · ${num(m.prior)} → ${num(m.current)} · ${esc(m.reason ?? m.status)}</p>`).join('')}</details>
+    <p class="quiet">Traffic and external works carry no weight in your personal index.</p>
+    <h2>${esc(winner?.title ?? 'Gather more evidence')}</h2>
+    <p>${esc(r.advice.rationale)} ${esc(r.advice.caution)}</p>
+    <p><b>Next test</b> · ${esc(r.advice.next)}</p>
+  </section>`
+}
+
+export function active(s) {
+  const { home, selected } = s
+  return home.accounts.find(p => p.id === selected) ?? home.accounts.find(p => p.id === home.primary)
+}
+
+function performance(home, p, preview) {
+  const r = preview ?? p.result
+  return `<div class="account-report">
+    <section class="space-panel lens">
+      <div class="space-line"><h2>${esc(p.handle)}</h2>${p.id === home.primary ? '<span class="space-tag">Primary</span>' : chip('Set as primary','space:primary')}</div>
+      <p>${esc(p.platform)} · ${esc(p.format)} · ${esc(p.distribution)} · ${p.genres.map(esc).join(', ')}</p>
+      <div class="space-line">${chip(r ? 'Replace activity' : 'Add activity','space:activity','main')}${r ? link('Clear activity','space:clear') : ''}${link('Remove account','space:remove')}</div>
+    </section>
+    ${!r ? `<section class="space-panel lens"><h2>Building your baseline</h2><p>No activity yet. Start with a fictional example or enter comparable counts. FAITH needs at least five posts in both periods and 20 counted responses in the first.</p></section>` :
+      `<div class="space-grid">
+        <section class="space-panel space-score">
+          <p class="source-label">${esc(source(home,p))}${preview ? ' · Preview' : ''}</p>
+          <h2>FAITH index</h2><b class="space-number">${r.score == null ? '—' : num(r.score)}</b>
+          <p>${r.reason ? esc(r.reason) : `${pct(r.filteredGrowth)} in reviewed responses per post. The earlier rate is 100.`}</p>
+          ${r.promptSensitivity?.directionChanged ? `<p><b>Direction changes</b> · ${r.rules.prompt === 'keep' ? 'Setting shared wording aside' : 'Keeping shared wording'} gives ${pct(r.promptSensitivity.filteredGrowth)}.</p>` : ''}
+          ${r.fragile ? '<p>One post can change this conclusion.</p>' : ''}
+          ${r.prior.posts && r.current.posts ? rates(r) : ''}
+          ${preview ? chip('Restore saved result','space:restore') : ''}
+        </section>
+        <section class="space-panel lens">
+          <h2>What changed?</h2>
+          <p class="quiet">${r.prior.start} – ${r.prior.end}<br>${r.current.start} – ${r.current.end} · UTC</p>
+          ${table(r)}
+          <p>Observed growth ${pct(r.observedGrowth)} · reviewed ${pct(r.filteredGrowth)}</p>
+          <p class="quiet">One pair means one responding account on one post in its first seven days.</p>
+        </section>
+        ${p.source === 'summary' ? '<p class="space-panel lens span">These are self-reported counts. They cannot establish automated replies, returning accounts, traffic anomalies or market demand.</p>' : review(r)}
+      </div>`}
+  </div>`
+}
+
+export function workspace(s, portrait = '') {
+  const h = s.home
+  if (!h.profile) return start(h)
+  const p = active(s)
+  return `<div class="private-home">
+    <section class="space-panel hero-space lens">
+      <div class="space-cap">
+        <p class="space-tag">${h.listed ? 'Listed island · private analysis' : 'Private island'}</p>
+        <h1 tabindex="-1">${esc(h.profile.name)}</h1>
+        <p>${esc(h.career.replace(h.profile.name + ' · ', ''))}</p>
+        ${h.profile.goal ? `<p class="quiet">My goal · ${esc(h.profile.goal)}</p>` : ''}
+        <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}</div>
+      </div>
+      ${portrait}
+    </section>
+    <div class="channel-layout">
+      <aside class="my-channels">
+        <section class="space-panel lens">
+          <h2>My accounts</h2>
+          ${h.accounts.map(a => `<button type="button" class="account-tab" data-do="account:${a.id}" data-key="account-${a.id}" aria-pressed="${a.id === p.id}">
+            <b>${esc(a.platform)} · ${esc(a.format)}</b><span>${esc(a.handle)} · ${esc(a.distribution)}</span></button>`).join('')}
+          ${chip('+ Add account','space:add',p ? 'chip' : 'main')}
+        </section>
+        ${providers(h.providers)}
+        <section class="space-panel lens">
+          <h2>Permission</h2>
+          <p class="quiet">Local processing allowed since ${new Date(h.consentedAt).toLocaleDateString('en-GB',{dateStyle:'medium'})}.</p>
+          ${link('Withdraw permission','space:revoke')}
+        </section>
+      </aside>
+      ${p ? performance(h, p, s.preview) : `<section class="space-panel lens blank-space">
+        <h2>Where do you post?</h2>
+        <p>Add your first account to start a comparison. Add another for a different platform, format or audience. Each keeps its own baseline.</p>
+        ${chip('Add my first account','space:add','main')}
+      </section>`}
+    </div>
+  </div>`
+}
+
+function pairs(text) {
+  const parts = text.split(',')
+  return parts.map(part => {
+    const found = part.trim().match(/^(\d+)\s*\/\s*(\d+)$/)
+    if (!found) throw new Error('Use observed/reviewed for each post, separated by commas. For example, 5/4, 4/4.')
+    return [Number(found[1]), Number(found[2])]
+  })
+}
+
+export async function submission(form, home, account) {
+  const action = form.dataset.space
+  const input = Object.fromEntries(new FormData(form))
+  const { revision } = home
+  if (action === 'review') return { revision, id: account.id, decisions: { promotion: input.promotion ? 'exclude' : 'keep', prompt: input.prompt ? 'exclude' : 'keep' }, excludeGenerated: Boolean(input.generated) }
+  const data = { action, revision }
+  if (action === 'setup') return { ...data, ...input, consent: Boolean(input.consent) }
+  if (action === 'visibility') return { ...data, listed: !home.listed }
+  if (action === 'revoke') return { ...data, confirm: true }
+  if (action === 'add') return { ...data, ...input, genres: input.genres.split(',').map(g => g.trim()).filter(Boolean) }
+  data.id = account.id
+  if (action === 'summary') return { ...data, complete: Boolean(input.complete), start: input.start, prior: pairs(input.prior), current: pairs(input.current) }
+  if (action === 'sample') data.sample = input.sample
+  if (action === 'import') {
+    if (!input.fictional || !input.scenario?.size) throw new Error('Choose a fictional event log and confirm its contents.')
+    if (input.scenario.size > 1048576) throw new Error('Use a smaller JSON file, up to 1 MiB.')
+    try { data.scenario = JSON.parse(await input.scenario.text()) } catch { throw new Error('This file is not valid JSON.') }
+  }
+  return data
+}

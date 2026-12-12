@@ -7,6 +7,7 @@ import { lens } from './lens.js'
 import { LOOKS } from './looks.js'
 import { REGIONS } from './regions.js'
 import * as views from './views.js'
+import * as space from './workspace.js'
 
 /**
  * Sign-in, the feed, the directory, the profiles and the analysis, all in ordinary HTML. The
@@ -25,6 +26,7 @@ const blank = () => ({
   look: { level: 0, region: null, id: null }, island: null, from: '#feed',
   feed: null, liked: new Set(), open: new Set(), post: null, scroll: 0, photos: {},
   registration: false, notice: null,
+  home: null, selected: null, preview: null,
 })
 let state = blank()
 let sequence = 0
@@ -58,7 +60,11 @@ async function request(path, body) {
     const { status, ok, data } = await send(path, body, mine.signal)
     if (seq !== sequence) return null
     if (status === 401) return signedOut('Your session has ended. Sign in again.', data.registration)
-    if (!ok) throw new Error(data.error)
+    if (!ok) {
+      Object.assign(state, { pending: false, error: data.error || 'That request did not go through.' })
+      paint()
+      return null
+    }
     state.pending = false
     return data
   } catch {
@@ -106,11 +112,11 @@ function signedOut(notice = null, registration = state.registration) {
   return null
 }
 
-async function enter(account, hash = '#feed') {
+async function enter(account, hash = '') {
   wipe()
   state.user = account
   watch()
-  history.replaceState(null, '', hash)
+  history.replaceState(null, '', hash || '#home')
   await load()
 }
 
@@ -120,6 +126,9 @@ async function load() {
   if (!people) return
   const feed = await loadFeed(request)
   if (!feed) return
+  const home = await request('/api/workspace')
+  if (!home) return
+  state.home = home
   // Somebody who was removed from the database is not in the feed either.
   const known = new Set(people.map(p => p.id))
   state.feed = {
@@ -133,7 +142,7 @@ async function load() {
   }
   state.people = people
   state.choices = choices(people)
-  route(location.hash)
+  route(location.hash === '#home' ? (home.role === 'creator' ? '#me' : '#feed') : location.hash)
 }
 
 /** Asks again who is signed in: at expiry, and whenever the page comes back into view. */
@@ -159,7 +168,7 @@ async function begin() {
   wipe()
   paint()
   const { status, data } = await send('/api/auth/me').catch(() => ({}))
-  if (status === 200) return enter(data, location.hash || '#feed')
+  if (status === 200) return enter(data, location.hash)
   if (status === 401) {
     state.registration = data.registration
     return route(location.hash, false)
@@ -206,13 +215,14 @@ async function enrol(form) {
   const before = label.textContent
   form.ariaBusy = 'true'
   label.textContent = fresh ? 'Creating account' : 'Signing in'
-  const { ok, data } = await send(form.getAttribute('action'), { email, password }).catch(() => ({}))
+  const role = fresh ? form.elements.role.value : undefined
+  const { ok, data } = await send(form.getAttribute('action'), { email, password, role }).catch(() => ({}))
   // The visitor may have moved on to the other form while waiting.
   if (ok) return enter(data)
   if (!form.isConnected) return
   form.ariaBusy = 'false'
   label.textContent = before
-  if (data?.field) {
+  if (data?.field && ['email', 'password'].includes(data.field)) {
     mark(data.field, data.error)
     form.elements[data.field].focus()
   } else {
@@ -327,11 +337,15 @@ function spot(region, id) {
 const address = () => (state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
 
 /** `#forum` and `#` are the addresses of the first version. */
-const PLACES = { feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
+const PLACES = { me: 'me', feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
 
 function route(hash, moveFocus = true) {
   const [id, step, third] = hash.replace(/^#/, '').split('/')
   const last = state.stage
+  if (last === 'me' && id !== 'me') {
+    state.preview = null
+    if ($('#info').open) $('#info').close()
+  }
   const before = address()
   if (last === 'list') state.place = { y: scrollY, key: 'row-' + id }
   if (!state.user) {
@@ -341,7 +355,7 @@ function route(hash, moveFocus = true) {
   else if (!state.people) return
   else if (Object.hasOwn(PLACES, id) || !state.people.some(p => p.id === id)) {
     if (state.id) forget()
-    state.stage = PLACES[id] ?? 'feed'
+    state.stage = Object.hasOwn(PLACES, id) ? PLACES[id] : 'feed'
     state.post = state.stage === 'feed' && state.feed.posts.some(p => p.id === step) ? step : null
     if (state.stage === 'map') state.look = spot(step, third)
   } else {
@@ -358,7 +372,7 @@ function route(hash, moveFocus = true) {
     if (state.stage === 'inside') state.step = allowed ? n : 3
   }
   if (address() !== location.hash) history.replaceState(null, '', address())
-  if (signedIn() && !isle && (state.stage === 'map' || !state.island)) unfold()
+  if (signedIn() && !isle && (state.stage === 'map' || (!state.island && needsScene()))) unfold()
   paint()
   const back = last !== state.stage && last !== 'loading' && !state.post
   const row = back && state.stage === 'list' && state.place.key && $(`[data-key="${CSS.escape(state.place.key)}"]`)
@@ -396,13 +410,27 @@ const replace = (node, html) => {
   if (held && document.activeElement === document.body) node.querySelector(`[data-key="${CSS.escape(held)}"]:not(:disabled)`)?.focus({ preventScroll: true })
 }
 
-const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
+const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', me: 'My space', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
+
+// Keep the full wall on capable devices. A still is instant on lighter pages
+// for reduced motion and software rendering. The map is always available.
+const needsScene = () => !['me', 'members'].includes(state.stage) &&
+  (creatorOpen() || state.stage === 'intro' || (!calm.matches && !softwareGraphics()))
+let software
+function softwareGraphics() {
+  if (software !== undefined) return software
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+  software = !gl
+  gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  return software
+}
 
 function body() {
   if (state.stage === 'start') return views.loading('Opening FAITH')
   if (state.stage === 'failed') return views.failed('FAITH did not answer. Check that it is running.')
   if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Opening your feed')
   if (!state.user) return views.sign(state)
+  if (state.stage === 'me') return space.workspace(state)
   if (state.stage === 'feed') return talk.feed(state)
   if (state.stage === 'intro') return views.intro()
   if (state.stage === 'list') return views.list(state)
@@ -431,7 +459,8 @@ function paint() {
   if (!same || state.stage !== 'feed') replace(main, body())
   if (state.stage === 'list') refresh()
   bend()
-  isle?.show({ stage: state.stage, look: state.look, id: creatorOpen() ? state.id : null, result: state.result, step: state.step, pick: state.pick })
+  if (state.stage === 'me' || state.stage === 'members') isle?.pause()
+  else isle?.show({ stage: state.stage, look: state.look, id: creatorOpen() ? state.id : null, result: state.result, step: state.step, pick: state.pick })
   const number = main.querySelector('[data-count]')
   if (number && !same && !calm.matches) countUp(number)
   const who = creatorOpen() ? person().name : state.stage === 'map' && state.look.level && `${state.people.find(p => p.id === state.look.id)?.name ?? views.regionName(state.look.region)}, Islands`
@@ -502,6 +531,22 @@ function refilter(changes) {
 /* ---------------------------------------------------------------- actions */
 
 const ACTIONS = {
+  account(id) {
+    if (!state.home.accounts.some(a => a.id === id)) return
+    Object.assign(state, { selected: id, preview: null })
+    paint()
+    if (innerWidth <= 760) $('.account-report')?.scrollIntoView({ block: 'start' })
+  },
+  space(action) {
+    if (action === 'restore') {
+      state.preview = null
+      paint()
+      return
+    }
+    if (action === 'primary') return saveSpace(null)
+    modal(space.dialogue(state.home, space.active(state), action))
+  },
+  refreshHome: () => { $('#info').close(); location.reload() },
   step: arg => visit(`#${state.id}/${steps()[arg]}`),
   async start() {
     const id = state.id
@@ -548,7 +593,7 @@ const ACTIONS = {
     if (data && state.reviewed && JSON.stringify(data) === signed) print()
   },
   retry: () => (state.stage === 'failed' ? begin() : state.stage === 'loading' ? load() : state.retry?.()),
-  help: () => modal(views.help()),
+  help: () => modal(views.help(state.people.some(p => p.real))),
   formula: () => modal(person().real ? channel.source(state.result) : views.formula(state.result)),
   close: () => $('#info').close(),
   signout: leave,
@@ -598,7 +643,69 @@ function publish(form) {
 function modal(html) {
   const info = $('#info')
   info.innerHTML = html
+  info.scrollTop = 0
   info.showModal()
+}
+
+async function saveSpace(form) {
+  const mine = state
+  if (mine.saving || !mine.home) return
+  const preview = form?.dataset.space === 'review'
+  const selected = space.active(mine)
+  const problem = form?.querySelector('.problem')
+  const submit = form?.querySelector('[type=submit]')
+  if (problem) problem.textContent = ''
+  mine.saving = true
+  if (submit) submit.disabled = true
+  try {
+    const body = form ? await space.submission(form, mine.home, selected) : { action: 'primary', revision: mine.home.revision, id: selected.id }
+    if (mine !== state || (form && !form.isConnected)) return
+    const response = await send(preview ? '/api/workspace/review' : '/api/workspace', body).catch(() => null)
+    if (mine !== state) return
+    if (!response) throw new Error('No response from FAITH. Check the connection and try again.')
+    const { data, status, ok } = response
+    if (status === 401) return signedOut('Your session has ended. Sign in again.', data.registration)
+    if (!ok) {
+      if (status === 409 && data.error.includes('Reload')) {
+        modal('<h2 id="info-title">Your workspace changed</h2><p>Another window saved an update. Reload the latest version before trying again.</p>' + views.button('Reload workspace', 'refreshHome'))
+        return
+      }
+      throw new Error(data.error)
+    }
+    if (preview) {
+      if (state.stage !== 'me' || space.active(state)?.id !== selected.id) return
+      state.preview = data
+    } else {
+      state.home = data
+      state.preview = null
+      if (body.action === 'add') state.selected = data.accounts.at(-1).id
+      else if (!data.accounts.some(a => a.id === state.selected)) state.selected = data.primary
+    }
+    if (form?.closest('#info')) $('#info').close()
+    state.error = null
+    paint()
+    $('#status').textContent = preview ? 'Preview calculated' : 'Workspace saved'
+    if (state.stage === 'me') {
+      if (preview || ['summary', 'sample', 'import'].includes(body.action)) {
+        const area = innerWidth > 760 ? '.account-report' : '.space-score'
+        $(area)?.scrollIntoView({ block: 'start' })
+      }
+      else if (['setup', 'revoke'].includes(body.action)) scrollTo(0,0)
+      else if (body.action === 'add') $('.account-report')?.scrollIntoView({ block: 'nearest' })
+    }
+  } catch (error) {
+    if (mine !== state) return
+    if (problem) {
+      problem.textContent = error.message
+      problem.scrollIntoView({ block: 'nearest' })
+    } else {
+      state.error = error.message
+      paint()
+    }
+  } finally {
+    mine.saving = false
+    if (submit) submit.disabled = false
+  }
 }
 
 document.addEventListener('click', event => {
@@ -613,6 +720,7 @@ document.addEventListener('click', event => {
 document.addEventListener('submit', event => {
   event.preventDefault()
   if (event.target.id === 'auth') enrol(event.target)
+  if (event.target.dataset.space) saveSpace(event.target)
   // The results are already up to date. On a phone this puts the keyboard away.
   if (event.target.id === 'filters') document.activeElement.blur()
   if (event.target.id === 'compose' || event.target.dataset.review) publish(event.target)
