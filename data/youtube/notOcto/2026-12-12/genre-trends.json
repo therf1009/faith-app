@@ -1,0 +1,1438 @@
+{
+  "version": 1,
+  "real": true,
+  "fictional": false,
+  "asOf": "2026-12-12",
+  "channelId": "UCAACLZy-8YxL5FxdARpp-iQ",
+  "handle": "@notOcto",
+  "period": "2025",
+  "timeZone": "UTC",
+  "dataKind": "public-observational",
+  "causalEffect": null,
+  "aiShare": null,
+  "card": {
+    "title": "Did the AI boom hurt @notOcto’s Fortnite Shorts?",
+    "status": "inconclusive",
+    "headline": "Low-view Shorts became less common after YouTube’s Veo rollout.",
+    "body": "In the 28 days on each side of September 16, 2025, the share under 1,000 views fell from 6 of 24 to 1 of 15. The median rose 31.8%. An August overlap with AI interest did not repeat consistently.",
+    "footnote": "Cumulative public views grouped by upload date. AI exposure and causation are unknown.",
+    "nextStep": "Compare first-seven-day engaged views, times shown in feed and the share who chose to view for similar Fortnite clips."
+  },
+  "finding": "The timing does not show a sustained drop in typical Short performance after the September 16 rollout. A causal AI effect cannot be estimated from these public counts.",
+  "scope": "Cumulative public views by release date. No equal-age views, impressions, creator feed exposure or verified AI share. Regular videos and live streams excluded from Shorts.",
+  "definitions": {
+    "below": "Fewer than 1,000 cumulative views per Short. Threshold chosen for this analysis.",
+    "events": "28 days before and after each release, excluding the release date. hasFiveEach is a sample-size check only.",
+    "trimmed": "Drop just the most-viewed Short on each side before calculating each mean.",
+    "origins": "No peer provenance labels available. Unknown origin stays unknown."
+  },
+  "counters": {
+    "total": 123,
+    "views": 334224,
+    "fortniteTitles": 120,
+    "below": 30,
+    "belowBeforeRollout": 29,
+    "beforeRollout": 103,
+    "belowFortniteTitles": 29,
+    "bottom": [
+      {
+        "id": "eny-AIDpL5c",
+        "day": "2025-06-19",
+        "views": 182,
+        "url": "https://www.youtube.com/shorts/eny-AIDpL5c"
+      },
+      {
+        "id": "CMYRC5KeuSg",
+        "day": "2025-06-11",
+        "views": 198,
+        "url": "https://www.youtube.com/shorts/CMYRC5KeuSg"
+      },
+      {
+        "id": "swNoronDDqk",
+        "day": "2025-06-10",
+        "views": 270,
+        "url": "https://www.youtube.com/shorts/swNoronDDqk"
+      },
+      {
+        "id": "AvH0Pvu5KzM",
+        "day": "2025-06-07",
+        "views": 332,
+        "url": "https://www.youtube.com/shorts/AvH0Pvu5KzM"
+      },
+      {
+        "id": "a47H-uZEZXc",
+        "day": "2025-08-05",
+        "views": 678,
+        "url": "https://www.youtube.com/shorts/a47H-uZEZXc"
+      },
+      {
+        "id": "oIk-bh4_nlg",
+        "day": "2025-09-14",
+        "views": 682,
+        "url": "https://www.youtube.com/shorts/oIk-bh4_nlg"
+      },
+      {
+        "id": "Y0YlQ68ihnU",
+        "day": "2025-07-24",
+        "views": 686,
+        "url": "https://www.youtube.com/shorts/Y0YlQ68ihnU"
+      },
+      {
+        "id": "o-s5pXJjNr4",
+        "day": "2025-05-26",
+        "views": 689,
+        "url": "https://www.youtube.com/shorts/o-s5pXJjNr4"
+      },
+      {
+        "id": "5zN742atapc",
+        "day": "2025-08-07",
+        "views": 711,
+        "url": "https://www.youtube.com/shorts/5zN742atapc"
+      },
+      {
+        "id": "jZ8jpMQI9WY",
+        "day": "2025-09-03",
+        "views": 770,
+        "url": "https://www.youtube.com/shorts/jZ8jpMQI9WY"
+      }
+    ]
+  },
+  "monthlyCreator": [
+    {
+      "month": "2025-05",
+      "uploads": 14,
+      "median": 1434,
+      "below": 2,
+      "belowPct": 14.29,
+      "views": 31916,
+      "max": 11416
+    },
+    {
+      "month": "2025-06",
+      "uploads": 25,
+      "median": 1810,
+      "below": 6,
+      "belowPct": 24,
+      "views": 64417,
+      "max": 8204
+    },
+    {
+      "month": "2025-07",
+      "uploads": 23,
+      "median": 1463,
+      "below": 7,
+      "belowPct": 30.43,
+      "views": 50360,
+      "max": 9401
+    },
+    {
+      "month": "2025-08",
+      "uploads": 28,
+      "median": 1308.5,
+      "below": 10,
+      "belowPct": 35.71,
+      "views": 132365,
+      "max": 35925
+    },
+    {
+      "month": "2025-09",
+      "uploads": 25,
+      "median": 1237,
+      "below": 5,
+      "belowPct": 20,
+      "views": 36978,
+      "max": 5272
+    },
+    {
+      "month": "2025-10",
+      "uploads": 4,
+      "median": 2251,
+      "below": 0,
+      "belowPct": 0,
+      "views": 10054,
+      "max": 3673
+    },
+    {
+      "month": "2025-11",
+      "uploads": 3,
+      "median": 1974,
+      "below": 0,
+      "belowPct": 0,
+      "views": 6490,
+      "max": 3179
+    },
+    {
+      "month": "2025-12",
+      "uploads": 1,
+      "median": 1644,
+      "below": 0,
+      "belowPct": 0,
+      "views": 1644,
+      "max": 1644
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-05-20",
+      "event": "Veo 3 in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/",
+      "context": "Early access in the US.",
+      "primary": false,
+      "from": "2025-04-22",
+      "through": "2025-06-17",
+      "before": {
+        "uploads": 4,
+        "median": 1768.5,
+        "below": 1,
+        "belowPct": 25,
+        "days": 4,
+        "views": 6566,
+        "mean": 1641.5,
+        "meanWithoutTop": 1454,
+        "top": {
+          "id": "0H8D_4YOnUA",
+          "views": 2204,
+          "sharePct": 33.57
+        }
+      },
+      "after": {
+        "uploads": 23,
+        "median": 1296,
+        "below": 6,
+        "belowPct": 26.09,
+        "days": 23,
+        "views": 48117,
+        "mean": 2092.04,
+        "meanWithoutTop": 1668.23,
+        "top": {
+          "id": "8AcY2p_Ttks",
+          "views": 11416,
+          "sharePct": 23.73
+        }
+      },
+      "hasFiveEach": false,
+      "medianChangePct": -26.72,
+      "viewsChangePct": 632.82,
+      "meanChangePct": 27.45,
+      "trimmedMeanChangePct": 14.73,
+      "belowChangePp": 1.09,
+      "onDate": {
+        "uploads": 0,
+        "median": null,
+        "below": 0,
+        "belowPct": null
+      }
+    },
+    {
+      "date": "2025-08-05",
+      "event": "Genie 3 world model",
+      "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+      "context": "Research preview. Gaming-related announcement.",
+      "primary": false,
+      "from": "2025-07-08",
+      "through": "2025-09-02",
+      "before": {
+        "uploads": 23,
+        "median": 1113,
+        "below": 9,
+        "belowPct": 39.13,
+        "days": 21,
+        "views": 61976,
+        "mean": 2694.61,
+        "meanWithoutTop": 2023.45,
+        "top": {
+          "id": "hmr6Ev_WYac",
+          "views": 17460,
+          "sharePct": 28.17
+        }
+      },
+      "after": {
+        "uploads": 23,
+        "median": 1333,
+        "below": 7,
+        "belowPct": 30.43,
+        "days": 22,
+        "views": 95931,
+        "mean": 4170.91,
+        "meanWithoutTop": 2727.55,
+        "top": {
+          "id": "vJ9GliY3pZ8",
+          "views": 35925,
+          "sharePct": 37.45
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 19.77,
+      "viewsChangePct": 54.79,
+      "meanChangePct": 54.79,
+      "trimmedMeanChangePct": 34.8,
+      "belowChangePp": -8.7,
+      "onDate": {
+        "uploads": 2,
+        "median": 801.5,
+        "below": 2,
+        "belowPct": 100
+      }
+    },
+    {
+      "date": "2025-08-07",
+      "event": "GPT-5",
+      "url": "https://openai.com/index/introducing-gpt-5/",
+      "context": "General AI announcement. Also the first day of a new Fortnite season.",
+      "primary": false,
+      "from": "2025-07-10",
+      "through": "2025-09-04",
+      "before": {
+        "uploads": 24,
+        "median": 992,
+        "below": 12,
+        "belowPct": 50,
+        "days": 21,
+        "views": 60139,
+        "mean": 2505.79,
+        "meanWithoutTop": 1855.61,
+        "top": {
+          "id": "hmr6Ev_WYac",
+          "views": 17460,
+          "sharePct": 29.03
+        }
+      },
+      "after": {
+        "uploads": 22,
+        "median": 1337.5,
+        "below": 5,
+        "belowPct": 22.73,
+        "days": 22,
+        "views": 95524,
+        "mean": 4342,
+        "meanWithoutTop": 2838.05,
+        "top": {
+          "id": "vJ9GliY3pZ8",
+          "views": 35925,
+          "sharePct": 37.61
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 34.83,
+      "viewsChangePct": 58.84,
+      "meanChangePct": 73.28,
+      "trimmedMeanChangePct": 52.94,
+      "belowChangePp": -27.27,
+      "onDate": {
+        "uploads": 2,
+        "median": 805.5,
+        "below": 2,
+        "belowPct": 100
+      }
+    },
+    {
+      "date": "2025-09-16",
+      "event": "Veo 3 Fast rollout in YouTube Shorts",
+      "url": "https://blog.youtube/news-and-events/generative-ai-creation-tools-made-on-youtube-2025/",
+      "context": "Initial rollout in the US, UK, Canada, Australia and New Zealand. Viewer locations unknown.",
+      "primary": true,
+      "from": "2025-08-19",
+      "through": "2025-10-14",
+      "before": {
+        "uploads": 24,
+        "median": 1242.5,
+        "below": 6,
+        "belowPct": 25,
+        "days": 24,
+        "views": 64199,
+        "mean": 2674.96,
+        "meanWithoutTop": 1315.35,
+        "top": {
+          "id": "R18h3Fqp-L8",
+          "views": 33946,
+          "sharePct": 52.88
+        }
+      },
+      "after": {
+        "uploads": 15,
+        "median": 1637,
+        "below": 1,
+        "belowPct": 6.67,
+        "days": 15,
+        "views": 29185,
+        "mean": 1945.67,
+        "meanWithoutTop": 1708.07,
+        "top": {
+          "id": "CviTs_LNK4Q",
+          "views": 5272,
+          "sharePct": 18.06
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 31.75,
+      "viewsChangePct": -54.54,
+      "meanChangePct": -27.26,
+      "trimmedMeanChangePct": 29.86,
+      "belowChangePp": -18.33,
+      "onDate": {
+        "uploads": 1,
+        "median": 1046,
+        "below": 0,
+        "belowPct": 0
+      }
+    },
+    {
+      "date": "2025-09-30",
+      "event": "Sora 2",
+      "url": "https://openai.com/index/sora-2/",
+      "context": "Limited initial rollout.",
+      "primary": false,
+      "from": "2025-09-02",
+      "through": "2025-10-28",
+      "before": {
+        "uploads": 25,
+        "median": 1237,
+        "below": 5,
+        "belowPct": 20,
+        "days": 25,
+        "views": 36978,
+        "mean": 1479.12,
+        "meanWithoutTop": 1321.08,
+        "top": {
+          "id": "CviTs_LNK4Q",
+          "views": 5272,
+          "sharePct": 14.26
+        }
+      },
+      "after": {
+        "uploads": 4,
+        "median": 2251,
+        "below": 0,
+        "belowPct": 0,
+        "days": 4,
+        "views": 10054,
+        "mean": 2513.5,
+        "meanWithoutTop": 2127,
+        "top": {
+          "id": "a2SmCM30aP8",
+          "views": 3673,
+          "sharePct": 36.53
+        }
+      },
+      "hasFiveEach": false,
+      "medianChangePct": 81.97,
+      "viewsChangePct": -72.81,
+      "meanChangePct": 69.93,
+      "trimmedMeanChangePct": 61,
+      "belowChangePp": -20,
+      "onDate": {
+        "uploads": 0,
+        "median": null,
+        "below": 0,
+        "belowPct": null
+      }
+    }
+  ],
+  "primaryDate": "2025-09-16",
+  "sensitivity": {
+    "days": [
+      {
+        "n": 14,
+        "from": "2025-09-02",
+        "through": "2025-09-30",
+        "before": {
+          "uploads": 13,
+          "median": 1114,
+          "below": 4,
+          "belowPct": 30.77,
+          "days": 13,
+          "views": 16801,
+          "mean": 1292.38,
+          "meanWithoutTop": 1197.33,
+          "top": {
+            "id": "WQl6uTbEXUk",
+            "views": 2433,
+            "sharePct": 14.48
+          }
+        },
+        "after": {
+          "uploads": 11,
+          "median": 1354,
+          "below": 1,
+          "belowPct": 9.09,
+          "days": 11,
+          "views": 19131,
+          "mean": 1739.18,
+          "meanWithoutTop": 1385.9,
+          "top": {
+            "id": "CviTs_LNK4Q",
+            "views": 5272,
+            "sharePct": 27.56
+          }
+        },
+        "hasFiveEach": true,
+        "medianChangePct": 21.54,
+        "viewsChangePct": 13.87,
+        "meanChangePct": 34.57,
+        "trimmedMeanChangePct": 15.75,
+        "belowChangePp": -21.68,
+        "onDate": {
+          "uploads": 1,
+          "median": 1046,
+          "below": 0,
+          "belowPct": 0
+        }
+      },
+      {
+        "n": 28,
+        "from": "2025-08-19",
+        "through": "2025-10-14",
+        "before": {
+          "uploads": 24,
+          "median": 1242.5,
+          "below": 6,
+          "belowPct": 25,
+          "days": 24,
+          "views": 64199,
+          "mean": 2674.96,
+          "meanWithoutTop": 1315.35,
+          "top": {
+            "id": "R18h3Fqp-L8",
+            "views": 33946,
+            "sharePct": 52.88
+          }
+        },
+        "after": {
+          "uploads": 15,
+          "median": 1637,
+          "below": 1,
+          "belowPct": 6.67,
+          "days": 15,
+          "views": 29185,
+          "mean": 1945.67,
+          "meanWithoutTop": 1708.07,
+          "top": {
+            "id": "CviTs_LNK4Q",
+            "views": 5272,
+            "sharePct": 18.06
+          }
+        },
+        "hasFiveEach": true,
+        "medianChangePct": 31.75,
+        "viewsChangePct": -54.54,
+        "meanChangePct": -27.26,
+        "trimmedMeanChangePct": 29.86,
+        "belowChangePp": -18.33,
+        "onDate": {
+          "uploads": 1,
+          "median": 1046,
+          "below": 0,
+          "belowPct": 0
+        }
+      },
+      {
+        "n": 42,
+        "from": "2025-08-05",
+        "through": "2025-10-28",
+        "before": {
+          "uploads": 37,
+          "median": 1226,
+          "below": 12,
+          "belowPct": 32.43,
+          "days": 35,
+          "views": 113460,
+          "mean": 3066.49,
+          "meanWithoutTop": 2153.75,
+          "top": {
+            "id": "vJ9GliY3pZ8",
+            "views": 35925,
+            "sharePct": 31.66
+          }
+        },
+        "after": {
+          "uploads": 15,
+          "median": 1637,
+          "below": 1,
+          "belowPct": 6.67,
+          "days": 15,
+          "views": 29185,
+          "mean": 1945.67,
+          "meanWithoutTop": 1708.07,
+          "top": {
+            "id": "CviTs_LNK4Q",
+            "views": 5272,
+            "sharePct": 18.06
+          }
+        },
+        "hasFiveEach": true,
+        "medianChangePct": 33.52,
+        "viewsChangePct": -74.28,
+        "meanChangePct": -36.55,
+        "trimmedMeanChangePct": -20.69,
+        "belowChangePp": -25.77,
+        "onDate": {
+          "uploads": 1,
+          "median": 1046,
+          "below": 0,
+          "belowPct": 0
+        }
+      }
+    ],
+    "thresholds": [
+      {
+        "below": 800,
+        "before": {
+          "uploads": 24,
+          "median": 1242.5,
+          "below": 2,
+          "belowPct": 8.33
+        },
+        "after": {
+          "uploads": 15,
+          "median": 1637,
+          "below": 0,
+          "belowPct": 0
+        }
+      },
+      {
+        "below": 1000,
+        "before": {
+          "uploads": 24,
+          "median": 1242.5,
+          "below": 6,
+          "belowPct": 25
+        },
+        "after": {
+          "uploads": 15,
+          "median": 1637,
+          "below": 1,
+          "belowPct": 6.67
+        }
+      },
+      {
+        "below": 1200,
+        "before": {
+          "uploads": 24,
+          "median": 1242.5,
+          "below": 11,
+          "belowPct": 45.83
+        },
+        "after": {
+          "uploads": 15,
+          "median": 1637,
+          "below": 3,
+          "belowPct": 20
+        }
+      }
+    ],
+    "fortniteInTitle": {
+      "before": {
+        "uploads": 24,
+        "median": 1242.5,
+        "below": 6,
+        "belowPct": 25,
+        "days": 24,
+        "views": 64199,
+        "mean": 2674.96,
+        "meanWithoutTop": 1315.35,
+        "top": {
+          "id": "R18h3Fqp-L8",
+          "views": 33946,
+          "sharePct": 52.88
+        }
+      },
+      "after": {
+        "uploads": 14,
+        "median": 1719.5,
+        "below": 1,
+        "belowPct": 7.14,
+        "days": 14,
+        "views": 27618,
+        "mean": 1972.71,
+        "meanWithoutTop": 1718.92,
+        "top": {
+          "id": "CviTs_LNK4Q",
+          "views": 5272,
+          "sharePct": 19.09
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 38.39,
+      "viewsChangePct": -56.98,
+      "meanChangePct": -26.25,
+      "trimmedMeanChangePct": 30.68,
+      "belowChangePp": -17.86
+    },
+    "secondsUpTo10": {
+      "before": {
+        "uploads": 12,
+        "median": 1410,
+        "below": 2,
+        "belowPct": 16.67,
+        "days": 12,
+        "views": 48855,
+        "mean": 4071.25,
+        "meanWithoutTop": 1355.36,
+        "top": {
+          "id": "R18h3Fqp-L8",
+          "views": 33946,
+          "sharePct": 69.48
+        }
+      },
+      "after": {
+        "uploads": 10,
+        "median": 1719.5,
+        "below": 1,
+        "belowPct": 10,
+        "days": 10,
+        "views": 20560,
+        "mean": 2056,
+        "meanWithoutTop": 1698.67,
+        "top": {
+          "id": "CviTs_LNK4Q",
+          "views": 5272,
+          "sharePct": 25.64
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 21.95,
+      "viewsChangePct": -57.92,
+      "meanChangePct": -49.5,
+      "trimmedMeanChangePct": 25.33,
+      "belowChangePp": -6.67
+    },
+    "secondsOver10": {
+      "before": {
+        "uploads": 12,
+        "median": 1192,
+        "below": 4,
+        "belowPct": 33.33,
+        "days": 12,
+        "views": 15344,
+        "mean": 1278.67,
+        "meanWithoutTop": 1173.73,
+        "top": {
+          "id": "WQl6uTbEXUk",
+          "views": 2433,
+          "sharePct": 15.86
+        }
+      },
+      "after": {
+        "uploads": 5,
+        "median": 1567,
+        "below": 0,
+        "belowPct": 0,
+        "days": 5,
+        "views": 8625,
+        "mean": 1725,
+        "meanWithoutTop": 1533,
+        "top": {
+          "id": "azH2NAKdw7A",
+          "views": 2493,
+          "sharePct": 28.9
+        }
+      },
+      "hasFiveEach": true,
+      "medianChangePct": 31.46,
+      "viewsChangePct": -43.79,
+      "meanChangePct": 34.91,
+      "trimmedMeanChangePct": 30.61,
+      "belowChangePp": -33.33
+    },
+    "regularVideos": {
+      "before": {
+        "uploads": 1,
+        "median": 437,
+        "below": 1,
+        "belowPct": 100,
+        "days": 1,
+        "views": 437,
+        "mean": 437,
+        "meanWithoutTop": null,
+        "top": {
+          "id": "ddoH9_xzsbI",
+          "views": 437,
+          "sharePct": 100
+        }
+      },
+      "after": {
+        "uploads": 1,
+        "median": 39,
+        "below": 1,
+        "belowPct": 100,
+        "days": 1,
+        "views": 39,
+        "mean": 39,
+        "meanWithoutTop": null,
+        "top": {
+          "id": "4KJ57lPhtds",
+          "views": 39,
+          "sharePct": 100
+        }
+      },
+      "hasFiveEach": false,
+      "medianChangePct": -91.08,
+      "viewsChangePct": -91.08,
+      "meanChangePct": -91.08,
+      "trimmedMeanChangePct": null,
+      "belowChangePp": 0
+    }
+  },
+  "season": {
+    "date": "2025-08-07",
+    "name": "Fortnite Battle Royale Chapter 6 Season 4",
+    "url": "https://www.fortnite.com/news/bad-bugs-bite-the-bullet-in-fortnite-battle-royale-shock-n-awesome",
+    "streak": [
+      {
+        "id": "L9VuUQ5xH8E",
+        "day": "2025-08-03",
+        "views": 921
+      },
+      {
+        "id": "A_a8FUR93as",
+        "day": "2025-08-03",
+        "views": 834
+      },
+      {
+        "id": "VdWmI0Q2iZs",
+        "day": "2025-08-05",
+        "views": 925
+      },
+      {
+        "id": "a47H-uZEZXc",
+        "day": "2025-08-05",
+        "views": 678
+      },
+      {
+        "id": "YD6n1yuGjxw",
+        "day": "2025-08-06",
+        "views": 825
+      },
+      {
+        "id": "Cdn0RvGjGC4",
+        "day": "2025-08-07",
+        "views": 900
+      },
+      {
+        "id": "5zN742atapc",
+        "day": "2025-08-07",
+        "views": 711
+      }
+    ],
+    "next": [
+      {
+        "id": "vJ9GliY3pZ8",
+        "day": "2025-08-08",
+        "views": 35925
+      }
+    ]
+  },
+  "forum": {
+    "windows": [
+      {
+        "from": "2025-08-18",
+        "through": "2025-09-14"
+      },
+      {
+        "from": "2025-09-15",
+        "through": "2025-10-12"
+      }
+    ],
+    "before": {
+      "uploads": 24,
+      "median": 1265.5,
+      "below": 6,
+      "belowPct": 25,
+      "days": 24,
+      "views": 64793,
+      "mean": 2699.71,
+      "meanWithoutTop": 1341.17,
+      "top": {
+        "id": "R18h3Fqp-L8",
+        "views": 33946,
+        "sharePct": 52.39
+      }
+    },
+    "after": {
+      "uploads": 17,
+      "median": 1567,
+      "below": 1,
+      "belowPct": 5.88,
+      "days": 17,
+      "views": 31419,
+      "mean": 1848.18,
+      "meanWithoutTop": 1634.19,
+      "top": {
+        "id": "CviTs_LNK4Q",
+        "views": 5272,
+        "sharePct": 16.78
+      }
+    },
+    "hasFiveEach": true,
+    "medianChangePct": 23.82,
+    "viewsChangePct": -51.51,
+    "meanChangePct": -31.54,
+    "trimmedMeanChangePct": 21.85,
+    "belowChangePp": -19.12
+  },
+  "peerPanel": {
+    "metric": "FAITH benchmark. Median across eligible channels of the ratio of later to earlier mean views per Fortnite-tagged Short. Cumulative public counters.",
+    "leaveOneOutPct": [
+      75.5,
+      75.5,
+      75.5,
+      43.64,
+      43.64,
+      43.64
+    ],
+    "attempted": 16,
+    "inventoried": 14,
+    "checked": 307,
+    "tagged": 236,
+    "eligible": 6,
+    "uploads": 165,
+    "originUnknown": 236,
+    "verifiedGeneratedShare": null,
+    "aiAttribution": null,
+    "meanChangePct": 59.57,
+    "medianChangePct": 6.91,
+    "trimmedMeanChangePct": 22.03,
+    "downByMean": 2,
+    "downByMedian": 2,
+    "withoutOfficial": {
+      "channels": 5,
+      "meanChangePct": 75.5
+    },
+    "titleOnly": {
+      "channels": 3,
+      "meanChangePct": null
+    },
+    "weekly": [
+      {
+        "from": "2025-08-18",
+        "through": "2025-08-24",
+        "uploads": 5,
+        "median": 1613,
+        "below": 0,
+        "belowPct": 0,
+        "mean": 8072.4,
+        "peerUploads": 26,
+        "peerRelativeToBaselinePct": 101.58
+      },
+      {
+        "from": "2025-08-25",
+        "through": "2025-08-31",
+        "uploads": 7,
+        "median": 1226,
+        "below": 2,
+        "belowPct": 28.57,
+        "mean": 1259.71,
+        "peerUploads": 18,
+        "peerRelativeToBaselinePct": 126.36
+      },
+      {
+        "from": "2025-09-01",
+        "through": "2025-09-07",
+        "uploads": 6,
+        "median": 1186.5,
+        "below": 2,
+        "belowPct": 33.33,
+        "mean": 1464.5,
+        "peerUploads": 26,
+        "peerRelativeToBaselinePct": 68.82
+      },
+      {
+        "from": "2025-09-08",
+        "through": "2025-09-14",
+        "uploads": 6,
+        "median": 1025,
+        "below": 2,
+        "belowPct": 33.33,
+        "mean": 1137.67,
+        "peerUploads": 16,
+        "peerRelativeToBaselinePct": 70.6
+      },
+      {
+        "from": "2025-09-15",
+        "through": "2025-09-21",
+        "uploads": 7,
+        "median": 1319,
+        "below": 0,
+        "belowPct": 0,
+        "mean": 1399.43,
+        "peerUploads": 26,
+        "peerRelativeToBaselinePct": 205.77
+      },
+      {
+        "from": "2025-09-22",
+        "through": "2025-09-28",
+        "uploads": 6,
+        "median": 1230,
+        "below": 1,
+        "belowPct": 16.67,
+        "mean": 1928.17,
+        "peerUploads": 13,
+        "peerRelativeToBaselinePct": 69.31
+      },
+      {
+        "from": "2025-09-29",
+        "through": "2025-10-05",
+        "uploads": 1,
+        "median": 2009,
+        "below": 0,
+        "belowPct": 0,
+        "mean": 2009,
+        "peerUploads": 20,
+        "peerRelativeToBaselinePct": 100.19
+      },
+      {
+        "from": "2025-10-06",
+        "through": "2025-10-12",
+        "uploads": 3,
+        "median": 2493,
+        "below": 0,
+        "belowPct": 0,
+        "mean": 2681.67,
+        "peerUploads": 20,
+        "peerRelativeToBaselinePct": 105.32
+      }
+    ]
+  },
+  "marketHistory": {
+    "metric": "Median channel change in daily net views from preceding month. All formats, all ages. Rounded vidIQ counters. Positive pairs only.",
+    "channels": 10,
+    "calendar2025": [
+      {
+        "month": "2025-06",
+        "channels": 10,
+        "down": 3,
+        "medianDailyChangePct": 20.96
+      },
+      {
+        "month": "2025-07",
+        "channels": 9,
+        "down": 7,
+        "medianDailyChangePct": -29.74
+      },
+      {
+        "month": "2025-08",
+        "channels": 9,
+        "down": 3,
+        "medianDailyChangePct": 7.51
+      },
+      {
+        "month": "2025-09",
+        "channels": 10,
+        "down": 10,
+        "medianDailyChangePct": -46.77
+      },
+      {
+        "month": "2025-10",
+        "channels": 10,
+        "down": 5,
+        "medianDailyChangePct": 1.12
+      },
+      {
+        "month": "2025-11",
+        "channels": 9,
+        "down": 1,
+        "medianDailyChangePct": 70.43
+      },
+      {
+        "month": "2025-12",
+        "channels": 9,
+        "down": 7,
+        "medianDailyChangePct": -6.44
+      }
+    ],
+    "calendar2024": [
+      {
+        "month": "2024-06",
+        "channels": 10,
+        "down": 5,
+        "medianDailyChangePct": -4.1
+      },
+      {
+        "month": "2024-07",
+        "channels": 10,
+        "down": 3,
+        "medianDailyChangePct": 11.58
+      },
+      {
+        "month": "2024-08",
+        "channels": 10,
+        "down": 2,
+        "medianDailyChangePct": 40.27
+      },
+      {
+        "month": "2024-09",
+        "channels": 10,
+        "down": 7,
+        "medianDailyChangePct": -14.12
+      },
+      {
+        "month": "2024-10",
+        "channels": 10,
+        "down": 7,
+        "medianDailyChangePct": -5.27
+      },
+      {
+        "month": "2024-11",
+        "channels": 10,
+        "down": 1,
+        "medianDailyChangePct": 56.23
+      },
+      {
+        "month": "2024-12",
+        "channels": 10,
+        "down": 6,
+        "medianDailyChangePct": -7.8
+      }
+    ],
+    "withoutOfficialSep": {
+      "month": "2025-09",
+      "channels": 9,
+      "down": 9,
+      "medianDailyChangePct": -46.1
+    }
+  },
+  "attention": {
+    "metric": "English Wikipedia daily user pageviews. External interest only. Audience overlap with YouTube is unknown.",
+    "urls": [
+      "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Veo_(text-to-video_model)/daily/20250401/20251231",
+      "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sora_(text-to-video_model)/daily/20250401/20251231",
+      "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Fortnite/daily/20250401/20251231"
+    ],
+    "launches": [
+      {
+        "date": "2025-08-05",
+        "veo": {
+          "before": 283.96,
+          "after": 285.18,
+          "changePct": 0.43
+        },
+        "sora": {
+          "before": 389.64,
+          "after": 403.93,
+          "changePct": 3.67
+        },
+        "fortnite": {
+          "before": 2250.21,
+          "after": 2211.86,
+          "changePct": -1.7
+        }
+      },
+      {
+        "date": "2025-08-07",
+        "veo": {
+          "before": 280.75,
+          "after": 282.89,
+          "changePct": 0.76
+        },
+        "sora": {
+          "before": 395.39,
+          "after": 394.93,
+          "changePct": -0.12
+        },
+        "fortnite": {
+          "before": 2248.57,
+          "after": 2196.5,
+          "changePct": -2.32
+        }
+      },
+      {
+        "date": "2025-09-16",
+        "veo": {
+          "before": 268.25,
+          "after": 284.25,
+          "changePct": 5.96
+        },
+        "sora": {
+          "before": 344.64,
+          "after": 1951.04,
+          "changePct": 466.1
+        },
+        "fortnite": {
+          "before": 2194.75,
+          "after": 2388.86,
+          "changePct": 8.84
+        }
+      },
+      {
+        "date": "2025-09-30",
+        "veo": {
+          "before": 236.07,
+          "after": 314.86,
+          "changePct": 33.37
+        },
+        "sora": {
+          "before": 327.46,
+          "after": 3039.54,
+          "changePct": 828.2
+        },
+        "fortnite": {
+          "before": 2245.64,
+          "after": 2446.46,
+          "changePct": 8.94
+        }
+      }
+    ],
+    "method": "Rank each June to November 2025 calendar date within its month by the sum of Veo and Sora pageviews from day 0 to day 6. High = highest quarter, ties included. Group Shorts by publication day. Overlapping windows, descriptive only.",
+    "overall": {
+      "high": {
+        "uploads": 29,
+        "median": 1373,
+        "below": 10,
+        "belowPct": 34.48
+      },
+      "other": {
+        "uploads": 79,
+        "median": 1389,
+        "below": 18,
+        "belowPct": 22.78
+      }
+    },
+    "fortniteInTitle": {
+      "high": {
+        "uploads": 28,
+        "median": 1363.5,
+        "below": 10,
+        "belowPct": 35.71
+      },
+      "other": {
+        "uploads": 77,
+        "median": 1389,
+        "below": 17,
+        "belowPct": 22.08
+      }
+    },
+    "perMonth": [
+      {
+        "month": "2025-06",
+        "cutoff": 6070,
+        "high": {
+          "uploads": 8,
+          "median": 2811.5,
+          "below": 1,
+          "belowPct": 12.5
+        },
+        "other": {
+          "uploads": 17,
+          "median": 1803,
+          "below": 5,
+          "belowPct": 29.41
+        }
+      },
+      {
+        "month": "2025-07",
+        "cutoff": 4952,
+        "high": {
+          "uploads": 6,
+          "median": 2021.5,
+          "below": 1,
+          "belowPct": 16.67
+        },
+        "other": {
+          "uploads": 17,
+          "median": 1113,
+          "below": 6,
+          "belowPct": 35.29
+        }
+      },
+      {
+        "month": "2025-08",
+        "cutoff": 5130,
+        "high": {
+          "uploads": 10,
+          "median": 910.5,
+          "below": 7,
+          "belowPct": 70
+        },
+        "other": {
+          "uploads": 18,
+          "median": 1365.5,
+          "below": 3,
+          "belowPct": 16.67
+        }
+      },
+      {
+        "month": "2025-09",
+        "cutoff": 4327,
+        "high": {
+          "uploads": 4,
+          "median": 1099.5,
+          "below": 1,
+          "belowPct": 25
+        },
+        "other": {
+          "uploads": 21,
+          "median": 1259,
+          "below": 4,
+          "belowPct": 19.05
+        }
+      },
+      {
+        "month": "2025-10",
+        "cutoff": 27065,
+        "high": {
+          "uploads": 1,
+          "median": 2009,
+          "below": 0,
+          "belowPct": 0
+        },
+        "other": {
+          "uploads": 3,
+          "median": 2493,
+          "below": 0,
+          "belowPct": 0
+        }
+      },
+      {
+        "month": "2025-11",
+        "cutoff": 14329,
+        "high": {
+          "uploads": 0,
+          "median": null,
+          "below": 0,
+          "belowPct": null
+        },
+        "other": {
+          "uploads": 3,
+          "median": 1974,
+          "below": 0,
+          "belowPct": 0
+        }
+      }
+    ],
+    "monthsWithFivePerGroup": 3,
+    "excludingAugust": {
+      "high": {
+        "uploads": 19,
+        "median": 1778,
+        "below": 3,
+        "belowPct": 15.79
+      },
+      "other": {
+        "uploads": 61,
+        "median": 1413,
+        "below": 15,
+        "belowPct": 24.59
+      }
+    },
+    "singleDay": {
+      "high": {
+        "uploads": 33,
+        "median": 1354,
+        "below": 13,
+        "belowPct": 39.39
+      },
+      "other": {
+        "uploads": 75,
+        "median": 1413,
+        "below": 15,
+        "belowPct": 20
+      }
+    },
+    "excludeEachMonth": [
+      {
+        "omitted": "2025-06",
+        "high": {
+          "uploads": 21,
+          "median": 1106,
+          "below": 9,
+          "belowPct": 42.86
+        },
+        "other": {
+          "uploads": 62,
+          "median": 1339.5,
+          "below": 13,
+          "belowPct": 20.97
+        }
+      },
+      {
+        "omitted": "2025-07",
+        "high": {
+          "uploads": 23,
+          "median": 1354,
+          "below": 9,
+          "belowPct": 39.13
+        },
+        "other": {
+          "uploads": 62,
+          "median": 1401,
+          "below": 12,
+          "belowPct": 19.35
+        }
+      },
+      {
+        "omitted": "2025-08",
+        "high": {
+          "uploads": 19,
+          "median": 1778,
+          "below": 3,
+          "belowPct": 15.79
+        },
+        "other": {
+          "uploads": 61,
+          "median": 1413,
+          "below": 15,
+          "belowPct": 24.59
+        }
+      },
+      {
+        "omitted": "2025-09",
+        "high": {
+          "uploads": 25,
+          "median": 1633,
+          "below": 9,
+          "belowPct": 36
+        },
+        "other": {
+          "uploads": 58,
+          "median": 1447,
+          "below": 14,
+          "belowPct": 24.14
+        }
+      },
+      {
+        "omitted": "2025-10",
+        "high": {
+          "uploads": 28,
+          "median": 1363.5,
+          "below": 10,
+          "belowPct": 35.71
+        },
+        "other": {
+          "uploads": 76,
+          "median": 1339.5,
+          "below": 18,
+          "belowPct": 23.68
+        }
+      },
+      {
+        "omitted": "2025-11",
+        "high": {
+          "uploads": 29,
+          "median": 1373,
+          "below": 10,
+          "belowPct": 34.48
+        },
+        "other": {
+          "uploads": 76,
+          "median": 1365.5,
+          "below": 18,
+          "belowPct": 23.68
+        }
+      }
+    ],
+    "lowerMedianInHigh": 1,
+    "soraPeak": {
+      "day": "2025-10-08",
+      "veo": 339,
+      "sora": 5618,
+      "fortnite": 2337
+    }
+  },
+  "sources": {
+    "uploads": "uploads.json",
+    "forum": "analysis.json",
+    "audit": "genre-sources.json",
+    "method": "GENRE-TRENDS.md",
+    "channel": "https://www.youtube.com/@notOcto/shorts"
+  }
+}
