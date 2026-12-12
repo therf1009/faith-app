@@ -6,9 +6,9 @@ const accounts = rows => new Set(rows.map(r=>r.user).filter(user=>user!=null && 
 export function potential(prior,current,priorKept=[],currentKept=[]) {
   const reason = prior.posts<5 || current.posts<5 ? 'At least five posts in both periods are needed.' :
     prior.filtered<20 ? 'The earlier period needs at least 20 qualifying responses.' : ''
-  const score = reason ? null : 100*current.rate/prior.rate
   const observedGrowth = growth(prior.observedRate,current.observedRate)
   const filteredGrowth = reason ? null : growth(prior.rate,current.rate)
+  const score = filteredGrowth
 
   // An account can contribute once per post to performance, but only once per
   // period to retention. Use the same reviewed replies for both calculations.
@@ -31,8 +31,8 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
   if (reason) {
     steps.push(reason+' Skip the score, filtered growth and sensitivity check.')
   } else {
-    steps.push('Index ≈ 100 × '+display(current.rate)+' ÷ '+display(prior.rate)+' = '+display(score)+
-      '. Filtered growth ≈ '+display(score)+' − 100 = '+display(filteredGrowth)+'%.')
+    steps.push('Index ≈ 100 × ('+display(current.rate)+' − '+display(prior.rate)+') ÷ '+
+      display(prior.rate)+' = '+display(score)+'. Zero means stable performance.')
     const direction = Math.sign(current.rate-prior.rate)
     for (const [i,s] of [prior,current].entries()) {
       for (const post of s.perPost) {
