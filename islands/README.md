@@ -47,7 +47,7 @@ The page gets the feed through `loadFeed()` in `public/forum-data.js`. To connec
 
 notOcto is a real channel, shown with its owner’s permission. Keep that permission in writing. The figures come from the public snapshot of 12 December 2026 in `data/youtube/notOcto`, described in the README there. `real.mjs` reads that folder and serves it at `/api/channel/notocto`. It is never sent through the engine cases or the feed, and the page marks it as real data.
 
-Its steps are Channel, Shorts, Comments, Change and Next test. The snapshot has no recent uploads, so there is no index and the page says so. Nothing is estimated. Commenter names and messages are not in the data.
+Its steps are Channel, Shorts, Comments, Change and Next test. The snapshot has no recent uploads, so there is no monthly trend and the page says so. Nothing is estimated. Next test opens with what he can improve, read from `genre-trends.json`. Commenter names and messages are not in the data.
 
 The island uses no game logos, characters or pictures.
 

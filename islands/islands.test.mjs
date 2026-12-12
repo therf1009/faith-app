@@ -47,6 +47,7 @@ test('the real channel stays apart from the invented creators and fills nothing 
   assert.equal(REGIONS.find(x => x.id === who.region).home, who.id)
   assert.ok(!creators.some(c => c.id === who.id) && !feed.posts.some(p => p.by === who.id))
   assert.equal(r.index.value, null)
+  assert.ok(r.genreTrends.real && r.genreTrends.aiShare === null && r.genreTrends.causalEffect === null)
   assert.equal(r.uploads.length, r.channel.publicUploads)
   assert.equal(r.uploads.reduce((n, u) => n + u.views, 0), r.channel.totalViews)
   const { own, repeats, counted, total } = r.messages

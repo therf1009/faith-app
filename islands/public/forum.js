@@ -111,17 +111,17 @@ const FIGURES = {
         ? `<use href="#fig-${id}-p${Math.floor(roll(cast.person.length))}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="100" height="130"/>`
         : `<use class="noise" href="#fig-${id}-n${Math.floor(roll(cast.noise.cells.length))}" x="${(x + 8).toFixed(0)}" y="${(y + 30).toFixed(0)}" width="84" height="84"/>`)
     }
-    return [`<p class="split"><span><b>${num(people)}</b> people</span><span class="off"><b>${num(noise)}</b> noise</span></p>
+    return [`<p class="split"><span><b>${num(people)}</b> comments</span><span class="off"><b>${num(noise)}</b> spam</span></p>
       <svg class="crowd" viewBox="-8 0 ${cols * dx + 76} ${rows * dy + 52}" preserveAspectRatio="xMidYMax meet" style="--a:${cast.spot}">${list.join('')}</svg>
-      <p class="per">1 figure = ${many(per, 'reply', 'replies')}</p>`, `${num(people)} replies from people and ${num(noise)} set aside as noise`]
+      <p class="per">1 figure = ${many(per, 'comment')}</p>`, `${num(people)} comments, and ${num(noise)} more left out as spam`]
   },
   index: ({ score }, t, { by }) => [`${INKS[by]?.art && t.h > 1 ? `<img class="art" src="/art/${INKS[by].art}.webp" alt="" loading="lazy" style="filter:url(#ink-${by})">` : ''}
-    <p class="label">Index</p>${big(num(score), t, t.h > 1 ? 0.46 : 0.5)}${t.h > 1 ? '<p class="foot">Was 100</p>' : ''}`, `Filtered index ${num(score)}, where 100 is the earlier rate`],
+    <p class="label">Comments per post</p>${big(signed(Math.round(score - 100)), t, t.h > 1 ? 0.46 : 0.5)}${t.h > 1 ? '<p class="foot">since last month</p>' : ''}`, `Comments per post: ${signed(Math.round(score - 100))} since last month`],
   bars({ values, was }, t) {
     const top = Math.max(...values, was)
-    return [`<p class="label">Real answers per post <span>was ${num(was)}</span></p>
+    return [`<p class="label">Comments on each post <span>was ${num(was)}</span></p>
       <div class="columns" style="--was:${((was / top) * 100).toFixed(1)}%">${values.map((v, i) => `<i style="height:${((v / top) * 100).toFixed(1)}%;--i:${i}"><b>${v}</b></i>`).join('')}<em></em></div>`,
-    `Real answers per post: ${values.join(', ')}. Earlier it was ${num(was)}`]
+    `Comments on each post: ${values.join(', ')}. Last month the average was ${num(was)}`]
   },
   back({ back, of }, t, { style }) {
     const per = Math.ceil(of / 140)
@@ -129,12 +129,12 @@ const FIGURES = {
     const ratio = (t.w * 118 - 28) / Math.max(40, t.h * 100 - 104)
     const cols = Math.max(4, Math.ceil(Math.sqrt(all * ratio)))
     const rows = Math.ceil(all / cols)
-    return [`<p class="label">Came back</p>${big(`${num(back)}<small> of ${num(of)}</small>`.replace(/<.*/, ''), { ...t, h: t.h * 0.6 }, 0.3).replace('</b>', `<small> of ${num(of)}</small></b>`)}
-      <svg class="dots" viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMinYMax meet">${Array.from({ length: all }, (_, i) => mark(style, (i % cols) * 10 + 5, Math.floor(i / cols) * 10 + 5, 3.7, i < on ? 'on' : 'off')).join('')}</svg>${per > 1 ? `<p class="per">1 mark = ${per} accounts</p>` : ''}`,
-    `${num(back)} of ${num(of)} earlier accounts came back`]
+    return [`<p class="label">Commented again</p>${big(`${num(back)}<small> of ${num(of)}</small>`.replace(/<.*/, ''), { ...t, h: t.h * 0.6 }, 0.3).replace('</b>', `<small> of ${num(of)}</small></b>`)}
+      <svg class="dots" viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMinYMax meet">${Array.from({ length: all }, (_, i) => mark(style, (i % cols) * 10 + 5, Math.floor(i / cols) * 10 + 5, 3.7, i < on ? 'on' : 'off')).join('')}</svg>${per > 1 ? `<p class="per">1 mark = ${per} people</p>` : ''}`,
+    `${num(back)} of ${num(of)} people who commented last month came back`]
   },
-  growth: ({ raw, real }, t) => [`<p class="label">Growth</p><div class="pair${t.w > t.h * 1.3 ? ' wide' : ''}"><p><s>${signed(raw)}</s><span>all replies</span></p><p><b>${signed(real)}</b><span>only people</span></p></div>`,
-    `Replies grew ${signed(raw)}. Counting only people, ${signed(real)}`],
+  growth: ({ raw, real }, t) => [`<p class="label">Comments per post</p><div class="pair${t.w > t.h * 1.3 ? ' wide' : ''}"><p><s>${signed(raw)}</s><span>with spam</span></p><p><b>${signed(real)}</b><span>without spam</span></p></div>`,
+    `Comments per post: ${signed(raw)} with spam, ${signed(real)} without it`],
   change({ what, from, to }, t, { style }) {
     const text = amount(what, to)
     const top = Math.max(from, to)
@@ -147,10 +147,10 @@ const FIGURES = {
   market({ documented, assisted, unknown, generated }) {
     const all = documented + assisted + unknown + generated
     const part = (cls, n) => `<i class="${cls}" style="flex-grow:${n}"></i>`
-    return [`<p class="says"><b>${num(documented)} of ${num(all)}</b> similar works show how they were made</p>
+    return [`<p class="says"><b>${num(documented)} of ${num(all)}</b> similar posts show how they were made</p>
       <div class="strip">${part('documented', documented)}${part('assisted', assisted)}${part('unknown', unknown)}${part('generated', generated)}</div>
-      <p class="keys"><span>Shown</span><span>${num(generated)} generated</span></p>`,
-    `Of ${num(all)} similar works, ${num(documented)} show how they were made, ${num(assisted)} are AI-assisted, ${num(unknown)} are unknown and ${num(generated)} are generated`]
+      <p class="keys"><span>Shown</span><span>${num(generated)} made by AI</span></p>`,
+    `Of ${num(all)} similar posts, ${num(documented)} show how they were made, ${num(assisted)} are made with some AI, ${num(unknown)} do not say and ${num(generated)} are made entirely by AI`]
   },
   path: ({ steps }, t) => [`<p class="label">Episodes</p><ol class="climb${t.h === 1 ? ' flat' : ''}${steps.join('').length > 70 ? ' long' : ''}">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`, `Episodes: ${steps.join(', then ')}`],
 }

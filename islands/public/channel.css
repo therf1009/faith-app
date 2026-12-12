@@ -113,6 +113,15 @@ i.c-rose { background: var(--rose); }
 .gates p { display: grid; gap: 4px; margin: 0 !important; }
 .gates b { font-size: clamp(2.4rem, 1.4rem + 2vw, 3.6rem); font-weight: 900; font-stretch: 120%; line-height: 1; font-variant-numeric: tabular-nums; }
 
+/* What he can improve, the figure first */
+.improve ol { margin: 14px 0; }
+.improve li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 6px 24px; padding: 14px 0; border-top: 1px solid #ffffff38; }
+.improve .figure { display: grid; align-content: start; gap: 4px; line-height: 1.25; }
+.improve .figure b { font-size: 1.9rem; font-weight: 900; font-stretch: 112%; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--acid); }
+.improve li div p { margin-top: 4px; }
+@media (max-width: 620px) { .improve li { grid-template-columns: minmax(0, 1fr); } }
+@media print { .improve { display: none; } }
+
 /* The test plan, on paper */
 .test h2 + .weeks { margin-top: 10px; }
 .weeks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }

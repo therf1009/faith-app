@@ -91,7 +91,7 @@ async function analyze(changes = {}) {
     const signed = state.reviewed
     state.reviewed = false
     if (changes.decisions) state.pick = data.suggested
-    const score = views.index(before) === views.index(data) ? `Index stays ${views.index(data)}` : `Index ${views.index(before)} → ${views.index(data)}`
+    const score = views.change(before) === views.change(data) ? `Comments per post: still ${views.change(data)}` : `Comments per post: ${views.change(before)} → ${views.change(data)}`
     tell(score + (signed ? '. Sign off again' : ''))
   }
   world?.show(data, state.step, state.pick)

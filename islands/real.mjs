@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 
 const DATA = new URL('../data/youtube/notOcto/2026-12-12/', import.meta.url)
 const read = async name => JSON.parse(await readFile(new URL(name, DATA), 'utf8'))
-const [a, { uploads }] = await Promise.all([read('analysis.json'), read('uploads.json')])
+const [a, { uploads }, genreTrends] = await Promise.all([read('analysis.json'), read('uploads.json'), read('genre-trends.json')])
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0)
 const months = a.monthlyShorts.map(m => m.month)
@@ -42,7 +42,7 @@ const scene = {
 const report = {
   real: true, fictional: a.fictional, asOf: a.asOf, channel: a.channel, formats: a.formats, months: a.monthlyShorts, highlights: a.highlights,
   index: { value: a.faith.index, status: a.faith.status, windows: a.faith.asOfReleaseWindows },
-  compare: a.faith.activeShorts, test: a.nextTest,
+  compare: a.faith.activeShorts, test: a.nextTest, genreTrends,
   messages: { total: own + others, own, repeats: others - pairs, counted: pairs, kinds },
   tags: [...tags].map(([tag, count]) => ({ tag, count })).sort((x, y) => y.count - x.count).slice(0, 6),
   uploads: uploads.map(u => ({ id: u.id, format: u.format, title: u.title, url: u.url, at: u.publishedUtc, seconds: u.durationSeconds, views: u.views, accounts: u.commentsVisible.otherAccounts })),
@@ -56,5 +56,5 @@ export const real = [{
   goal: 'A real channel, shown with permission.',
 }]
 export const reports = { notocto: report }
-/** The written report, served next to the page. */
-export const papers = new Map([['/reports/notOcto.pdf', new URL('FAITH-notOcto.pdf', DATA)]])
+/** The written reports, served next to the page. */
+export const papers = new Map([['/reports/notOcto.pdf', new URL('FAITH-notOcto.pdf', DATA)], ['/reports/notOcto-trends.pdf', new URL('FAITH-notOcto-trends.pdf', DATA)]])

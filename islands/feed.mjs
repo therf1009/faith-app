@@ -61,7 +61,7 @@ const POSTS = [
   },
   {
     by: 'sabina', likes: 590, show: ['ask', 'bars', 'views', 'path'],
-    text: 'My earlier month had only four videos, so there is no index yet. There are three chalk stars on the court and a lot of you who want the drill pack.',
+    text: 'My earlier month had only four videos, so it is too early to compare. There are three chalk stars on the court and a lot of you who want the drill pack.',
     reviews: [review('alin', 5, 'We share the court. She leaves better chalk than I do.'), review('felix', 4, 'From above it looks like a kite tail.')],
   },
   {
@@ -101,7 +101,7 @@ const POSTS = [
   },
   {
     by: 'lazar', likes: 57, show: ['bars', 'seconds', 'path'],
-    text: 'Too few replies for an index, the review says. That is fine. Willow is measured by the inch.',
+    text: 'Too few comments to compare months, the review says. That is fine. Willow is measured by the inch.',
     reviews: [review('sorina', 5, 'The oval tray carried twelve cups down my stairs.'), review('nora', 4, 'Good pace. I mended a whole sleeve while watching.')],
   },
   {
