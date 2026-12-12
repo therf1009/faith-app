@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { analyze } from '../engine.mjs'
 import { creators } from './creators.mjs'
-import { bar, performance, sign, help, formula } from './public/views.js'
+import { bar, performance, sign, help, formula, opportunities } from './public/views.js'
 import { active, workspace, dialogue } from './public/workspace.js'
 import { identity } from './design.mjs'
 import { series, setup } from './fixtures.mjs'
@@ -11,11 +11,15 @@ test('shared wording sensitivity, measured pairs and demo provenance are visible
   for (const prompt of ['keep','exclude']) {
     const result = analyze({ id: 'sorina', consent: true, decisions: { prompt } }, creators)
     const page = performance({ result })
-    assert.match(page, /Counted pairs/)
+    assert.match(page, /Counted responses/)
     assert.doesNotMatch(page, /Total comments|real people/)
     assert.match(page, prompt === 'keep' ? /Setting shared wording aside gives <b>−16%/ : /Counting shared wording gives <b>\+16%/)
     assert.match(page, /data-key="compare-prompts"/)
     assert.match(formula(result), /Likes in example posts are scripted/)
+    const signOff = opportunities({ result, pick:null }, creators.find(c=>c.id==='sorina'))
+    assert.match(signOff,/id="signed"[^>]+disabled/)
+    assert.match(signOff,/We checked the filters, the replies and this choice together/)
+    assert.match(signOff,/Choose an available idea/)
   }
   assert.match(bar({stage:'feed',people:[{real:true}]}), /1 real channel/)
   assert.doesNotMatch(help(false), /notOcto/)

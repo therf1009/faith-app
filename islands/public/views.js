@@ -275,7 +275,7 @@ export function performance({ result: r }) {
     </section>
     <section class="known" data-glass="side" data-late="90">
       <h2>This month <span>vs the month before</span></h2>
-      <ul>${tile('Views', now.views)}${tile('Counted pairs', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
+      <ul>${tile('Views', now.views)}${tile('Counted responses', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
       </section>
     <section class="posts" data-glass="wide" data-late="170">
       <div class="row"><h2>Responses per post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} responses</span>` : ''}</p></div>
@@ -323,7 +323,7 @@ export function review({ result: r, pending }) {
       const [name, why] = GROUPS[g.id]
       const before = a.groups[i]
       return `<article class="group ${rules[g.id] === 'exclude' ? 'is-out' : 'is-in'}" data-glass="group-${i}" data-late="${80 + i * 80}" aria-labelledby="g-${g.id}">
-        <p class="count">${num(g.count)}</p>
+        <p class="count${g.count >= 1000 ? ' long' : g.count >= 100 ? ' triple' : ''}">${num(g.count)}</p>
         <div><h2 id="g-${g.id}">${name}</h2>
           ${g.example ? `<blockquote>${esc(g.example)}</blockquote>` : ''}
           <p>${g.count ? `From ${many(g.accounts, 'account')} on ${many(g.posts, 'post')}.` : 'None this month.'} ${before.count ? num(before.count) : 'None'} the month before.</p>
@@ -388,7 +388,7 @@ export function opportunities({ result: r, pick, reviewed, pending }, who) {
       ${button(o.blocked ? 'Cannot be chosen' : pick === i ? 'Chosen' : 'Choose this', 'pick:' + i, { kind: 'chip', off: Boolean(o.blocked) || pending, more: ` aria-pressed="${pick === i}"` })}
     </article>`).join('')}
     <section class="sign" data-glass="wide" data-late="330">
-      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>Choose an available idea and confirm your review to unlock the plan.</span></label>
+      <label class="check"><input type="checkbox" id="signed" data-key="signed"${reviewed ? ' checked' : ''}${pick === null || pending ? ' disabled' : ''}><span>We checked the filters, the replies and this choice together.${pick === null ? '<small class="review-hint">Choose an available idea to confirm your review.</small>' : ''}</span></label>
       ${next('Make the plan', 4, !reviewed || pick === null)}
     </section>
   </div>`

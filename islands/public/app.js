@@ -260,7 +260,7 @@ async function analyze(changes = {}) {
     const signed = state.reviewed
     state.reviewed = false
     if (changes.decisions) state.pick = data.suggested
-    const score = views.change(before) === views.change(data) ? `Comments per post: still ${views.change(data)}` : `Comments per post: ${views.change(before)} → ${views.change(data)}`
+    const score = views.change(before) === views.change(data) ? `Responses per post: still ${views.change(data)}` : `Responses per post: ${views.change(before)} → ${views.change(data)}`
     tell(score + (signed ? '. Sign off again' : ''))
   }
   paint()
