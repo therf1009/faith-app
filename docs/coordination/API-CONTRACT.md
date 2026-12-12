@@ -9,7 +9,7 @@ POST /api/auth/register accepts the existing email and password plus optional `r
 ```json
 {
   "role":"creator","revision":0,"consentedAt":null,"listed":false,
-  "profile":null,"accounts":[],"primary":null,"career":null,"island":null,
+  "profile":null,"accounts":[],"primary":null,"career":null,"island":null,"islandChoice":null,"islandOptions":[],
   "providers":[
     {"platform":"YouTube","configured":false,"live":false},
     {"platform":"Instagram","configured":false,"live":false},
@@ -24,7 +24,7 @@ The samples list above is abbreviated. Configuration reports local presence only
 
 POST /api/workspace returns the updated workspace. Send the latest integer revision with every operation. Use one JSON object per request. Examples in order, with symbolic IDs where the server generates them.
 
-```json
+```jsonl
 {"revision":0,"action":"setup","consent":true,"name":"Mira","craft":"Printmaker","goal":"Try a workshop"}
 {"revision":1,"action":"add","platform":"YouTube","handle":"@miraprints","format":"Shorts","distribution":"organic","genres":["Printmaking","Design"]}
 {"revision":2,"action":"sample","id":"ACCOUNT","sample":"vlad"}
@@ -43,7 +43,7 @@ Setup can update the profile. Goal may be empty. Each account is a separate plat
   "profile":{"name":"Mira","craft":"Printmaker","goal":"Try a workshop"},
   "primary":"ACCOUNT",
   "accounts":[{"id":"ACCOUNT","platform":"YouTube","handle":"@miraprints","format":"Shorts","distribution":"organic","genres":["Printmaking","Design"],"source":"empty","sample":null,"updatedAt":null,"result":null}],
-  "career":"Mira is a printmaker working in Printmaking and Design on YouTube.",
+  "career":"Mira · Printmaker · Printmaking and Design on YouTube.",
   "island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"}
 }
 ```
@@ -52,7 +52,7 @@ Island settings are decorative. Render from closed choices and the unsigned seed
 
 ## Evidence per account
 
-`source` is empty, sample, fictional or summary. A sample is the named fictional creator's own snapshot. Never attribute its numbers to the member. For fictional event logs use `{"revision":2,"action":"import","id":"ACCOUNT","scenario":{...}}` with the full existing fictional template (see [event log fields](../../README.md#event-log-fields)). 1 MiB request limit. No raw personal exports. For manually supplied, authorised, anonymous counts use this format:
+`source` is empty, sample, fictional, summary or local. The [browser-only file review](#browser-only-reply-review--12) is the local source. A sample is the named fictional creator's own snapshot. Never attribute its numbers to the member. For fictional event logs use `{"revision":2,"action":"import","id":"ACCOUNT","scenario":{...}}` with the full existing fictional template (see [event log fields](../../README.md#event-log-fields)). 1 MiB request limit. No raw personal exports. For manually supplied, authorised, anonymous counts use this format:
 
 ```json
 {"revision":2,"action":"summary","id":"ACCOUNT","complete":true,"start":"2026-10-10","prior":[[5,4],[4,4],[5,4],[4,4],[6,4]],"current":[[7,6],[6,6],[6,6],[7,6],[6,6]]}
@@ -69,14 +69,14 @@ Each nonempty account has a `result`, using these common fields (excerpt from th
  "loyalty":null,"activity":[],"marketGrowth":null,"unfilteredGrowth":null,"suggested":null,"options":[]}
 ```
 
-Baseline = 100. A null score has a reason. Zero can be measured. Samples and fictional logs also include the six-engine fields of POST /api/analyze (groups, market, activity, options, suggested, advice, loyalty, rules). POST /api/workspace/review with `{"revision":3,"id":"ACCOUNT","decisions":{"promotion":"exclude","prompt":"keep"},"excludeGenerated":true}` returns a temporary result for these sources. No write. Highlight a changed scenario and restore defaults on exit. Never combine audiences, subtract flagged traffic, infer AI authorship or expose private metrics in the directory.
+Baseline = 100. A null score has a reason. Zero can be measured. Samples and fictional logs also include the six-engine fields of POST /api/analyze (groups, market, activity, options, suggested, advice, loyalty, rules). POST /api/workspace/review with `{"revision":3,"id":"ACCOUNT","decisions":{"promotion":"exclude","prompt":"keep"},"excludeGenerated":true}` returns a temporary result for these sources. No write. Highlight a changed scenario and restore the last saved rules on exit unless the user saves the preview. Never combine audiences, subtract flagged traffic, infer AI authorship or expose private metrics in the directory.
 
 ## Discovery
 
 GET /api/cases and /api/feed keep their Phase 1 shapes. The 21 special islands stay in their original scene. GET /api/members?page=1&limit=12&q=print&platform=YouTube&genre=Design returns only opted-in member cards, in stable order. Every filter is optional. Limit 1–20. Render one group at a time, independently of the 21-slot map. A single member can be retrieved with GET /api/members?id=MEMBER using the same envelope. Remove departed cards when reloading.
 
 ```json
-{"page":1,"limit":12,"total":1,"items":[{"id":"MEMBER","name":"Mira","craft":"Printmaker","platforms":["YouTube"],"genres":["Printmaking","Design"],"career":"Mira is a printmaker working in Printmaking and Design on YouTube.","island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"},"mine":false,"following":false}]}
+{"page":1,"limit":12,"total":1,"items":[{"id":"MEMBER","name":"Mira","craft":"Printmaker","platforms":["YouTube"],"genres":["Printmaking","Design"],"career":"Mira · Printmaker · Printmaking and Design on YouTube.","island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"},"mine":false,"following":false}]}
 ```
 
 POST /api/members/follow with `{"id":"MEMBER","following":true}` returns `{"following":true}`. GET /api/members?following=1 filters to private follows. Unlisting removes discovery and follows. No email, handle, goal, source data, score or private identifiers in member cards. Public career descriptions use declared fields only.
@@ -100,14 +100,14 @@ In GET /api/feed, each fictional post's text, initial likes, reviewer identity, 
 GET /api/feed retains the scripted Phase 1 layer. GET /api/forum?page=1 returns a separate page of account posts, including signed-in members' explicitly shared posts. Add following=1 for followed authors. The page size is ten. A demo reaction is a private overlay for the current visitor, keyed by the existing post id. No action affects the six engines. All text is plain text.
 
 ```json
-{"page":1,"limit":10,"total":1,"items":[{"id":"POST","text":"I tried two inks.","at":1797112800000,"mine":true,"author":null,"shared":false,"likes":0,"liked":false,"reviews":[]}],"demo":[{"id":"by-sorina","liked":true,"review":{"text":"Clear comparison","stars":4}}]}
+{"page":1,"limit":10,"total":1,"items":[{"id":"POST","text":"I tried two inks.","at":1797112800000,"mine":true,"author":null,"shared":false,"likes":0,"liked":false,"reviews":[],"reviewStats":{"count":0,"average":null}}],"demo":[{"id":"by-sorina","liked":true,"review":{"text":"Clear comparison","stars":4}}]}
 ```
 
 A shared post has `author: {id,name,craft}` from the creator's current listing. Likes on member posts are actual aggregate counts, including the viewer's like. Reviews have text, stars, mine and author. A private entry has no other viewers. A demo overlay has at most one saved review per account per post. Show the difference between scripted totals and the viewer's own response.
 
-POST /api/forum accepts one of the following objects and returns `{"ok":true}`. Reload the affected page. All writes require a session, same-origin JSON and the FAITH request header. A new post returns its id as well.
+POST /api/forum accepts one of the following objects and returns at least `{"ok":true}`. See the [reliability contract](#forum-reliability-and-following--16) for retry IDs and aggregate review statistics. Reload the affected page. All writes require a session, same-origin JSON and the FAITH request header. A new post returns its id as well.
 
-```json
+```jsonl
 {"action":"post","text":"I tried two inks.","shared":false}
 {"action":"like","id":"POST","liked":true}
 {"action":"review","id":"POST","stars":4,"text":"Clear comparison","shared":false}

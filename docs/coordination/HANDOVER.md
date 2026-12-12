@@ -1,7 +1,28 @@
 # Session handover
 
-[CHATGPT-LEAD] Fetch phase-2 and review current GitHub tasks, comments and branches before taking files. Preserve unmerged work. Read [STATUS](STATUS.md), [TASKS](TASKS.md), [DECISIONS](DECISIONS.md) and [API-CONTRACT](API-CONTRACT.md).
+[CHATGPT-LEAD] Fetch `origin/phase-2`, inspect main, open PRs and issue comments, then check [STATUS](STATUS.md), [TASKS](TASKS.md), [DECISIONS](DECISIONS.md) and [API-CONTRACT](API-CONTRACT.md). Confirm file ownership on GitHub before editing. The integration branch includes Phase 1. Preserve all unmerged work.
 
-Use Node 24. Run `node --test` then `node islands/server.mjs` from the root with a fresh private data directory for manual checks. Default address is http://127.0.0.1:4318. Keep the separate console at port 4317 independent. New databases seed once. Back up existing data before testing any migration. No credentials are needed.
+## Reproduce the app
 
-Priority paths are creator and explorer sign-up, consent, personal channels, sample versus private evidence, discovery beyond 30, sign-out, mobile navigation, real report and a full review. Record failures and task changes on GitHub. No merge to main without the owner.
+Use Node.js 24 from the repository root. No key or package installation is required.
+
+| Command | Purpose |
+|---|---|
+| `node --test` | Node regression suite on isolated fixtures |
+| `node islands/walkthrough.mjs` | Temporary fictional-only demo at http://127.0.0.1:4319/#create with 38 members |
+| `node islands/server.mjs` | Normal local app at http://127.0.0.1:4318, persistent data and the historical report |
+| `node server.mjs` | Separate earlier analysis console on port 4317 |
+
+The two app launchers on Windows are `start-faith-demo.cmd` and `start-faith.cmd`. Use an invented account and password in the temporary demo. Use Ctrl+C to shut down cleanly. The normal server applies append-only migrations on startup. Back up any existing data folder first. Never point a test server at a personal database. See [QA](../../qa/README.md) for optional Chrome checks.
+
+## Review checklist
+
+1. Register both roles. Verify that setting up a profile, analysing a file and sharing a listing require separate choices.
+2. Add multiple account series, change the primary, switch between reports and reload. Review a named example and the downloadable fictional reply file. The latter gives an index of 125 from four to five reviewed responses per post. No raw aliases or reply text should cross the request boundary.
+3. Confirm that a listed profile contains no handle, goal, email, metrics, account keys or alternative designs. Check paging, filtering and keyboard return from a member detail. Verify unlisting, consent withdrawal and sign-out.
+4. Use two independent sessions to check private and shared Forum content, review totals, follows and removal. Check the original five steps, sign-off reset, missing data and historical route separately.
+5. Update [the release issue](https://github.com/therf1009/faith-app/issues/7) with checks, exact branch and limitations. Keep model calls, social APIs, billing, scheduled workflows, submission and main integration disabled pending the appropriate approval.
+
+## Next release decisions
+
+The human owner selects the release branch, submission material and approved data scope. A fictional-only server hides the historical route. The repository still contains historical research files. Check publication and contest permissions separately before packaging or sharing the repository. No demo run proves real-world accuracy or readiness to operate a public network.

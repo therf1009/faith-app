@@ -1,8 +1,26 @@
-# Status · Phase 2 baseline
+# Phase 2 status · 13 December 2026
 
-[CHATGPT-LEAD] 13 December 2026, Bucharest. Main 5ee37a2 and Phase 1 5193111 inspected. There were no existing issues or pull requests at kickoff. 59/59 baseline tests passed on Node 24.19.0. Integration starts on phase-2. Main stays unchanged.
+[CHATGPT-LEAD] Integration is on [phase-2](https://github.com/therf1009/faith-app/tree/phase-2). It includes `feat/login-directory` at `5193111` and its ancestor `main` at `5ee37a2`. The owner decides what to submit and whether to merge into main. No deployment, submission or live provider access has been performed.
 
-* The six modules and supervised controls work against the existing snapshots. Synthetic fixtures contain 20 creators, 267 posts and 14,025 reply records. Two cases withhold their index. These are engineering checks, never classifier accuracy.
-* The 151-upload notOcto snapshot is kept separate. No current score, reliable first-week timings or basis to attribute a change to AI. Public cumulative views grouped by release date do not measure views gained during a window.
-* Phase 1 adds SQLite, sign-in, backup and directories to main's Forum and handcrafted islands. The visual scene has 21 places. New accounts currently have no private analytical series, processing permission or automatically built island.
-* The API contract is ready for implementation. See TASKS for ownership. Provider credentials and live access are outside the build.
+## Working paths
+
+* Creators start in **My space**. Explorers start in **Feed**. Registration never grants processing permission. A separate local consent and a second listing decision control analysis and discovery.
+* One user can maintain several combinations of platform, handle, format and distribution. Each series has its own genres, evidence, review rules and baseline. Only the primary series can contribute a measured statement to the owner's career summary.
+* Named fictional cases and complete invented logs exercise all six analytical modules. Anonymous totals and locally processed reply files support narrower claims. Browser reply review sends counts in five disjoint groups per post. It sends no individual reply text, aliases or reply times.
+* A local model chooses a theme using craft and genres. Seeded geometry builds a rotatable island without a bespoke asset. Discovery paints at most 12 member thumbnails at once. The original 21 authored places remain separate. Only a listed member's chosen design is visible to others.
+* The Forum keeps private and explicitly shared member posts, likes and reviews across restarts. Scripted examples and visitor responses are distinct. Neither supplies evidence to the index.
+* The optional temporary demo on port 4319 has 20 fictional cases, 38 listed demonstration members, a separate session cookie and no historical report. Use invented input only.
+
+## Evidence and limits
+
+The initial baseline had 59 passing tests. The #20 integration candidate had 107 passing tests. Chrome checks on local fixtures cover both roles, permission, review, isolation, members, Forum and sign-out. See [QA](../../qa/README.md) for executable checks and the [task ledger](TASKS.md) for subsequent changes.
+
+The original 20 synthetic logs contain 267 posts and 14,025 reply records. At the default settings 18 cases have an index and two lack enough evidence. One of the 18 changes direction when shared wording is excluded. No result validates human identity, automated authorship, a causal effect of AI or predictive accuracy on real creators. The historical notOcto snapshot is separate. Its 151 uploads cannot establish a current comparison. Cumulative views by publication date do not measure views gained within the window.
+
+Configuration checks report presence only. No platform login, credential verification, API read, remote inference, earned reach forecast or billing occurs. The model contract is tested with local substitutes. Missing evidence stays missing. The account system is a supervised local prototype without email verification or password recovery.
+
+## HackStage contribution record
+
+* **OpenAI ChatGPT / Codex** led integration, planning and contracts, prior analysis and the debug console, storage and server changes, personal evidence, local filtering, design selection, member discovery, Forum persistence, tests and documentation. Under the agreed fallback it implemented the Phase 1 styled registration, owner workspace, member views and procedural island renderer. It reviewed the integration of Claude's work.
+* **Anthropic Claude Code** led visual design and frontend work for the original Islands, 3D worlds, Forum and sign-in. In Phase 2 it reviewed the fallback screens, corrected the presentation of examples and real counts, connected Forum posts and reviews to storage, added member links, built local-file review and saved filter controls, and contributed frontend tests.
+* **Project owner** retains creative and release authority. See [DECISIONS](DECISIONS.md) and the [task log](TASKS.md) for provenance. Asset licences and the pre-existing historical data source are listed in [Islands](../../islands/README.md#disclosure).

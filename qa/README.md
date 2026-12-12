@@ -16,6 +16,7 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 | Check | What it exercises |
 |---|---|
 | me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, reload, removal and withdrawal |
+| local | Browser file permission, exact anonymous count payload, marked reply and filename absent from requests, saved preview and restore after reload |
 | discovery | 38 listed test profiles, four bounded pages, direct islands, arrow keys, focus on return, persistent follows, filtering, missing members and sign-out |
 | forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
 | analysis | A complete review and plan with changed rules, followed by the five pages of the existing historical report |

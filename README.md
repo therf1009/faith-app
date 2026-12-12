@@ -14,11 +14,21 @@ node islands/server.mjs
 
 On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. The original directory has 20 fictional cases and a separately labelled historical channel, notOcto. Stop with Ctrl+C.
 
-For a fictional walkthrough, set `FAITH_FICTIONAL_ONLY=on` and use a new `FAITH_DATA_DIR` with invented examples. This removes the historical channel from the directory and disables its report and PDF routes. The setting cannot validate what someone types or turn an existing database into a fictional one.
+For a populated fictional walkthrough, double-click `start-faith-demo.cmd` or run `node islands/walkthrough.mjs`. Open [the temporary demo](http://127.0.0.1:4319/#create) and use invented details. It starts with 20 fictional cases and 38 demo members across four pages. It uses a separate database and cookie, omits the historical channel and removes the demo data on clean shutdown. Use Ctrl+C to stop it.
 
-Run every test with `node --test`. The tests use temporary folders and never touch your data.
+Run `node --test` from the repository root. Tests use temporary folders. See [browser checks](qa/README.md) for the optional Chrome suite.
 
 Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands/README.md](islands/README.md) explains the accounts, backups, moving to another PC and deployment.
+
+## Try Phase 2
+
+1. Choose **I’m a creator** to open **My space**, or **Explore creators** to start with the Feed. Registering gives no permission to process posts.
+2. Set up a profile, confirm local processing and add a platform, account, format and genres. Add a second series to keep a different format, distribution or account separate. A local generator makes a personal island from your declared work.
+3. Choose **Add activity**. For a quick comparison use the named fictional example. For a reproducible file check, open **Check my replies on this device**, download the fictional example and select it. The reviewed rate moves from four to five per post, an index of 125. Change a rule, preview it and restore or save your choice.
+4. Choose **List my island** only if you want to share a profile. Open **Creators → Member islands** to find and follow other listed creators. Private measurements, handles, goals and email stay out of listings.
+5. In **Feed**, save a private post. A listed creator can also choose to share one with other signed-in users. The original fictional examples retain their own labelled figures and scripted reactions.
+
+For the normal app, `FAITH_FICTIONAL_ONLY=on` with a fresh `FAITH_DATA_DIR` disables the historical channel and its report routes. This switch cannot validate user input, change an existing database or remove historical documents from the repository. No platform data or remote model is requested. Optional provider indicators show only whether local settings are present.
 
 ## The earlier debug console
 
