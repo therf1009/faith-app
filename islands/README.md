@@ -12,9 +12,10 @@ On Windows, `start-faith.cmd` in the main folder does the same and opens the bro
 
 1. Open http://127.0.0.1:4318.
 2. Choose **Create account**. Any email works, because nothing is sent to it. The password needs 12 characters. It cannot be recovered, so keep it in a password manager.
-3. You are on **Feed**. Press `/` anywhere to search people and posts.
-4. **Creators** is the list with its filters, **Islands** the same people on a 3D map. Open a creator and choose **View analysis**.
-5. notOcto, beside the feed and in the middle of the map, is the one real channel. **Open the report** shows its figures.
+3. Choose **Explore creators** for the Feed, or **I’m a creator** for My space. An explorer can set up a profile later. Consent for processing is separate from listing an island.
+4. In **My space** add each channel, handle, format and distribution separately. Add genres and a named example, anonymous counts or an authorised local reply file. Rules can be previewed and saved per series.
+5. Open **Creators** for the examples and **Member islands** for profiles shared by signed-in users. **Islands** retains the original 3D map. Open an example and choose **View analysis**.
+6. notOcto is the historical channel. **Open the report** shows its figures. For the fictional-only demo with 38 member profiles, use `node islands/walkthrough.mjs` and http://127.0.0.1:4319/#create. Use invented details and Ctrl+C to stop.
 
 The first start creates `faith-data/faith.sqlite` and imports the 20 fictional creators. Later starts never import again, so edits and deletions stay. You stay signed in for seven days or until you sign out.
 
@@ -95,8 +96,10 @@ HOST=0.0.0.0 FAITH_ORIGIN=https://faith.example.com FAITH_DATA_DIR=/srv/faith-da
 | `workspaces`, `channels` | Explicit consent, profile and owner-scoped account, format, distribution and genres |
 | `channel_evidence` | One replaceable snapshot per series with cached calculation. Available only to the owner. |
 | `member_cards`, `member_topics`, `follows` | Optional shared card, platform and genre lookup and private follow relationships |
+| `forum_posts`, `forum_likes`, `forum_reviews` | Account posts and reactions, kept apart from the scripted examples |
+| `forum_receipts` | Per-account retry identifiers for avoiding duplicate posts |
 
-Temporary review decisions last until you leave the creator, reload or sign out. Clearing a report removes the stored input and its result. Unlisting removes the card and incoming follows. Withdrawal removes the workspace and series while retaining login. Backups are separate private copies. Withdrawals cannot update backups already made. To change tables, append a migration to `migrations.mjs`.
+Previews are temporary. Saving rules replaces the previous review for that series. Clearing a report removes its stored input and result. Unlisting removes the card, incoming follows, shared posts and shared reviews. Withdrawal also removes the workspace, series, outgoing follows and private Forum data while retaining the login. Backups are separate private copies. Withdrawal cannot update backups already made. To change tables, append a migration to `migrations.mjs`.
 
 ## API
 
@@ -106,8 +109,9 @@ All JSON responses and reports use no-store. Only public assets use revalidation
 | --- | --- |
 | `POST /api/auth/register` | `{email, password, role?}`. Creates the account and signs in. |
 | `GET` or `POST /api/workspace` | Read or change your private series, evidence and listing. |
-| `POST /api/workspace/review` | Recalculate a temporary scenario against an owned fictional log. |
+| `POST /api/workspace/review` | Preview different rules on an owned example, fictional log or locally counted file. |
 | `GET /api/members` and `POST /api/members/follow` | Find consenting members in bounded pages and manage private follows. |
+| `GET` or `POST /api/forum` | List or change private and shared posts and reactions, including the viewer's response to a scripted example. |
 | `POST /api/auth/login` | `{email, password}`. One message for every wrong combination. |
 | `GET /api/auth/me` | The signed-in account, or 401. |
 | `POST /api/auth/logout` | `{}`. Ends the session on the server. |
@@ -121,6 +125,8 @@ All JSON responses and reports use no-store. Only public assets use revalidation
 
 | Address | Shows |
 | --- | --- |
+| `#me` | Own profile, personal island, consent, accounts and private analysis |
+| `#members`, `#members/<id>` | Paged opt-in discovery and a member's rotatable island |
 | `#feed`, `#feed/<post>` | The feed, or one post in it |
 | `#list` | Every creator, with search, filters and order |
 | `#map`, `#map/paper`, `#map/paper/vlad` | All regions, one region, one island |
@@ -141,6 +147,11 @@ On a phone the menu moves to the bottom of the screen.
 | `places.mjs` | Which creator lives in which region |
 | `creators.mjs` | Loads the creators from `data/synthetic-creators`, for the feed and the tests |
 | `feed.mjs` | Makes the feed from the same event logs |
+| `forum.mjs` | Saved Forum actions and audience rules |
+| `workspace.mjs`, `analysis.mjs` | Private account series, evidence and review |
+| `design.mjs`, `members.mjs` | Career text, local style choices and opt-in listings |
+| `public/workspace.js`, `public/local-activity.js` | Personal accounts and browser-only reduction of reply files |
+| `public/members.js`, `public/member-*.js` | Paged directory, generated meshes, software renderer and controls |
 | `real.mjs` | Loads the real channel from `data/youtube` |
 | `public/app.js` | State, requests, routes and input |
 | `public/views.js` | The menu, sign-in, the list, profiles and the analysis |
@@ -182,7 +193,7 @@ The feed shows each creator's work as a post in their island's colours. In place
 
 Feed and islands share one source. `feed.mjs` runs the engine on each event log and takes the figures, dates, requests and most repeated fan comments from it. The words of the posts, the likes and the reviews between creators are written by hand. A creator who was deleted from the database does not appear in the feed.
 
-The page gets the feed through `loadFeed()` in `public/forum-data.js`. To connect a recommendation service, replace the body of that one function. The comment at the top of the file describes the data it returns. Likes, reviews and new posts last until the page is reloaded.
+The page gets the examples through `loadFeed()` in `public/forum-data.js`. The separate `/api/forum` service saves member posts, likes and reviews to SQLite. New posts are private unless a listed author chooses to share them. Reactions to examples stay private. These actions have no effect on a score. See [Forum continuity](../docs/coordination/API-CONTRACT.md#forum-continuity--9).
 
 ## The real channel
 
@@ -204,7 +215,9 @@ Open a profile and choose **Add a photo**. It appears on the profile, on the map
 
 To ship a photo with the project, save a square picture as `public/faces/<id>.jpg` (or `.png`, `.webp`) and restart the server. Use pictures you have the right to use. Twenty creators are fictional, so do not use a real person's photo without their agreement.
 
-## Adding a creator to the source files
+## Adding a hand-built example
+
+Ordinary members use **My space** and need no source changes. The following instructions apply to a new editorial example in the original directory.
 
 This reaches new data folders only. An existing one keeps what it has.
 
@@ -212,7 +225,7 @@ Add the profile to `data/synthetic-creators/creators.json` and its event log to 
 
 ## Disclosure
 
-- One island shows a real channel, see The real channel. All other creators, posts and replies are invented. The creators and their event logs are described in `data/synthetic-creators/README.md`.
+- One original island shows a historical channel. The other 20 original cases and their event logs are fictional and described in `data/synthetic-creators/README.md`. Member profiles and their posts are user input. The separate temporary walkthrough seeds invented accounts.
 - The pictures are CC0 works from the Cleveland Museum of Art, listed in `public/art/CREDITS.md`.
 - Three.js 0.187 (MIT), Archivo and Space Mono (OFL 1.1) and Permanent Marker (Apache 2.0) are bundled with their licences.
-- The frontend in this folder was written with Claude Code.
+- Anthropic Claude Code led visual design and the original Islands frontend. OpenAI ChatGPT / Codex led the server and analytical work and implemented the fallback Phase 2 workspace and member islands. Claude reviewed those screens and built the saved Forum and local review controls. See the [contribution record](../docs/coordination/STATUS.md#hackstage-contribution-record).
