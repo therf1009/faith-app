@@ -94,65 +94,11 @@ export function canvasTexture(width, height, draw) {
 }
 
 const placed = new THREE.Object3D()
-function matrixOf(at = [0, 0, 0], turn = [0, 0, 0], size = 1) {
+export function matrixOf(at = [0, 0, 0], turn = [0, 0, 0], size = 1) {
   placed.position.set(...at)
   placed.rotation.set(...turn)
   if (Array.isArray(size)) placed.scale.set(...size)
   else placed.scale.setScalar(size)
   placed.updateMatrix()
   return placed.matrix.clone()
-}
-
-/**
- * Collects a world. `fix` parts never move, so they are merged into one mesh per
- * material. `move` parts stay separate and can be animated.
- */
-export class Kit {
-  constructor() {
-    this.group = new THREE.Group()
-    this.parts = new Map()
-  }
-  fix(geometry, material, at, turn, size) {
-    const g = (geometry.index ? geometry.toNonIndexed() : geometry.clone()).applyMatrix4(matrixOf(at, turn, size))
-    if (!this.parts.has(material)) this.parts.set(material, [])
-    this.parts.get(material).push(g)
-    return this
-  }
-  move(geometry, material, at = [0, 0, 0], turn = [0, 0, 0], size = 1, parent = this.group) {
-    const mesh = new THREE.Mesh(geometry, material)
-    mesh.position.set(...at)
-    mesh.rotation.set(...turn)
-    if (Array.isArray(size)) mesh.scale.set(...size)
-    else mesh.scale.setScalar(size)
-    mesh.castShadow = mesh.receiveShadow = !material.transparent && !material.isMeshBasicMaterial
-    parent.add(mesh)
-    return mesh
-  }
-  holder(at = [0, 0, 0], parent = this.group) {
-    const g = new THREE.Group()
-    g.position.set(...at)
-    parent.add(g)
-    return g
-  }
-  done() {
-    for (const [material, list] of this.parts) {
-      const count = list.reduce((n, g) => n + g.attributes.position.count, 0)
-      const merged = new THREE.BufferGeometry()
-      for (const [name, size] of [['position', 3], ['normal', 3], ['uv', 2]]) {
-        const data = new Float32Array(count * size)
-        let offset = 0
-        for (const g of list) {
-          if (g.attributes[name]) data.set(g.attributes[name].array, offset)
-          offset += g.attributes.position.count * size
-        }
-        merged.setAttribute(name, new THREE.BufferAttribute(data, size))
-      }
-      list.forEach(g => g.dispose())
-      const mesh = new THREE.Mesh(merged, material)
-      mesh.castShadow = mesh.receiveShadow = !material.transparent && !material.isMeshBasicMaterial
-      this.group.add(mesh)
-    }
-    this.parts.clear()
-    return this.group
-  }
 }

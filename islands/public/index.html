@@ -8,6 +8,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c6ff1a' d='M1 3 32 0 30 30 0 32Z'/%3E%3Cpath d='M8 5H25V11H15V14H23V19H15V27H8Z'/%3E%3C/svg%3E">
     <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/forum.css">
   </head>
   <body>
     <canvas id="stage" aria-hidden="true"></canvas>
@@ -18,6 +19,14 @@
     </div>
     <p id="status" class="sr" role="status"></p>
     <dialog id="info" aria-labelledby="info-title"></dialog>
+    <dialog id="finder" aria-label="Search">
+      <div class="seek">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        <input id="seek" type="search" autocomplete="off" spellcheck="false" aria-label="Search people and posts" aria-controls="hits" placeholder="Search people and posts">
+        <button type="button" class="text" data-do="unseek">Close</button>
+      </div>
+      <div id="hits" aria-live="polite"></div>
+    </dialog>
     <noscript>This prototype needs JavaScript.</noscript>
     <script type="module" src="/app.js"></script>
   </body>

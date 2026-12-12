@@ -1,0 +1,327 @@
+import { CAST } from './cast.js'
+import { arrange, colour, hash } from './mosaic.js'
+import { dice } from './kit.js'
+import { THEMES } from './worlds.js'
+
+/**
+ * Markup of the forum. A post is an island in the form of a post: its glass has the
+ * shape of that island, its figures are printed in the island's inks and its crowd is
+ * the island's own cast. Nothing here knows where the figures come from.
+ */
+
+const swaps = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
+const num = n => n.toLocaleString('en-GB', { maximumFractionDigits: 1 })
+const short = n => (n < 10000 ? num(n) : Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 }).format(n).toLowerCase())
+const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))}%`
+const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
+const initials = name => name.split(' ').map(w => w[0]).join('').slice(0, 2)
+
+/** Four inks per island, dark to light, and the museum picture that belongs to it. */
+export const INKS = {
+  vlad: { deep: '#12042f', mid: '#5a17d6', pop: '#7dff1f', paper: '#f4ecff', art: 'wave' },
+  alma: { deep: '#1d060b', mid: '#a5122c', pop: '#ffc247', paper: '#fff0d6' },
+  costin: { deep: '#10235f', mid: '#1f46c9', pop: '#ff9a5c', paper: '#ffe6c8', art: 'temple' },
+  mihnea: { deep: '#061242', mid: '#1c48d6', pop: '#9fd0ff', paper: '#f2f7ff', art: 'wave' },
+  mara: { deep: '#170805', mid: '#7c2608', pop: '#ff7a1a', paper: '#ffe6d0', art: 'player' },
+  sandu: { deep: '#070a26', mid: '#2440d8', pop: '#ff9a4d', paper: '#fff2e2' },
+  ada: { deep: '#3a0a4d', mid: '#c2185f', pop: '#ffd60a', paper: '#fff0e6', art: 'angel' },
+  crina: { deep: '#1a0f42', mid: '#5f3fd0', pop: '#8ff5d0', paper: '#f6f2ff', art: 'oud' },
+  luca: { deep: '#081636', mid: '#24549f', pop: '#ffcf5c', paper: '#fff6e0', art: 'king' },
+  teo: { deep: '#22402f', mid: '#48755c', pop: '#e4e9a8', paper: '#fbf3dc', art: 'grove' },
+  tudor: { deep: '#263e33', mid: '#4a7360', pop: '#e8cd86', paper: '#fbf0cc', art: 'bouquet' },
+  cezar: { deep: '#14324d', mid: '#3a5cb8', pop: '#ffb391', paper: '#eaf4da', art: 'parrot' },
+  radu: { deep: '#0c1c2b', mid: '#2f6288', pop: '#ffb27a', paper: '#f6fbff', art: 'cicada' },
+  dinu: { deep: '#14296b', mid: '#2a59d6', pop: '#ffd23f', paper: '#fff4d6', art: 'alexander' },
+}
+const PLAIN = { deep: '#141413', mid: '#3d3e38', pop: '#c6ff1a', paper: '#e9e9df' }
+const inksOf = id => INKS[id] ?? PLAIN
+const NAMES = ['mid', 'pop', 'paper', 'deep']
+/** Which inks suit a figure. The rest are used when a neighbour already has them. */
+const WISHES = { crowd: ['mid', 'deep'], ask: ['paper', 'pop'], index: ['pop', 'mid'], growth: ['deep', 'paper'], bars: ['paper', 'deep'], market: ['deep', 'paper'], path: ['paper', 'mid'] }
+
+const light = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+export const contrast = (a, b) => {
+  const [x, y] = [light(a), light(b)].sort((m, n) => n - m)
+  return (x + 0.05) / (y + 0.05)
+}
+/** Text on an ink is the island's darkest or lightest one, whichever reads better. */
+export const textOn = (inks, name) => (contrast(inks[name], inks.deep) > contrast(inks[name], inks.paper) ? inks.deep : inks.paper)
+const second = (inks, name) => (name === 'pop' ? inks.mid : name === 'paper' ? inks.mid : inks.pop)
+
+/* ---------------------------------------------------------------- shared drawings */
+
+const star = 'M12 1.8 15.1 8.6 22.5 9.5 17 14.5 18.5 21.8 12 18.1 5.5 21.8 7 14.5 1.5 9.5 8.9 8.6Z'
+const FILLS = { t: 'var(--t)', d: 'color-mix(in srgb, var(--t), #000 28%)', a: 'var(--a)', p: '#fffaf0', k: '#14100c' }
+const figure = (id, cell, height) => {
+  const paths = cell.filter(([role]) => role !== 'l')
+  const thick = CAST[id].style === 'pixel' ? 5 : 8
+  return `<symbol id="${id}" viewBox="0 0 100 ${height}"></symbol>`.replace(`id="${id}"`, `id="fig-${id}-${cell.key}"`).replace('></symbol>',
+    `><path d="${paths.map(([, d]) => d).join('')}" fill="#fffaf0" stroke="#fffaf0" stroke-width="${thick}" stroke-linejoin="round"/>${cell.map(([role, d]) => (role === 'l'
+      ? `<path d="${d}" fill="none" stroke="#14100c" stroke-width="3.6" stroke-linecap="round"/>`
+      : `<path d="${d}" fill="${FILLS[role]}"/>`)).join('')}</symbol>`)
+}
+const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')
+const channel = (hexes, i) => hexes.map(hex => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(' ')
+
+/** Figures, the star and one printing filter per island, shared by every post. */
+export const defs = ids => `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="${star}"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12.2C.6 9.7 1 5.8 3.8 4.1 6.6 2.4 10 3.2 12 6.3c2-3.1 5.4-3.9 8.2-2.2C23 5.8 23.4 9.7 21 12.2Z"/></symbol>
+  ${ids.filter(id => CAST[id]).map(id => {
+    const { person, noise } = CAST[id]
+    const key = (cell, name) => Object.assign([...cell], { key: name })
+    return person.map((cell, i) => figure(id, key(cell, 'p' + i), 130)).join('') + noise.cells.map((cell, i) => figure(id, key(cell, 'n' + i), 100)).join('')
+  }).join('')}
+  ${ids.filter(id => INKS[id]?.art).map(id => {
+    const { deep, mid, pop } = INKS[id]
+    const tones = [deep, mid, pop]
+    return `<filter id="ink-${id}" color-interpolation-filters="sRGB"><feColorMatrix values=".38 .74 .14 0 -.12 .38 .74 .14 0 -.12 .38 .74 .14 0 -.12 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="${channel(tones, 1)}"/><feFuncG type="table" tableValues="${channel(tones, 3)}"/><feFuncB type="table" tableValues="${channel(tones, 5)}"/></feComponentTransfer></filter>`
+  }).join('')}
+</defs></svg>`
+
+/* ---------------------------------------------------------------- figures */
+
+/** A number as large as its tile allows. Archivo gets narrower or wider to fill the room. */
+const big = (text, t, share = 0.5) => {
+  const ratio = (t.w * 118) / (t.h * 100) / text.length
+  const [stretch, em] = ratio > 0.62 ? [125, 0.8] : ratio > 0.36 ? [100, 0.66] : [72, 0.52]
+  return `<b class="big" style="font-stretch:${stretch}%;font-size:min(${(90 / (text.length * em)).toFixed(1)}cqw, ${(share * 100).toFixed(0)}cqh)">${text}</b>`
+}
+const WHAT = { views: 'Views', seconds: 'Watched for', follows: 'New followers', shares: 'Shares', clicks: 'Clicks' }
+const amount = (what, n) => short(n) + (what === 'seconds' ? 's' : '')
+
+/** The size, in percent of the width, at which a handwritten line fills a tile. */
+const fill = (w, h, text) => ((Math.sqrt(((w - 34) * (h - 62)) / text.length / 0.86) / w) * 100).toFixed(1)
+/** Permanent Marker has no ș or ț, so their commas are added by hand. */
+const marker = text => esc(text).replace(/[șțȘȚ]/g, c => `<span class="tail">${{ ș: 's', ț: 't', Ș: 'S', Ț: 'T' }[c]}</span>`)
+
+/** How a single mark is drawn on this island. */
+const mark = (style, x, y, r, cls) => style === 'pixel' ? `<rect class="${cls}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>`
+  : style === 'cut' ? `<path class="${cls}" d="M${x} ${y - r * 1.16}L${x + r * 1.16} ${y}L${x} ${y + r * 1.16}L${x - r * 1.16} ${y}Z"/>`
+    : `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`
+
+/** Each kind returns what is seen and, as one sentence, what is read aloud. */
+const FIGURES = {
+  crowd({ people, noise }, t, { by, seed }) {
+    const total = people + noise
+    const per = Math.max(1, Math.ceil(total / (t.w * t.h >= 10 ? 52 : 34)))
+    const [real, rest] = [Math.round(people / per), Math.round(noise / per)]
+    const n = real + rest
+    const [dx, dy] = [70, 88]
+    const ratio = (t.w * 118 - 24) / (t.h * 100 - 78)
+    const cols = Math.max(3, Math.round(Math.sqrt(n * ratio * (dy / dx))))
+    const rows = Math.ceil(n / cols)
+    const roll = dice(hash(seed))
+    const cast = CAST[by] ?? CAST.mara
+    const id = CAST[by] ? by : 'mara'
+    const list = []
+    for (let i = n - 1; i >= 0; i--) {
+      const row = Math.floor(i / cols)
+      const x = (i % cols) * dx + (row % 2 ? dx / 2 : 0) + roll(-6, 6)
+      const y = (rows - 1 - row) * dy + roll(-5, 5) + 6
+      list.push(i < real
+        ? `<use href="#fig-${id}-p${Math.floor(roll(cast.person.length))}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="100" height="130"/>`
+        : `<use class="noise" href="#fig-${id}-n${Math.floor(roll(cast.noise.cells.length))}" x="${(x + 8).toFixed(0)}" y="${(y + 30).toFixed(0)}" width="84" height="84"/>`)
+    }
+    return [`<p class="split"><span><b>${num(people)}</b> people</span><span class="off"><b>${num(noise)}</b> noise</span></p>
+      <svg class="crowd" viewBox="-8 0 ${cols * dx + 76} ${rows * dy + 52}" preserveAspectRatio="xMidYMax meet" style="--a:${cast.spot}">${list.join('')}</svg>
+      <p class="per">1 figure = ${many(per, 'reply', 'replies')}</p>`, `${num(people)} replies from people and ${num(noise)} set aside as noise`]
+  },
+  index: ({ score }, t, { by }) => [`${INKS[by]?.art && t.h > 1 ? `<img class="art" src="/art/${INKS[by].art}.webp" alt="" loading="lazy" style="filter:url(#ink-${by})">` : ''}
+    <p class="label">Index</p>${big(num(score), t, t.h > 1 ? 0.46 : 0.5)}${t.h > 1 ? '<p class="foot">Was 100</p>' : ''}`, `Filtered index ${num(score)}, where 100 is the earlier rate`],
+  bars({ values, was }, t) {
+    const top = Math.max(...values, was)
+    return [`<p class="label">Real answers per post <span>was ${num(was)}</span></p>
+      <div class="columns" style="--was:${((was / top) * 100).toFixed(1)}%">${values.map((v, i) => `<i style="height:${((v / top) * 100).toFixed(1)}%;--i:${i}"><b>${v}</b></i>`).join('')}<em></em></div>`,
+    `Real answers per post: ${values.join(', ')}. Earlier it was ${num(was)}`]
+  },
+  back({ back, of }, t, { style }) {
+    const ratio = (t.w * 118 - 28) / Math.max(40, t.h * 100 - 104)
+    const cols = Math.max(4, Math.ceil(Math.sqrt(of * ratio)))
+    const rows = Math.ceil(of / cols)
+    return [`<p class="label">Came back</p>${big(`${num(back)}<small> of ${num(of)}</small>`.replace(/<.*/, ''), { ...t, h: t.h * 0.6 }, 0.3).replace('</b>', `<small> of ${num(of)}</small></b>`)}
+      <svg class="dots" viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMinYMax meet">${Array.from({ length: of }, (_, i) => mark(style, (i % cols) * 10 + 5, Math.floor(i / cols) * 10 + 5, 3.7, i < back ? 'on' : 'off')).join('')}</svg>`,
+    `${num(back)} of ${num(of)} earlier accounts came back`]
+  },
+  growth: ({ raw, real }, t) => [`<p class="label">Growth</p><div class="pair${t.w > t.h * 1.3 ? ' wide' : ''}"><p><s>${signed(raw)}</s><span>all replies</span></p><p><b>${signed(real)}</b><span>only people</span></p></div>`,
+    `Replies grew ${signed(raw)}. Counting only people, ${signed(real)}`],
+  change({ what, from, to }, t, { style }) {
+    const text = amount(what, to)
+    const top = Math.max(from, to)
+    const [a, b] = [from, to].map(n => Math.sqrt(n / top) * 46)
+    return [`${t.h > 1 ? `<svg class="grown" viewBox="0 0 100 100" preserveAspectRatio="xMaxYMax meet">${mark(style === 'cut' ? 'round' : style, 100 - b, 100 - b, b, 'to')}${mark(style === 'cut' ? 'round' : style, 100 - a, 100 - a, a, 'from')}</svg>` : ''}
+      <p class="label">${WHAT[what] ?? esc(what)}</p>${big(text, t, t.h > 1 ? 0.36 : 0.48)}<p class="foot">was ${amount(what, from)}</p>`, `${WHAT[what] ?? what}: ${amount(what, to)}, was ${amount(what, from)}`]
+  },
+  ask: ({ text, accounts }, t) => [`<p class="quote" style="--size:min(${fill(t.w * 118, t.h * 100, text)}cqw, ${t.w * t.h >= 8 ? 3.3 : 2.1}rem);--narrow:min(${fill(t.alone ? 336 : 165, 158, text)}cqw, 2rem)">${marker(text)}</p><p class="foot"><b>${num(accounts)}</b> people asked</p>`,
+    `${num(accounts)} people asked: ${text}`],
+  market({ documented, assisted, unknown, generated }) {
+    const all = documented + assisted + unknown + generated
+    const part = (cls, n) => `<i class="${cls}" style="flex-grow:${n}"></i>`
+    return [`<p class="says"><b>${num(documented)} of ${num(all)}</b> similar works show how they were made</p>
+      <div class="strip">${part('documented', documented)}${part('assisted', assisted)}${part('unknown', unknown)}${part('generated', generated)}</div>
+      <p class="keys"><span>Shown</span><span>${num(generated)} generated</span></p>`,
+    `Of ${num(all)} similar works, ${num(documented)} show how they were made, ${num(assisted)} are AI-assisted, ${num(unknown)} are unknown and ${num(generated)} are generated`]
+  },
+  path: ({ steps }, t) => [`<p class="label">So far</p><ol class="climb${t.h === 1 ? ' flat' : ''}">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`, `Career so far: ${steps.join(', then ')}`],
+}
+
+/* ---------------------------------------------------------------- tiles */
+
+const px = n => n.toFixed(1) + 'px'
+/** The outline of a tile follows the scissors used on that island. */
+function outline(style, seed, i) {
+  if (style === 'pixel') return 'polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px))'
+  if (style === 'cut') return i % 2
+    ? 'polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px))'
+    : 'polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px)'
+  if (style !== 'tear') return ''
+  const roll = dice(hash(seed) + i)
+  const side = (n, f) => Array.from({ length: n }, (_, k) => f(((k + roll(0.2, 0.8)) / n) * 100, roll(0, 4.5)))
+  return `polygon(${[
+    ...side(18, (p, d) => `${p.toFixed(1)}% ${px(d)}`), ...side(12, (p, d) => `calc(100% - ${px(d)}) ${p.toFixed(1)}%`),
+    ...side(18, (p, d) => `${(100 - p).toFixed(1)}% calc(100% - ${px(d)})`), ...side(12, (p, d) => `${px(d)} ${(100 - p).toFixed(1)}%`),
+  ].join(', ')})`
+}
+
+function board(post, last) {
+  const made = arrange(post.stats ?? [], post.id, last)
+  if (!made) return { html: '', plan: last }
+  const inks = inksOf(post.by)
+  const style = THEMES[post.by]?.style ?? 'round'
+  const tiles = colour(made.tiles, WISHES, NAMES, post.id)
+  // On a phone the grid has two columns. A tile left alone there takes both.
+  const narrow = tiles.filter(t => t.w < 4 && !['crowd', 'path'].includes(t.stat.kind))
+  const alone = narrow.length % 2 ? narrow[0] : null
+  const html = `<div class="board is-${style}" role="group" aria-label="Figures" style="--rows:${made.rows.length};grid-template-areas:${made.rows.map(r => `'${[...r].join(' ')}'`).join(' ')}">${tiles.map((t, i) => {
+    const full = !narrow.includes(t) || t === alone
+    const [seen, said] = FIGURES[t.stat.kind](t.stat, { ...t, alone: full }, { by: post.by, seed: post.id, style })
+    const [bg, fg, more] = [inks[t.ink], textOn(inks, t.ink), second(inks, t.ink)]
+    const clip = outline(style, post.id, i)
+    return `<div class="tile k-${t.stat.kind} on-${t.ink}${t.h === 1 ? ' low' : ''}${full ? ' full' : ''}" style="grid-area:${t.name};--bg:${bg};--fg:${fg};--t:${more};--i:${i}${clip ? `;clip-path:${clip}` : ''}"><p class="sr">${esc(said)}.</p><div class="print" aria-hidden="true">${seen}</div></div>`
+  }).join('')}</div>`
+  return { html, plan: made.plan }
+}
+
+/* ---------------------------------------------------------------- posts */
+
+/** The island in small. It is the way to that island wherever a person is named. */
+export const stamp = (s, p, size = '') => `<span class="stamp ${size}" aria-hidden="true"><i>${esc(initials(p.name))}</i><img data-stamp="${esc(p.id)}" alt="" ${s.stamps[p.id] ? `src="${s.stamps[p.id]}"` : 'hidden'}></span>`
+const stars = n => `<span class="stars" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => `<svg class="${i <= n ? 'on' : ''}" aria-hidden="true"><use href="#star"/></svg>`).join('')}</span>`
+const mean = list => list.reduce((sum, r) => sum + r.stars, 0) / list.length
+
+const YOU = { id: '', name: 'You', role: 'Posted from this browser' }
+const person = (s, id) => s.people.find(p => p.id === id) ?? YOU
+const visit = (p, key, inner, cls) => (p.id
+  ? `<button type="button" class="${cls}" data-do="visit:${esc(p.id)}" data-key="${key}">${inner}<span class="sr">, go to the island of ${esc(p.name)}</span></button>`
+  : `<span class="${cls}">${inner}</span>`)
+
+const review = (s, post, r, i) => {
+  const who = person(s, r.by)
+  return `<li>${visit(who, `rev-${post.id}-${i}`, `${stamp(s, who, 'small')}<b>${esc(who.name)}</b>`, 'by')}${stars(r.stars)}<p>${esc(r.text)}</p></li>`
+}
+
+export function like(s, post) {
+  const on = s.liked.has(post.id)
+  return `<button type="button" class="act${on ? ' on' : ''}" data-do="like:${esc(post.id)}" data-key="like-${esc(post.id)}" aria-pressed="${on}" aria-label="Like, ${many(post.likes + on, 'like')}"><svg aria-hidden="true"><use href="#heart"/></svg>${num(post.likes + on)}</button>`
+}
+export function talk(s, post) {
+  const open = s.open.has(post.id)
+  const list = open ? post.reviews : post.reviews.slice(0, 1)
+  const n = post.reviews.length
+  return `<div class="acts"><span data-like="${esc(post.id)}">${like(s, post)}</span>
+      <button type="button" class="act" data-do="reviews:${esc(post.id)}" data-key="reviews-${esc(post.id)}" aria-expanded="${open}">
+        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(post.reviews).toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button></div>
+    ${list.length ? `<ul class="reviews">${list.map((r, i) => review(s, post, r, i)).join('')}</ul>` : ''}
+    ${open ? `<form class="write" data-review="${esc(post.id)}">
+      <fieldset><legend class="sr">Your rating</legend>${[5, 4, 3, 2, 1].map(i => `<input type="radio" name="stars" id="s-${esc(post.id)}-${i}" value="${i}" required><label for="s-${esc(post.id)}-${i}"><span class="sr">${many(i, 'star')}</span><svg aria-hidden="true"><use href="#star"/></svg></label>`).join('')}</fieldset>
+      <label class="sr" for="t-${esc(post.id)}">Your review</label><textarea id="t-${esc(post.id)}" name="text" rows="2" maxlength="280" required placeholder="What worked, what did not?"></textarea>
+      <button type="submit" class="chip">Publish review</button></form>` : ''}`
+}
+
+function article(s, post, last) {
+  const who = person(s, post.by)
+  const inks = inksOf(post.by)
+  const { html, plan } = board(post, last)
+  const theme = THEMES[post.by]
+  return [`<article class="post${html ? '' : ' words'}" id="post-${esc(post.id)}" data-post="${esc(post.id)}" data-glass="post-${esc(post.id)}" data-lazy data-theme="${esc(post.by)}" data-ink="${blend(inks.deep, inks.mid, 0.3)}" style="--accent:${theme?.accent ?? '#c6ff1a'}" aria-labelledby="by-${esc(post.id)}">
+    <header>${visit(who, 'by-' + esc(post.id), `${stamp(s, who)}<span><b id="by-${esc(post.id)}">${esc(who.name)}</b><span>${esc(who.role)}</span></span>`, 'author')}<time>${esc(post.at)}</time></header>
+    <p class="copy">${esc(post.text)}</p>
+    ${html}
+    <footer data-talk="${esc(post.id)}">${talk(s, post)}</footer>
+  </article>`, plan]
+}
+
+export function forum(s) {
+  if (!s.feed) return '<p class="loading">Loading the feed</p>'
+  let last = ''
+  const posts = s.feed.posts.map(post => {
+    const [html, plan] = article(s, post, last)
+    last = plan
+    return html
+  }).join('')
+  const line = (who, title, note, key) => `<li>${visit(who, key, `${stamp(s, who, 'small')}<span><b>${esc(title)}</b><span>${esc(note)}</span></span>`, 'line')}</li>`
+  return `${defs(s.people.map(p => p.id))}
+  <div class="forum">
+    <h1 class="sr" tabindex="-1">Feed</h1>
+    <div class="feed">
+      <form class="compose" id="compose" data-glass="compose" data-lazy data-round="26">
+        <label for="words">What did you make, fix or learn?</label>
+        <textarea id="words" name="text" rows="1" maxlength="280" required></textarea>
+        <button type="submit" class="chip">Post</button>
+      </form>
+      ${posts}
+    </div>
+    <aside class="rail" data-glass="rail" data-tone="smoke" data-round="22" data-fixed aria-label="Suggestions">
+      <h2>People you may know</h2>
+      <ul>${s.feed.people.map(id => person(s, id)).map(p => line(p, p.name, p.role, 'know-' + p.id)).join('')}</ul>
+      <h2>Open jobs</h2>
+      <ul>${s.feed.jobs.map((j, i) => line(person(s, j.by), j.title, j.place, 'job-' + i)).join('')}</ul>
+    </aside>
+  </div>`
+}
+
+/* ---------------------------------------------------------------- search */
+
+export const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** Marks the words that were typed. Accents do not matter, so "afis" finds Afiș. */
+function lit(text, words) {
+  const chars = [...text]
+  const plain = chars.map(c => fold(c) || ' ')
+  const hit = new Array(chars.length).fill(false)
+  const line = plain.map(c => c[0]).join('')
+  for (const word of words) for (let at = line.indexOf(word); at >= 0; at = line.indexOf(word, at + word.length)) hit.fill(true, at, at + word.length)
+  return chars.map((c, i) => (hit[i] && !hit[i - 1] ? '<mark>' : '') + esc(c) + (hit[i] && !hit[i + 1] ? '</mark>' : '')).join('')
+}
+
+export function seek(s, query) {
+  const words = fold(query).split(/\s+/).filter(Boolean)
+  const all = text => words.every(w => text.includes(w))
+  if (!words.length) return { words, people: [], posts: [] }
+  // Names first, then roles and everything else.
+  const people = s.people.map(p => ({ p, name: fold(p.name), rest: fold([p.name, p.role, p.topic, p.goal].join(' ')) }))
+    .filter(x => all(x.rest)).sort((a, b) => all(b.name) - all(a.name)).map(x => x.p)
+  const posts = (s.feed?.posts ?? []).filter(post => {
+    const who = person(s, post.by)
+    return all(fold([post.text, who.name, who.topic ?? '', ...(post.stats ?? []).filter(x => x.kind === 'ask').map(x => x.text), ...post.reviews.map(r => r.text)].join(' ')))
+  })
+  return { words, people: people.slice(0, 4), posts: posts.slice(0, 5) }
+}
+
+export function results(s, query) {
+  const { words, people, posts } = seek(s, query)
+  if (!words.length) return ''
+  if (!people.length && !posts.length) return `<p class="none">Nothing for “${esc(query.trim())}”. Try a name, a city or a job.</p>`
+  const row = (act, who, title, note) => `<li><button type="button" data-do="${act}">${stamp(s, who)}<span><b>${lit(title, words)}</b><span>${lit(note, words)}</span></span></button></li>`
+  return `${people.length ? `<h2>People</h2><ul>${people.map(p => row('found:' + esc(p.id), p, p.name, p.role)).join('')}</ul>` : ''}
+    ${posts.length ? `<h2>Posts</h2><ul>${posts.map(post => {
+      const who = person(s, post.by)
+      // When the words are not in the post itself, the line below shows where they were found.
+      const seen = text => words.every(w => fold(text).includes(w))
+      const quote = seen(post.text + ' ' + who.name) ? null : [...(post.stats ?? []).filter(x => x.kind === 'ask'), ...post.reviews].map(x => x.text).find(seen)
+      return row('found:forum/' + esc(post.id), who, post.text, `${who.name}, ${quote ? `“${quote}”` : post.at}`)
+    }).join('')}</ul>` : ''}`
+}
