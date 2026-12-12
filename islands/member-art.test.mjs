@@ -65,6 +65,12 @@ test('member UI encodes discovery fields, preserves topics, separates private da
   assert.match(html,/data-do="memberPage:1"/)
   assert.doesNotMatch(html,/<img>|<audio>|@private|313123/)
   const detail = browse({ ...state, memberId:id })
+  assert.equal(detail.match(/href="#members"/g).length, 1)
+  assert.match(detail,/Back to results/)
+  const mine = browse({ ...state, memberId:id, memberFilters:defaults(), group:{ ...group, items:[{...person, mine:true}] } })
+  assert.equal(mine.match(/href="#members"/g).length, 1)
+  assert.match(mine,/All members/)
+  assert.match(mine,/My space/)
   assert.match(detail,/&lt;input&gt;/)
   assert.doesNotMatch(detail,/<em>|@private|313123/)
   const empty = { ...state, group:{ ...group, items:[], page:1,total:0 } }
