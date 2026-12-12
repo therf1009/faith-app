@@ -6,7 +6,7 @@ A second frontend for the same engine. Creators are islands on one map. Zoom int
 node islands/server.mjs
 ```
 
-Open http://127.0.0.1:4318. There is nothing to install. The server uses `engine.mjs` and the fictional cases from this repository and changes neither.
+Open http://127.0.0.1:4318. There is nothing to install. The server runs the shared `engine.mjs` and its six modules without changing them. See the calculation, inside any island, lists every step they took.
 
 | File | Holds |
 | --- | --- |
@@ -15,7 +15,7 @@ Open http://127.0.0.1:4318. There is nothing to install. The server uses `engine
 | `public/scene.js` | Map, camera flight, bot comments and the crowd |
 | `public/views.js` | Markup for each step |
 | `public/app.js` | State, requests, routes and input |
-| `creators.mjs` | Two more fictional creators for the map |
+| `creators.mjs` | Five fictional creators. Mara has the same figures as the shared scenario |
 
 Each figure in the crowd is one counted response, up to 440. Reduced motion removes the movement, and a browser without WebGL gets a plain version with the same steps.
 

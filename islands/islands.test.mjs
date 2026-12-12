@@ -23,10 +23,27 @@ test('the faith app founder: a quiet audience that is mostly real', () => {
   assert.equal(r.activity.filter(a => a.flag).length, 0)
 })
 
-test('the shared cases keep their published results', () => {
-  assert.equal(run('mara').score, 150)
+test('the musician matches the shared scenario, figure for figure', () => {
+  const [ours, shared] = [run('mara'), analyze({ consent: true, id: 'demo' })]
+  for (const key of ['score', 'observedGrowth', 'filteredGrowth', 'marketGrowth', 'unfilteredGrowth', 'suggested']) assert.equal(ours[key], shared[key], key)
+  assert.deepEqual(ours.loyalty, shared.loyalty)
+  assert.equal(run('mara', { decisions: { promotion: 'keep' } }).score, 200)
+})
+
+test('a smaller audience and a history that is too short', () => {
   assert.equal(run('toni').score, 75)
   assert.equal(run('ivo').score, null)
+  assert.equal(run('ivo').advice.quality, 'limited history')
+})
+
+test('each creator gets a suggestion from their own audience and six traces', () => {
+  for (const { id } of creators) {
+    const r = run(id)
+    assert.notEqual(r.suggested, null, id)
+    assert.ok(!r.options[r.suggested].blocked && r.options[r.suggested].own.posts >= 2, id)
+    assert.ok(r.loyalty.returning > 0 && r.loyalty.returning < r.loyalty.previous, id)
+    assert.equal(r.debug.length, 6)
+  }
 })
 
 test('the server serves the map, the five creators and the same analysis', async t => {

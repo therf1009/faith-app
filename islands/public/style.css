@@ -222,7 +222,7 @@ i.generated { background: #ff7a1a; }
 .legend i { display: inline-block; width: 13px; height: 13px; margin-right: 9px; }
 
 .option { grid-column: span 2 !important; display: flex; flex-direction: column; gap: 9px; padding: 20px !important; }
-.option h2 { font-size: 1.3rem; font-stretch: 108%; }
+.option h2 { font-size: 1.3rem; font-stretch: 108%; line-height: 1.2; }
 .option .chip { margin-top: auto; text-align: center; }
 .kind { font: 700 0.9375rem var(--mono); }
 .picked .kind { color: inherit; }
@@ -233,7 +233,7 @@ i.generated { background: #ff7a1a; }
 .paper { color: var(--ink); padding: clamp(24px, 3vw, 46px) !important; }
 .paper header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 750; padding-bottom: 20px; }
 .paper header b { font-weight: 900; font-stretch: 125%; }
-.paper h1 { font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); margin-bottom: 10px; }
+.paper h1 { line-height: 1.16; font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); margin-bottom: 10px; }
 .do { margin: 20px 0; padding: 16px 20px; background: var(--acid); clip-path: polygon(0 3%, 99% 0, 100% 96%, 1% 100%); }
 .do p { font-size: 1.1875rem; font-weight: 650; margin-top: 5px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -248,6 +248,9 @@ dialog h2 { font-size: 2rem; margin-bottom: 12px; }
 dialog p { margin-top: 12px; }
 dialog th, dialog td { border-color: #00000040; white-space: nowrap; }
 dialog small { display: block; font-size: 0.875rem; }
+dialog h3 { margin: 22px 0 4px; font-size: 1.1875rem; font-weight: 800; }
+dialog details { border-top: 1px solid #00000040; }
+dialog ol { display: grid; gap: 8px; padding: 2px 0 16px; overflow-wrap: anywhere; }
 dialog :focus-visible { outline-color: var(--ink); }
 .sum { font: 400 1.3rem var(--mono); }
 .scroll { overflow: auto; margin-top: 14px; }
@@ -291,7 +294,8 @@ dialog :focus-visible { outline-color: var(--ink); }
   #bar { padding-top: 12px; gap: 8px; }
   .sticker { font-size: 1.0625rem; padding: 8px 11px 9px; white-space: nowrap; }
   .sample { white-space: nowrap; }
-  .long { display: none; }
+  .roomy { display: none; }
+  dialog h2 { font-size: 1.5rem; }
   .short { display: inline; }
   .panels .bars b { font-size: 0.75rem; }
   .sample { font-size: 0.8125rem; padding: 6px 9px; }

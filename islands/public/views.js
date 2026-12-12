@@ -26,9 +26,9 @@ const burst = '<svg class="burst" viewBox="0 0 48 48" stroke="currentColor" stro
 
 export const bar = (s, who) => `
   <a class="sticker" href="#" aria-label="FAITH Engine, back to the map">FAITH ENGINE<sup>®</sup></a>
-  <p class="sample"><i></i><span>Fictional<span class="long"> data</span></span>${who && s.stage !== 'map' ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
+  <p class="sample"><i></i><span>Fictional<span class="roomy"> data</span></span>${who && s.stage !== 'map' ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
   ${s.stage === 'map'
-    ? button('<i class="short" aria-hidden="true">?</i><span class="long">How it works</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })
+    ? button('<i class="short" aria-hidden="true">?</i><span class="roomy">How it works</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })
     : button('Leave', 'map', { kind: 'plain-button', more: ' aria-label="Leave this creator and return to the map"' })}`
 
 export function pill(s) {
@@ -116,6 +116,7 @@ export function performance({ result: r }) {
       <dl><div><dt>Before</dt><dd class="${a.removed || b.removed ? 'raw' : ''}${pct(r.observedGrowth) === pct(r.filteredGrowth) ? ' even' : ''}">${r.score == null ? num(b.observedRate) : pct(r.observedGrowth)}</dd></div><div><dt>After</dt><dd>${r.score == null ? num(b.rate) : pct(r.filteredGrowth)}</dd></div></dl>
       <table><thead><tr><th scope="col">Per post</th><th scope="col">Earlier</th><th scope="col">Latest</th></tr></thead>
         <tbody>${line('Seen', a.observedRate, b.observedRate)}${line('Counted', a.rate, b.rate)}</tbody></table>
+      ${r.loyalty.returnRate == null ? '' : `<p><b>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)}</b> earlier accounts came back</p>`}
     </section>
     <section class="posts" data-glass="wide" data-late="170">
       <div class="row"><h2>Answers, post by post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside</p></div>
@@ -159,7 +160,7 @@ export function review({ result: r, pending }) {
     }).join('')}
     <section class="signals" data-glass="wide" data-late="330">
       <h2>Other activity</h2>
-      <ul>${activity.map(m => `<li class="${m.flag ? 'flag' : ''}"><span>${esc(m.name)}</span><b>${num(m.current)}${m.key === 'seconds' ? 's' : ''}</b><small>was ${num(m.prior)}${m.flag ? ', unusual' : ''}</small></li>`).join('')}</ul>
+      <ul>${activity.map(m => `<li class="${m.flag ? 'flag' : ''}"><span>${esc(m.name)}</span><b>${num(m.current)}${m.key === 'seconds' && m.current != null ? 's' : ''}</b><small>was ${num(m.prior)}${m.flag ? ', unusual' : ''}</small></li>`).join('')}</ul>
       ${activity.some(m => m.flag) ? `<details><summary>Why these look unusual</summary>${activity.filter(m => m.flag).map(m => `<p><b>${esc(m.name)}.</b> ${esc(m.reason)}</p>`).join('')}</details>` : ''}
       <p class="quiet">Totals only. A spike never removes views or changes the index.</p>
     </section>
@@ -169,7 +170,7 @@ export function review({ result: r, pending }) {
 
 export function market({ result: r, pending }, who) {
   const [a, b] = [r.prior.market, r.current.market]
-  const kinds = [['documented', b.works - b.generated - b.assisted - b.unknown, 'Process documented'], ['assisted', b.assisted, 'AI-assisted'], ['unknown', b.unknown, 'Unknown origin'], ['generated', b.generated, 'Disclosed as generated']]
+  const kinds = [['documented', b.documented, 'Process documented'], ['assisted', b.assisted, 'AI-assisted'], ['unknown', b.unknown, 'Unknown origin'], ['generated', b.generated, 'Disclosed as generated']]
   return `<div class="panels market">
     <section class="title" data-glass="main">
       <h1 tabindex="-1">${esc(r.topic)}, outside your feed</h1>
@@ -190,7 +191,7 @@ export function market({ result: r, pending }, who) {
     <section class="requests" data-glass="wide" data-late="260">
       <h2>${num(b.requests)} of ${num(b.allRequests)} accounts asking are in this view</h2>
       <p>People also ask real things under generated posts.</p>
-      ${b.disclosure ? `<details><summary>Open one example</summary><p><b>The publisher says</b> ${esc(b.disclosure)}</p><p><b>Someone asks</b> ${esc(b.reply)}</p></details>` : ''}
+      ${b.reply ? `<details><summary>Open one example</summary><p><b>The publisher says</b> ${esc(b.disclosure)}</p><p><b>Someone asks</b> ${esc(b.reply)}</p></details>` : ''}
     </section>
     <footer>${next('See what to try', 3)}</footer>
   </div>`
@@ -198,7 +199,7 @@ export function market({ result: r, pending }, who) {
 
 export function opportunities({ result: r, pick, reviewed, pending }, who) {
   return `<div class="panels opportunities">
-    <section class="title" data-glass="main"><h1 tabindex="-1">Pick a door</h1><p>${esc(who.goal)}</p></section>
+    <section class="title" data-glass="main"><h1 tabindex="-1">Pick a door</h1><p>${esc(who.goal)} ${esc(r.advice.caution)}</p></section>
     ${r.options.map((o, i) => `<article class="option${pick === i ? ' picked' : ''}${o.blocked ? ' blocked' : ''}" data-glass="group-${i}" data-late="${80 + i * 80}"${pick === i ? ' data-tone="acid"' : ''} aria-labelledby="o-${i}">
       <p class="kind">${o.blocked ? 'Blocked' : r.suggested === i ? 'Suggested' : 'Also possible'}</p>
       <h2 id="o-${i}">${esc(o.title)}</h2><p>${esc(o.partner)}</p>
@@ -229,8 +230,9 @@ export function brief({ result: r, pick, pending }, who) {
         <section><h2>What we saw</h2><ul>
           <li>${many(o.own.accounts, 'account')} asked for it, under ${many(o.own.posts, 'post')}.</li>
           <li>${num(b.rate)} counted answers per post${r.score == null ? '. Too little history for an index.' : `, from ${num(a.rate)}. Filtered index ${num(r.score)}, where 100 is the earlier rate.`}</li>
+          ${r.loyalty.returnRate == null ? '' : `<li>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)} earlier accounts came back.</li>`}
           <li>${many(o.external, 'account')} asked in the wider sample${r.excludeGenerated ? ', with generated works left out' : ''}.</li></ul></section>
-        <section><h2>Keep in mind</h2><ul><li>${esc(o.caution)}</li>${r.fragile ? '<li>One post changes the direction of this result.</li>' : ''}<li>An account is not a verified person.</li><li>This does not predict sales.</li></ul></section>
+        <section><h2>Keep in mind</h2><ul><li>${esc(o.caution)}</li><li>${esc(r.advice.caution)}</li><li>An account is not a verified person.</li></ul></section>
       </div>
       <footer>${esc(who.format)}. ${period(a)} and ${period(b)} 2026, first seven days of replies. ${num(b.filtered)} answers counted, ${num(b.removed)} set aside in the latest period. Repeated adverts ${r.rules.promotion === 'keep' ? 'kept' : 'set aside'}, repeated fan wording ${r.rules.prompt === 'keep' ? 'kept' : 'set aside'}.</footer>
     </article>
@@ -251,5 +253,7 @@ export function formula(r) {
   return `${close}<h2 id="info-title">The calculation</h2>
     <p class="sum">${r.score == null ? esc(r.reason) : `100 × ${num(r.current.rate)} ÷ ${num(r.prior.rate)} = <b>${num(r.score)}</b>`}</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Counts for both periods"><table><thead><tr><th scope="col">2026</th><th scope="col">Posts</th><th scope="col">Seen</th><th scope="col">Out</th><th scope="col">Counted</th><th scope="col">Per post</th></tr></thead><tbody>${row(r.prior, 'Earlier')}${row(r.current, 'Latest')}</tbody></table></div>
-    <p>Two periods of 28 days, first seven days of each post. A score needs five posts in both periods and 20 counted answers in the earlier one.</p>`
+    <p>Two periods of 28 days, first seven days of each post. A score needs five posts in both periods and 20 counted answers in the earlier one.</p>
+    <h3>Every step, from the engine</h3>
+    ${r.debug.map(d => `<details><summary>${esc(d.name)}</summary><ol>${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`).join('')}`
 }
