@@ -160,3 +160,20 @@ An identical retry by the same author returns the original `{"ok":true,"id":"POS
 `GET /api/forum?page=1&following=1` returns only posts from listed creators the viewer follows. Default `following=0` returns private posts by the viewer and shared posts from members. Both modes page in groups of ten. Keep the example section distinct. A shared post or review author's `id` names the `#members/<id>` island.
 
 Each saved entry now also has `"reviewStats":{"count":22,"average":4.5}` based on **all** its saved reviews, or `{"count":0,"average":null}` for none. Show this total and average, even if the viewer can see only the latest twenty reviews including their own. State the display limit when relevant. `POST /api/forum` for `review` or `unreview` on a saved post returns `{"ok":true,"reviewStats":{"count":22,"average":4.5}}` to update these fields in place. Example posts keep their separate scripted counts with no member review statistics.
+
+## Three island looks · #18
+
+A setup profile has a private `islandChoice` (integer 0, 1 or 2) and `islandOptions` (three complete design objects). `island` remains the current design. Without a profile these are null, [] and null respectively. Choice zero is the original local design. All three are computed locally from the same creative context. They keep the same subject and vary palette, small details and silhouette. They do not consume trial credits. New crafts or genres can change the set of options.
+
+`GET /api/workspace` and successful workspace writes include the following fields. This abbreviated example illustrates the shape, not an actual member.
+
+```json
+{"revision":7,"islandChoice":0,
+ "island":{"version":1,"seed":19,"motif":"studio","landform":"ridge","palette":"iris","accents":["prints","tiles"],"method":"local"},
+ "islandOptions":[
+   {"version":1,"seed":19,"motif":"studio","landform":"ridge","palette":"iris","accents":["prints","tiles"],"method":"local"},
+   {"version":1,"seed":51,"motif":"studio","landform":"cove","palette":"forest","accents":["prints","stones"],"method":"local"},
+   {"version":1,"seed":67,"motif":"studio","landform":"terrace","palette":"dusk","accents":["prints","leaves"],"method":"local"}]}
+```
+
+Save the chosen index with `POST /api/workspace` and `{"revision":7,"action":"design","choice":1}`. The response is the full workspace at revision 8. Invalid choices or client-provided styling get 400. A missing profile gets 403, a stale revision gets 409. A listed card updates immediately. Only the chosen design appears in discovery, and the score is unchanged. Cancelling a preview must not save a preference. There is no live model endpoint.
