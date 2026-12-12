@@ -35,7 +35,7 @@ test('one account or one response is not written as several', () => {
 
 test('scripted likes and reviews say so, and a post of the visitor does not', () => {
   for (const post of feed.posts) assert.match(draw(post), /Example likes and reviews/, post.by)
-  assert.doesNotMatch(entry(state(), { id: 'mine-1', at: 0, text: 'Mine', mine: true, shared: false, author: null, likes: 0, liked: false, reviews: [] }), /Example likes/)
+  assert.doesNotMatch(entry(state(), { id: 'mine-1', at: 0, text: 'Mine', mine: true, shared: false, author: null, likes: 0, liked: false, reviews: [], reviewStats: { count: 0, average: null } }), /Example likes/)
 })
 
 test('the real channel counts accounts, because nobody checked who is behind them', () => {

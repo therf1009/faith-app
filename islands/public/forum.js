@@ -213,9 +213,9 @@ const review = (s, post, r, i) => {
 export function reactions(s, post) {
   if (post.by) {
     const own = s.forum?.demo.find(d => d.id === post.id)
-    return { example: true, on: Boolean(own?.liked), mine: own?.review ?? null, others: post.reviews, rated: post.reviews }
+    return { example: true, on: Boolean(own?.liked), mine: own?.review ?? null, others: post.reviews, stats: { count: post.reviews.length, average: post.reviews.length ? mean(post.reviews) : null } }
   }
-  return { example: false, on: post.liked, mine: post.reviews.find(r => r.mine) ?? null, others: post.reviews.filter(r => !r.mine), rated: post.reviews }
+  return { example: false, on: post.liked, mine: post.reviews.find(r => r.mine) ?? null, others: post.reviews.filter(r => !r.mine), stats: post.reviewStats }
 }
 /** Reviews of a post that others can read are signed, so they need a listed profile. */
 const mayReview = (s, post) => !post.shared || Boolean(s.home?.listed)
@@ -246,20 +246,19 @@ function write(s, post, mine) {
 
 export function talk(s, post) {
   const open = s.open.has(post.id)
-  const { example, mine, others, rated } = reactions(s, post)
+  const { example, mine, others, stats } = reactions(s, post)
   const list = open ? others : others.slice(0, 1)
-  const n = rated.length
-  // The server sends the latest twenty reviews of a saved post.
-  const count = !example && n === 20 ? 'latest 20 reviews' : many(n, 'review')
+  const n = stats.count
   return `<div class="acts"><span data-like="${esc(post.id)}">${like(s, post)}</span>
       <button type="button" class="act" data-do="reviews:${esc(post.id)}" data-key="reviews-${esc(post.id)}" aria-expanded="${open}">
-        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${mean(rated).toFixed(1)} <span>${count}</span>` : '<span>Write the first review</span>'}</button>
+        ${n ? `<svg class="gold" aria-hidden="true"><use href="#star"/></svg>${stats.average.toFixed(1)} <span>${many(n, 'review')}</span>` : '<span>Write the first review</span>'}</button>
       ${post.by ? `<button type="button" class="act" data-do="analysis:${esc(post.by)}" data-key="analysis-${esc(post.id)}"><svg aria-hidden="true"><use href="#chart"/></svg><span>Analysis</span></button>` : ''}
       ${post.mine ? `<button type="button" class="act" data-do="remove:${esc(post.id)}" data-key="remove-${esc(post.id)}"><span>Delete post</span></button>` : ''}</div>
     <p class="problem" role="alert" data-trouble="${esc(post.id)}"></p>
     ${example ? '<p class="scripted">Example likes and reviews</p>' : ''}
     ${post.voices?.length ? `<div class="voices"><p>Fans wrote</p>${post.voices.map(v => `<blockquote>${esc(v.text)}${v.times > 1 ? `<span> ${num(v.times)} times</span>` : ''}</blockquote>`).join('')}</div>` : ''}
     ${list.length ? `<ul class="reviews">${list.map((r, i) => (example ? review(s, post, r, i) : signedReview(post, r))).join('')}</ul>` : ''}
+    ${open && post.reviews.length < n ? `<p class="sees">Showing ${num(post.reviews.length)} of ${num(n)} reviews, newest first. The rating includes all of them.</p>` : ''}
     ${mine && !s.editing?.has(post.id) ? yours(post, mine) : open ? write(s, post, mine) : ''}`
 }
 
@@ -307,12 +306,17 @@ export function entry(s, post) {
 export function entries(s) {
   const f = s.forum
   if (!f) return ''
-  if (f.lost) return `<p class="about-feed" role="alert">Saved posts did not load. ${small('Try again', 'page:' + f.lost, 'page-again')}</p>`
-  if (f.loading) return '<p class="about-feed" role="status">Loading saved posts</p>'
-  if (!f.total) return ''
+  const option = (label, on, key) => `<button type="button" data-do="following:${key}" data-key="show-${key}" aria-pressed="${on}">${label}</button>`
+  const head = `<div class="entries-head"><h2 class="feed-title" tabindex="-1">Saved posts</h2>
+    <div class="switch" role="group" aria-label="Whose posts to show">${option('All', !s.following, 'all')}${option('Following', Boolean(s.following), 'only')}</div></div>`
+  // Without the choice, somebody whose filter fails or finds nothing could not leave it.
+  const top = s.following || f.total ? head : ''
+  if (f.lost) return top + `<p class="about-feed" role="alert">Saved posts did not load. ${small('Try again', 'page:' + f.lost, 'page-again')}</p>`
+  if (f.loading) return top + '<p class="about-feed" role="status">Loading saved posts</p>'
+  if (!f.total) return s.following ? `${head}<p class="about-feed">Nothing here yet. Posts that the members you follow share will show up here. <a href="#members">Find members to follow</a></p>` : ''
   const pages = Math.ceil(f.total / f.limit)
   const turn = (label, page, off) => `<button type="button" class="chip" data-do="page:${page}" data-key="${label}"${off ? ' disabled' : ''}>${label}</button>`
-  return `<h2 class="feed-title" tabindex="-1">Saved posts</h2>
+  return `${head}
     ${f.items.map(post => entry(s, post)).join('')}
     ${pages > 1 ? `<nav class="pager" aria-label="Saved posts">${turn('Newer', f.page - 1, f.page === 1)}<span>Page ${num(f.page)} of ${num(pages)}</span>${turn('Older', f.page + 1, f.page === pages)}</nav>` : ''}`
 }

@@ -3,12 +3,12 @@ import test from 'node:test'
 import { directory } from './creators.mjs'
 import { feed } from './feed.mjs'
 import { local, setup } from './fixtures.mjs'
-import { NO_FORUM } from './public/forum-data.js'
+import { NO_FORUM, attempt, forumPage } from './public/forum-data.js'
 import * as forum from './public/forum.js'
 
 const example = feed.posts[0]
 const state = (more = {}) => ({ people: directory, feed, forum: { ...NO_FORUM }, home: { listed: false }, drafts: new Map(), editing: new Set(), open: new Set(), ...more })
-const post = (more = {}) => ({ id: 'p1', at: 1797112800000, text: 'I tried two inks.', mine: true, shared: false, author: null, likes: 0, liked: false, reviews: [], ...more })
+const post = (more = {}) => ({ id: 'p1', at: 1797112800000, text: 'I tried two inks.', mine: true, shared: false, author: null, likes: 0, liked: false, reviews: [], reviewStats: { count: more.reviews?.length ?? 0, average: more.reviews?.length ? 3 : null }, ...more })
 const holding = (items, more = {}) => state({ forum: { ...NO_FORUM, items, total: items.length }, ...more })
 const plain = html => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
@@ -89,4 +89,57 @@ test('what the server sends is what the page can draw, for two accounts', async 
   assert.doesNotMatch(other, /For me<|Delete post|undefined/)
   await a.home({ action: 'visibility', revision: 2, listed: false })
   assert.equal(await seen(b, false), '')
+})
+
+test('an uncertain post is sent again with the same id, and any change makes it a new post', () => {
+  let n = 0
+  const fresh = () => 'id-' + ++n
+  const first = attempt(null, 'Two inks', false, fresh)
+  assert.equal(attempt(first, 'Two inks', false, fresh), first)
+  assert.notEqual(attempt(first, 'Three inks', false, fresh).requestId, first.requestId)
+  assert.notEqual(attempt(first, 'Two inks', true, fresh).requestId, first.requestId)
+  assert.notEqual(attempt(null, 'Two inks', false, fresh).requestId, first.requestId)
+  // A browser without secure random ids sends none, and the server takes the post as before.
+  assert.deepEqual(JSON.parse(JSON.stringify(attempt(null, 'a', false, () => undefined))), { text: 'a', shared: false })
+})
+
+test('the choice of members you follow stays in reach when it finds nothing or fails', () => {
+  assert.equal(forumPage(2, true), '/api/forum?page=2&following=1')
+  const following = { following: true }
+  const none = forum.entries(state(following))
+  assert.match(none, /Nothing here yet[\s\S]*href="#members"/)
+  for (const page of [none, forum.entries(state({ ...following, forum: { ...NO_FORUM, lost: 1 } })), forum.entries(state({ ...following, forum: { ...NO_FORUM, loading: true } }))]) {
+    assert.match(page, /data-do="following:only"[^>]*aria-pressed="true"/)
+    assert.match(page, /data-do="following:all"[^>]*aria-pressed="false"/)
+  }
+  assert.match(forum.entries(holding([post()])), /data-do="following:all"[^>]*aria-pressed="true"/)
+})
+
+test('the rating and the number of reviews cover the ones that are not shown', () => {
+  const twenty = Array.from({ length: 20 }, (_, i) => ({ mine: false, author: { id: 'm' + i, name: 'M', craft: '' }, stars: 5, text: 'ok' }))
+  const p = post({ reviews: twenty, reviewStats: { count: 25, average: 4.2 } })
+  assert.match(plain(forum.entry(holding([p]), p)), /4\.2 25 reviews/)
+  assert.match(plain(forum.entry(holding([p], { open: new Set(['p1']) }), p)), /Showing 20 of 25 reviews, newest first/)
+  const few = post({ reviews: twenty.slice(0, 2), reviewStats: { count: 2, average: 5 } })
+  assert.doesNotMatch(forum.entry(holding([few], { open: new Set(['p1']) }), few), /Showing/)
+})
+
+test('Following and a repeated post work against the real server', async t => {
+  const app = await local(t)
+  const a = app.visitor(), b = app.visitor()
+  await a.register('mira'); await b.register('jay')
+  for (const [who, name] of [[a, 'Mira'], [b, 'Jay']]) {
+    await who.home({ ...setup, name, revision: 0 })
+    await who.home({ action: 'visibility', revision: 1, listed: true })
+  }
+  const sent = attempt(null, 'A shared glaze test', true)
+  const once = await b.send('/api/forum', { action: 'post', ...sent })
+  const twice = await b.send('/api/forum', { action: 'post', ...attempt(sent, 'A shared glaze test', true) })
+  assert.equal(twice.data.id, once.data.id)
+  const seen = async following => forum.entries(state({ following, forum: (await a.send(forumPage(1, following))).data }))
+  assert.equal((await seen(false)).split('A shared glaze test').length, 2)
+  assert.match(await seen(true), /Nothing here yet/)
+  const member = (await a.send(forumPage(1))).data.items[0].author.id
+  assert.equal((await a.send('/api/members/follow', { id: member, following: true })).status, 200)
+  assert.match(await seen(true), /A shared glaze test/)
 })

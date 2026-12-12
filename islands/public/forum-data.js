@@ -25,8 +25,16 @@ export const loadFeed = get => get('/api/feed')
 /**
  * What people saved in this FAITH, ten posts at a time, newest first.
  * forum: { page, limit, total, items, demo }
- * item:  { id, at, text, mine, shared, author, likes, liked, reviews }  likes are counted, never scripted
+ * item:  { id, at, text, mine, shared, author, likes, liked, reviews, reviewStats }  likes are counted, never scripted
+ *        reviews holds twenty at most, and reviewStats { count, average } covers all of them
  * demo:  { id, liked, review }                what this account added to an example post
  */
-export const forumPage = page => '/api/forum?page=' + page
+export const forumPage = (page, following = false) => '/api/forum?page=' + page + (following ? '&following=1' : '')
 export const NO_FORUM = { page: 1, limit: 10, total: 0, items: [], demo: [] }
+
+/**
+ * The same post sent again after a lost answer carries the same id, so that it is saved once.
+ * Other words, or another audience, make it another post.
+ */
+export const attempt = (last, text, shared, fresh = () => globalThis.crypto.randomUUID?.()) =>
+  last && last.text === text && last.shared === shared ? last : { text, shared, requestId: fresh() }
