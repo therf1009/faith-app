@@ -58,24 +58,31 @@ async function calculate(decisions=defaults,excludeGenerated=true,source=scenari
 }
 
 function report() {
-  const {prior:a,current:b,score,reason,filteredGrowth,observedGrowth,loyalty,rules,excludeGenerated,advice}=data
-  const max=Math.max(a.observedRate||0,b.observedRate||0,1)
-  function bars(p,label){
-    return `<div class="bars"><span>${label}<b>${num(p.observedRate)} → ${num(p.rate)}</b></span>
-    <div class="track"><div style="width:${100*p.observedRate/max}%"></div><i style="width:${100*p.rate/max}%"></i></div></div>`
-  }
+  const {prior:a,current:b,reason,rules,excludeGenerated,advice}=data
+  const potentialTrace=data.debug.find(t=>t.id==='potential').outputs
+  const attributes=[
+    ['ENG','Engagement','Reviewed responses per post, scaled to 20.'],
+    ['RET','Retention','Returning audience rate.'],
+    ['QLT','Quality','Share of observed responses kept after review.'],
+    ['EVD','Evidence','Coverage of the minimum sample requirements.'],
+    ['STA','Stability','Resistance to one-post changes in growth direction.']
+  ]
   const group=id=>b.groups.find(g=>g.id===id)
   const flags=data.activity.filter(m=>m.flag)
   const m=b.market
   return `<div class="grid">
-    <article class="card score">
-      <div class="line"><h2>FAITH index</h2>${inspect('potential','Calculation ↗')}</div>
-      <div class="metric"><strong>${score==null?'—':num(score)}</strong>
-        <span>${score==null?'Insufficient data':pct(filteredGrowth)+' after review'}<small>Observed growth ${pct(observedGrowth)}</small></span></div>
-      <p>${safe(reason)||'100 is your earlier response rate. Each account counts once per post.'}</p>
-      <div class="line label">Responses per post <span>Observed → Reviewed</span></div>
-      ${bars(a,'Earlier')}${bars(b,'Current')}
-      <p>${loyalty.previous?num(loyalty.returning)+' of '+num(loyalty.previous)+' accounts returned ('+num(loyalty.returnRate)+'%).':'No earlier accounts for a return rate.'}</p>
+    <article class="card score potential-card" aria-label="Creator potential rating and performance attributes">
+      <div class="line"><h2>Creator potential</h2><span class="card-meta">1–99 rating</span></div>
+      <div class="metric"><strong>${data.creator.potential==null?'—':data.creator.potential}</strong>
+        <span>Potential<small>50 = unchanged · 99 = capped growth</small></span></div>
+      <p>${safe(reason)||'Based on reviewed responses per post across the two periods. Not a forecast.'}</p>
+      <dl class="rating-grid">
+        ${attributes.map(([code,label,description])=>`<div title="${description}" aria-label="${code}: ${label}">
+          <dt>${code}<span>${label}</span></dt><dd>${data.creator.ratings[code]??'—'}</dd>
+        </div>`).join('')}
+      </dl>
+      ${potentialTrace.fragile?'<p class="potential-caution">Caution: removing one post changes the direction of growth.</p>':''}
+      <div class="line label"><span>How the index is calculated</span>${inspect('potential','View calculation ↗')}</div>
     </article>
     <article class="card">
       <div class="line"><h2>Review filters</h2>${btn('restore','Restore defaults','link')}</div>

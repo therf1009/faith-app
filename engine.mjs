@@ -5,6 +5,7 @@ import { market } from './market.mjs'
 import { potential } from './potential.mjs'
 import { match } from './matching.mjs'
 import { faith } from './faith.mjs'
+import { creatorRatings } from './ratings.mjs'
 
 export { eligible, classify } from './integrity.mjs'
 
@@ -37,6 +38,7 @@ export function analyze(input,source=cases) {
   const prior=a.summary, current=b.summary
   const signals=traffic(prior.traffic,current.traffic)
   const {trace:personalTrace,...personal}=potential(prior,current,a.replies.kept,b.replies.kept)
+  const creator=creatorRatings(prior,current,personal.loyalty,personalTrace.outputs)
   const marketGrowth=change(prior.market.selected,current.market.selected)
   const unfilteredGrowth=change(prior.market.works,current.market.works)
   const contextTrace=pair(a.external.trace,b.external.trace)
@@ -54,7 +56,7 @@ export function analyze(input,source=cases) {
     step('matching','Matching',matches.trace),
     step('faith','Faith',guide.trace)
   ]
-  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,
+  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,creator,
     activity:signals.activity,rules,excludeGenerated,marketGrowth,unfilteredGrowth,
     options:matches.options,suggested:matches.suggested,advice:guide.advice,debug}
 }

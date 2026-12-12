@@ -22,7 +22,7 @@ Compare frontend variants using the same sample, API, model and tests. The origi
 
 | Element | Description |
 | --- | --- |
-| FAITH index and Calculation | The earlier rate is 100. Show observed and reviewed growth, responses per post in both windows and returning accounts. Open Potential for the exact arithmetic, minimum sample rules and stability check. |
+| Creator potential card | The card shows a 1–99 Potential rating plus five 1–99 creator attributes: ENG (engagement), RET (retention), QLT (quality), EVD (evidence) and STA (stability). A rating is omitted when its input is unavailable; an instability caution appears if removing one post changes growth direction. These illustrative scales are not predictions. Open Potential for the underlying calculation and sample requirements. |
 | Set aside repeated ads | Toggle exclusion of copied promotional clusters in both periods. Source-marked service replies stay excluded. |
 | Set aside shared phrases | Test the effect of sidelining a coordinated-looking fan prompt. Shared wording is ambiguous. |
 | Hide disclosed AI works | Exclude generated works with supporting disclosures from the external trend. This may change external support for a match. It has no weight in the personal index. |
@@ -52,7 +52,7 @@ Each engine button shows one summary from the same API response. Select a module
 
 ## Acceptance checks
 
-1. Confirm 150 on the original sample. Keep the repeated ads and confirm 200. Open Potential and check 100 × 18 ÷ 9.
+1. Confirm the creator card shows ratings from 1–99. Run `python potential_calculator.py` and confirm its example Potential rating is 75. Open Potential to inspect the underlying calculation.
 2. Keep all external works. Growth becomes 100% and the personal index stays 200. Restore defaults.
 3. Exclude shared phrases. Bucharest has 9 requesting accounts, down from 19. Inspect the matching evidence.
 4. Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj” in Matching. Only the first is a request.

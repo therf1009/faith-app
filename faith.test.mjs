@@ -53,6 +53,13 @@ test('only this creator’s account and post pairs contribute to the index',()=>
   assert.equal(run({},[copy]).score,75)
 })
 
+test('creator potential and FIFA-style attributes stay within the 1-99 scale',()=>{
+  const {creator}=run()
+  assert.equal(creator.potential,75)
+  assert.deepEqual(creator.ratings,{ENG:60,RET:40,QLT:50,EVD:99,STA:99})
+  assert.ok(Object.values(creator.ratings).every(value=>value==null||(value>=1&&value<=99)))
+})
+
 test('review adjusts both periods, retains source exclusions and changes matching evidence',()=>{
   const keep=run({decisions:{promotion:'keep'}})
   assert.deepEqual([keep.prior.filtered,keep.current.filtered,keep.score],[90,180,200])

@@ -15,6 +15,26 @@ node server.mjs
 
 Open [the local app](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
 
+The standalone potential calculator uses Python 3 and the same summary inputs as the website:
+
+```sh
+python potential_calculator.py
+python potential_calculator.py creator-summary.json
+```
+
+With no file, it calculates the built-in fictional example. For a custom calculation, create a JSON file in this shape:
+
+```json
+{
+  "previous": {"posts": 10, "filtered": 80},
+  "current": {"posts": 10, "filtered": 120, "observed": 240},
+  "loyalty": {"returning": 32, "previous": 80},
+  "stability": {"checks": 20, "direction_changes": 0}
+}
+```
+
+The potential rating is 50 when the reviewed response rate is unchanged, rises with improvement, and is capped at 99. The five 1–99 attributes use creator-relevant abbreviations: **ENG** (engagement: current reviewed responses per post, scaled to 20), **RET** (retention: returning audience), **QLT** (quality: share of observed responses kept), **EVD** (evidence: coverage of minimum sample requirements), and **STA** (stability: resistance to one-post changes in growth direction). These are transparent, illustrative scales—not industry benchmarks or predictions. Ratings without enough input are `null` in Python and shown as a dash on the website. `potential_calculator.py` and the website apply the same formulas.
+
 For parallel work use `docs/ai-filtering-plan` as the integration branch. The simplified interface is also on `frontend/debug-console`. The first design remains on `frontend/corridor`. Branch from the version you want before editing.
 
 - [Current interface, controls and acceptance checks](FRONTEND-PROTOTYPE.md)
