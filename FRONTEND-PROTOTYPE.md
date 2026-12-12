@@ -1,44 +1,62 @@
-# FAITH Engine · frontend brief for the supervised prototype
+# FAITH Engine · interface contract for iteration 2
 
-**Build this version first.** [The full interface plan](FAITH-Frontend.md) is the longer roadmap. [Scoring rationale](FAITH-Plan.md) and [team research](FAITH-Teams.md) explain the decisions. The prototype is private and uses fictional test data only.
+One unnamed fictional event log opens directly on **Report**. A creator and a reviewer can change assumptions together. **Debug console** explains exactly how the last successful run was calculated. No accounts, persona selection, public profiles, rankings or live integrations. This document replaces the earlier five-screen walkthrough for this branch.
 
-## What every design must demonstrate
+Compare frontend variants using the same sample, API, model and tests. The original art direction remains on `frontend/corridor`. This iteration keeps the dark background, condensed type and acid-green accent from The Corridor. Use clear text, visible focus, native buttons, labeled switches and keyboard-accessible dialogs on desktop and phones.
 
-A team member sits with one creator. Together they select their case, check what the report covers, review suspicious replies, explore the surrounding trend and take away a brief for one realistic opportunity. The creator never receives an AI-authorship verdict. There is no public profile, login, automated posting or leaderboard.
+## Shared controls
 
-Keep the entire working journey under four minutes. Other designers may change the layout and visual approach. Preserve these interactions and the shared backend so the comparison is fair.
-
-## Screens and controls
-
-| Surface | Required behaviour |
+| Control | Effect |
 | --- | --- |
-| Start | Show FAITH Engine, the fictional-data label, a creator selector and their goal. Offer a musician, a food creator and a streamer. Changing creator clears the previous session. Show what data is analysed. The operator confirms simulated consent and starts the review. |
-| Performance | Lead with the filtered index, current and previous responses per post, dates, and the difference from observed growth. Show the formula and exact counts on demand. A zero or insufficient baseline shows a reason instead of a score. |
-| Review | Inspect a flagged cluster with its sample wording, source, timing, spread, and effect on both periods. Keep or set aside uncertain replies. Confirmed automated replies stay excluded. Let the supervisor restore defaults. Show view, follow, share and click anomalies separately. A spike alone cannot remove views. |
-| Market | Compare external posts with distinct works and disclosed generated works. Toggle the exclusion of generated works and inspect unknowns. Keep real requests under excluded posts visible as context. Never recalculate the personal score from market volume. |
-| Opportunities | Explain each option with the creator's requests, external context, counterevidence and constraints. A blocked option cannot be selected. A reviewer can choose another eligible option. |
-| Brief | Require a human review before finalising. Preview and print or save a one-page brief with a measurable next step, counts, scope and limitations. Exclude private comments and handles. No automatic outreach. |
-| Shared | Navigate back without losing decisions. Switching cases or resetting cancels pending requests and discards changes. Provide a retry action on errors. No false success or stale exports. |
+| Report | Show the last successful calculation. Navigation keeps the review choices. |
+| Debug console | Open the last inspected engine, starting with Human Integrity. |
+| Data | Explain the two date windows and open the fictional JSON controls. |
+| Download template | Save a complete synthetic scenario from `GET /api/template`. This is the data format for testing additional samples. |
+| Choose file, fictional confirmation, Run file | Select edited JSON, confirm it contains only fictional records and run it through the same engines. Invalid input shows an error. The last successful report stays intact. |
+| Use built-in sample | Discard the loaded data, restore the original inputs and calculate again. Refreshing also starts fresh. |
+| Run again | Re-run the current event log with the current filter decisions. Every successful run increments the run number, selects the recommendation and clears manual approval. |
+| Close or Escape | Dismiss the dialog without sending any information to a partner. |
+| Retry | Repeat a failed report request after checking that the local server is running. |
 
-## Comparison contract
+## Report
 
-Use the supplied Node server. Keep analysis, example generation and tests unchanged when comparing frontends. The reference frontend lives in `index.html`, `app.js` and `style.css`, with optional local font assets. No dependency installation or API keys.
+| Element | Description |
+| --- | --- |
+| FAITH index and Calculation | The earlier rate is 100. Show observed and reviewed growth, responses per post in both windows and returning accounts. Open Potential for the exact arithmetic, minimum sample rules and stability check. |
+| Set aside repeated ads | Toggle exclusion of copied promotional clusters in both periods. Source-marked service replies stay excluded. |
+| Set aside shared phrases | Test the effect of sidelining a coordinated-looking fan prompt. Shared wording is ambiguous. |
+| Hide disclosed AI works | Exclude generated works with supporting disclosures from the external trend. This may change external support for a match. It has no weight in the personal index. |
+| Restore defaults | Restore all three switches without replacing a loaded scenario. |
+| Review examples | Expand sample replies, account counts, post counts and timing. Review calculation opens Human Integrity. |
+| External trend | Compare distinct works and show post, repost and exclusion counts. Expand Where the trend comes from for origin labels and wider discussion. Inspect opens Market. |
+| Traffic | Count flagged metrics. Compare traffic expands both periods, missing values and explanations. Inspect opens Traffic. |
+| Next step | Explain the suggested opportunity, supporting requests, limitations and a measurable first experiment. Why this suggestion opens Faith. Matching details opens the model and option counts. |
+| Review opportunities | Compare the recommendation and alternatives. A conflict disables selection. Choosing another offer clears approval. |
+| Review checkbox and Preview brief | A reviewer must select and approve an available offer. The brief includes counts and limitations, without reply text or account identifiers. |
+| Options and Print / Save PDF | Return to the available choices or open the native print dialog. No partner contact or booking occurs. |
 
-- `GET /api/cases` returns the case selector and available context.
-- `POST /api/analyze` takes the case ID, consent, supervisor decisions and market filter. Use its result for every displayed metric, evidence item, comparison and recommendation.
-- Display an account at most once per post. The personal index is 100 × current filtered responses per post ÷ the creator’s previous filtered responses per post. Preserve negative opinions. A rate of 12 after 8 gives an index of 150, or 50% growth.
-- Recheck the latest result before exporting. A change invalidates prior review. Preserve the sample label on every export.
+## Debug console
 
-## Visual direction
+Each engine button shows one summary from the same API response. Select a module to inspect its **Inputs**, ordered **Calculations** and **Outputs**. The report and console share the same run number. Every derivation comes from the backend.
 
-Use the supplied design boards as art direction. Keep the distinctive typography, strong colour contrast, concise labels and print-inspired graphic details. Let the data and the next action lead inside the workspace. Use keyboard-accessible controls, visible focus, readable charts with counts, reduced motion and responsive layouts for a 390 px phone and a projector.
+| Module | Key evidence |
+| --- | --- |
+| 01 Human Integrity | Raw and eligible rows, skipped events, cluster rules, exclusions and unique account/post counts per window. |
+| 02 Traffic | Previous and current counters, ratios, thresholds, missing baselines and flags. |
+| 03 Market | Posts grouped by work, conflicting labels, disclosure evidence, external request counts and growth. |
+| 04 Potential | Per-post rates, index, return rate and sensitivity to omitting one post. |
+| 05 Matching | Training counts, model features, log odds, threshold, request counts, blocked offers and tie-breaking. |
+| 06 Faith | Pattern of growth, evidence quality, market direction, recommended test and caution. |
 
-## Review script for comparing variants
+**Classify** runs a fictional English or Romanian sentence through the local request model. It shows the recognized terms, reason, log odds, uncalibrated score and label. It cannot change the report. **Save trace** downloads the six traces for the current run as JSON. It omits the raw event log. Offer titles, topics, actions and model terms can be present, so use fictional examples only.
 
-1. Start the musician case and explain why the raw and filtered growth differ.
-2. Change a suspicious cluster, verify the result changes, then restore defaults.
-3. Switch the external content filter. Market figures should change while the personal index stays fixed.
-4. Choose an eligible opportunity, review the evidence and print the brief.
-5. Switch creators. No previous results should remain. Check the sparse-data case and a narrow screen.
+## Acceptance checks
 
-Compare completion time, incorrect interpretations, ease of finding evidence and whether the creator knows what to do next. Keep sample figures and algorithms identical across variants.
+1. Confirm 150 on the original sample. Keep the repeated ads and confirm 200. Open Potential and check 100 × 18 ÷ 9.
+2. Keep all external works. Growth becomes 100% and the personal index stays 200. Restore defaults.
+3. Exclude shared phrases. Bucharest has 9 requesting accounts, down from 19. Inspect the matching evidence.
+4. Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj” in Matching. Only the first is a request.
+5. Approve an available alternative and preview it. Change a filter and verify approval is required again.
+6. Import an edited fictional template. Verify a missing traffic metric stays unavailable. Try an invalid file, then restore the built-in scenario.
+
+See [README.md](README.md) for running the app, the data format, engine limitations and contest notes.

@@ -2,76 +2,90 @@
 
 **HackStage 2026 · Tools for Artists & Talents · Supervised prototype**
 
-A creator and reviewer check how much of a surge survives filtering. They inspect a separate trend outside the creator's feed, choose a booking, partnership or collaboration, and leave with a short action brief. Every case is fictional. FAITH never scans the creator's work or compares their talent with other people.
+A creator and reviewer can ask how much of a surge survives filtering and which opportunity deserves a small experiment. One editable fictional event log runs through six modules. The app never scans the creator’s work for AI, ranks creators or declares who is human.
 
-## Run locally
+## Start here
 
-Use Node.js 24. From this branch's root, run the tests and start the server.
+Use Node.js 24 from the repository root. No package installation, database, external API key or internet connection is needed after checkout.
 
 ```sh
 node --test
 node server.mjs
 ```
 
-Open [the local app](http://127.0.0.1:4317/). No installation, account, API key, database or internet connection is required after checkout. Stop with Ctrl+C. A refresh starts a new session. Keep the default loopback address for the demo.
+Open [the local app](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
 
-**For parallel frontend work**, start from `docs/ai-filtering-plan` or the matching `frontend/corridor` reference and branch separately. Read [FRONTEND-PROTOTYPE.md](FRONTEND-PROTOTYPE.md) first. Use the same backend, fixtures and tests to compare designs. The [full product plan](FAITH-Plan.md), [future screens](FAITH-Frontend.md) and [team research](FAITH-Teams.md) cover the longer roadmap. Their illustrative figures are separate from these runnable cases.
+For parallel work use `docs/ai-filtering-plan` as the integration branch. The simplified interface is also on `frontend/debug-console`. The first design remains on `frontend/corridor`. Branch from the version you want before editing.
+
+- [Current interface, controls and acceptance checks](FRONTEND-PROTOTYPE.md)
+- [Original product plan](FAITH-Plan.md), [broader UI roadmap](FAITH-Frontend.md) and [team research](FAITH-Teams.md) describe future capabilities. Their illustrative figures differ from this runnable sample.
 
 ## Four-minute walkthrough
 
-| Time | Show | Explain |
+| Time | Show | What changes |
 | --- | --- | --- |
-| 0:00–0:35 | Select Mara Vell. Confirm simulated consent and start. | An indie musician wants a venue. Her observed responses per post grew from 10 to 24. |
-| 0:35–1:15 | Open **View calculation**. | After filtering, 8 became 12. That gives 150 on a baseline of 100, or 50% growth. The raw figure was 140% growth. |
-| 1:15–2:00 | In **Review**, keep the repeated promotion. Restore defaults and inspect traffic. | Keeping that group changes the index to 200. Watch time fell while views surged. We can flag the pattern without inferring which viewers were automated. |
-| 2:00–2:40 | In **Market**, inspect a disclosed work and toggle the filter. | Distinct works grew 100% overall and 14.3% after excluding fully generated audio. The creator's own score stays 150. A request on generated music is still part of the wider discussion. |
-| 2:40–3:35 | Compare the shows. Confirm review and preview the brief. | 28 accounts asked for Cluj across five posts. Test demand with 20 local waitlist sign-ups within seven days. The calendar blocks a conflicting show. |
-| 3:35–4:00 | Switch to Ivo North. | Too few earlier posts for a score. Set aside the repeated fan prompt to see the suggestion change from a tournament to a co-op night. |
+| 0:00–0:40 | Report | Observed responses per post grew from 10 to 24. After review, 8 became 12. The index is 150 and growth is 50%. Of 80 previous accounts, 32 returned. |
+| 0:40–1:20 | Turn off **Set aside repeated ads**, then open **Calculation** | The index becomes 200. Potential shows 100 × 18 ÷ 9. Return to Report and restore defaults. |
+| 1:20–2:00 | Expand the external trend and traffic evidence | Including disclosed generated works changes growth from 14.3% to 100%. The personal index stays 150. A jump in views with falling watch time triggers review. No individual views are subtracted. |
+| 2:00–2:50 | Debug console → Matching | Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj”. Inspect recognized terms, score, negation guard and ranking. |
+| 2:50–3:35 | Report → Review opportunities | Cluj has requests from 28 accounts across five posts. Check the calendar conflict. Approve an available option and preview its one-page brief. No outreach occurs. |
+| 3:35–4:00 | Data | Download the editable event log or load a different fictional example. Each run uses the same engines. |
 
-Toni Vale illustrates a different risk. Raw response growth of 26.7% becomes a 25% decline after review. A low-cost recipe pilot competes with an affiliate offer.
+## Engine contracts
 
-## Controls in the Corridor version
+[engine.mjs](engine.mjs) coordinates the modules. Each exports a pure calculation and a trace containing input values, substituted steps and outputs. The API returns all six in `debug`. The console displays the last successful run and can download its traces. The report uses the same outputs.
 
-| Control | What it does |
+| Module | Inputs | Calculation and output |
+| --- | --- | --- |
+| [Human Integrity](integrity.mjs) | Posts, replies, start time, supervisor choices | Remove invalid, late, duplicate and self events. Exclude source-marked automation. Detect normalized repeats of at least eight words from five accounts across three posts in a rolling ten-minute window. Keep possible fan prompts by default. Count each account once per post. Criticism still counts. |
+| [Traffic](traffic.mjs) | Two sets of aggregate counters | Views at least 2× with watch time below 0.6×, follows or shares at least 3×, or clicks at least 3× with sign-ups below 2× prompt review. Missing or zero baselines stay unavailable. |
+| [Market](market.mjs) | External works, publisher keys, component-specific origin, disclosures, requests | Group reposts by work. Exclude generated works only with supporting disclosure when the filter is on. Conflicts and unsupported labels remain unknown. Assisted works remain visible. Show distinct requesting accounts both within the filter and across the wider conversation. |
+| [Potential](potential.mjs) | Reviewed rates and account sets | Index = 100 × current rate ÷ earlier rate. Require at least five posts in both periods and 20 earlier reviewed responses. Check whether omitting any one post changes direction. Count how many earlier accounts returned. |
+| [Matching](matching.mjs) | Reviewed replies, retained external requests, options | Fit a local multinomial Naive Bayes classifier on 24 original bilingual examples at startup. Score request intent, apply a negation guard and require topic match. Require requests on two own posts and an eligible offer. Rank by distinct own requesting accounts, then external support, then input order. |
+| [Faith](faith.mjs) | Potential, external change, traffic flags, top eligible match | Explain growth and evidence quality, flag divergence and choose a measurable experiment from the available offers. Without a qualifying match, recommend gathering more evidence. |
+
+The classifier uses unique tokens, add-one smoothing and a 0.75 positive threshold. It abstains on unfamiliar or weak evidence. Its scores are uncalibrated. Shared phrases, coordinated fans and missing evidence can all mislead these rules. No classifier here verifies human identity, detects AI authorship of audio or determines whether individual views were automated. Data acquisition, authenticated platform access, fan pages, automatic outreach and sales projections are outside this prototype.
+
+## Editable data and local API
+
+Use **Data → Download template**. Edit the UTF-8 JSON, then **Data → Choose file → Run file** after confirming fictional data. Keep real research and account exports outside the contest app, repository and tests. The server validates structure and the fictional flag. It cannot verify that a person supplied fictional content.
+
+| Route | Request or result |
 | --- | --- |
-| **How it works**, **Close** or Escape | Read the method and limitations. Dismiss the dialog and return to the opener. |
-| Creator rows, consent, **Start review** | Choose one case, see its goal, confirm the simulated permission and calculate the first result. Switching cases clears consent. |
-| Numbered steps and forward or back arrows | Move between the report, signal review, market, opportunities and brief while retaining decisions. On phones the current step expands. |
-| **View calculation** | See both date ranges, post counts, observed and excluded responses, rates, thresholds and formula. |
-| **Keep**, **Set aside**, **Restore defaults** | Apply a decision to one group in both periods or restore the default reply rules. Source-marked service replies stay excluded. Any recalculation restores the suggested option and clears sign-off. |
-| **Traffic and other signals** | Expand or collapse the aggregate indicators, prior counts and reasons for review. |
-| **Exclude disclosed AI works**, **Inspect a disclosed work** | Toggle the external sample. Check a fictional disclosure and an example request from the wider conversation. |
-| **Choose option**, **Selected**, **Blocked** | Choose one available offer or leave the suggestion selected. Read the conflict on a disabled offer. |
-| Review checkbox, **Preview brief**, **Print / Save PDF** | Confirm a joint review, check the selected action and open the browser print dialog. The print layout omits navigation, handles and comment text. No message is sent. |
-| **Switch creator**, **Change case**, **Retry** | Clear the session or retry a failed request. The app keeps no persistent record. |
-
-## API and implementation
-
-`GET /api/cases` returns the three case summaries. `POST /api/analyze` accepts JSON controls only. Use `mara`, `toni` or `ivo`. The two decisions and external filter are optional and default to the values shown.
+| `GET /api/cases` | One scenario summary with ID `demo`. |
+| `GET /api/template` | Complete editable fictional dataset. This is the input template. The console trace is a different output file. |
+| `POST /api/analyze` | Send JSON controls below. Add the entire template as the optional `scenario` field to replace the built-in records for this request. |
+| `POST /api/intent` | Send `{"fictional":true,"text":"Când mai cântați la Cluj?"}`. Returns label, score, reason, features and log odds for up to 500 characters. |
 
 ```json
 {
-  "id": "mara",
+  "id": "demo",
   "consent": true,
   "decisions": { "promotion": "exclude", "prompt": "keep" },
   "excludeGenerated": true
 }
 ```
 
-The response includes `prior` and `current` summaries, per-post counts, groups, market coverage, `activity`, `rules`, `score`, growth rates, `options` and a zero-based `suggested` index. A missing score has a reason. The server rejects real-data imports and unsupported control keys. The interface renders the last successful analysis and builds a brief for the reviewed option.
+The analysis response includes `prior`, `current`, `score`, `reason`, `loyalty`, growth rates, `activity`, `rules`, `options`, a zero-based or null `suggested` option, `advice` and `debug`. HTTP errors preserve the last successful report. The server does not save submitted files.
 
-- **cases.mjs** generates fictional events, external works, requests, source annotations, aggregate counters and opportunities. Each case has a fixed topic, relevant medium and surrounding set of accounts. One simulated source keeps counts comparable.
-- **engine.mjs** takes two 28-day publishing windows. It uses each post's first seven days, excludes self replies and duplicate records, and counts an account once per post. Critical opinions still count. It sets aside source-marked automation and groups long normalized repeats of at least eight words by five accounts on three posts within ten minutes. Promotion keywords set the default exclusion. Other repeated phrases stay in for review.
-- **Personal index** equals 100 × current filtered responses per post ÷ prior filtered responses per post. It needs five posts per period and 20 earlier qualifying responses. A direction change after omitting one post triggers a caution. Views, follows, shares, clicks and external volume have no weight in this index.
-- **Market and matching** group reposts by work ID and use fictional component disclosures. Assisted and unknown items remain visible. Explicit request phrases and topic matches supply distinct account counts. A request on at least two own posts takes priority, then account count, then external support. Conflicts remove an option. No sales or signing probability is inferred.
-- **server.mjs** serves the API and an allowlist of static assets. **index.html**, **app.js**, **style.css** and **type.css** implement direction A, The Corridor. **faith.test.mjs** covers thresholds, review effects, independence of the market, scope, sparse cases, matching and HTTP behavior.
+### Event log fields
 
-The rules are illustrative and uncalibrated. They can miss artificial activity and flag coordinated fans. No detector, social API, audio upload, real identity check, public fan page, platform-wide measurement or automatic outreach is included.
+Use `fictional: true`, `id: "demo"`, a topic, medium, options and two periods. Time values are UTC epoch milliseconds. The sample covers 10 October–6 November and 7 November–4 December 2026 inclusive. For other dates set period starts exactly 28 days apart. Each reply is eligible from publication up to, but excluding, 168 hours later. The sample can include replies through 11 December. Keep the source, format and coverage comparable between periods.
 
-## HackStage disclosure
+| Field | Records |
+| --- | --- |
+| `periods[].posts` | `{id, at}` with publication time. |
+| `periods[].replies` | `{id, post, user, text, time, bot?}`. Use consistent fictional account keys across periods for retention. Reserve `creator` for the owner. Use `bot: true` only for explicit service flags. |
+| `periods[].traffic` | `views, seconds, follows, shares, clicks, actions`. Seconds means average watch time. Actions means sign-ups. Use null for unavailable counters. |
+| `periods[].feed` | `{id, publisher, origin, disclosure?, requests, bot?}`. Reuse a work ID across reposts. Origin is `generated`, `assisted`, `documented` or `unknown`. Each request has `user, text, bot?`. Keep creator-owned material out. |
+| `options` | Each option is an ordered array of topic, title, partner, caution, action and optional blocking reason. Use an empty array when no offers are known. |
 
-The [official rules](https://hackstage.ai/rules) cover the build window, permitted AI assistance, team contributions and submission in Articles 2 and 5. Article 9.5 requires fictional test data. Before the 13 December 2026, 10:00 Bucharest deadline, include the project link and disclosures in the submission and give the organizer and jury accounts read access if the repository is private. Keep the submission accessible as required by Article 5.5.
+Controls alone have a 4 KiB limit. With a scenario the entire JSON request must fit 1 MiB. Up to 256 posts, 5,000 replies and 2,000 external records per period, 256 requests per external record and 32 offers. No live credentials. Missing data should stay missing.
 
-- The project uses Node.js built-ins, the browser DOM, Fetch and native printing. There are no third-party runtime packages or external datasets.
-- The supplied design directions informed the layout and provided the bundled typefaces. Anton and Space Mono use the SIL Open Font License 1.1. Permanent Marker uses Apache 2.0. Copyright and license texts accompany the fonts in [type.css](type.css).
-- OpenAI ChatGPT / Codex assisted with research, planning, interface design, code generation, fictional fixtures, tests, browser verification and documentation. No AI model runs during analysis. Include any further tools or contributions the team uses in the final description.
+## Disclosures
+
+The [official event rules](https://hackstage.ai/rules) cover build timing, disclosure, submission, permitted materials and fictional test data in Articles 2, 5 and 9. Submit the project link and disclosures by 13 December 2026 at 10:00 Bucharest time. For a private repository, grant jury and organizer accounts read access by the deadline and retain access as directed in Article 5.5.
+
+- The project uses Node.js built-ins, browser APIs and native printing. There are no external training datasets or runtime packages. [cases.mjs](cases.mjs) generates the fictional test data.
+- The supplied design directions informed the layout and provided the fonts. Anton and Space Mono use the SIL Open Font License 1.1. Permanent Marker uses Apache 2.0. Notices accompany the embedded fonts in [type.css](type.css).
+- OpenAI ChatGPT / Codex assisted with research, planning, interface design, code, classifier examples, fictional events, tests, browser verification and documentation. Local request classification runs without an external AI service. Record any further tools and contributions in the final submission.
