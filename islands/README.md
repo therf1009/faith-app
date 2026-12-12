@@ -1,6 +1,6 @@
 # FAITH
 
-The product: sign in, read what creators post, find one in the feed, the list or on a map of islands, and review their comments on their own island. It is plain HTML on Node.js 24, with one SQLite file behind it and liquid glass over a 3D scene in front. The analysis is the shared `engine.mjs` and its six modules, unchanged.
+Sign in, review your accounts and explore creators in the feed, directory and islands. The app uses plain HTML, Node.js 24, a SQLite file and a 3D scene behind the glass. The shared six modules live in `engine.mjs`. See the [Phase 2 contract](../docs/coordination/API-CONTRACT.md) for examples.
 
 ## Start
 
@@ -29,6 +29,8 @@ Set these as environment variables, or copy `.env.example` to `.env` and start w
 | `FAITH_ORIGIN` | The https address of a deployment. Needed as soon as other devices connect. |
 | `FAITH_REGISTRATION` | `on` or `off`. Without it, accounts can be created only on this computer and only without `FAITH_ORIGIN`. |
 | `FAITH_TRUST_PROXY` | `on` when your own reverse proxy sets `X-Forwarded-For`. |
+| `FAITH_PROVIDER_FILE` | Optional path to an external dotenv file, parsed only to check local field presence. Login and live reads from providers are disabled. |
+| `FAITH_FICTIONAL_ONLY` | Set to `on` with a fresh directory for a fictional walkthrough. This excludes the historical channel and its reports. |
 
 Plain HTTP works on this computer only, so that no password crosses a network in the clear. `HOST=0.0.0.0` without `FAITH_ORIGIN` is refused. To try the app on a phone, put an HTTPS proxy or tunnel in front of it and set `FAITH_ORIGIN`.
 
@@ -90,16 +92,22 @@ HOST=0.0.0.0 FAITH_ORIGIN=https://faith.example.com FAITH_DATA_DIR=/srv/faith-da
 | `creator_summaries` | Default results for the filters, computed again when a log or the engine changes |
 | `creator_islands` | Region, place and theme of an island. Optional: a creator without one stays in the list |
 | `schema_migrations`, `seeds` | Which versions were applied and which import is done |
+| `workspaces`, `channels` | Explicit consent, profile and owner-scoped account, format, distribution and genres |
+| `channel_evidence` | One replaceable snapshot per series with cached calculation. Available only to the owner. |
+| `member_cards`, `member_topics`, `follows` | Optional shared card, platform and genre lookup and private follow relationships |
 
-Reviews are not stored. They last until you leave the creator, reload or sign out. To change the tables, add an entry at the end of `migrations.mjs`.
+Temporary review decisions last until you leave the creator, reload or sign out. Clearing a report removes the stored input and its result. Unlisting removes the card and incoming follows. Withdrawal removes the workspace and series while retaining login. Backups are separate private copies. Withdrawals cannot update backups already made. To change tables, append a migration to `migrations.mjs`.
 
 ## API
 
-All answers are JSON and are never cached. A `POST` needs `Content-Type: application/json`, the header `X-FAITH-Request: 1` and the `Origin` of the app.
+All JSON responses and reports use no-store. Only public assets use revalidation and compressed text. A `POST` needs `Content-Type: application/json`, the header `X-FAITH-Request: 1` and the `Origin` of the app.
 
 | Route | Result |
 | --- | --- |
-| `POST /api/auth/register` | `{email, password}`. Creates the account and signs in. |
+| `POST /api/auth/register` | `{email, password, role?}`. Creates the account and signs in. |
+| `GET` or `POST /api/workspace` | Read or change your private series, evidence and listing. |
+| `POST /api/workspace/review` | Recalculate a temporary scenario against an owned fictional log. |
+| `GET /api/members` and `POST /api/members/follow` | Find consenting members in bounded pages and manage private follows. |
 | `POST /api/auth/login` | `{email, password}`. One message for every wrong combination. |
 | `GET /api/auth/me` | The signed-in account, or 401. |
 | `POST /api/auth/logout` | `{}`. Ends the session on the server. |

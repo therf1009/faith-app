@@ -43,5 +43,5 @@ export async function local(t, options = {}) {
     const home = (body, headers) => send('/api/workspace', body, headers)
     return { send, home, register: (name, role) => send('/api/auth/register', { ...credentials(name), role }) }
   }
-  return { dataDir, visitor, stop }
+  return { dataDir, visitor, stop, url }
 }

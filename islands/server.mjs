@@ -10,6 +10,7 @@ import { feed } from './feed.mjs'
 import { papers, real, reports } from './real.mjs'
 import { openStorage } from './storage.mjs'
 import { providerStatus } from './providers.mjs'
+import { staticAssets } from './assets.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
@@ -58,8 +59,9 @@ async function read(req, limit = LIMIT) {
  * With `origin` it is a deployment behind HTTPS, and only pages from there may send data.
  * The other options are for tests.
  */
-export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), ...options } = {}) {
+export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), fictionalOnly = false, ...options } = {}) {
   const storage = openStorage({ dir: dataDir, seedDir, now })
+  const assets = staticAssets(ROOT)
   const auth = createAuth(storage, { now, ...options })
   const secure = Boolean(origin?.startsWith('https:'))
   // The prefix makes browsers refuse this cookie unless it is Secure and tied to one host.
@@ -90,14 +92,14 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
         const user = auth.owner(token)
         return user ? json(200, { ...storage.workspace.read(user), providers }) : signIn()
       }
-      const report = route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
+      const report = !fictionalOnly && route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
       if (!['/api/auth/me', '/api/cases', '/api/feed'].includes(route) && !(report && Object.hasOwn(reports, report))) return json(404, { error: 'Not found.' })
       const account = auth.account(token)
       if (!account) return signIn()
       if (report) return json(200, reports[report])
       if (route === '/api/feed') return json(200, feed)
       // The real channel stands beside the invented creators. It is not in the database or the engine.
-      return json(200, route === '/api/cases' ? [...storage.directory(), ...real].map(pictured) : account)
+      return json(200, route === '/api/cases' ? [...storage.directory(), ...(fictionalOnly ? [] : real)].map(pictured) : account)
     }
 
     const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review', '/api/members/follow']
@@ -150,18 +152,15 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     const route = req.url.split('?')[0]
     try {
       if (route.startsWith('/api/')) return await api(req, route, json)
-      if (req.method === 'GET' && papers.has(route)) {
+      if (!fictionalOnly && req.method === 'GET' && papers.has(route)) {
         if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
         if (!auth.account(tokenOf(req))) return json(401, { error: 'Sign in to continue.' })
         res.writeHead(200, { ...headers, 'Content-Type': 'application/pdf' })
         return res.end(await readFile(papers.get(route)))
       }
-      if (req.method !== 'GET' || !files.has(route)) return json(404, { error: 'Not found.' })
+      if (!['GET', 'HEAD'].includes(req.method) || !files.has(route)) return json(404, { error: 'Not found.' })
       const path = files.get(route)
-      const data = await readFile(new URL(path, ROOT))
-      const type = TYPES[extname(path)]
-      res.writeHead(200, { ...headers, 'Content-Type': type.startsWith('text') ? type + '; charset=utf-8' : type })
-      res.end(data)
+      return await assets(req, res, path, TYPES[extname(path)], headers)
     } catch (error) {
       if (res.headersSent) return res.destroy()
       if (error instanceof Refusal) return json(error.status, { error: error.message, field: error.field }, error.wait ? { 'Retry-After': error.wait } : {})
@@ -186,10 +185,11 @@ export function settings(env = process.env) {
   }
   if (!origin && !loopback(host)) throw new Error('Other devices can only reach FAITH over HTTPS. Set FAITH_ORIGIN to its https address, or leave HOST out to use it on this computer.')
   if (!['', 'on', 'off', undefined].includes(env.FAITH_REGISTRATION)) throw new Error('FAITH_REGISTRATION must be on or off.')
+  if (!['', 'on', 'off', undefined].includes(env.FAITH_FICTIONAL_ONLY)) throw new Error('FAITH_FICTIONAL_ONLY must be on or off.')
   return {
     host, port: Number(env.PORT || 4318),
     app: {
-      providers: providerStatus(env),
+      providers: providerStatus(env), fictionalOnly: env.FAITH_FICTIONAL_ONLY === 'on',
       origin, trustProxy: env.FAITH_TRUST_PROXY === 'on',
       registration: env.FAITH_REGISTRATION ? env.FAITH_REGISTRATION === 'on' : null,
       dataDir: env.FAITH_DATA_DIR ? resolve(env.FAITH_DATA_DIR) : undefined,

@@ -1,8 +1,8 @@
-# FAITH Engine
+# FAITH · Phase 2
 
 **HackStage 2026 · Tools for Artists & Talents · Supervised prototype**
 
-A creator and reviewer can ask how much of a surge survives filtering and which opportunity deserves a small experiment. One editable fictional event log runs through six modules. The app never scans the creator’s work for AI, ranks creators or declares who is human.
+FAITH compares responses on a creator's own posts, shows which filters affected the result and identifies requests worth testing. Keep accounts separate, explore other creators and inspect the six calculations. No process in FAITH verifies human identity or media authorship.
 
 ## Start the app
 
@@ -12,7 +12,9 @@ Use Node.js 24 or newer. There is nothing to install, and it works without an in
 node islands/server.mjs
 ```
 
-On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. You land on the feed. Its 20 creators are fictional, and one channel, notOcto, is real. Stop with Ctrl+C.
+On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. The original directory has 20 fictional cases and a separately labelled historical channel, notOcto. Stop with Ctrl+C.
+
+For a fictional walkthrough, set `FAITH_FICTIONAL_ONLY=on` and use a new `FAITH_DATA_DIR` with invented examples. This removes the historical channel from the directory and disables its report and PDF routes. The setting cannot validate what someone types or turn an existing database into a fictional one.
 
 Run every test with `node --test`. The tests use temporary folders and never touch your data.
 
@@ -28,7 +30,7 @@ node server.mjs
 
 Open [the debug console](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
 
-For parallel work use `docs/ai-filtering-plan` as the integration branch. The simplified interface is also on `frontend/debug-console`. The first design remains on `frontend/corridor`. Branch from the version you want before editing.
+For parallel work use `phase-2` as the integration branch. It starts from `feat/login-directory`. See [ownership](AGENTS.md), [task assignments](docs/coordination/TASKS.md) and [the Phase 2 API with examples](docs/coordination/API-CONTRACT.md). The debug console remains separate.
 
 - [Current interface, controls and acceptance checks](FRONTEND-PROTOTYPE.md)
 - [Original product plan](FAITH-Plan.md), [broader UI roadmap](FAITH-Frontend.md) and [team research](FAITH-Teams.md) describe future capabilities. Their illustrative figures differ from this runnable sample.
@@ -46,7 +48,7 @@ For parallel work use `docs/ai-filtering-plan` as the integration branch. The si
 
 ## Engine contracts
 
-Both apps use this engine unchanged.
+Both apps use the same engine for event logs. The signed-in app also accepts authorised per-post counts, which only support the personal comparison. A second calculation flips the shared wording rule. Its result is separate from the single-post sensitivity test.
 
 [engine.mjs](engine.mjs) coordinates the modules. Each exports a pure calculation and a trace containing input values, substituted steps and outputs. The API returns all six in `debug`. The console displays the last successful run and can download its traces. The report uses the same outputs.
 
@@ -63,7 +65,7 @@ The classifier uses unique tokens, add-one smoothing and a 0.75 positive thresho
 
 ## Editable data and local API of the debug console
 
-Use **Data → Download template**. Edit the UTF-8 JSON, then **Data → Choose file → Run file** after confirming fictional data. Keep real research and account exports outside the contest app, repository and tests. The server validates structure and the fictional flag. It cannot verify that a person supplied fictional content.
+Use **Data → Download template**. Edit the UTF-8 JSON, then **Data → Choose file → Run file** after confirming fictional data. Only submit fictional event logs. Keep private exports out of Git and out of the demo. The [separate historical research](data/youtube/notOcto/2026-12-12/README.md) is not an event-log input. The server validates structure and the fictional flag. It cannot verify that a person supplied fictional content.
 
 | Route | Request or result |
 | --- | --- |
@@ -101,6 +103,6 @@ Controls alone have a 4 KiB limit. With a scenario the entire JSON request must 
 
 The [official event rules](https://hackstage.ai/rules) cover build timing, disclosure, submission, permitted materials and fictional test data in Articles 2, 5 and 9. Submit the project link and disclosures by 13 December 2026 at 10:00 Bucharest time. For a private repository, grant jury and organizer accounts read access by the deadline and retain access as directed in Article 5.5.
 
-- The project uses Node.js built-ins, browser APIs and native printing. There are no external training datasets or runtime packages. [cases.mjs](cases.mjs) generates the fictional test data.
+- The project uses Node.js built-ins, browser APIs, native printing and the bundled Three.js library. See [art credits](islands/public/art/CREDITS.md) and [Islands disclosures](islands/README.md#disclosure). Data includes [the 20 original simulations](data/synthetic-creators/README.md), [the debug scenario](cases.mjs) and the separate public research snapshot. No live APIs are used.
 - The supplied design directions informed the layout and provided the fonts. Anton and Space Mono use the SIL Open Font License 1.1. Permanent Marker uses Apache 2.0. Notices accompany the embedded fonts in [type.css](type.css).
-- OpenAI ChatGPT / Codex assisted with research, planning, interface design, code, classifier examples, fictional events, tests, browser verification and documentation. Local request classification runs without an external AI service. Record any further tools and contributions in the final submission.
+- OpenAI ChatGPT / Codex assisted with research, planning, the earlier interface, event logs, scoring, classifiers, backend services, account analysis, design settings, tests, review and documentation. Anthropic Claude Code assisted with the Islands experience, visual design, 3D worlds, Forum, Phase 1 sign-in and directory, testing and frontend assessment. No external model is invoked by the application. See [current status](docs/coordination/STATUS.md) for Phase 2 contributions.
