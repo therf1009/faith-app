@@ -10,7 +10,49 @@ const examples = {
   trail: 'sports travel hiking outdoors fitness athlete football cycling adventure skate mountains running sport fotbal calatorii drumetii ciclism munte climbing trail skater',
   kitchen: 'cooking cook food recipes kitchen bakery baking chef bread pastry retete bucatarie mancare gatit paine brutar baker coffee cuisine restaurant',
 }
-const tokens = s => new Set(s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu))
+// Map occupations and inflections to existing terms. This keeps the weight
+// of a concept independent of how many spellings a language contributes.
+const aliases = new Map()
+for (const [word, forms] of Object.entries({
+  art:'artwork fineart painter sculptor sculpture pictor pictorita pictura sculptorita',
+  illustration:'illustrator illustrations ilustrator ilustratoare ilustratii caricaturist animator animation animatie',
+  photography:'photograph photographs photographer photographers foto fotograf fotografa portrait portraits',
+  design:'designer designers typography lettering letterer graphics graphic graphicdesign architecture architect arhitect grafica',
+  beauty:'makeup beautician skincare cosmetics machiaj cosmeticiana',
+  writing:'writer author poet poetry novelist literature scriitor scriitoare poezie literatura',
+  film:'filmmaker videographer videography filmmaking cinematic cinematographer regizor videograf',
+  craft:'handmade textile textiles crochet crafts crafting knitter knitting sewing crosetat cusut broderie',
+  fashion:'stylist styling outfits clothing tailoring croitor',
+  garden:'gardener gardeners horticulture horticulturist gradinar gradinarit',
+  flowers:'flower florist floral florar florarie florista',
+  ceramic:'ceramics ceramist ceramicist potter ceramica olar olarit',
+  animals:'pets pet dog dogs cats pisici caini',
+  music:'musical musicians bandleader producer songwriter violin violinist saxophone muzician muziciana muzicieni compozitor violonist',
+  dance:'dancer dancing choreography choreographer dansator dansatoare coregraf',
+  singing:'singers vocalist vocals rapper cantareata solist solista interpret rap',
+  piano:'pianist pian', guitar:'guitarist chitarist',
+  comedy:'comedian standup umor comedie',
+  theatre:'theater actor actress actrita drama',
+  podcast:'podcaster podcasts podcasting',
+  gaming:'gamers gameplay videogames videogame gamedev joc jocurile',
+  streamer:'streamers streaming livestream livestreaming',
+  programming:'programmer coder dev programator programare',
+  tech:'technology computers computer robotics gadgets robotica',
+  travel:'traveler traveller tourism travelling traveling wanderlust turist turism calator calatoare vacante',
+  hiking:'hiker backpacking camping camper drumet drumetie',
+  sport:'sportsman sportive coach coaching antrenor antrenoare tenis tennis basketball rugby yoga pilates',
+  fitness:'workout gym bodybuilding wellness exercitii sala',
+  cycling:'cyclist bicycle biking biker bicicleta ciclist',
+  running:'runner marathon alergare alergator',
+  climbing:'climber mountaineer escalada alpinist',
+  skate:'skateboard skateboarding skateboarder',
+  cooking:'culinary cooks bucatar bucatareasa gateste gatire gatitul gatind',
+  food:'foodie foodies gastronomy gastronomie alimente restaurante',
+  baking:'cakes cake pastries patisserie patiserie patiser cofetar cofetarie prajituri',
+  recipes:'recipe reteta retetele', coffee:'barista cafe cafea',
+})) for (const form of forms.split(' ')) aliases.set(form,word)
+const normalize = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+const tokens = s => new Set((normalize(s).match(/[\p{L}\p{N}]+/gu) ?? []).map(w=>aliases.get(w) ?? w))
 const corpus = Object.entries(examples).map(([label, words]) => ({ label, words: tokens(words) }))
 
 // Cosine similarity on binary term vectors, one prototype per motif.
@@ -34,13 +76,23 @@ const detail = { studio: 'prints', garden: 'leaves', stage: 'notes', arcade: 'st
 
 export const distinct = list => [...new Map(list.map(s => [s.toLowerCase(), s])).values()]
 const words = list => new Intl.ListFormat('en').format(list)
+const brief = (values, noun) => words(values.length <= 3 ? values : [
+  ...values.slice(0,2), (values.length-2)+' more '+noun,
+])
+
+function introduction(home, platforms, genres) {
+  const craft = home.craft.trim()
+  const signature = home.name+' · '+craft+(/[.!?…]$/u.test(craft) ? '' : '.')
+  if (!platforms.length) return signature
+  const topics = genres.filter(g=>normalize(g)!==normalize(craft))
+  const subject = topics.length ? ' about '+brief(topics,'topics') : ''
+  return signature+' Posts'+subject+' on '+brief(platforms,'platforms')+'.'
+}
 
 export function identity(home, accounts) {
   const platforms = distinct(accounts.map(p => p.platform))
   const genres = distinct(accounts.flatMap(p => p.genres))
-  const distinctTopics = genres.filter(g=>g.toLowerCase() !== home.craft.toLowerCase())
-  const topics = distinctTopics.length ? ' · ' + words(distinctTopics.slice(0, 3)) : ''
-  const career = home.name + ' · ' + home.craft + topics + (platforms.length ? ' on ' + words(platforms) : '') + '.'
+  const career = introduction(home, platforms, genres)
   const hash = createHash('sha256').update(JSON.stringify([home.member_id, home.craft, genres])).digest()
   const seed = hash.readUInt32LE(0)
   const motif = chooseMotif([home.craft, ...genres].join(' '), seed)
@@ -60,21 +112,28 @@ export function identity(home, accounts) {
 
 // Only approved private counts may inform the personal narrative. An example
 // attached to an account is never presented as that creator's history.
-export function privateCareer(career, account) {
+const rateNumber = new Intl.NumberFormat('en', { maximumFractionDigits:2 })
+const posts = n => n+' '+(n === 1 ? 'post' : 'posts')
+export function privateCareer(career, account, accounts = [account]) {
   if (account?.source !== 'summary' && !(account?.source === 'local' && !account.fictional)) return career
   const r = account.result
   const { prior, current, filteredGrowth, fragile, reason } = r
-  const scope = [account.platform, account.format, account.distribution].join(' · ')
-  const detail = ' ' + scope + ' · ' + prior.posts + ' earlier and ' + current.posts + ' recent posts. '
+  const network = accounts.length > 1 ? account.platform+' ' : ''
+  const scope = network + account.format + ' (' + account.distribution + ')'
+  const coverage = prior.posts === current.posts ? posts(prior.posts)+' in each period' :
+    posts(prior.posts)+' in the first period and '+posts(current.posts)+' in the second'
+  const detail = ' Your '+scope+' comparison covers '+coverage+'. '
   if (filteredGrowth == null) return career + detail + reason
   if (r.promptSensitivity?.directionChanged || r.promptSensitivity?.score === null ||
       r.disclosureCheck?.directionChanged || r.disclosureCheck?.score === null || fragile) {
     return career + detail + r.guidance.caution
   }
   const amount = Math.abs(filteredGrowth)
-  const detailChange = amount < .05 ? 'by less than 0.1%' : amount.toFixed(1)+'%'
-  return career + detail + (filteredGrowth === 0 ? 'The reviewed rate held steady.' :
-    'Reviewed responses per post ' + (filteredGrowth > 0 ? 'rose ' : 'fell ') + detailChange + '.')
+  const detailChange = amount < .05 ? 'by less than 0.1%' : Number(amount.toFixed(1))+'%'
+  const start = rateNumber.format(prior.rate), end = rateNumber.format(current.rate)
+  const movement = filteredGrowth === 0 ? 'held steady at '+end :
+    (filteredGrowth > 0 ? 'rose ' : 'fell ') + detailChange + (start === end ? '' : ', from '+start+' to '+end)
+  return career + detail + 'Reviewed responses per post ' + movement + '.'
 }
 
 // A transport-independent prompt boundary for a future authorised trial.

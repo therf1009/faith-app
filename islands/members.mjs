@@ -9,13 +9,15 @@ const pageNumber = (text, max) => {
   return Number(text)
 }
 
-export function createMembers(db) {
-  // Write an explicit member projection only on profile and listing changes.
+const CARD_VERSION = 2
+export function createMembers(db, transaction) {
+  // Only rebuild the opt-in projection for a changed profile or card format.
   // This service never reads credentials, goals, handles, counts or event logs.
   const profile = db.prepare('SELECT member_id, name, craft, listed, island_choice FROM workspaces WHERE user_id = ?')
   const sources = db.prepare('SELECT platform, genres FROM channels WHERE user_id = ? ORDER BY rowid')
-  const upsert = db.prepare(`INSERT INTO member_cards (id,user_id,sort_key,search,card) VALUES (?,?,?,?,?)
-    ON CONFLICT(id) DO UPDATE SET sort_key=excluded.sort_key, search=excluded.search, card=excluded.card`)
+  const upsert = db.prepare(`INSERT INTO member_cards (id,user_id,sort_key,search,card,card_version) VALUES (?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET sort_key=excluded.sort_key, search=excluded.search,
+      card=excluded.card, card_version=excluded.card_version`)
   const topic = db.prepare('INSERT OR IGNORE INTO member_topics (member_id,platform,genre) VALUES (?,?,?)')
 
   function refresh(user) {
@@ -28,7 +30,7 @@ export function createMembers(db) {
     const { member_id: id, name, craft } = home
     const { platforms, genres, career, island } = identity(home, accounts)
     const search = fold([name, craft, ...platforms, ...genres].join(' '))
-    upsert.run(id, user, fold(name), search, JSON.stringify({ id, name, craft, platforms, genres, career, island }))
+    upsert.run(id, user, fold(name), search, JSON.stringify({ id, name, craft, platforms, genres, career, island }), CARD_VERSION)
     db.prepare('DELETE FROM member_topics WHERE member_id = ?').run(id)
     for (const a of accounts) for (const g of a.genres) topic.run(id, fold(a.platform), fold(g))
   }
@@ -82,5 +84,11 @@ export function createMembers(db) {
     else db.prepare('DELETE FROM follows WHERE user_id = ? AND member_id = ?').run(user, data.id)
     return { following: data.following }
   }
+  // Update in place. A delete/reinsert would cascade to followers and shared
+  // Forum activity. Private workspaces have no card and are never selected.
+  const stale = db.prepare('SELECT user_id FROM member_cards WHERE card_version < ?')
+  if (stale.get(CARD_VERSION)) transaction(() => {
+    for (const {user_id} of stale.all(CARD_VERSION)) refresh(user_id)
+  })
   return { refresh, list, follow }
 }

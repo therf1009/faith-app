@@ -133,12 +133,14 @@ export function openStorage({ dir = DEFAULT_DIR, seedDir, now = Date.now } = {})
   if (inside(realpathSync(PUBLIC), realpathSync(dir))) throw new Error('The data folder cannot be inside the public files.')
   const path = join(dir, DB_FILE)
   const db = openFile(path)
+  let workspace
   try {
     // Only this user may read the file. Windows uses the rights of the folder instead.
     chmodSync(path, 0o600)
     migrate(db, now)
     seed(db, seedDir, now)
     refreshSummaries(db)
+    workspace = createWorkspace(db, work => transact(db, work), now, engineVersion())
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(now())
   } catch (error) {
     db.close()
@@ -159,7 +161,7 @@ export function openStorage({ dir = DEFAULT_DIR, seedDir, now = Date.now } = {})
   }
 
   return {
-    workspace: createWorkspace(db, work => transact(db, work), now, engineVersion()),
+    workspace,
     forum: createForum(db, now, work => transact(db,work)),
     /** The list, in map order. A creator without an island comes last and is never left out. */
     directory: () => all.all().sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
