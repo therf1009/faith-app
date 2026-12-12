@@ -1,10 +1,11 @@
-export default async ({page,register,click,wait,visit,snap,assert})=>{
+export default async ({page,register,click,wait,visit,snap,assert,webgl})=>{
   await register()
   await wait('#compose')
   assert.match(await page.locator('#bar .sample').innerText(),/Demo/i)
   await visit('list')
   await wait('.member-link')
   assert.equal(await page.locator('.person').count(),20)
+  assert.doesNotMatch(await page.locator('#view').innerText(),/notocto/i)
   await click('.member-link')
   await page.waitForFunction(()=>document.querySelectorAll('.miniature [data-ready]').length===12)
   await snap('demo')
@@ -12,6 +13,13 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
   await click('.visit-member')
   await wait('.turntable [data-ready]')
   await snap('island')
+  if(webgl!=='off'){
+    await visit('map')
+    await wait('.trail')
+    await page.waitForTimeout(1400)
+    assert.doesNotMatch(await page.locator('#view').innerText(),/notocto/i)
+    await snap('regions')
+  }
   await click('#bar .me')
   await click('[data-do=signout]')
   await wait('#auth')

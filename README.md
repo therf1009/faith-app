@@ -28,7 +28,7 @@ Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands
 4. Choose **List my island** only if you want to share a profile. Open **Creators → Member islands** to find and follow other listed creators. Private measurements, handles, goals and email stay out of listings.
 5. In **Feed**, save a private post. A listed creator can also choose to share one with other signed-in users. The original fictional examples retain their own labelled figures and scripted reactions.
 
-For the normal app, `FAITH_FICTIONAL_ONLY=on` with a fresh `FAITH_DATA_DIR` disables the historical channel and its report routes. This switch cannot validate user input, change an existing database or remove historical documents from the repository. No platform data or remote model is requested. Optional provider indicators show only whether local settings are present.
+For the normal app, `FAITH_FICTIONAL_ONLY=on` with a fresh `FAITH_DATA_DIR` disables the historical channel and its report routes. This switch cannot validate user input, change an existing database or remove historical documents from the repository. No platform data or remote model is requested. Optional provider indicators show only whether local settings are present. See [offline models and integrations](docs/coordination/AI-INTEGRATIONS.md) for what runs locally and how the optional model request is constrained.
 
 ## The earlier debug console
 

@@ -7,8 +7,9 @@
 | Priority | Task and owner | Dependency and files |
 |---|---|---|
 | P1 | [#7 ChatGPT · integration and evidence](https://github.com/therf1009/faith-app/issues/7) | All features. Lead owns QA, disclosure, review and release notes. |
-| P2 | [#21 Claude · keyboard chart detail](https://github.com/therf1009/faith-app/issues/21) | #8 and #11. Historical chart and associated tests. |
 | P1 | [#24 Claude · optional disclosure comparison](https://github.com/therf1009/faith-app/issues/24) | #23 after the chart task. My space file dialogue, result and tests. |
+| P1 | [#29 Claude · more distinct island scenes](https://github.com/therf1009/faith-app/issues/29) | #6 and #19. Seeded geometry and truthful descriptions. |
+| P1 | [#31 Claude · correct account details](https://github.com/therf1009/faith-app/issues/31) | #30. Workspace edit form and UI tests. |
 
 ## Integrated
 
@@ -29,5 +30,8 @@
 | P1 | [#17 Following and totals](https://github.com/therf1009/faith-app/issues/17) | Claude · [PR #22](https://github.com/therf1009/faith-app/pull/22) after #16. Safe retries, filter and visible readings. |
 | P1 | [#18 Three island looks](https://github.com/therf1009/faith-app/issues/18) | ChatGPT · `486e18b` contract and `f4f88fc` implementation after #3 and #4. |
 | P1 | [#19 Island picker](https://github.com/therf1009/faith-app/issues/19) | Claude · [PR #25](https://github.com/therf1009/faith-app/pull/25) after #18. Reversible choices and one turntable. |
+| P2 | [#21 Accessible chart values](https://github.com/therf1009/faith-app/issues/21) | Claude · [PR #28](https://github.com/therf1009/faith-app/pull/28) after #8. Ten tables and data fidelity checks. |
 | P1 | [#23 Disclosure check](https://github.com/therf1009/faith-app/issues/23) | ChatGPT · `fc03731` contract and `f2a007e` after #12. Optional second reading and anonymous validation. |
 | P1 | [#26 Career summary](https://github.com/therf1009/faith-app/issues/26) | ChatGPT · `486e87d` after #18 and #23. English and Romanian terms, scoped comparison and in-place listing refresh. |
+| P1 | [#27 Portable walkthrough](https://github.com/therf1009/faith-app/issues/27) | ChatGPT · `df7737c` and `89e8634` after #7. Explicit runtime package, fictional-only data and independent verification. |
+| P1 | [#30 Edit a series](https://github.com/therf1009/faith-app/issues/30) | ChatGPT · `244c51a` contract and `433b149` after #2. Preserve scope, evidence, selection and follows. |
