@@ -125,7 +125,8 @@ void main() {
   }
   vec2 p = vec2(uv.x, 1. - uv.y) * uRes;
   float split = uGlitch * .012;
-  vec3 base = vec3(take(uv + vec2(split, 0.), 0.).r, take(uv, 0.).g, take(uv - vec2(split, 0.), 0.).b);
+  vec3 base = textureLod(tScene, uv, 0.).rgb;
+  if (split > 0.) base = vec3(textureLod(tScene, uv + vec2(split, 0.), 0.).r, base.g, textureLod(tScene, uv - vec2(split, 0.), 0.).b);
   vec3 col = tone(base + bloom(uv));
 
   // The island being entered swells behind everything else.
@@ -134,18 +135,18 @@ void main() {
     Glass back = Glass(shape(i, p), uTint[i], uForm[i].z, uMove[i].y, uMove[i].z, 1.);
     if (back.d < 1.5) {
       const float e = 1.2;
-      vec2 n = vec2(shape(i, p + vec2(e, 0.)) - shape(i, p - vec2(e, 0.)), shape(i, p + vec2(0., e)) - shape(i, p - vec2(0., e)));
+      vec2 n = vec2(shape(i, p + vec2(e, 0.)), shape(i, p + vec2(0., e))) - back.d;
       col = coat(uv, back, n, col);
     }
   }
   Glass g = field(p);
-  if (g.d < 60.) {
+  if (g.d < 60. && g.d > -1.5) {
     float shade = field(p - vec2(0., 10.)).d;
     col *= 1. - .42 * exp(-max(shade, 0.) / 20.) * smoothstep(0., .25, g.tint.a + .12);
   }
   if (g.d < 1.5) {
     const float e = 1.2;
-    col = coat(uv, g, vec2(field(p + vec2(e, 0.)).d - field(p - vec2(e, 0.)).d, field(p + vec2(0., e)).d - field(p - vec2(0., e)).d), col);
+    col = coat(uv, g, vec2(field(p + vec2(e, 0.)).d, field(p + vec2(0., e)).d) - g.d, col);
   }
 
   col *= 1. - .035 * step(.5, fract(p.y * .25));
@@ -161,7 +162,7 @@ export class Shape {
   constructor(options = {}) {
     Object.assign(this, {
       corner: 28, cut: 0, frost: 1, goo: 10, tint: [0.03, 0.03, 0.03], tintAmount: 0.6, rim: 22, glow: 0,
-      wobble: 0, stiffness: 170, damping: 17, follow: false,
+      wobble: 0, stiffness: 190, damping: 23, follow: false,
     }, options)
     this.seed = Math.random() * 50
     this.edge = [0, 0, 0, 0]
@@ -239,7 +240,8 @@ export class Liquid {
     const ratio = Math.min(devicePixelRatio || 1, 1.75)
     this.renderer.setPixelRatio(ratio * Math.max(this.quality, 0.7))
     this.renderer.setSize(width, height, false)
-    const scale = ratio * this.quality
+    // The sea and the islands are drawn a little softer than the glass and the text above them.
+    const scale = Math.min(ratio * 0.82, 1.3) * this.quality
     this.target.setSize(Math.max(2, Math.round(width * scale)), Math.max(2, Math.round(height * scale)))
     this.uniforms.uRes.value.set(width, height)
   }
@@ -247,7 +249,7 @@ export class Liquid {
   /** Lowers the resolution when frames stay slow, so motion survives on weak laptops. */
   watch(dt) {
     if (dt > 0.2) return
-    this.slow = this.slow * 0.97 + (dt > 0.026 ? 1 : 0) * 0.03
+    this.slow = this.slow * 0.97 + (dt > 0.021 ? 1 : 0) * 0.03
     if (this.slow > 0.6 && this.quality > 0.5) {
       this.quality -= 0.15
       this.slow = 0
@@ -255,7 +257,7 @@ export class Liquid {
     }
   }
 
-  render(scene, camera, shapes, time, behind = null) {
+  render(world, shapes, time, behind = null) {
     const u = this.uniforms
     let n = 0
     const put = s => {
@@ -274,8 +276,9 @@ export class Liquid {
     if (behind) put(behind)
     u.uBack.value = n > u.uCount.value
     u.uTime.value = time
+    world.reflect()
     this.renderer.setRenderTarget(this.target)
-    this.renderer.render(scene, camera)
+    this.renderer.render(world.scene, world.camera)
     this.renderer.setRenderTarget(null)
     this.renderer.render(this.screen, this.flat)
   }

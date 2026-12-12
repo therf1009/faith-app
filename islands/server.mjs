@@ -7,7 +7,7 @@ import { analyze } from '../engine.mjs'
 import { creators, directory } from './creators.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' }
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
 const KEYS = new Set(['id', 'consent', 'decisions', 'excludeGenerated'])
 
 // Only files that exist at startup are served, so a crafted path reaches nothing else.
@@ -17,6 +17,12 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
   if (TYPES[extname(path)]) files.set('/' + path, path)
 }
 files.set('/', 'index.html')
+
+// A picture named after a creator in public/faces is shown as their photo.
+const people = directory.map(p => {
+  const photo = ['jpg', 'png', 'webp'].map(type => `/faces/${p.id}.${type}`).find(path => files.has(path))
+  return photo ? { ...p, photo } : p
+})
 
 const HEADERS = {
   'Cache-Control': 'no-store',
@@ -40,7 +46,7 @@ export const createApp = () => createServer(async (req, res) => {
     res.end(JSON.stringify(data))
   }
   const route = req.url.split('?')[0]
-  if (req.method === 'GET' && route === '/api/cases') return json(200, directory)
+  if (req.method === 'GET' && route === '/api/cases') return json(200, people)
   if (req.method === 'POST' && route === '/api/analyze') {
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return json(415, { error: 'Use JSON for the review controls.' })
     try {

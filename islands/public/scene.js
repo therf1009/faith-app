@@ -1,10 +1,13 @@
 import * as THREE from './vendor/three.js'
-import { Spring, TAU, ball, box, canvasTexture, clamp, cone, dice, ease, glow, lerp, light, paint, ring, slab, roundRect } from './kit.js'
-import { THEMES } from './worlds.js'
+import { Spring, TAU, canvasTexture, clamp, dice, ease, glow, lerp, light, ring } from './kit.js'
+import { Troupe, cast, standee } from './cast.js'
+import { LEVEL, Water } from './water.js'
+import { CLOCK, hang } from './craft.js'
+import { REGIONS, THEMES, place } from './worlds.js'
 
 /**
- * The world behind the interface: The Corridor as a map, five creator worlds on it,
- * the noise around them, and one figure per response once a review starts.
+ * The world behind the interface. Home is The Corridor, a wall of posts. The sea then
+ * floods it and the paper islands unfold. Inside one, each response is one figure.
  */
 
 const INK = '#0a0a0a'
@@ -163,47 +166,40 @@ function commentAtlas() {
   })
 }
 
-/** A person, as a game piece. */
-function pawn() {
-  const body = new THREE.LatheGeometry([[0, 0], [0.15, 0], [0.16, 0.05], [0.09, 0.26], [0.07, 0.34], [0, 0.35]].map(p => new THREE.Vector2(...p)), 14)
-  const head = ball(0.1, 14).translate(0, 0.42, 0)
-  const parts = [body.toNonIndexed(), head.toNonIndexed()]
-  const out = new THREE.BufferGeometry()
-  for (const name of ['position', 'normal']) {
-    const a = new Float32Array(parts.reduce((n, g) => n + g.attributes[name].array.length, 0))
-    a.set(parts[0].attributes[name].array)
-    a.set(parts[1].attributes[name].array, parts[0].attributes[name].array.length)
-    out.setAttribute(name, new THREE.BufferAttribute(a, 3))
-  }
-  return out
-}
-
 export class World {
   constructor(liquid, people, { still = false } = {}) {
     this.liquid = liquid
     this.still = still
     this.time = 0
     this.scene = new THREE.Scene()
-    this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 400)
-    this.stage = 'map'
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 600)
+    this.probe = new THREE.PerspectiveCamera(30, 1, 0.5, 600)
+    this.view = { az: 0, el: 1 }
+    this.stage = 'home'
     this.step = 0
     this.active = null
     this.hover = null
-    this.filter = null
-    this.pan = { x: new Spring(0, 70), z: new Spring(0, 70) }
-    this.zoom = new Spring(1, 70)
+    this.zone = null
+    this.look = { level: 0, region: null, id: null }
+    this.pan = { x: 0, z: 0 }
     this.pointer = { x: 0, y: 0 }
-    this.env = new Spring(0, 26)
-    this.burst = new Spring(0, 14)
-    const soft = (x, k) => new Spring(x, k)
-    this.cam = { x: soft(0, 22), y: soft(0, 22), z: soft(0, 22), dist: soft(Math.log(170), 15), az: soft(0.5, 13), el: soft(1.25, 13), shiftX: soft(0, 22), shiftY: soft(0, 22), fov: soft(30, 18) }
+    this.env = new Spring(0, 30)
+    this.flood = new Spring(0, 3.2, 3.1)
+    this.cam = { x: 0, y: 0, z: 1, dist: 170, az: 0.5, el: 1.2, fov: 30, shiftX: 0, shiftY: 0 }
+    this.flight = { from: { ...this.cam }, goal: null, t: 1, time: 1, key: '' }
+    this.drag = { x: new Spring(0, 160), z: new Spring(0, 160) }
+    this.lean = { x: new Spring(0, 24), y: new Spring(0, 24) }
+    /** The part of the screen that panels leave free, as fractions. */
+    this.free = { l: 0, r: 1, t: 0, b: 1 }
+    this.middle = { t: 0.1, b: 0.78 }
+    this.liquid.renderer.shadowMap.autoUpdate = false
     this.#environment()
     this.#floor()
     this.#tapes()
     this.#islands(people)
     this.#comments()
     this.#audience()
-    this.#banners()
+    this.hidden = [this.water.mesh, this.sky, this.floor, this.comments, ...this.tapes.map(t => t.mesh)]
   }
 
   #environment() {
@@ -241,9 +237,10 @@ export class World {
           float h = vDir.y + .03 * sin(vDir.x * 7. + time * .2) + .02 * sin(vDir.z * 11. - time * .15);
           vec3 c = mix(low, mid, smoothstep(-.62, -.12, h));
           c = mix(c, top, smoothstep(-.16, .34, h));
-          gl_FragColor = vec4(mix(vec3(.003), c, env), 1.);
+          gl_FragColor = vec4(mix(vec3(.004, .008, .01), c, env), 1.);
         }`,
     }))
+    this.sky.renderOrder = -10
     this.scene.add(this.sky)
   }
 
@@ -251,10 +248,10 @@ export class World {
     const texture = floorTexture()
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(112, 70), new THREE.ShaderMaterial({
       transparent: true,
-      uniforms: { map: { value: texture }, time: { value: 0 }, env: { value: 0 }, spots: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, wake: { value: new THREE.Vector4() } },
+      uniforms: { map: { value: texture }, time: { value: 0 }, wake: { value: new THREE.Vector4() } },
       vertexShader: 'varying vec2 vUv; varying vec3 vPos; void main() { vUv = uv; vec4 p = modelMatrix * vec4(position, 1.); vPos = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
       fragmentShader: /* glsl */ `
-        uniform sampler2D map; uniform float time, env; uniform vec4 spots[8]; uniform vec4 wake;
+        uniform sampler2D map; uniform float time; uniform vec4 wake;
         varying vec2 vUv; varying vec3 vPos;
         float hash(float n) { return fract(sin(n * 91.7) * 43758.5); }
         void main() {
@@ -270,20 +267,16 @@ export class World {
           uv += normalize(vPos.xz - wake.xy + .001) * vec2(1., -1.) * wave * .006;
           vec3 c = vec3(texture2D(map, uv + vec2(slip * .006 + wave * .002, 0.)).r, texture2D(map, uv).g, texture2D(map, uv - vec2(slip * .006 + wave * .002, 0.)).b);
           c *= .86;
-          for (int i = 0; i < 8; i++) {
-            float r = spots[i].z;
-            if (r <= 0.) continue;
-            float s = distance(vPos.xz, spots[i].xy + vec2(.7, 1.4));
-            c *= 1. - .82 * smoothstep(r * 1.45, r * .55, s) * spots[i].w;
-          }
           vec2 edge = smoothstep(vec2(0.), vec2(.05), vUv) * smoothstep(vec2(0.), vec2(.05), 1. - vUv);
-          gl_FragColor = vec4(c, edge.x * edge.y * (1. - env));
+          gl_FragColor = vec4(c, edge.x * edge.y);
         }`,
     }))
     this.floor.rotation.x = -Math.PI / 2
     this.floor.position.y = -3.4
     this.scene.add(this.floor)
     this.wake = { r: 99, x: 0, z: 0, power: 0 }
+    this.water = new Water(this.liquid.renderer, texture)
+    this.scene.add(this.water.mesh)
   }
 
   #tapes() {
@@ -323,29 +316,27 @@ export class World {
       const holder = new THREE.Group()
       holder.add(world.group)
       this.scene.add(holder)
-      const key = new THREE.PointLight(theme.accent, theme.key, 22, 1.8)
-      key.position.set(0, 5.5, 2)
-      holder.add(key)
-      return { id: person.id, name: person.name, theme, world, holder, key, phase: i * 1.37, swell: new Spring(0, 90, 11), show: new Spring(0, 34, 8), away: new Spring(0, 30), at: new THREE.Vector3() }
+      return { id: person.id, name: person.name, region: REGIONS.find(r => r.id === person.region) ?? REGIONS[0], spot: [0, 0], theme, world, holder, phase: i * 1.37, swell: new Spring(0, 90, 11), show: new Spring(0, 34, 8), away: new Spring(0, 30), at: new THREE.Vector3() }
     })
     this.byId = new Map(this.islands.map(i => [i.id, i]))
+    // One coloured lamp for all of them. The number of lights may never change: a new
+    // light makes the graphics card compile every material again, in the middle of a move.
+    this.lamp = new THREE.PointLight('#ffffff', 0, 22, 1.8)
+    this.scene.add(this.lamp)
   }
 
   #comments() {
     const roll = dice(12)
-    const per = 30
-    const count = this.islands.length * per + 60
+    const count = 150
     const g = new THREE.PlaneGeometry(1, 1)
     const cell = new Float32Array(count * 2)
     this.bits = []
     for (let i = 0; i < count; i++) {
-      const island = i < this.islands.length * per ? this.islands[Math.floor(i / per)] : null
       const length = roll(1.6, 3.6)
       cell[i * 2] = Math.floor(roll(NOISE.length))
       cell[i * 2 + 1] = length
       this.bits.push({
-        island, length, height: roll(0.22, 0.36), a: roll(TAU), r: roll(6.6, 8.4), y: roll(-2, 3.4), v: roll(0.05, 0.22) * (roll() > 0.5 ? 1 : -1), tilt: roll(-0.4, 0.4),
-        x: roll(-48, 48), z: roll(-26, 24), dash: roll(0.4, 1.8),
+        length, height: roll(0.22, 0.36), y: roll(-2, 3.4), way: roll() > 0.5 ? 1 : -1, tilt: roll(-0.4, 0.4), x: roll(-48, 48), z: roll(-26, 24), dash: roll(0.4, 1.8),
       })
     }
     g.setAttribute('cell', new THREE.InstancedBufferAttribute(cell, 2))
@@ -361,47 +352,29 @@ export class World {
   }
 
   #audience() {
-    const mesh = (geometry, material, n) => {
-      const m = new THREE.InstancedMesh(geometry, material, n)
-      m.castShadow = true
-      m.receiveShadow = true
-      m.frustumCulled = false
-      m.setColorAt(0, new THREE.Color('#fff'))
-      for (let i = 0; i < n; i++) m.setColorAt(i, new THREE.Color('#fff'))
-      this.crowd.add(m)
-      return m
-    }
     this.crowd = new THREE.Group()
     this.scene.add(this.crowd)
-    this.pawns = mesh(pawn(), new THREE.MeshStandardMaterial({ roughness: 0.35, emissive: '#ffffff', emissiveIntensity: 0.06 }), CAPACITY)
-    this.bots = mesh(box(0.2, 0.2, 0.2), new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.3 }), CAPACITY)
-    this.cards = mesh(slab(roundRect(0.42, 0.56, 0.05), 0.04, 0.012).translate(0, 0.3, 0), new THREE.MeshStandardMaterial({ roughness: 0.4 }), CARDS)
+    this.pawns = new Troupe(standee(0.46, 0.6, 0.06, 4, -0.03), CAPACITY)
+    this.bots = new Troupe(standee(0.42, 0.42, 0.04, 3, -0.5), CAPACITY)
+    this.cards = new Troupe(standee(0.5, 0.65, 0.05, 3, -0.04), CARDS)
+    this.arches = new Troupe(standee(2.12, 2.54, 0.16, 6, -0.02), 3)
+    this.crowd.add(this.pawns, this.bots, this.cards, this.arches)
     this.agents = []
     this.works = []
+    const tape = canvasTexture(512, 64, (c, w, h) => {
+      c.fillStyle = '#ff7a1a'
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = INK
+      c.font = '900 44px Archivo'
+      c.fillText('BLOCKED × BLOCKED × BLOCKED', 8, 48)
+    })
     this.gates = [0, 1, 2].map(i => {
       const g = new THREE.Group()
-      const frame = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.3, emissive: '#ffffff', emissiveIntensity: 0.4 })
-      for (const s of [-1, 1]) {
-        const post = new THREE.Mesh(box(0.16, 2.1, 0.16), frame)
-        post.position.set(s * 0.78, 1.05, 0)
-        post.castShadow = true
-        g.add(post)
-      }
-      const top = new THREE.Mesh(box(1.9, 0.2, 0.2), frame)
-      top.position.y = 2.15
-      g.add(top)
-      const veil = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2), light('#ffffff', 0.3))
-      veil.position.y = 1.05
+      const veil = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), light('#ffffff', 0.3))
+      veil.position.set(0, 0.75, -0.12)
       g.add(veil)
-      const bar = canvasTexture(512, 64, (c, w, h) => {
-        c.fillStyle = '#ff7a1a'
-        c.fillRect(0, 0, w, h)
-        c.fillStyle = INK
-        c.font = '900 44px Archivo'
-        c.fillText('BLOCKED × BLOCKED × BLOCKED', 8, 48)
-      })
       const cross = [-0.5, 0.5].map(a => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.28), new THREE.MeshBasicMaterial({ map: bar, side: THREE.DoubleSide }))
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.28), new THREE.MeshBasicMaterial({ map: tape, side: THREE.DoubleSide }))
         m.position.set(0, 1.1, 0.14 + a * 0.02)
         m.rotation.z = a
         g.add(m)
@@ -409,80 +382,48 @@ export class World {
       })
       g.visible = false
       this.crowd.add(g)
-      return { g, frame, veil, cross, show: new Spring(0, 60, 10), x: (i - 1) * GATE }
+      return { g, veil, cross, shade: new THREE.Color('#888'), show: new Spring(0, 60, 10), x: (i - 1) * GATE }
     })
+    this.#dress(this.islands[0].id)
     this.beacon = new THREE.Mesh(ring(1, 0.05, 64), glow(ACID, 1.4))
     this.beacon.rotation.x = -Math.PI / 2
     this.beacon.visible = false
     this.crowd.add(this.beacon)
   }
 
-  /** Two bands of huge type turn around the open world, one far and one near the floor. */
-  #banners() {
-    const band = (radius, height, y) => {
-      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 96, 1, true), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false }))
-      mesh.position.y = y
-      // The same print reads correctly from inside and from outside the band.
-      mesh.material.onBeforeCompile = shader => {
-        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', 'diffuseColor *= texture2D(map, gl_FrontFacing ? vec2(-vMapUv.x, vMapUv.y) : vMapUv);')
-      }
-      this.scene.add(mesh)
-      return mesh
-    }
-    this.bands = [band(17, 5.4, 5.6), band(12.5, 1.1, -2.1)]
-    this.bands[0].material.side = THREE.BackSide
-    this.bandText = null
+  /** The figures change costume with the island. */
+  #dress(id) {
+    const { person, noise, work, gate, spot, swarm } = cast(id)
+    this.swarm = swarm
+    this.pawns.dress(person, spot)
+    this.bots.dress(noise, spot)
+    this.cards.dress(work, spot)
+    this.arches.dress(gate, spot)
   }
 
-  #turn(island, env, t) {
-    const [far, near] = this.bands
-    far.visible = near.visible = env > 0.04 && Boolean(island)
-    if (!far.visible) return
-    if (this.bandText !== island.id) {
-      this.bandText = island.id
-      const write = (text, colour, back, repeat) => {
-        const map = canvasTexture(2048, 256, (c, w, h) => {
-          if (back) {
-            c.fillStyle = back
-            c.fillRect(0, 0, w, h)
-          }
-          c.fillStyle = colour
-          c.font = '900 250px Archivo'
-          const width = c.measureText(text).width
-          c.scale(w / width, 1.28)
-          c.fillText(text, 0, 190)
-        })
-        map.wrapS = THREE.RepeatWrapping
-        map.repeat.x = repeat
-        return map
-      }
-      for (const m of [far, near]) m.material.map?.dispose()
-      far.material.map = write(island.name.toUpperCase() + ' × ', island.theme.ink, null, 3)
-      near.material.map = write('WHO’S REALLY HERE? × ' + island.theme.note.toUpperCase() + ' × ', INK, island.theme.accent, 6)
-      far.material.needsUpdate = near.material.needsUpdate = true
-    }
-    const { x, z } = island.holder.position
-    far.position.set(x, 5.6, z)
-    near.position.set(x, -2.1, z)
-    far.rotation.set(0.05, t * 0.045, 0.04)
-    near.rotation.set(-0.07, -t * 0.09, 0.05)
-    far.scale.setScalar(1.6 - clamp(env, 0, 1.1) * 0.6)
-    near.scale.setScalar(1.9 - clamp(env, 0, 1.1) * 0.9)
-    far.material.opacity = clamp(env) * 0.9
-    near.material.opacity = clamp(env * 1.4 - 0.4)
+  /** Puts a creator's photo on their island, or takes it down. */
+  face(id, image) {
+    const island = this.byId.get(id)
+    if (island) hang(island.world, island.theme, image)
   }
 
   /* ---------------------------------------------------------------- state */
 
-  go(stage, id = this.active) {
+  /** `look` says how deep the map is open: 0 all regions, 1 one region, 2 one island. */
+  go(stage, id = this.active, look = this.look) {
     this.stage = stage
-    if (stage === 'map') this.hover = null
+    this.look = look
+    this.pan.x = this.pan.z = 0
+    if (stage === 'map' || stage === 'home') this.hover = this.zone = null
     if (id) this.active = id
     this.env.goal = stage === 'inside' ? 1 : 0
-    this.burst.goal = stage === 'inside' ? 1 : 0
+    this.flood.goal = stage === 'home' ? 0 : 1
+    if (stage === 'home') this.born = null
+    else this.born ??= this.clock ?? 0
     if (stage !== 'inside') this.#empty()
     const island = this.byId.get(this.active)
-    if (island && stage !== 'map') this.ripple(island.at.x, island.at.z)
+    if (stage === 'door') this.prepare(id)
+    if (island && (stage === 'door' || stage === 'inside')) this.ripple(island.at.x, island.at.z)
   }
 
   ripple(x, z) {
@@ -516,6 +457,7 @@ export class World {
       const order = Array.from({ length: Math.min(m.works, CARDS) }, (_, i) => [roll(), origin(i)]).sort((a, b) => a[0] - b[0])
       this.works = order.map(([r, kind], i) => ({ kind, i, r, size: 0, drop: new Spring(0, 40, 7), shade: new THREE.Color('#888') }))
       this.crowd.position.copy(island.holder.position)
+      this.#dress(island.id)
     }
     this.#arrange()
   }
@@ -530,6 +472,7 @@ export class World {
       a.kept = kept(a)
       a.wait = a.delay + Math.random() * 0.25
     })
+    const gone = new Set(this.agents.filter(a => a.goal.y < -2))
     const spiral = (n, gap) => [Math.sqrt(n + 0.5) * gap * Math.cos(n * 2.39996), Math.sqrt(n + 0.5) * gap * Math.sin(n * 2.39996)]
 
     if (this.step === 0) {
@@ -560,7 +503,7 @@ export class World {
         }
         const [x, z] = spots[agent.kind]
         const [dx, dz] = spiral(n, kept(agent) ? 0.2 : 0.17)
-        agent.goal.set(x + dx, kept(agent) ? 0.06 : 1.5 + (n % 5) * 0.24, z + dz)
+        agent.goal.set(x + dx, kept(agent) ? 0.06 : 2.5 + (n % 5) * 0.24, z + dz)
       })
     } else if (this.step === 2) {
       // The market is other people's work. This audience waits at the edge.
@@ -587,6 +530,12 @@ export class World {
       })
       scatter(outside, agent => agent.goal.set(agent.goal.x * 1.6, -5, agent.goal.z))
     }
+    // Figures that were out of sight come back where they belong, not across the screen.
+    for (const a of gone) if (a.goal.y > -2) {
+      a.p.copy(a.goal).y -= 0.8
+      a.v.set(0, 0, 0)
+      a.size = 0
+    }
   }
 
   /* ---------------------------------------------------------------- frame */
@@ -596,15 +545,20 @@ export class World {
     this.height = height
     this.portrait = width < height * 0.82
     this.camera.aspect = width / height
+    this.water.resize(this.liquid.target.width, this.liquid.target.height)
+    for (const region of REGIONS) {
+      const members = this.islands.filter(i => i.region === region)
+      members.forEach((island, n) => { island.spot = place(region, n, members.length, this.portrait) })
+    }
   }
 
   update(dt) {
     const still = this.still
     this.time += still ? 0 : dt
     this.clock = (this.clock ?? 0) + dt
-    const t = this.time
+    const t = (CLOCK.value = this.time)
     const env = this.env.step(dt, still)
-    const burst = this.burst.step(dt, still)
+    const flood = this.flood.step(dt, still)
     const island = this.byId.get(this.active)
     this.#place(dt, t, env)
     this.#camera(dt, island, t)
@@ -619,146 +573,220 @@ export class World {
     this.sky.material.uniforms.env.value = clamp(env)
     this.sky.material.uniforms.time.value = t
     this.sky.position.copy(this.camera.position)
-    const home = island && env > 0.02 ? island.holder.position : { x: 0, y: 0, z: 0 }
     const focus = clamp(env)
-    this.sun.target.position.set(home.x * focus, 0, home.z * focus)
+    const home = { x: this.cam.x, z: this.cam.z }
+    this.sun.target.position.set(home.x, 0, home.z)
     const from = theme?.sunAt ?? [-4, 9, 6]
-    this.sun.position.set(home.x * focus + lerp(-14, from[0] * 2.4, focus), lerp(44, from[1] * 2.4, focus), home.z * focus + lerp(18, from[2] * 2.4, focus))
-    const reach = lerp(34, 9.5, focus)
+    this.sun.position.set(home.x + lerp(-14, from[0] * 2.4, focus), lerp(44, from[1] * 2.4, focus), home.z + lerp(18, from[2] * 2.4, focus))
+    const reach = lerp(clamp(this.cam.dist * 0.42, 14, 70), 9.5, focus)
     const s = this.sun.shadow.camera
-    if (Math.abs(s.right - reach) > 0.05) {
+    if (Math.abs(s.right - reach) > 0.2) {
       Object.assign(s, { left: -reach, right: reach, top: reach, bottom: -reach })
       s.updateProjectionMatrix()
     }
 
     // The map.
-    const f = this.floor.material.uniforms
-    f.time.value = t
-    f.env.value = clamp(env * 1.15)
-    this.floor.visible = env < 0.9
     this.wake.r += dt * 26
     this.wake.power *= Math.exp(-dt * 1.1)
+    this.floor.visible = flood < 0.97
+    const f = this.floor.material.uniforms
+    const w = this.water.uniforms
+    f.time.value = w.time.value = t
     f.wake.value.set(this.wake.x, this.wake.z, this.wake.r, still ? 0 : this.wake.power)
-    this.tapes.forEach(({ mesh, map, speed }) => {
+    w.wake.value.copy(f.wake.value)
+    w.flood.value = flood
+    w.env.value = clamp(env)
+    w.eye.value.copy(this.camera.position)
+    w.sun.value.copy(this.sun.position).sub(this.sun.target.position).normalize()
+    if (theme) w.horizon.value.set(theme.sky[1]).lerp(new THREE.Color(theme.sky[2]), 0.35)
+    this.water.mesh.visible = flood > 0.02
+    this.tapes.forEach(({ mesh, map, speed }, i) => {
       map.offset.x -= still ? 0 : speed * dt * 6
-      mesh.material.opacity = clamp(1 - env * 1.2)
-      mesh.visible = env < 0.85
+      mesh.position.y = -flood * 3
+      mesh.material.opacity = clamp(1.15 - flood * (1.5 + i * 0.25))
+      mesh.visible = flood < 0.9
     })
-    this.#drift(t, env, burst)
-    this.#turn(island, env, t)
+    const far = this.stage === 'map' && this.look.level === 0 && !this.look.quiet ? 1 : 0
+    this.coast = lerp(this.coast ?? 0, far * clamp(flood * 3 - 2), still ? 1 : Math.min(1, dt * 6))
+    REGIONS.forEach((region, i) => {
+      const [x, z] = this.portrait ? region.tall : region.at
+      const u = w.zone.value[i]
+      u.set(x, z, this.portrait ? 18.5 : 29, lerp(u.w, this.coast * (this.zone === region.id ? 2.2 : 0.7), still ? 1 : Math.min(1, dt * 9)))
+    })
+    this.#drift(t, flood)
     this.#people(dt, t, still)
+    // Shadows keep the pace of the paper. Only a moving crowd or camera needs more.
+    this.tick = (this.tick ?? 0) + dt
+    const lively = this.flying || (this.crowd.visible && this.restless)
+    if (this.tick > (lively ? 0.03 : 0.12)) {
+      this.tick = 0
+      this.liquid.renderer.shadowMap.needsUpdate = true
+    }
   }
 
   #place(dt, t, env) {
-    // On a phone the islands stand closer together, so they are a little smaller until one opens.
-    this.pack = this.portrait && this.stage === 'map' ? lerp(this.pack ?? 0.76, 0.76, Math.min(1, dt * 5)) : lerp(this.pack ?? 1, 1, this.still ? 1 : Math.min(1, dt * 5))
-    const spots = this.floor.material.uniforms.spots.value
+    const lit = this.byId.get(this.stage === 'map' ? this.hover ?? this.look.id : this.active)
+    if (lit && this.lamp.owner !== lit) {
+      // The lamp dims, moves and comes back on.
+      this.lamp.intensity *= Math.exp(-dt * 14)
+      if (this.lamp.intensity < 0.05 || this.still) {
+        this.lamp.owner = lit
+        this.lamp.color.set(lit.theme.accent)
+        this.lamp.position.set(lit.spot[0], 4.5, lit.spot[1] + 4)
+      }
+    } else this.lamp.intensity = lerp(this.lamp.intensity, lit ? lit.theme.key * 1.4 : 0, Math.min(1, dt * 6))
+    const front = this.byId.get(this.active)
     this.islands.forEach((island, i) => {
       const { theme, holder, phase } = island
-      const [x, z] = this.portrait ? theme.tall : theme.map
-      const open = this.active === island.id && this.stage !== 'map'
-      const matched = !this.filter || this.filter.has(island.id)
-      island.swell.goal = this.hover === island.id && this.stage === 'map' ? 1 : 0
-      // The empty room comes first, then the islands surface one after another.
-      const surfaced = this.still || this.stage !== 'map' || this.clock > 1.25 + i * 0.16
-      island.show.goal = !surfaced ? 0 : matched ? 1 : 0.42
-      island.away.goal = this.stage !== 'map' && !open ? 1 : 0
+      const [x, z] = island.spot
+      const open = this.active === island.id && this.stage !== 'map' && this.stage !== 'home'
+      island.swell.goal = this.stage === 'map' && (this.hover === island.id || (this.look.level === 0 && this.zone === island.region.id)) ? 1 : 0
+      // The sea comes first, then the islands surface one after another.
+      const surfaced = this.stage !== 'home' && (this.still || open || this.clock - this.born > 0.85 + i * 0.09)
+      island.show.goal = surfaced ? 1 : 0
+      // Neighbours that stand between the camera and the open island step aside.
+      const near = this.stage === 'door' ? front : this.stage === 'map' && this.look.level === 2 ? this.byId.get(this.look.id) : null
+      const blocks = near && near !== island && (this.portrait || (z > near.spot[1] + 4 && Math.abs(x - near.spot[0]) < 26))
+      island.away.goal = !open && (this.stage === 'inside' || blocks) ? 1 : 0
       const swell = island.swell.step(dt, this.still)
       const show = island.show.step(dt, this.still)
       const away = island.away.step(dt, this.still)
-      const bob = open ? 0 : Math.sin(t * 0.8 + phase) * 0.28
+      const bob = open && this.stage === 'inside' ? 0 : Math.sin(t * 0.8 + phase) * 0.1
       island.at.set(x, 0, z)
-      holder.position.set(x, bob + swell * 0.9 - away * 3 - (1 - show) * 2, z)
-      holder.rotation.y = open ? 0 : Math.sin(t * 0.22 + phase) * 0.12 + swell * 0.1
+      holder.position.set(x, bob + swell * 0.25 - away * 4 - (1 - show) * 2.4, z)
+      holder.rotation.y = open ? 0 : Math.sin(t * 0.22 + phase) * 0.05
+      holder.rotation.x = open ? 0 : Math.sin(t * 0.7 + phase) * 0.012
+      holder.rotation.z = open ? 0 : Math.cos(t * 0.6 + phase) * 0.014
       // The other islands shrink away while one world takes over.
-      const room = this.active === island.id ? 1 : clamp(1 - env * 1.7)
-      holder.scale.setScalar(Math.max(0.001, theme.size * show * room * (1 + swell * 0.09) * this.pack))
-      holder.visible = room > 0
-      island.key.intensity = theme.key * (1 + swell)
-      if (holder.visible) island.world.update(t + phase * 4, this.still ? 0 : dt, open || swell > 0.1 || this.stage === 'map')
-      spots[i]?.set(x, z, 6 * theme.size * show, 1)
+      const room = this.active === island.id ? 1 : clamp(1 - env * 1.7) * clamp(1.08 - away * 1.08)
+      holder.scale.setScalar(Math.max(0.001, theme.size * show * room * (1 + swell * 0.05)))
+      holder.visible = room > 0 && show > 0.01
+      // Seen from above the pieces lean back, at eye level they stand up.
+      if (holder.visible) island.world.update(t + phase * 4, dt, { up: show, lean: clamp((this.view.el - 0.36) * 0.75, 0.1, 0.52), size: lerp(1.3, 1.06, clamp(env)), still: this.still })
+      this.water.island(i, theme, x, z, 6.1 * holder.scale.x, clamp(show) * room)
     })
   }
 
-  #camera(dt, island, t) {
-    const { cam } = this
-    const look = this.still ? { x: 0, y: 0 } : this.pointer
-    const aspect = this.width / this.height
-    let shiftX = 0
-    let shiftY = 0
-    if (this.stage === 'map' || !island) {
-      const reach = this.portrait ? 1 : 0
-      const limitX = reach ? 8 : 20
-      const limitZ = reach ? 20 : 11
-      this.pan.x.goal = clamp(this.pan.x.goal, -limitX, limitX)
-      this.pan.z.goal = clamp(this.pan.z.goal, -limitZ, limitZ)
-      this.zoom.goal = clamp(this.zoom.goal, 0.5, 1.3)
-      const wide = 64 / (2 * Math.tan((30 * Math.PI) / 360) * aspect)
-      const base = this.portrait ? 27 / (2 * Math.tan((30 * Math.PI) / 360) * aspect) : Math.max(wide, 75)
-      cam.x.goal = this.pan.x.goal + look.x * 1.6
-      cam.y.goal = 0
-      cam.z.goal = this.pan.z.goal + (this.portrait ? 1.5 : 2.6) + look.y * 1.2
-      cam.dist.goal = Math.log(base * this.zoom.goal)
-      cam.az.goal = look.x * 0.05
-      cam.el.goal = this.portrait ? 1.06 : 0.99
-      cam.fov.goal = 30
-    } else {
-      const [x, z] = this.portrait ? island.theme.tall : island.theme.map
-      const size = island.theme.size
-      const inside = this.stage === 'inside'
-      const view = inside ? VIEWS[this.step] : { az: -0.46, el: 0.5, dist: 33, y: 1.5 }
-      const fit = this.portrait ? 1.5 : Math.max(1, 1.25 / Math.min(aspect, 1.5))
-      cam.x.goal = x
-      cam.y.goal = view.y * size
-      cam.z.goal = z + 0.4
-      cam.dist.goal = Math.log(view.dist * size * fit * (this.portrait && inside ? 1.12 : 1))
-      cam.az.goal = view.az + look.x * 0.09 + (inside ? Math.sin(t * 0.13) * 0.05 : 0)
-      cam.el.goal = view.el - look.y * 0.05
-      cam.fov.goal = inside ? 36 : 30
-      if (this.portrait) shiftY = inside ? 0.31 : 0.2
-      else shiftX = inside ? -0.235 : -0.17
+  /** Where the camera has to be for the current stage, so that everything that matters is in the picture. */
+  #pose(island) {
+    const { level, region, id } = this.look
+    const inside = this.stage === 'inside'
+    const narrow = this.portrait
+    if (this.stage === 'home') {
+      const across = narrow ? 24 : 62
+      return { x: 0, y: 0, z: 1, dist: across / (2 * Math.tan(Math.PI / 12) * (this.width / this.height)), az: 0, el: 1.12, fov: 30, shiftX: 0, shiftY: 0 }
     }
-    cam.shiftX.goal = shiftX
-    cam.shiftY.goal = shiftY
-    for (const spring of Object.values(cam)) spring.step(dt, this.still)
-    const dist = Math.exp(cam.dist.x)
-    const flat = Math.cos(cam.el.x) * dist
-    this.camera.position.set(cam.x.x + Math.sin(cam.az.x) * flat, cam.y.x + Math.sin(cam.el.x) * dist, cam.z.x + Math.cos(cam.az.x) * flat)
-    this.camera.up.set(0, 1, 0)
-    this.camera.lookAt(cam.x.x, cam.y.x, cam.z.x)
-    // Lean into the turn while flying.
-    this.camera.rotateZ(clamp(cam.az.v * 0.06, -0.12, 0.12))
-    this.camera.fov = cam.fov.x + clamp(Math.abs(cam.dist.v) * 3, 0, 9)
-    this.camera.setViewOffset(this.width, this.height, cam.shiftX.x * this.width, cam.shiftY.x * this.height, this.width, this.height)
-    this.camera.updateProjectionMatrix()
-    this.camera.updateMatrixWorld()
-    this.speed = this.still ? 0 : Math.abs(cam.dist.v)
+    if (inside || this.stage === 'door') {
+      const [x, z] = island.spot
+      const k = island.theme.size
+      const view = inside ? VIEWS[this.step] : { az: -0.3, el: 0.46 }
+      const size = { x: [-6 * k, 6 * k], y: [0, (inside ? 6.3 : 7.2) * k], z: [-4 * k, 4.6 * k], back: -0.8 }
+      return this.#fit([x, view.y ?? 1.4, z + 0.3], size, { ...view, fov: inside ? 34 : 30 }, this.free)
+    }
+    // The map: everything, one region, one island.
+    const spots = level === 2 ? [this.byId.get(id).spot] : this.islands.filter(i => level === 0 || i.region.id === region).map(i => i.spot)
+    const xs = spots.map(s => s[0])
+    const zs = spots.map(s => s[1])
+    const mid = list => (Math.min(...list) + Math.max(...list)) / 2
+    const c = [mid(xs), 0, mid(zs)]
+    const pad = [narrow ? 7 : 9, narrow ? 6.6 : 8, 6.6][level]
+    const size = { x: [Math.min(...xs) - c[0] - pad, Math.max(...xs) - c[0] + pad], y: [0, [3, 7, 7.2][level]], z: [Math.min(...zs) - c[2] - pad * 0.8, Math.max(...zs) - c[2] + pad * (level === 0 ? 1.05 : 0.8)], back: Math.max(...zs) - c[2] - 0.8 }
+    const rect = narrow
+      ? [{ l: 0.03, r: 0.97, t: 0.13, b: 0.89 }, { l: 0.02, r: 0.98, t: 0.18, b: 0.86 }, { l: 0.03, r: 0.97, ...this.middle }][level]
+      : [{ l: 0.03, r: 0.97, t: 0.09, b: 0.97 }, { l: 0.05, r: 0.95, t: 0.11, b: 0.88 }, { l: 0.14, r: 0.86, ...this.middle }][level]
+    return this.#fit(c, size, { az: [0, 0, -0.16][level], el: [1.1, 0.96, 0.6][level], fov: 30 }, rect)
   }
 
-  #drift(t, env, burst) {
-    const at = new THREE.Object3D()
-    const open = this.stage !== 'map' ? this.active : null
-    this.comments.visible = env < 0.97
-    if (!this.comments.visible) return
-    this.comments.material.uniforms.fade.value = clamp(1.3 - env * 1.4)
-    this.bits.forEach((bit, i) => {
-      const { island } = bit
-      if (island) {
-        const here = island.holder
-        const out = island.id === open ? burst : 0
-        const size = island.theme.size * island.show.x
-        const a = bit.a + t * bit.v
-        const r = (bit.r + island.swell.x * 0.9) * size + out * 26
-        at.position.set(here.position.x + Math.cos(a) * r, here.position.y + bit.y + out * bit.y * 3, here.position.z + Math.sin(a) * r * 0.92)
-        at.scale.set(bit.length * size, bit.height * size, 1).multiplyScalar(open && island.id !== open ? 0.001 : 1)
-        at.quaternion.copy(this.camera.quaternion)
-        at.rotateZ(bit.tilt * 0.4 + out * 2 * bit.tilt)
-      } else {
-        const x = ((bit.x + t * bit.dash * (bit.v > 0 ? 1 : -1) + 148) % 100) - 48
-        at.position.set(x, -2.6 + bit.y * 0.18, bit.z)
-        at.rotation.set(-Math.PI / 2, 0, bit.tilt * 0.35)
-        at.scale.set(bit.length * 1.5, bit.height * 1.6, 1)
+  /** Finds the distance and the shift that place a box exactly inside a part of the screen. */
+  #fit([x, y, z], size, { az, el, fov }, rect) {
+    const eye = this.probe
+    const aspect = this.width / this.height
+    eye.aspect = aspect
+    eye.fov = fov
+    eye.updateProjectionMatrix()
+    let dist = 40
+    let box = null
+    for (let i = 0; i < 6; i++) {
+      eye.position.set(x + Math.sin(az) * Math.cos(el) * dist, y + Math.sin(el) * dist, z + Math.cos(az) * Math.cos(el) * dist)
+      eye.lookAt(x, y, z)
+      eye.updateMatrixWorld()
+      box = [9, -9, 9, -9]
+      for (const dx of size.x) for (const dy of size.y) for (let dz of size.z) {
+        // Tall things stand at the back, so only the ground reaches the front edge.
+        if (dy && size.back !== undefined) dz = Math.min(dz, size.back)
+        tmp.set(x + dx, dy, z + dz).project(eye)
+        const u = tmp.x * 0.5 + 0.5
+        const v = 0.5 - tmp.y * 0.5
+        box = [Math.min(box[0], u), Math.max(box[1], u), Math.min(box[2], v), Math.max(box[3], v)]
       }
+      if (i < 5) dist *= Math.max((box[1] - box[0]) / (rect.r - rect.l), (box[3] - box[2]) / (rect.b - rect.t))
+    }
+    return { x, y, z, dist, az, el, fov, shiftX: (box[0] + box[1] - rect.l - rect.r) / 2, shiftY: (box[2] + box[3] - rect.t - rect.b) / 2 }
+  }
+
+  /**
+   * One flight, one curve. The centre moves in step with the zoom, so the place we are
+   * going to drifts straight to its spot and never leaves the picture on the way.
+   */
+  #camera(dt, island, t) {
+    const { cam, flight, drag, lean, look } = this
+    const { l, r, t: top, b } = this.free
+    const roomy = this.stage === 'door' || this.stage === 'inside'
+    const key = [this.stage, roomy ? [this.active, this.step, l, r, top, b] : [look.level, look.region, look.id, look.level === 2 && this.middle.t + this.middle.b], this.width, this.height].join()
+    if (key !== flight.key) {
+      const resized = flight.stage === this.stage && flight.level === look.level && flight.active === look.id + this.active + look.region && flight.step === this.step && !this.free.late
+      const goal = this.#pose(island)
+      const hurry = flight.t < 1
+      const time = this.still || !flight.key || resized ? 0.001 : this.stage === 'map' && flight.stage === 'map' ? 0.62 : this.stage === 'inside' && flight.stage === 'inside' ? 0.85 : flight.stage === 'home' ? 1.5 : 1.05
+      Object.assign(flight, { from: { ...cam }, goal, t: 0, time, hurry, key, stage: this.stage, level: look.level, step: this.step, active: look.id + this.active + look.region })
+      drag.x.set(0)
+      drag.z.set(0)
+    }
+    flight.t = Math.min(1, flight.t + dt / flight.time)
+    const k = flight.t ** 0.8
+    const e = flight.hurry ? 1 - (1 - flight.t) ** 3 : k * k * k * (k * (k * 6 - 15) + 10)
+    const { from, goal } = flight
+    const before = cam.dist
+    const dist = Math.exp(lerp(Math.log(from.dist), Math.log(goal.dist), e))
+    const gap = from.dist - goal.dist
+    const along = Math.abs(gap) / Math.max(from.dist, goal.dist) > 0.08 ? (from.dist - dist) / gap : e
+    for (const axis of ['x', 'y', 'z']) cam[axis] = lerp(from[axis], goal[axis], along)
+    for (const name of ['az', 'el', 'fov', 'shiftX', 'shiftY']) cam[name] = lerp(from[name], goal[name], e)
+    cam.dist = dist
+    this.flying = flight.t < 1
+
+    // Small live movements on top: dragging the map, and a lean towards the pointer.
+    drag.x.goal = this.pan.x
+    drag.z.goal = this.pan.z
+    lean.x.goal = this.still ? 0 : this.pointer.x
+    lean.y.goal = this.still ? 0 : this.pointer.y
+    for (const spring of [drag.x, drag.z, lean.x, lean.y]) spring.step(dt, this.still)
+    cam.x += drag.x.x * (flight.t === 1 ? 1 : 0)
+    cam.z += drag.z.x * (flight.t === 1 ? 1 : 0)
+    const az = cam.az + lean.x.x * (roomy ? 0.06 : 0.035) + (this.stage === 'inside' ? Math.sin(t * 0.13) * 0.03 : 0)
+    const el = cam.el - lean.y.x * 0.025
+    this.view = { az, el }
+    const flat = Math.cos(el) * cam.dist
+    this.camera.position.set(cam.x + Math.sin(az) * flat, cam.y + Math.sin(el) * cam.dist, cam.z + Math.cos(az) * flat)
+    this.camera.up.set(0, 1, 0)
+    this.camera.lookAt(cam.x, cam.y, cam.z)
+    this.camera.fov = cam.fov
+    this.camera.setViewOffset(this.width, this.height, cam.shiftX * this.width, cam.shiftY * this.height, this.width, this.height)
+    this.camera.updateProjectionMatrix()
+    this.camera.updateMatrixWorld()
+    this.speed = this.still || !dt ? 0 : Math.abs(Math.log(cam.dist / before)) / dt
+  }
+
+  #drift(t, flood) {
+    this.comments.visible = flood < 0.8
+    if (!this.comments.visible) return
+    const at = new THREE.Object3D()
+    this.comments.material.uniforms.fade.value = clamp(1.1 - flood * 1.7)
+    this.bits.forEach((bit, i) => {
+      const x = ((bit.x + t * bit.dash * bit.way + 148) % 100) - 48
+      at.position.set(x, -2.6 + bit.y * 0.18 - flood * 2, bit.z)
+      at.rotation.set(-Math.PI / 2, 0, bit.tilt * 0.35)
+      at.scale.set(bit.length * 1.5, bit.height * 1.6, 1)
       at.updateMatrix()
       this.comments.setMatrixAt(i, at.matrix)
     })
@@ -775,10 +803,16 @@ export class World {
       this.crowd.scale.setScalar(theme.size)
     }
     const at = new THREE.Object3D()
+    at.rotation.order = 'YXZ'
     const tint = new THREE.Color()
-    const lit = this.step === 2 ? '#e6e6dc' : ACID
+    const lit = this.step === 2 ? ['#e6e6dc', '#d2d2c6', '#f6f6ee'] : [ACID, '#aee80c', '#dcff62']
+    // Card faces the room and leans back when it is seen from above.
+    const turn = this.view.az
+    const lean = clamp((this.view.el - 0.3) * 0.8, 0.04, 0.5)
+    const beat = still ? 0 : Math.floor(t * 8)
     const h = Math.min(dt, 0.033)
     let alive = 0
+    let moving = 0
     this.agents.forEach((a, i) => {
       a.wait = Math.max(0, (a.wait ?? 0) - dt)
       const person = a.kind === 'reader' || a.kind === 'prompt'
@@ -791,28 +825,39 @@ export class World {
         a.v.y += ((goal.y + hop - a.p.y) * 34 - a.v.y * 7) * h
         a.v.z += ((goal.z - a.p.z) * 26 - a.v.z * 7.5) * h
         a.p.addScaledVector(a.v, h)
+        moving = Math.max(moving, Math.abs(a.v.x) + Math.abs(a.v.y) + Math.abs(a.v.z))
       }
-      const want = a.leaving || a.goal.y < -2 ? 0 : 1
+      const want = a.leaving || a.goal.y < -2 ? 0 : this.step === 0 ? 1.04 : 1.36
       a.size += (want - a.size) * (still ? 1 : Math.min(1, dt * (a.wait ? 0.5 : 5)))
       if (a.size > 0.01) alive++
       const idle = still ? 0 : a.kept ? Math.max(0, Math.sin(t * 2.6 + a.spin * 2)) ** 10 * 0.12 : Math.sin(t * 2 + a.spin) * 0.07
       at.position.set(a.p.x, a.p.y + idle, a.p.z)
-      at.rotation.set(0, a.spin, 0)
-      if (!a.kept) at.rotation.set(t * 1.3 + a.spin, t * 0.9, a.spin)
-      tint.set(a.kind === 'prompt' ? '#ff9a3d' : a.kept ? (a.kind === 'reader' ? (a.r > 0.72 ? theme.accent : lit) : '#ffffff') : '#5b5b58')
+      at.rotation.set(-lean, turn + (a.r - 0.5) * 0.5, 0)
+      if (!a.kept && person) at.rotation.z = Math.sin(t * 1.4 + a.spin) * 0.35
+      else if (!a.kept && this.swarm) {
+        // Insects, gulls and invaders hover in small jumps.
+        at.position.x += Math.sin(beat * 1.7 + a.spin * 5) * 0.06
+        at.position.y += Math.cos(beat * 1.3 + a.spin * 7) * 0.06
+        at.rotation.z = Math.sin(beat * 0.5 + a.spin) * 0.3
+      } else if (!a.kept) at.rotation.z = t * (a.r - 0.5) * 1.6 + a.spin
+      tint.set(a.kind === 'prompt' ? (a.kept ? '#ff9a3d' : '#a8764d') : a.kept ? (a.kind === 'reader' ? lit[Math.floor(a.r * 3)] : '#ffffff') : '#8b8b82')
       a.shade.lerp(tint, still ? 1 : Math.min(1, dt * 5))
       const size = Math.max(a.size, 0.0001)
       at.scale.setScalar(person ? size : 0.0001)
       at.updateMatrix()
       this.pawns.setMatrixAt(i, at.matrix)
       this.pawns.setColorAt(i, a.shade)
-      if (!person) at.position.y += 0.12
+      this.pawns.poses.setX(i, Math.floor(a.r * 2.999))
+      if (!person) at.position.y += 0.24
       at.scale.setScalar(person ? 0.0001 : size * 1.1)
       at.updateMatrix()
       this.bots.setMatrixAt(i, at.matrix)
       this.bots.setColorAt(i, a.shade)
+      this.bots.poses.setX(i, this.swarm ? (beat + i) % 2 : i % 2)
     })
-    this.pawns.count = this.bots.count = this.agents.length
+    this.restless = moving > 0.4
+    this.pawns.flush(this.agents.length)
+    this.bots.flush(this.agents.length)
 
     // Market cards: generated works fall flat when they are left out.
     const showing = this.step === 2 && this.stage === 'inside'
@@ -824,37 +869,39 @@ export class World {
       const drop = w.drop.step(dt, still)
       const rows = Math.ceil(this.works.length / columns)
       at.position.set(((i % columns) - (columns - 1) / 2) * 0.56, 0.04 - Math.max(0, drop) * 0.02, 0.1 + (Math.floor(i / columns) - rows / 2) * 0.46 + 1.7)
-      at.rotation.set(-drop * 1.5, (w.r - 0.5) * 0.3, 0)
+      at.rotation.set(-lerp(lean, 1.5, drop), turn * 0.6 + (w.r - 0.5) * 0.24, 0)
       at.scale.setScalar(Math.max(0.0001, w.size * (w.kind === 'generated' ? 1 : 1.05)))
       at.updateMatrix()
       this.cards.setMatrixAt(i, at.matrix)
-      tint.set({ generated: drop > 0.4 ? '#2c2c2b' : '#ff7a1a', assisted: '#ffd43b', unknown: '#8f8f88', documented: ACID }[w.kind])
+      tint.set({ generated: drop > 0.4 ? '#4a4a46' : '#ff7a1a', assisted: '#ffd43b', unknown: '#8f8f88', documented: ACID }[w.kind])
       w.shade.lerp(tint, still ? 1 : Math.min(1, dt * 7))
       this.cards.setColorAt(i, w.shade)
+      this.cards.poses.setX(i, w.r > 0.5 ? 1 : 0)
     })
-    this.cards.count = this.works.length
-    for (const m of [this.pawns, this.bots, this.cards]) {
-      m.instanceMatrix.needsUpdate = true
-      m.instanceColor.needsUpdate = true
-    }
+    this.cards.flush(this.works.length)
 
     const choosing = this.step === 3 && this.stage === 'inside'
     this.gates.forEach((gate, i) => {
       const option = this.result?.options[i]
       gate.show.goal = choosing && option ? 1 : 0
       const s = gate.show.step(dt, still)
-      gate.g.visible = s > 0.01
-      if (!gate.g.visible || !option) return
+      gate.g.visible = s > 0.01 && Boolean(option)
+      at.position.set(gate.x, 0, 1.4)
+      at.rotation.set(-lerp(1.5, lean * 0.35, clamp(s, 0, 1.1)), 0, 0)
+      at.scale.setScalar(gate.g.visible ? 1 : 0.0001)
+      at.updateMatrix()
+      this.arches.setMatrixAt(i, at.matrix)
+      if (!gate.g.visible) return
       const chosen = this.pick === i
-      gate.g.position.set(gate.x, 0, 1.4)
-      gate.g.scale.set(1, Math.max(0.001, s), 1)
-      gate.frame.color.set(option.blocked ? '#3a3a38' : chosen ? ACID : theme.accent)
-      gate.frame.emissive.copy(gate.frame.color)
-      gate.frame.emissiveIntensity = chosen ? 1.1 : 0.25
+      gate.g.position.copy(at.position)
+      gate.g.rotation.copy(at.rotation)
+      gate.shade.lerp(tint.set(option.blocked ? '#77776f' : chosen ? ACID : '#e6e6dc'), still ? 1 : Math.min(1, dt * 8))
+      this.arches.setColorAt(i, gate.shade)
       gate.veil.visible = !option.blocked
       gate.veil.material.color.set(chosen ? ACID : theme.accent).multiplyScalar(chosen ? 0.55 + Math.sin(t * 3) * 0.12 : 0.16)
       gate.cross.forEach(c => { c.visible = Boolean(option.blocked) })
     })
+    this.arches.flush(choosing || this.gates.some(g => g.g.visible) ? 3 : 0)
     this.beacon.visible = this.step === 4 && this.stage === 'inside'
     if (this.beacon.visible) {
       const k = still ? 0.5 : (t * 0.45) % 1
@@ -868,12 +915,57 @@ export class World {
     }
   }
 
+  /**
+   * Draws everything once behind the loading screen: every picture is uploaded and every
+   * shader compiled before the first visible frame, so no transition has to wait for them.
+   */
+  warm(draw) {
+    const { renderer } = this.liquid
+    this.update(0.001)
+    const culled = []
+    this.scene.traverse(o => {
+      if (o.material?.map) renderer.initTexture(o.material.map)
+      if (o.frustumCulled) {
+        o.frustumCulled = false
+        culled.push(o)
+      }
+    })
+    this.water.uniforms.flood.value = 0.6
+    this.water.mesh.visible = this.crowd.visible = true
+    for (const { holder, world } of this.islands) {
+      holder.visible = true
+      holder.scale.setScalar(1)
+      world.items.forEach(i => { i.pivot.visible = true })
+    }
+    for (const troupe of [this.pawns, this.bots, this.cards, this.arches]) troupe.flush(1)
+    this.gates.forEach(({ g }) => { g.visible = true })
+    this.beacon.visible = true
+    renderer.shadowMap.needsUpdate = true
+    draw()
+    const gl = renderer.getContext()
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+    culled.forEach(o => { o.frustumCulled = true })
+    this.gates.forEach(({ g }) => { g.visible = false })
+    this.beacon.visible = false
+  }
+
+  /** Prints the figures of one island ahead of time. */
+  prepare(id) {
+    const { person, noise, work, gate } = cast(id)
+    for (const sheet of [person, noise, work, gate]) this.liquid.renderer.initTexture(sheet)
+  }
+
+  /** The reflection is drawn first, because the sea uses it. */
+  reflect() {
+    if (this.water.mesh.visible) this.water.reflect(this.scene, this.camera, this.hidden)
+  }
+
   /** Where an island sits on screen, in CSS pixels. */
   frame(island) {
     const { theme, holder } = island
     const scale = holder.scale.x
     tmp.copy(holder.position)
-    tmp.y += theme.height * 0.55 * scale
+    tmp.y += theme.height * 0.4 * scale
     const depth = tmp.distanceTo(this.camera.position)
     tmp.project(this.camera)
     const px = this.height / (2 * Math.tan((this.camera.fov * Math.PI) / 360)) / depth
@@ -881,10 +973,31 @@ export class World {
     return { x: (tmp.x * 0.5 + 0.5) * this.width, y: (0.5 - tmp.y * 0.5) * this.height, w: r * theme.lens.w, h: r * theme.lens.h * 0.9, px }
   }
 
+  /** Where a region sits on screen, in CSS pixels. */
+  zoneFrame(region) {
+    const [x, z] = this.portrait ? region.tall : region.at
+    const corner = (dx, dz) => {
+      tmp.set(x + dx, 0, z + dz).project(this.camera)
+      return { x: (tmp.x * 0.5 + 0.5) * this.width, y: (0.5 - tmp.y * 0.5) * this.height }
+    }
+    return { ...corner(0, 0), low: corner(0, this.portrait ? 18 : 20).y }
+  }
+
+  /** The region or island closest to a point on the sea. */
+  nearest(list, { x, z }) {
+    let best = null
+    for (const item of list) {
+      const [a, b] = item.spot ?? (this.portrait ? item.tall : item.at)
+      const d = Math.hypot(a - x, b - z)
+      if (!best || d < best.d) best = { item, d }
+    }
+    return best
+  }
+
   /** The point on the map under the pointer. */
   ground(x, y) {
     const ray = new THREE.Vector3((x / this.width) * 2 - 1, 1 - (y / this.height) * 2, 0.5).unproject(this.camera).sub(this.camera.position).normalize()
-    const k = (-3.4 - this.camera.position.y) / ray.y
+    const k = (LEVEL - this.camera.position.y) / ray.y
     return { x: this.camera.position.x + ray.x * k, z: this.camera.position.z + ray.z * k }
   }
 }

@@ -12,6 +12,8 @@ const swaps = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#3
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => swaps[c])
 export const num = n => (n == null ? '—' : n.toLocaleString('en-GB', { maximumFractionDigits: 1 }))
 const pct = n => (n == null ? 'No data' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(Math.round(n)))}%`)
+/** A topic in the middle of a sentence. Abbreviations such as AI keep their capitals. */
+const inline = text => (/^[A-Z]{2}/.test(text) ? text : text[0].toLowerCase() + text.slice(1))
 const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const period = s => `${day(s.start)} to ${day(s.end)}`
 const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`
@@ -24,15 +26,20 @@ const burst = '<svg class="burst" viewBox="0 0 48 48" stroke="currentColor" stro
 
 /* ---------------------------------------------------------------- frame */
 
+const out = s => s.stage === 'map' || s.stage === 'home' || s.stage === 'list'
 export const bar = (s, who) => `
-  <a class="sticker" href="#" aria-label="FAITH Engine, back to the map">FAITH ENGINE<sup>®</sup></a>
-  <p class="sample"><i></i><span>Fictional<span class="roomy"> data</span></span>${who && s.stage !== 'map' ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
-  ${s.stage === 'map'
+  <a class="sticker" href="#" aria-label="FAITH Engine, home">FAITH ENGINE<sup>®</sup></a>
+  <p class="sample"><i></i><span>Fictional<span class="roomy"> data</span></span>${who && out(s) === false ? `<span class="who">${esc(who.name)}</span>` : ''}</p>
+  ${out(s)
     ? button('<i class="short" aria-hidden="true">?</i><span class="roomy">How it works</span>', 'help', { kind: 'plain-button', more: ' aria-label="How it works"' })
-    : button('Leave', 'map', { kind: 'plain-button', more: ' aria-label="Leave this creator and return to the map"' })}`
+    : button('Leave', 'leave', { kind: 'plain-button', more: ' aria-label="Leave this creator"' })}`
 
 export function pill(s) {
   if (s.error) return `<div class="pill alert" data-glass="pill" data-fixed data-round="30" role="alert"><span>${esc(s.error)}</span>${button('Retry', 'retry', { kind: 'chip' })}</div>`
+  if (s.stage === 'map' || s.stage === 'list') {
+    const side = (id, label) => `<li>${button(label, id, { kind: 'step', more: s.stage === id ? ' aria-current="page"' : '' })}</li>`
+    return `<nav class="pill" data-glass="pill" data-fixed data-round="30" aria-label="Find a creator"><ol>${side('map', 'Map')}${side('list', 'List')}</ol></nav>`
+  }
   if (s.stage !== 'inside') return ''
   const locked = s.pick === null || !s.reviewed
   return `<nav class="pill" data-glass="pill" data-fixed data-round="30" aria-label="Review steps">
@@ -42,50 +49,90 @@ export function pill(s) {
     })}</li>`).join('')}</ol></nav>`
 }
 
+/** The creator's photo, or their initials until there is one. */
+const face = (s, p) => s.photos[p.id]
+  ? `<img class="face" src="${esc(s.photos[p.id])}" alt="">`
+  : `<i class="face" aria-hidden="true">${esc(p.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</i>`
+
+/* ---------------------------------------------------------------- home */
+
+export const home = s => `
+  <section class="home">
+    <h1 class="pitch" tabindex="-1"><span>The feed is full.</span> <span>Who’s really here?</span></h1>
+    <p class="intro">A creator gets thousands of replies. Some are people, some are noise. FAITH sits down with the creator and works out which is which.</p>
+    <div class="go">${button('Meet the creators' + arrow, 'map')}${button('Browse the list', 'list', { kind: 'plain-button' })}</div>
+  </section>`
+
 /* ---------------------------------------------------------------- map */
 
-export const map = s => `
-  <div class="field" data-field></div>
-  <h1 class="pitch" tabindex="-1"><span>The feed is full.</span> <span>Who’s really here?</span></h1>
-  <p class="scrawl" aria-hidden="true">pick a person</p>
-  <ul class="tags" aria-label="Creators on the map">${s.people.map((p, i) => `
-    <li><button type="button" class="tag" data-tag="${esc(p.id)}" data-glass="tag-${esc(p.id)}" data-tone="smoke" data-round="24" data-late="${s.seen ? i * 60 : 1650 + i * 160}" data-do="visit:${esc(p.id)}" data-key="tag-${esc(p.id)}">
-      <b>${esc(p.name)}</b><span>${esc(p.role)}</span><em>${esc(p.goal)}</em></button></li>`).join('')}</ul>
-  <section class="finder${s.open ? ' open' : ''}" data-solid data-glass="finder" data-fixed data-round="28" aria-label="Find a creator">
-    ${s.open ? '<div id="found" class="found"></div>' : ''}
-    <div class="finder-bar">
-      ${s.open
-        ? `<label class="sr" for="query">Name, role or goal</label><input id="query" data-key="query" type="search" autocomplete="off" placeholder="Name, role or goal" value="${esc(s.query)}">`
-        : ''}
-      ${button(s.open ? 'Close' : `<span id="count">${s.people.length}</span> creators on the map`, 'list', { key: 'list', kind: 'plain-button', more: ` aria-expanded="${s.open}"` })}
-    </div>
-  </section>
-  <div class="zoom" data-solid data-glass="zoom" data-fixed data-round="24" data-tone="smoke">
-    ${button('+', 'zoom:in', { kind: 'round', more: ' aria-label="Zoom in"' })}
-    ${button('−', 'zoom:out', { kind: 'round', more: ' aria-label="Zoom out"' })}
-    ${button('<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="9" cy="9" r="4.5"/><path d="M9 0v4M9 14v4M0 9h4M14 9h4"/></svg>', 'centre', { kind: 'round', more: ' aria-label="Centre the map"' })}
-  </div>`
+const members = (s, region) => s.people.filter(p => p.region === region.id)
 
-export const found = people => people.length
-  ? people.map(p => `<button type="button" data-do="visit:${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><em>${esc(p.goal)}</em></button>`).join('')
-  : '<p>Nobody matches that. Try a role, such as musician.</p>'
+/** Three depths, as on a paper map: the sea with its regions, one region, one island. */
+export function map(s) {
+  const { level, region: at, id } = s.look
+  const region = s.regions.find(r => r.id === at)
+  const who = s.people.find(p => p.id === id)
+  const back = (label, where) => button(label, 'visit:' + where, { kind: 'crumb' })
+  return `
+  <div class="field" data-field></div>
+  <div class="trail">
+    ${level ? `<p>${back('All regions', 'map')}${level === 2 ? back(esc(region.name), 'map/' + region.id) : ''}</p>` : ''}
+    <h1 class="pitch" tabindex="-1"><span>${level === 0 ? 'Pick a region' : level === 1 ? esc(region.name) : esc(who.name)}</span></h1>
+  </div>
+  ${level === 0 ? `<ul aria-label="Regions">${s.regions.map((r, i) => `
+    <li><button type="button" class="zone" data-zone="${r.id}" data-glass="zone-${r.id}" data-tone="smoke" data-round="26" data-late="${s.seen ? i * 50 : 1500 + i * 200}" data-do="visit:map/${r.id}" data-key="zone-${r.id}">
+      <b>${esc(r.name)}</b><span>${esc(r.note)}</span><em>${many(members(s, r).length, 'creator')}</em></button></li>`).join('')}</ul>` : ''}
+  ${level === 1 ? `<ul aria-label="Creators in ${esc(region.name)}">${members(s, region).map((p, i) => `
+    <li><button type="button" class="tag" data-tag="${esc(p.id)}" data-glass="tag-${esc(p.id)}" data-tone="smoke" data-round="24" data-late="${160 + i * 60}" data-do="visit:map/${region.id}/${esc(p.id)}" data-key="tag-${esc(p.id)}">
+      ${face(s, p)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></button></li>`).join('')}</ul>` : ''}
+  ${level === 2 ? `<section class="card" data-card="${esc(who.id)}" data-glass="card" data-round="28" data-late="180">
+      ${face(s, who)}<p class="role">${esc(who.role)}</p>
+      ${button('Open' + arrow, 'visit:' + esc(who.id), { more: ` aria-label="Open ${esc(who.name)}"` })}
+    </section>` : ''}
+  <div class="zoom" data-solid data-glass="zoom" data-fixed data-round="25" data-tone="smoke" role="group" aria-label="Zoom, depth ${level + 1} of 3">
+    ${button('−', 'zoom:out', { kind: 'round', off: level === 0, more: ' aria-label="Zoom out"' })}
+    <span aria-hidden="true">${[0, 1, 2].map(i => `<i${i === level ? ' class="on"' : ''}></i>`).join('')}</span>
+    ${button('+', 'zoom:in', { kind: 'round', off: level === 2, more: ' aria-label="Zoom in"' })}
+  </div>`
+}
+
+/* ---------------------------------------------------------------- list */
+
+export const list = s => `
+  <section class="list" data-glass="list" data-fixed data-round="30">
+    <header>
+      <h1 tabindex="-1">Creators</h1>
+      <label class="sr" for="query">Search by name, role or goal</label>
+      <input id="query" data-key="query" type="search" autocomplete="off" placeholder="Name, role or goal" value="${esc(s.query)}">
+      <div class="chips" role="group" aria-label="Region">
+        ${[{ id: '', name: 'All' }, ...s.regions].map(r => button(`${esc(r.name)} <small>${r.id ? members(s, r).length : s.people.length}</small>`, 'only:' + r.id, { kind: 'filter', more: ` aria-pressed="${s.only === r.id}"` })).join('')}
+      </div>
+    </header>
+    <ul id="found" class="rows"></ul>
+  </section>`
+
+export const found = (s, people) => people.length
+  ? people.map(p => `<li><button type="button" data-do="visit:${esc(p.id)}" data-key="row-${esc(p.id)}">
+      ${face(s, p)}<span class="name"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></span><span class="asks">${esc(p.goal)}</span>${arrow}</button></li>`).join('')
+  : '<li class="nobody">Nobody matches that. Try a role, such as musician.</li>'
 
 /* ---------------------------------------------------------------- door */
 
 export const door = (s, who) => `
   <section class="door" data-glass="main">
-    <p class="role">${esc(who.role)}</p>
+    <div class="id">${face(s, who)}<div>
+      <p class="role">${esc(who.role)}</p>
+      <div class="photo"><label><input id="photo" data-key="photo" type="file" accept="image/jpeg,image/png,image/webp"><span>${s.photos[who.id] ? 'Change photo' : 'Add a photo'}</span></label>${s.photos[who.id] ? button('Remove', 'unphoto', { kind: 'text' }) : ''}</div>
+    </div></div>
     <h1 tabindex="-1">${esc(who.name)}</h1>
-    <p class="goal">${esc(who.goal)}</p>
+    <ol class="career" aria-label="Career so far">${(who.path ?? []).map(p => `<li>${esc(p)}</li>`).join('')}</ol>
     <div class="reads">
-      <div><h2>We read</h2><ul><li>${who.posts} posts over two 28-day periods</li><li>Replies in each post’s first seven days</li><li>Totals for views, follows, shares and clicks</li><li>Other people’s posts about ${esc(who.topic.toLowerCase())}</li></ul></div>
+      <div><h2>We read</h2><ul><li>${who.posts} posts over two 28-day periods</li><li>Replies in each post’s first seven days</li><li>Totals for views, follows, shares and clicks</li><li>Other people’s posts about ${esc(inline(who.topic))}</li></ul></div>
       <div><h2>We never read</h2><ul><li>The work itself, or what made it</li><li>Private messages</li><li>Who the repliers are</li></ul></div>
     </div>
-    <label class="check"><input type="checkbox" id="consent" data-key="consent"${s.consent ? ' checked' : ''}${s.result ? ' disabled' : ''}>
-      <span>The creator is here and agrees. Consent is simulated because this account is fictional.</span></label>
     ${s.result
       ? button('Go back in' + arrow, 'step:0')
-      : button((s.pending ? 'Opening' : 'Lift the glass') + arrow, 'start', { off: !s.consent || s.pending })}
+      : button((s.pending ? 'Opening' : 'Step onto the island') + arrow, 'start', { off: s.pending })}
   </section>`
 
 /* ---------------------------------------------------------------- steps */
@@ -246,7 +293,9 @@ const close = button('Close', 'close', { kind: 'plain-button' })
 export const help = () => `${close}<h2 id="info-title">How it works</h2>
   <p>Every creator here is invented. Pick one, sit with them, and check together which replies come from real interest.</p>
   <p>FAITH compares creators only with their own past. Each account counts once per post, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
-  <p>Nothing is sent to anyone. Leaving an island clears what you decided there.</p>`
+  <p>Nothing is sent to anyone. Leaving an island clears what you decided there. A photo you add stays in this browser. Use your own, or one you may use.</p>
+  <h3>Pictures</h3>
+  <p>The islands are cut from works in the Cleveland Museum of Art, all released as CC0. The full list is in the README.</p>`
 
 export function formula(r) {
   const row = (s, name) => `<tr><th scope="row">${name}<small>${period(s)}</small></th><td>${s.posts}</td><td>${num(s.observed)}</td><td>${num(s.removed)}</td><td>${num(s.filtered)}</td><td>${num(s.rate)}</td></tr>`
