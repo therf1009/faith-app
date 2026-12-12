@@ -6,7 +6,7 @@ import { checkShape } from './workspace.mjs'
 
 const demoIds = new Set(feed.posts.map(p => p.id))
 const fields = {
-  post: ['text', 'shared'], like: ['id', 'liked'], review: ['id', 'stars', 'text', 'shared'],
+  post: ['text', 'shared', 'requestId'], like: ['id', 'liked'], review: ['id', 'stars', 'text', 'shared'],
   unreview: ['id'], delete: ['id'],
 }
 const unavailable = () => { throw new Refusal(404, 'This post is unavailable.') }
@@ -21,12 +21,17 @@ function author(card) {
   return { id, name, craft }
 }
 
-export function createForum(db, now) {
+export function createForum(db, now, transaction) {
   const listing = db.prepare('SELECT id FROM member_cards WHERE user_id = ?')
   const existing = db.prepare('SELECT user_id, member_id FROM forum_posts WHERE id = ? AND (user_id = ? OR member_id IS NOT NULL)')
   const currentDemo = db.prepare('SELECT 1 FROM creators WHERE id = ?')
   const liked = db.prepare('SELECT 1 FROM forum_likes WHERE post_id = ? AND user_id = ?')
   const votes = db.prepare('SELECT count(*) n FROM forum_likes WHERE post_id = ?')
+  const allRatings = db.prepare('SELECT count(*) AS count, avg(stars) AS average FROM forum_reviews WHERE post_id = ?')
+  const receipt = db.prepare(`SELECT r.post_id, p.body, p.member_id
+    FROM forum_receipts r LEFT JOIN forum_posts p ON p.id=r.post_id AND p.user_id=r.user_id
+    WHERE r.user_id=? AND r.request_id=?`)
+  const receiptFor = db.prepare('INSERT INTO forum_receipts (user_id,request_id,post_id) VALUES (?,?,?)')
   const reviews = db.prepare(`SELECT r.user_id,r.body,r.stars,c.card FROM forum_reviews r
     LEFT JOIN member_cards c ON c.id = r.member_id WHERE r.post_id = ?
     ORDER BY r.user_id = ? DESC, r.created_at DESC, r.user_id LIMIT 20`)
@@ -49,6 +54,7 @@ export function createForum(db, now) {
     const items = pageRows.map(p => ({
       id: p.id, at: p.created_at, text: p.body, mine: user === p.user_id, shared: Boolean(p.member_id), author: author(p.card),
       likes: votes.get(p.id).n, liked: Boolean(liked.get(p.id, user)),
+      reviewStats: allRatings.get(p.id),
       reviews: reviews.all(p.id, user).map(r => ({
         mine: r.user_id === user, author: author(r.card), stars: r.stars, text: r.body,
       })),
@@ -74,10 +80,24 @@ export function createForum(db, now) {
     if (typeof data?.action !== 'string' || !Object.hasOwn(fields, data.action)) throw new Refusal(400, 'Choose a Forum action.')
     checkShape(data, ['action', ...fields[data.action]])
     if (data.action === 'post') {
-      const id = randomUUID()
+      const { requestId } = data
+      if (requestId !== undefined && (typeof requestId !== 'string' ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(requestId))) {
+        throw new Refusal(400, 'Use a fresh draft identifier for this post.')
+      }
+      const text = content(data.text)
+      const old = requestId && receipt.get(user,requestId)
+      if (old) {
+        if (!old.post_id || old.body !== text || Boolean(old.member_id) !== data.shared) {
+          throw new Refusal(409, 'This draft has changed or was removed. Check your saved posts before trying again.')
+        }
+        return { ok:true, id:old.post_id }
+      }
       const member = publishAs(user, data.shared)
+      const id = randomUUID()
       db.prepare('INSERT INTO forum_posts (id,user_id,member_id,body,created_at) VALUES (?,?,?,?,?)')
-        .run(id, user, member, content(data.text), now())
+        .run(id, user, member, text, now())
+      if (requestId) receiptFor.run(user,requestId,id)
       return { ok: true, id }
     }
     const { id, action } = data
@@ -101,7 +121,9 @@ export function createForum(db, now) {
         ON CONFLICT(post_id,user_id) DO UPDATE SET body=excluded.body, stars=excluded.stars, created_at=excluded.created_at`)
         .run(id, user, member, content(data.text), data.stars, now())
     }
+    if (post && (action === 'review' || action === 'unreview')) return { ok:true, reviewStats:allRatings.get(id) }
     return { ok: true }
   }
-  return { list, change }
+  // The receipt and the post are either both committed or both rolled back.
+  return { list, change: (user,data) => transaction(() => change(user,data)) }
 }
