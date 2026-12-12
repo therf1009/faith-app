@@ -45,19 +45,28 @@ test('repeats require five accounts, three posts, long wording and a rolling ten
 test('only this creator’s account and post pairs contribute to the index',()=>{
   const {prior:a,current:b,score,observedGrowth,filteredGrowth,loyalty}=run()
   assert.deepEqual([a.observed,b.observed,a.filtered,b.filtered],[100,240,80,120])
-  assert.deepEqual([a.rate,b.rate,score,observedGrowth,filteredGrowth],[8,12,150,140,50])
+  assert.deepEqual([a.rate,b.rate,score,observedGrowth,filteredGrowth],[8,12,50,140,50])
   assert.deepEqual(loyalty,{previous:80,current:120,returning:32,returnRate:40})
   const copy=structuredClone(cases[0])
   const period=copy.periods[1]
   period.replies=Array.from({length:60},(_,i)=>reply(period.posts[i%10],'account'+i,i))
-  assert.equal(run({},[copy]).score,75)
+  assert.equal(run({},[copy]).score,-25)
+})
+
+test('unchanged reviewed responses per post give a zero index',()=>{
+  const copy=structuredClone(cases[0])
+  const period=copy.periods[1]
+  period.replies=Array.from({length:80},(_,i)=>reply(period.posts[i%10],'account'+i,i))
+  const result=run({},[copy])
+  assert.equal(result.score,0)
+  assert.equal(result.advice.quality,'steady')
 })
 
 test('review adjusts both periods, retains source exclusions and changes matching evidence',()=>{
   const keep=run({decisions:{promotion:'keep'}})
-  assert.deepEqual([keep.prior.filtered,keep.current.filtered,keep.score],[90,180,200])
+  assert.deepEqual([keep.prior.filtered,keep.current.filtered,keep.score],[90,180,100])
   assert.equal(keep.current.removed,60)
-  assert.equal(run().score,150)
+  assert.equal(run().score,50)
   assert.deepEqual(run().options.slice(0,2).map(o=>o.own.accounts),[28,19])
   assert.equal(run({decisions:{prompt:'exclude'}}).options[1].own.accounts,9)
 })
@@ -170,7 +179,7 @@ test('missing history, zero baseline and an empty period do not give a fabricate
 test('an out-of-window post cannot dilute the rate',()=>{
   const copy=structuredClone(cases[0])
   copy.periods[1].posts.push({id:'old',at:windows[0]})
-  assert.equal(run({},[copy]).score,150)
+  assert.equal(run({},[copy]).score,50)
 })
 
 test('one influential post triggers a caution when its removal flips growth',()=>{
@@ -222,7 +231,7 @@ test('local HTTP server serves only the UI and one catalog entry',async t=>{
   assert.ok(list.every(c=>!c.periods))
   const response=await post({consent:true,id:'demo',decisions:{promotion:'keep'}})
   assert.equal(response.status,200)
-  assert.equal((await response.json()).score,200)
+  assert.equal((await response.json()).score,100)
 })
 
 test('HTTP intent endpoint runs the same model on short, explicitly fictional examples',async t=>{
@@ -244,16 +253,16 @@ test('HTTP template roundtrips and edited fictional inputs only affect that requ
   assert.equal(scenario.fictional,true)
   const input={id:'demo',consent:true,scenario}
   const initial=await (await post(input)).json()
-  assert.equal(initial.score,150)
+  assert.equal(initial.score,50)
   assert.equal(initial.debug.length,6)
   const now=scenario.periods[1]
   now.replies=[]
   now.traffic.views=null
   const edited=await (await post(input)).json()
-  assert.equal(edited.score,0)
+  assert.equal(edited.score,-100)
   assert.equal(edited.current.traffic.views,null)
   assert.equal(edited.suggested,null)
-  assert.equal((await (await post({id:'demo',consent:true})).json()).score,150)
+  assert.equal((await (await post({id:'demo',consent:true})).json()).score,50)
 })
 
 test('HTTP validation rejects absent consent, unsupported keys and invalid or oversized scenarios',async t=>{
