@@ -50,7 +50,7 @@ function channel(data) {
 
 export function createWorkspace(db, transaction, now, version) {
   const evidence = createEvidence(db, version, now)
-  const members = createMembers(db)
+  const members = createMembers(db, transaction)
   const owner = db.prepare('SELECT role, revision FROM users WHERE id = ?')
   const workspace = db.prepare('SELECT * FROM workspaces WHERE user_id = ?')
   const channels = db.prepare('SELECT * FROM channels WHERE user_id = ? ORDER BY rowid')
@@ -71,7 +71,7 @@ export function createWorkspace(db, transaction, now, version) {
       profile: home ? { name: home.name, craft: home.craft, goal: home.goal } : null,
       primary, accounts, samples: samples.all(), island: design?.island ?? null,
       islandChoice: home?.island_choice ?? null, islandOptions: design?.islandOptions ?? [],
-      career: design ? privateCareer(design.career, accounts.find(a => a.id === primary)) : null,
+      career: design ? privateCareer(design.career, accounts.find(a => a.id === primary), accounts) : null,
     }
   }
 

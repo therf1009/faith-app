@@ -2,6 +2,8 @@
 
 [CHATGPT-LEAD] The standard regression suite runs from the repository root with `node --test`. It uses Node 24, built-in modules and temporary SQLite databases. The app itself and the standard suite need no npm packages.
 
+Run `node qa/evidence.mjs` to reconcile all original fictional logs. Use `--json` for machine-readable totals and one row per sample. See [analytical validation](../docs/analytical-validation.md) for what the check can establish.
+
 The optional browser checks use an existing local Playwright JS installation and an installed Chrome browser. Set `FAITH_PLAYWRIGHT_PATH` to the absolute path of Playwright's `index.mjs` if it is outside normal package resolution. A different installed Playwright browser channel can be selected with `FAITH_BROWSER_CHANNEL`. These commands start their own loopback servers. They never use an existing FAITH server, the owner's provider settings or normal data directory.
 
 ```sh
@@ -17,8 +19,10 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 |---|---|
 | me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, reload, removal and withdrawal |
 | local | Browser file permission, exact anonymous count payload, marked reply and filename absent from requests, saved preview and restore after reload |
+| looks | Two platforms, a new primary account, saved and previewed measurements, cancel and Escape, one live island and a deliberate change shared on the listing |
 | discovery | 38 listed test profiles, four bounded pages, direct islands, arrow keys, focus on return, persistent follows, filtering, missing members and sign-out |
 | forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
+| following | A dropped success response, one safe retry, a deliberate repeat, empty results, fresh follow and returning to the filtered Feed |
 | analysis | A complete review and plan with changed rules, followed by the five pages of the existing historical report |
 | walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |
 

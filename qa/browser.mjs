@@ -12,7 +12,7 @@ import { walkthrough } from '../islands/walkthrough.mjs'
 
 const [task='all',w='1366',h='850',webgl='off'] = process.argv.slice(2)
 const width=Number(w),height=Number(h)
-const checks=['me','local','discovery','forum','analysis','walkthrough']
+const checks=['me','local','looks','discovery','forum','following','analysis','walkthrough']
 if(![...checks,'all'].includes(task) || !['off','on','motion'].includes(webgl) ||
   ![width,height].every(x=>Number.isSafeInteger(x)&&x>=300&&x<=4096)) {
   throw new Error('Use node qa/browser.mjs [all|'+checks.join('|')+'] [width] [height] [off|on|motion]')

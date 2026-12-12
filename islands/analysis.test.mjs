@@ -75,6 +75,10 @@ test('manual pairs count zero posts correctly and keep absence distinct from a m
   assert.equal(summary({ ...counts, prior: zero }, asOf).score, null)
   assert.equal(summary({ ...counts, current: [...counts.current, ...counts.current] }, asOf).score, 150)
   assert.equal(summary({ ...counts, prior: [[20,20], ...zero.slice(1)] }, asOf).sensitivity.undefinedChecks, 1)
+  // The missing baseline has no direction. The other nine checks stay below 100.
+  const limited = summary({ ...counts, prior:[[20,20],...zero.slice(1)], current:Array(5).fill([2,2]) }, asOf)
+  assert.deepEqual(limited.sensitivity, { checked:10, directionChanges:0, undefinedChecks:1, lowest:40, highest:50 })
+  assert.ok(limited.fragile)
   assert.throws(() => summary(counts, asOf - 1), /seven/)
   for (const patch of [{ start: '2025-02-29' }, { complete: false }, { prior: [[0,2]] }, { current: Array(257).fill([1,0]) },
     { current: [[1.1,1]] }, { current: [['2',1]] }, { current: [[1,-1]] }, { current: [[1,1,1]] }, { start: '2027-01-01' }]) {

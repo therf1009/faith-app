@@ -203,4 +203,9 @@ export const MIGRATIONS = [
     name: 'one owner-selected island look, existing islands unchanged',
     sql: 'ALTER TABLE workspaces ADD COLUMN island_choice INTEGER NOT NULL DEFAULT 0 CHECK(island_choice IN (0,1,2));',
   },
+  {
+    version: 8,
+    name: 'version the opt-in display card separately from the account',
+    sql: 'ALTER TABLE member_cards ADD COLUMN card_version INTEGER NOT NULL DEFAULT 1;',
+  },
 ]

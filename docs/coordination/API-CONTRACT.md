@@ -43,7 +43,7 @@ Setup can update the profile. Goal may be empty. Each account is a separate plat
   "profile":{"name":"Mira","craft":"Printmaker","goal":"Try a workshop"},
   "primary":"ACCOUNT",
   "accounts":[{"id":"ACCOUNT","platform":"YouTube","handle":"@miraprints","format":"Shorts","distribution":"organic","genres":["Printmaking","Design"],"source":"empty","sample":null,"updatedAt":null,"result":null}],
-  "career":"Mira · Printmaker · Printmaking and Design on YouTube.",
+  "career":"Mira · Printmaker. Posts about Printmaking and Design on YouTube.",
   "island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"}
 }
 ```
@@ -76,7 +76,7 @@ Baseline = 100. A null score has a reason. Zero can be measured. Samples and fic
 GET /api/cases and /api/feed keep their Phase 1 shapes. The 21 special islands stay in their original scene. GET /api/members?page=1&limit=12&q=print&platform=YouTube&genre=Design returns only opted-in member cards, in stable order. Every filter is optional. Limit 1–20. Render one group at a time, independently of the 21-slot map. A single member can be retrieved with GET /api/members?id=MEMBER using the same envelope. Remove departed cards when reloading.
 
 ```json
-{"page":1,"limit":12,"total":1,"items":[{"id":"MEMBER","name":"Mira","craft":"Printmaker","platforms":["YouTube"],"genres":["Printmaking","Design"],"career":"Mira · Printmaker · Printmaking and Design on YouTube.","island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"},"mine":false,"following":false}]}
+{"page":1,"limit":12,"total":1,"items":[{"id":"MEMBER","name":"Mira","craft":"Printmaker","platforms":["YouTube"],"genres":["Printmaking","Design"],"career":"Mira · Printmaker. Posts about Printmaking and Design on YouTube.","island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"},"mine":false,"following":false}]}
 ```
 
 POST /api/members/follow with `{"id":"MEMBER","following":true}` returns `{"following":true}`. GET /api/members?following=1 filters to private follows. Unlisting removes discovery and follows. No email, handle, goal, source data, score or private identifiers in member cards. Public career descriptions use declared fields only.

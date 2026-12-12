@@ -52,13 +52,13 @@ export function potential(prior,current,priorKept=[],currentKept=[]) {
           const ratio = 100*later/earlier
           lowest = Math.min(lowest ?? ratio,ratio)
           highest = Math.max(highest ?? ratio,ratio)
+          if (Math.sign(change)!==direction) changes++
         } else undefinedChecks++
         checked++
-        if (Math.sign(change)!==direction) changes++
       }
     }
     steps.push('Remove one post at a time. Divide the remaining responses by the remaining posts. '+
-      changes+' of '+checked+' checks changed the direction of growth, including moves to or from zero.')
+      changes+' of '+(checked-undefinedChecks)+' defined checks changed the direction of growth, including moves to or from zero.')
   }
   const fragile = changes>0 || undefinedChecks>0
   const sensitivity = reason ? null : {checked,directionChanges:changes,undefinedChecks,lowest,highest}
