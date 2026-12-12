@@ -115,4 +115,30 @@ export const MIGRATIONS = [
       ) STRICT;
     `,
   },
+  {
+    version: 4,
+    name: 'opt-in member cards and private follows',
+    sql: `
+      CREATE TABLE member_cards (
+        id TEXT PRIMARY KEY REFERENCES workspaces(member_id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL UNIQUE REFERENCES workspaces(user_id) ON DELETE CASCADE,
+        sort_key TEXT NOT NULL,
+        search TEXT NOT NULL,
+        card TEXT NOT NULL CHECK(json_valid(card))
+      ) STRICT;
+      CREATE INDEX member_order ON member_cards(sort_key,id);
+      CREATE TABLE member_topics (
+        member_id TEXT NOT NULL REFERENCES member_cards(id) ON DELETE CASCADE,
+        platform TEXT NOT NULL,
+        genre TEXT NOT NULL,
+        PRIMARY KEY(member_id,platform,genre)
+      ) STRICT;
+      CREATE TABLE follows (
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        member_id TEXT NOT NULL REFERENCES member_cards(id) ON DELETE CASCADE,
+        PRIMARY KEY(user_id,member_id)
+      ) STRICT;
+      CREATE INDEX followed_member ON follows(member_id);
+    `,
+  },
 ]

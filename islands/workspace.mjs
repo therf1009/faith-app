@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { Refusal } from './auth.mjs'
 import { createEvidence } from './analysis.mjs'
 import { identity, privateCareer } from './design.mjs'
+import { createMembers } from './members.mjs'
 
 const CONSENT_VERSION = 1
 const MAX_CHANNELS = 16
@@ -11,6 +12,7 @@ const fields = {
   primary: ['id'], remove: ['id'], revoke: ['confirm'],
   sample: ['id', 'sample'], import: ['id', 'scenario'], clear: ['id'],
   summary: ['id', 'complete', 'start', 'prior', 'current'],
+  visibility: ['listed'],
 }
 
 export function checkShape(value, allowed) {
@@ -45,6 +47,7 @@ function channel(data) {
 
 export function createWorkspace(db, transaction, now, version) {
   const evidence = createEvidence(db, version, now)
+  const members = createMembers(db)
   const owner = db.prepare('SELECT role, revision FROM users WHERE id = ?')
   const workspace = db.prepare('SELECT * FROM workspaces WHERE user_id = ?')
   const channels = db.prepare('SELECT * FROM channels WHERE user_id = ? ORDER BY rowid')
@@ -91,6 +94,11 @@ export function createWorkspace(db, transaction, now, version) {
     }
     const home = workspace.get(user)
     if (!home) throw new Refusal(403, 'Complete creator setup and grant permission first.')
+    if (data.action === 'visibility') {
+      if (typeof data.listed !== 'boolean') throw new Refusal(400, 'Choose whether to list your profile.')
+      db.prepare('UPDATE workspaces SET listed = ? WHERE user_id = ?').run(Number(data.listed), user)
+      return
+    }
     if (data.action === 'revoke') {
       if (data.confirm !== true) throw new Refusal(400, 'Confirm removal of your creator profile and activity.')
       db.prepare('DELETE FROM workspaces WHERE user_id = ?').run(user)
@@ -120,6 +128,7 @@ export function createWorkspace(db, transaction, now, version) {
   function update(user, data) {
     return transaction(() => {
       change(user, data)
+      if (['visibility', 'setup', 'add', 'remove'].includes(data.action)) members.refresh(user)
       db.prepare('UPDATE users SET revision = revision + 1 WHERE id = ?').run(user)
       return read(user)
     })
@@ -132,5 +141,5 @@ export function createWorkspace(db, transaction, now, version) {
     if (!row) throw new Refusal(404, 'Account unavailable.')
     return evidence.review(row.id, data)
   }
-  return { read, update, review }
+  return { read, update, review, members }
 }

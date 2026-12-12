@@ -81,6 +81,11 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
 
     if (req.method === 'GET') {
+      if (route === '/api/members') {
+        const user = auth.owner(token)
+        const query = new URLSearchParams(req.url.slice(route.length))
+        return user ? json(200, storage.workspace.members.list(user, query)) : signIn()
+      }
       if (route === '/api/workspace') {
         const user = auth.owner(token)
         return user ? json(200, { ...storage.workspace.read(user), providers }) : signIn()
@@ -95,7 +100,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       return json(200, route === '/api/cases' ? [...storage.directory(), ...real].map(pictured) : account)
     }
 
-    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review']
+    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review', '/api/members/follow']
     if (req.method !== 'POST' || !known.includes(route)) return json(404, { error: 'Not found.' })
     if (!route.startsWith('/api/auth/') && !auth.owner(token)) return signIn()
     if (!sameOrigin(req)) return json(403, { error: 'Open FAITH from its own address.' })
@@ -111,6 +116,10 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
     // Re-check the session after the request body arrives. It may have expired
     // or been revoked while the upload was in flight.
+    if (route === '/api/members/follow') {
+      const user = auth.owner(token)
+      return user ? json(200, storage.workspace.members.follow(user, data)) : signIn()
+    }
     if (route === '/api/workspace' || route === '/api/workspace/review') {
       const user = auth.owner(token)
       if (!user) return signIn()
