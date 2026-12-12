@@ -66,4 +66,39 @@ export const MIGRATIONS = [
       ) STRICT;
     `,
   },
+  {
+    version: 2,
+    name: 'private creator workspaces and comparable account series',
+    sql: `
+      ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'explorer' CHECK(role IN ('creator','explorer'));
+      ALTER TABLE users ADD COLUMN revision INTEGER NOT NULL DEFAULT 0;
+
+      -- Existence of this row represents active, explicit permission. Deleting it
+      -- cascades to every attached series. The login and revision survive.
+      CREATE TABLE workspaces (
+        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        member_id TEXT NOT NULL UNIQUE,
+        name TEXT NOT NULL,
+        craft TEXT NOT NULL,
+        goal TEXT NOT NULL,
+        consented_at INTEGER NOT NULL,
+        consent_version INTEGER NOT NULL,
+        listed INTEGER NOT NULL DEFAULT 0 CHECK(listed IN (0,1))
+      ) STRICT;
+
+      CREATE TABLE channels (
+        id TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES workspaces(user_id) ON DELETE CASCADE,
+        scope TEXT NOT NULL,
+        platform TEXT NOT NULL,
+        handle TEXT NOT NULL,
+        format TEXT NOT NULL,
+        distribution TEXT NOT NULL CHECK(distribution IN ('organic','paid')),
+        genres TEXT NOT NULL CHECK(json_valid(genres)),
+        chosen INTEGER NOT NULL DEFAULT 0 CHECK(chosen IN (0,1)),
+        UNIQUE(user_id, scope)
+      ) STRICT;
+      CREATE UNIQUE INDEX channel_primary ON channels(user_id) WHERE chosen = 1;
+    `,
+  },
 ]

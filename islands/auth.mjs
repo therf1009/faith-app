@@ -70,8 +70,9 @@ function limiter(max, span, now) {
   }
 }
 
-function credentials(data) {
-  const wrong = !data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(k => k !== 'email' && k !== 'password')
+function credentials(data, registering = false) {
+  const allowed = registering ? ['email', 'password', 'role'] : ['email', 'password']
+  const wrong = !data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(k => !allowed.includes(k))
   if (wrong || typeof data.email !== 'string' || typeof data.password !== 'string') throw new Refusal(400, 'Send an email and a password.')
   return { email: normalEmail(data.email), password: data.password }
 }
@@ -101,7 +102,9 @@ export function createAuth(storage, { now = Date.now, cost = {}, sessionMs = 7 *
 
   return {
     async register(data, { address, token }) {
-      const { email, password } = credentials(data)
+      const { email, password } = credentials(data, true)
+      const { role = 'explorer' } = data
+      if (!['explorer', 'creator'].includes(role)) throw new Refusal(400, 'Choose a creator or explorer account.')
       if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Refusal(400, 'Enter an email address, such as name@example.com.', { field: 'email' })
       const length = [...password].length
       if (length < PASSWORD.min) throw new Refusal(400, `Use at least ${PASSWORD.min} characters.`, { field: 'password' })
@@ -110,7 +113,7 @@ export function createAuth(storage, { now = Date.now, cost = {}, sessionMs = 7 *
       tries.register.take(address)
       const taken = () => new Refusal(409, 'This email already has an account. Sign in instead.', { field: 'email' })
       if (storage.user(email)) throw taken()
-      const user = storage.addUser(email, await slot(() => hash(password, price)))
+      const user = storage.addUser(email, await slot(() => hash(password, price)), role)
       if (!user) throw taken()
       return start(user, token)
     },
@@ -129,6 +132,7 @@ export function createAuth(storage, { now = Date.now, cost = {}, sessionMs = 7 *
       return start(user, token)
     },
 
+    owner: token => token && storage.session(digest(token))?.id,
     account(token) {
       const found = token && storage.session(digest(token))
       return found ? { email: found.email, expiresAt: found.expires_at } : null

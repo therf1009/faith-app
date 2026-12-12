@@ -8,6 +8,7 @@ import { analyze } from '../engine.mjs'
 import { MIGRATIONS } from './migrations.mjs'
 import { PLACES } from './places.mjs'
 import { checksum, loadSeed, readText } from './seed.mjs'
+import { createWorkspace } from './workspace.mjs'
 
 const PUBLIC = fileURLToPath(new URL('./public/', import.meta.url))
 export const DB_FILE = 'faith.sqlite'
@@ -23,7 +24,7 @@ export const inside = (parent, path) => {
 /** Opens the file. A rollback journal keeps the database in one file whenever the app is stopped. */
 export function openFile(path) {
   const db = new DatabaseSync(path, { timeout: 5000 })
-  db.exec('PRAGMA foreign_keys = ON; PRAGMA trusted_schema = OFF; PRAGMA journal_mode = DELETE; PRAGMA synchronous = FULL;')
+  db.exec('PRAGMA foreign_keys = ON; PRAGMA trusted_schema = OFF; PRAGMA journal_mode = DELETE; PRAGMA synchronous = FULL; PRAGMA secure_delete = ON;')
   return db
 }
 
@@ -147,7 +148,7 @@ export function openStorage({ dir = DEFAULT_DIR, seedDir, now = Date.now } = {})
   const all = db.prepare(`SELECT c.*, i.region_key, i.position, s.posts, s.quality, s.traffic_review FROM creators c
     LEFT JOIN creator_islands i ON i.creator_id = c.id LEFT JOIN creator_summaries s ON s.creator_id = c.id ORDER BY i.position, c.id`)
   const q = {
-    addUser: db.prepare('INSERT INTO users (email, password_hash, created_at) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING'),
+    addUser: db.prepare('INSERT INTO users (email, password_hash, created_at, role) VALUES (?, ?, ?, ?) ON CONFLICT (email) DO NOTHING'),
     user: db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?'),
     addSession: db.prepare('INSERT INTO sessions (digest, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'),
     session: db.prepare('SELECT u.id, u.email, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.digest = ? AND s.expires_at > ?'),
@@ -156,13 +157,14 @@ export function openStorage({ dir = DEFAULT_DIR, seedDir, now = Date.now } = {})
   }
 
   return {
+    workspace: createWorkspace(db, work => transact(db, work), now),
     /** The list, in map order. A creator without an island comes last and is never left out. */
     directory: () => all.all().sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
       .map(row => ({ ...describe(row), posts: row.posts, quality: row.quality, trafficReview: row.traffic_review === 1 })),
     profile: id => profileOf(db, id),
     /** Null when the address is already taken. */
-    addUser: (email, hash) => {
-      const { changes, lastInsertRowid } = q.addUser.run(email, hash, now())
+    addUser: (email, hash, role = 'explorer') => {
+      const { changes, lastInsertRowid } = q.addUser.run(email, hash, now(), role)
       return changes ? { id: lastInsertRowid, email } : null
     },
     user: email => q.user.get(email),

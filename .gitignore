@@ -6,6 +6,9 @@
 *.sqlite-wal
 *.sqlite-shm
 .env
+/env
+/private/
+/artifacts/
 .env.*
 !.env.example
 node_modules/

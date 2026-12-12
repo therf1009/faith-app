@@ -9,6 +9,7 @@ import { Refusal, createAuth } from './auth.mjs'
 import { feed } from './feed.mjs'
 import { papers, real, reports } from './real.mjs'
 import { openStorage } from './storage.mjs'
+import { providerStatus } from './providers.mjs'
 
 const ROOT = new URL('./public/', import.meta.url)
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
@@ -40,13 +41,13 @@ const HEADERS = {
 
 const loopback = name => /^(localhost|127(\.\d{1,3}){3}|\[?::1\]?|::ffff:127(\.\d{1,3}){3})$/i.test(name ?? '')
 /** The text of a request, or null when it is too long. The rest is then left unread. */
-async function read(req) {
-  if (Number(req.headers['content-length']) > LIMIT) return null
+async function read(req, limit = LIMIT) {
+  if (Number(req.headers['content-length']) > limit) return null
   const parts = []
   let size = 0
   for await (const part of req.iterator({ destroyOnReturn: false })) {
     size += part.length
-    if (size > LIMIT) return null
+    if (size > limit) return null
     parts.push(part)
   }
   return Buffer.concat(parts).toString('utf8')
@@ -57,7 +58,7 @@ async function read(req) {
  * With `origin` it is a deployment behind HTTPS, and only pages from there may send data.
  * The other options are for tests.
  */
-export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, ...options } = {}) {
+export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), ...options } = {}) {
   const storage = openStorage({ dir: dataDir, seedDir, now })
   const auth = createAuth(storage, { now, ...options })
   const secure = Boolean(origin?.startsWith('https:'))
@@ -80,6 +81,10 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
 
     if (req.method === 'GET') {
+      if (route === '/api/workspace') {
+        const user = auth.owner(token)
+        return user ? json(200, { ...storage.workspace.read(user), providers }) : signIn()
+      }
       const report = route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
       if (!['/api/auth/me', '/api/cases', '/api/feed'].includes(route) && !(report && Object.hasOwn(reports, report))) return json(404, { error: 'Not found.' })
       const account = auth.account(token)
@@ -90,12 +95,12 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       return json(200, route === '/api/cases' ? [...storage.directory(), ...real].map(pictured) : account)
     }
 
-    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze']
+    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace']
     if (req.method !== 'POST' || !known.includes(route)) return json(404, { error: 'Not found.' })
-    if (route === '/api/analyze' && !auth.account(token)) return signIn()
+    if (!route.startsWith('/api/auth/') && !auth.owner(token)) return signIn()
     if (!sameOrigin(req)) return json(403, { error: 'Open FAITH from its own address.' })
     if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') return json(415, { error: 'Send JSON.' })
-    const text = await read(req)
+    const text = await read(req, route === '/api/workspace' ? 1024 * 1024 : LIMIT)
     if (text === null) return json(413, { error: 'That is too much data.' }, { Connection: 'close' })
 
     if (route === '/api/auth/logout') {
@@ -104,6 +109,12 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     }
     let data
     try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
+    // Re-check the session after the request body arrives. It may have expired
+    // or been revoked while the upload was in flight.
+    if (route === '/api/workspace') {
+      const user = auth.owner(token)
+      return user ? json(200, { ...storage.workspace.update(user, data), providers }) : signIn()
+    }
     if (route === '/api/analyze') return analysis(data, json)
     if (route === '/api/auth/register' && !open(req)) return json(403, { error: 'New accounts are closed here.' })
     const work = route === '/api/auth/register' ? auth.register : auth.login
@@ -143,7 +154,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     } catch (error) {
       if (res.headersSent) return res.destroy()
       if (error instanceof Refusal) return json(error.status, { error: error.message, field: error.field }, error.wait ? { 'Retry-After': error.wait } : {})
-      console.error(`${req.method} ${files.has(route) || route.startsWith('/api/') ? route : 'request'} failed: ${error.message}`)
+      console.error(`${req.method} ${files.has(route) ? route : 'request'} failed: ${error.code ?? 'server error'}`)
       json(500, { error: 'Something went wrong on the server.' })
     }
   })
@@ -167,6 +178,7 @@ export function settings(env = process.env) {
   return {
     host, port: Number(env.PORT || 4318),
     app: {
+      providers: providerStatus(env),
       origin, trustProxy: env.FAITH_TRUST_PROXY === 'on',
       registration: env.FAITH_REGISTRATION ? env.FAITH_REGISTRATION === 'on' : null,
       dataDir: env.FAITH_DATA_DIR ? resolve(env.FAITH_DATA_DIR) : undefined,
