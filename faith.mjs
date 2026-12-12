@@ -1,0 +1,38 @@
+// Translate reviewed evidence into an experiment, without making a booking or a prediction.
+const pct = n => (n>0?'+':'')+Number(n.toFixed(1))+'%'
+export function faith(performance,marketGrowth,traffic,matching) {
+  const {score,filteredGrowth,fragile,reason,loyalty}=performance
+  const winner=matching.options.find(o=>o.index===matching.suggested && !o.blocked)
+  const blocked=matching.options.filter(o=>o.blocked).length
+  const quality=score==null?'limited history':fragile?'sensitive to one post':
+    filteredGrowth>0?'growing':filteredGrowth<0?'declining':'steady'
+  const context=marketGrowth==null?'External change is unavailable.':
+    'External supply changed by '+pct(marketGrowth)+'.'
+  const strength=score==null?reason:'Reviewed responses per post changed by '+pct(filteredGrowth)+'.'
+  const disparity=filteredGrowth!=null&&marketGrowth!=null&&Math.sign(filteredGrowth)!==Math.sign(marketGrowth)
+  const rationale=winner ? winner.own.accounts+' accounts requested '+winner.topic+' across '+
+    winner.own.posts+' posts. '+winner.external+' external accounts also asked.' :
+    'No available offer has requests across two of your posts.'
+  const caution=fragile?'One post changes the direction of growth. Collect another period first.':
+    score==null?'Gather a comparable baseline before projecting growth.':
+    disparity?'Audience and market trends differ. Check direct interest before committing.':
+    traffic.flagged.length?'Check the flagged traffic before treating reach as demand.':
+    'A request does not guarantee a sale.'
+  const next=winner?.action || 'Ask one specific follow-up question on two posts and review the replies.'
+  const advice={quality,strength,context,rationale,caution,next,
+    title:winner?.title || 'Collect more requests',marketDiverges:disparity}
+  const trace={
+    inputs:{score,filteredGrowth,returnRate:loyalty.returnRate,fragile,marketGrowth,
+      trafficFlags:traffic.flagged,offers:matching.options.length,blocked,selectedByModel:winner?.title??null},
+    steps:[
+      strength+' '+context,
+      'Growth classification → '+quality+'. '+(disparity?'The directions differ.':'No evidence of opposing trends.'),
+      matching.options.length+' offers − '+blocked+' blocked = '+(matching.options.length-blocked)+' available.',
+      rationale,
+      'Prioritize unstable measurements, then limited history, diverging trends and traffic flags.',
+      winner?'Use the matching offer’s proposed experiment. No outreach.':'Withhold a recommendation and gather evidence.'
+    ],
+    outputs:advice
+  }
+  return {advice,trace}
+}
