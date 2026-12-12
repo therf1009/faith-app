@@ -127,6 +127,8 @@ a:hover > .stamp img, button:hover > .stamp img { scale: 1.14; rotate: -3deg; }
 .act .gold { fill: var(--accent); stroke: none; }
 .act svg.beat { animation: beat 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
 @keyframes beat { 0% { scale: 0.6; } 60% { scale: 1.3; } }
+.scripted { margin: 8px 2px 12px; font-size: 0.875rem; color: #deded4; }
+.about-feed { padding: 10px 16px; background: var(--ink); font-size: 0.9375rem; line-height: 1.35; }
 .voices { display: grid; gap: 6px; margin: 2px 0 14px; }
 .voices > p { font-size: 0.9375rem; font-weight: 750; }
 .voices blockquote { margin: 0; padding-left: 12px; border-left: 4px solid var(--accent); line-height: 1.3; }
