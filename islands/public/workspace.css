@@ -53,6 +53,7 @@
 .space-panel summary, .space-dialog summary { cursor: pointer; font-weight: 750; padding: 14px 0; }
 .space-dialog .space-form { margin-top: 16px; }
 .space-dialog .problem { color: #a12e09; }
+.space-dialog .quiet { color: #4a4a44; }
 .space-dialog .field-row input, .space-dialog .field-row select { background-color: #fff9; color: var(--ink); border-color: #0007; color-scheme: light; }
 .space-dialog .field-row input::placeholder { color: #565651; }
 .space-dialog .field-row option { color: var(--bone); }
@@ -68,6 +69,12 @@
 .activity-options { margin-top: 16px; }
 .activity-options details .space-form { margin: 0 0 20px; }
 .replace-warning { font-weight: 700; }
+.file-rules { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.activity-options a.plain-button { display: inline-flex; align-items: center; justify-self: start; margin: 0; }
+.preview-choice { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 12px; border-top: 1px solid #0006; }
+.preview-choice p { flex: 1 0 100%; font-weight: 650; }
+.space-panel .buckets th small { display: block; font-weight: 450; color: var(--soft); }
+.space-panel .buckets td { vertical-align: top; }
 @media (min-width: 861px) and (max-width: 1040px) {
   .places .step { padding-inline: 10px; }
   body:has(.places) .sticker { font-size: 1rem; }
