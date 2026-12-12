@@ -1,0 +1,82 @@
+# Phase 2 API · version 1
+
+[CHATGPT-LEAD] Integration target `phase-2`. These examples define the contract for parallel work. See STATUS for implementation progress. Extend the Phase 1 API described in [islands/README.md](../../islands/README.md). Same origin, session cookie and no-store throughout. POST JSON with `X-FAITH-Request: 1`. No client chooses a user ID. Errors are JSON, for example `{"error":"Reload your workspace and try again."}`. Use 400 for bad fields, 401 for sign-in, 403 for consent or origin, 404 for an unavailable resource, 409 for stale revisions or duplicate accounts and 413 for size. Show a recovery action. Never silently replace a failed report with a sample.
+
+## Registration and private home
+
+POST /api/auth/register accepts the existing email and password plus optional `role` of `creator` or `explorer`. Omission means explorer, also for existing accounts. Login and register still return `{email,expiresAt}`. Selecting creator does not grant consent. GET /api/workspace after sign-in. Creators land on My space, explorers can browse the Feed, Creators and Islands and opt in later.
+
+```json
+{
+  "role":"creator","revision":0,"consentedAt":null,"listed":false,
+  "profile":null,"accounts":[],"primary":null,"career":null,"island":null,
+  "providers":[
+    {"platform":"YouTube","configured":false,"live":false},
+    {"platform":"Instagram","configured":false,"live":false},
+    {"platform":"Threads","configured":false,"live":false},
+    {"platform":"TikTok","configured":false,"live":false}
+  ],
+  "samples":[{"id":"vlad","name":"Vlad Penițean","platform":"YouTube"}]
+}
+```
+
+The samples list above is abbreviated. Configuration reports local presence only. Show “Configured · offline” or “Offline”. No token, redirect, remote probe, connection or verification. Consent covers storing the profile and processing selected local activity until withdrawal. Publication is independent and off by default.
+
+POST /api/workspace returns the updated workspace. Send the latest integer revision with every operation. Use one JSON object per request. Examples in order, with symbolic IDs where the server generates them.
+
+```json
+{"revision":0,"action":"setup","consent":true,"name":"Mira","craft":"Printmaker","goal":"Try a workshop"}
+{"revision":1,"action":"add","platform":"YouTube","handle":"@miraprints","format":"Shorts","distribution":"organic","genres":["Printmaking","Design"]}
+{"revision":2,"action":"sample","id":"ACCOUNT","sample":"vlad"}
+{"revision":3,"action":"primary","id":"ACCOUNT"}
+{"revision":4,"action":"visibility","listed":true}
+{"revision":5,"action":"clear","id":"ACCOUNT"}
+{"revision":6,"action":"remove","id":"ACCOUNT"}
+{"revision":7,"action":"revoke","confirm":true}
+```
+
+Setup can update the profile. Goal may be empty. Each account is a separate platform, handle, format and distribution (organic or paid) with one to eight genres. Other platforms can be entered by name. Keep separate accounts and formats even on one platform. First is primary by default. Clear removes only its activity. Remove deletes that account. Revoke deletes creator data, island, membership and shared contributions, retaining sign-in. Confirm destructive actions. A private profile is available after setup even without activity. Response excerpt after add, with illustrative design values:
+
+```json
+{
+  "role":"creator","revision":2,"consentedAt":1797112800000,"listed":false,
+  "profile":{"name":"Mira","craft":"Printmaker","goal":"Try a workshop"},
+  "primary":"ACCOUNT",
+  "accounts":[{"id":"ACCOUNT","platform":"YouTube","handle":"@miraprints","format":"Shorts","distribution":"organic","genres":["Printmaking","Design"],"source":"empty","sample":null,"updatedAt":null,"result":null}],
+  "career":"Mira is a printmaker working in Printmaking and Design on YouTube.",
+  "island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"}
+}
+```
+
+Island settings are decorative. Render from closed choices and the unsigned seed, with no HTML, URLs, scripts, missing avatars or metric-driven decoration. Palettes are lagoon, coral, iris, honey, forest, dusk. Motifs are studio, garden, stage, arcade, trail, kitchen. Landforms are cove, terrace, ridge. Accents are leaves, prints, notes, stars, flags, tiles, rings, stones. A model never controls the score.
+
+## Evidence per account
+
+`source` is empty, sample, fictional or summary. A sample is the named fictional creator's own snapshot. Never attribute its numbers to the member. For fictional event logs use `{"revision":2,"action":"import","id":"ACCOUNT","scenario":{...}}` with the full existing fictional template (see [event log fields](../../README.md#event-log-fields)). 1 MiB request limit. No raw personal exports. For manually supplied, authorised, anonymous counts use this format:
+
+```json
+{"revision":2,"action":"summary","id":"ACCOUNT","complete":true,"start":"2026-10-10","prior":[[5,4],[4,4],[5,4],[4,4],[6,4]],"current":[[7,6],[6,6],[6,6],[7,6],[6,6]]}
+```
+
+Each pair is [observed, reviewed] distinct responding accounts on one comparable post in its first 168 hours. Supply every post, including [0,0]. Start is UTC day one of two successive 28-day publishing windows. Require complete observation through the last seven-day follow-up. Reviewed cannot exceed observed. No record-level checks, audience overlap, external activity or matches can be inferred from these counts.
+
+Each nonempty account has a `result`, using these common fields (excerpt from the counts above):
+
+```json
+{"score":150,"reason":"","fragile":false,"filteredGrowth":50,"observedGrowth":33.333333333333336,
+ "prior":{"posts":5,"observed":24,"filtered":20,"removed":4,"rate":4,"observedRate":4.8},
+ "current":{"posts":5,"observed":32,"filtered":30,"removed":2,"rate":6,"observedRate":6.4},
+ "loyalty":null,"activity":[],"marketGrowth":null,"unfilteredGrowth":null,"suggested":null,"options":[]}
+```
+
+Baseline = 100. A null score has a reason. Zero can be measured. Samples and fictional logs also include the six-engine fields of POST /api/analyze (groups, market, activity, options, suggested, advice, loyalty, rules). POST /api/workspace/review with `{"revision":3,"id":"ACCOUNT","decisions":{"promotion":"exclude","prompt":"keep"},"excludeGenerated":true}` returns a temporary result for these sources. No write. Highlight a changed scenario and restore defaults on exit. Never combine audiences, subtract flagged traffic, infer AI authorship or expose private metrics in the directory.
+
+## Discovery
+
+GET /api/cases and /api/feed keep their Phase 1 shapes. The 21 special islands stay in their original scene. GET /api/members?page=1&limit=12&q=print&platform=YouTube&genre=Design returns only opted-in member cards, in stable order. Every filter is optional. Limit 1–20. Render one group at a time, independently of the 21-slot map. A single member can be retrieved with GET /api/members?id=MEMBER using the same envelope. Remove departed cards when reloading.
+
+```json
+{"page":1,"limit":12,"total":1,"items":[{"id":"MEMBER","name":"Mira","craft":"Printmaker","platforms":["YouTube"],"genres":["Printmaking","Design"],"career":"Mira is a printmaker working in Printmaking and Design on YouTube.","island":{"version":1,"seed":13271,"palette":"lagoon","motif":"studio","landform":"cove","accents":["leaves","prints"],"method":"local"},"mine":false,"following":false}]}
+```
+
+POST /api/members/follow with `{"id":"MEMBER","following":true}` returns `{"following":true}`. GET /api/members?following=1 filters to private follows. Unlisting removes discovery and follows. No email, handle, goal, source data, score or private identifiers in member cards. Public career descriptions use declared fields only.
