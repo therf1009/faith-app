@@ -1,13 +1,13 @@
 // The product server: sign-in, the directory, the feed, the real channel and the shared analysis.
 // No packages. Everything it remembers is in the data folder, see storage.mjs.
 import { readFile, readdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { analyze } from '../engine.mjs'
 import { Refusal, createAuth } from './auth.mjs'
 import { feed } from './feed.mjs'
-import { papers, real, reports } from './real.mjs'
 import { openStorage } from './storage.mjs'
 import { providerStatus } from './providers.mjs'
 import { staticAssets } from './assets.mjs'
@@ -67,6 +67,10 @@ async function read(req, limit = LIMIT) {
  * The other options are for tests.
  */
 export function createApp({ dataDir, origin = null, registration = null, trustProxy = false, seedDir, now, providers = providerStatus(), fictionalOnly = false, temporary = false, ...options } = {}) {
+  // The self-contained fictional walkthrough has no historical module or
+  // research files. Even in the full checkout its startup must not read them.
+  const history = !fictionalOnly && existsSync(new URL('./real.mjs', import.meta.url))
+    ? () => import('./real.mjs') : null
   const storage = openStorage({ dir: dataDir, seedDir, now })
   const assets = staticAssets(ROOT)
   const auth = createAuth(storage, { now, ...options })
@@ -104,7 +108,8 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
         const user = auth.owner(token)
         return user ? json(200, { ...storage.workspace.read(user), providers }) : signIn()
       }
-      const report = !fictionalOnly && route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
+      const report = history && route.startsWith('/api/channel/') ? route.slice('/api/channel/'.length) : null
+      const reports = report ? (await history()).reports : null
       if (!['/api/auth/me', '/api/cases', '/api/feed'].includes(route) && !(report && Object.hasOwn(reports, report))) return json(404, { error: 'Not found.' })
       const account = auth.account(token)
       if (!account) return signIn()
@@ -112,7 +117,9 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       if (report) return json(200, reports[report])
       if (route === '/api/feed') return json(200, feed)
       // The real channel stands beside the invented creators. It is not in the database or the engine.
-      return json(200, route === '/api/cases' ? [...storage.directory(), ...(fictionalOnly ? [] : real)].map(pictured) : account)
+      if (route !== '/api/cases') return json(200, account)
+      const extra = history ? (await history()).real : []
+      return json(200, [...storage.directory(), ...extra].map(pictured))
     }
 
     const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review', '/api/members/follow', '/api/forum']
@@ -169,8 +176,10 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     const route = req.url.split('?')[0]
     try {
       if (route.startsWith('/api/')) return await api(req, route, json)
-      if (!fictionalOnly && req.method === 'GET' && papers.has(route)) {
+      if (history && req.method === 'GET' && route.startsWith('/reports/')) {
         if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
+        const { papers } = await history()
+        if (!papers.has(route)) return json(404, { error: 'Not found.' })
         if (!auth.account(tokenOf(req))) return json(401, { error: 'Sign in to continue.' })
         res.writeHead(200, { ...headers, 'Content-Type': 'application/pdf' })
         return res.end(await readFile(papers.get(route)))

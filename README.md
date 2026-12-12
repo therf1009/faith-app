@@ -14,7 +14,7 @@ node islands/server.mjs
 
 On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. The original directory has 20 fictional cases and a separately labelled historical channel, notOcto. Stop with Ctrl+C.
 
-For a populated fictional walkthrough, double-click `start-faith-demo.cmd` or run `node islands/walkthrough.mjs`. Open [the temporary demo](http://127.0.0.1:4319/#create) and use invented details. It starts with 20 fictional cases and 38 demo members across four pages. It uses a separate database and cookie, omits the historical channel and removes the demo data on clean shutdown. Use Ctrl+C to stop it.
+For a [populated fictional walkthrough](DEMO.md), double-click `start-faith-demo.cmd` or run `node islands/walkthrough.mjs`. Open [the temporary demo](http://127.0.0.1:4319/#create) and use invented details. It starts with 20 fictional cases and 38 demo members across four pages. It uses a separate database and cookie, omits the historical channel and removes the demo data on clean shutdown. Use Ctrl+C to stop it.
 
 Run `node --test` from the repository root. Tests use temporary folders. Run `node qa/evidence.mjs` for the separate [analytical audit](docs/analytical-validation.md). See [browser checks](qa/README.md) for the optional Chrome suite.
 

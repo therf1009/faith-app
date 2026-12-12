@@ -27,3 +27,9 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 | walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |
 
 Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis check also visits the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.
+
+## Portable walkthrough
+
+Run `node qa/package-demo.mjs` from a reviewed commit with Git installed. It takes tracked files from HEAD by an explicit list of runtime paths and asset types, never a copy of the user's data directory. It verifies the 20 fictional logs and includes the bundled licences. It writes a local ZIP under the ignored `artifacts` directory and prints the commit and SHA-256. It never uploads anything.
+
+Extract the archive into a new directory and use [the demo guide](../DEMO.md). Ensure neither a provider file, a database nor a historical archive is present. The normal server still tests the separate historical route in a complete checkout.
