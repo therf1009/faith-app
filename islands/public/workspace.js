@@ -94,6 +94,8 @@ function activity(home, account) {
           </ul>
           <a class="plain-button" href="/reply-example.json" download="faith-reply-example.json">Download a fictional example</a>
           <p class="quiet">Use it as the template for your own JSON file, up to 2 MiB. Set “fictional” to false for real replies.</p>
+          <p class="quiet">Optional: add “disclosedAI”: true to a reply if its author or source said that AI helped to write it. Do not guess from the style. Who wrote the other replies stays unknown.</p>
+          <a class="plain-button" href="/reply-disclosure-example.json" download="faith-reply-disclosure-example.json">Download a fictional example with marked replies</a>
           <input type="file" name="replies" accept=".json,application/json" aria-label="Reply file" required>
           ${check('complete','I have permission to use these replies, the file has no names or handles, and the first seven days are complete.')}
           ${submit('Count on this device')}
@@ -174,6 +176,29 @@ function reviewCounts(r) {
       ${groups.map(([title, counted], i) => `<tr><th scope="row">${title}<small>${counted ? 'Counted' : 'Set aside'}</small></th><td>${num(r.prior.buckets[i])}</td><td>${num(r.current.buckets[i])}</td></tr>`).join('')}
     </tbody></table>
     <p class="quiet">An account with several replies on one post is in one row only. Repetition does not show who or what wrote a reply.</p>
+  </section>`
+}
+
+/**
+ * The same comparison without the replies that the file marks. The index above stays the result,
+ * and a file without marks says nothing here.
+ */
+function disclosed(r) {
+  const d = r.disclosureCheck
+  if (!d) return ''
+  const row = (title, key) => `<tr><th scope="row">${title}</th><td>${num(d.prior[key])}</td><td>${num(d.current[key])}</td></tr>`
+  const result = d.score == null ? `<p><b>Index unavailable</b> · ${esc(d.reason)}</p>`
+    : `<p><b>Index ${num(d.score)}</b> · ${pct(d.filteredGrowth)} in reviewed responses per post.</p>`
+  return `<section class="space-panel lens span disclosed">
+    <h2>Without replies marked as AI-assisted</h2>
+    <div>${result}
+      <p>${r.score == null ? 'The main index is unavailable, so there is nothing to compare this with.' : `The main index stays ${num(r.score)}. It includes these replies.`}</p>
+      ${d.directionChanged ? `<p><b>Direction changes</b> · ${pct(r.filteredGrowth)} with them, ${pct(d.filteredGrowth)} without.</p>` : ''}
+      ${d.fragile ? '<p>One post can change the direction without them.</p>' : ''}
+      <p class="quiet">Only replies that your file marks are set aside. Who wrote the others is unknown, so this is not the share of AI replies.</p></div>
+    <table><thead><tr><th scope="col">Accounts on a post</th><th scope="col">Earlier</th><th scope="col">Current</th></tr></thead><tbody>
+      ${row('With a marked reply','marked')}${row('No longer counted','removed')}${row('Still counted','filtered')}${row('Still counted per post','rate')}
+    </tbody></table>
   </section>`
 }
 
@@ -270,7 +295,7 @@ function performance(home, p, preview) {
           <p>Observed growth ${pct(r.observedGrowth)} · reviewed ${pct(r.filteredGrowth)}</p>
           <p class="quiet">A response is one account on one post in its first seven days, however often it replied.</p>
         </section>
-        ${p.source === 'summary' ? '' : p.source === 'local' ? reviewCounts(r) : review(r)}
+        ${p.source === 'summary' ? '' : p.source === 'local' ? reviewCounts(r) + disclosed(r) : review(r)}
         ${r.guidance ? guide(p, r) : ''}
       </div>`}
   </div>`
@@ -361,9 +386,9 @@ export async function submission(form, home, account) {
   if (action === 'summary') return { ...data, complete: Boolean(input.complete), start: input.start, prior: pairs(input.prior), current: pairs(input.current) }
   if (action === 'local') {
     if (!input.complete) throw new Error('Confirm permission, anonymous labels and complete first weeks.')
-    // The file stays here. Only these four fields go on.
-    const { start, fictional, prior, current } = await localActivity(input.replies)
-    return { ...data, complete: true, start, fictional, prior, current }
+    // The file stays here. Only these fields go on, and the last one only if replies are marked.
+    const { start, fictional, prior, current, disclosures } = await localActivity(input.replies)
+    return { ...data, complete: true, start, fictional, prior, current, ...(disclosures && { disclosures }) }
   }
   if (action === 'sample') data.sample = input.sample
   if (action === 'import') {
