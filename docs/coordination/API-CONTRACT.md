@@ -202,3 +202,21 @@ The separate [fictional example](../../islands/public/reply-disclosure-example.j
 ```
 
 `marked` counts pairs carrying at least one declared reply. `removed` counts only previously reviewed pairs no longer retained. `filtered` and `rate` are the alternative reviewed count and per-post rate. The alternative uses all original posts, including zeros. If either score is null, `directionChanged` is null. A change to or from flat counts as a change. `fragile` reports single-post sensitivity. This comparison is descriptive and cannot identify who wrote an unmarked reply, quantify the share of AI authors or estimate what would have happened without AI. No disclosure results enter listing, ranking or island design.
+
+## Correct an account series · #30
+
+`POST /api/workspace` accepts a new `edit` action for an existing owned series. Submit both the handle and the full list of genres. Keep the platform, format and organic/paid setting fixed and visible. A new platform, format, distribution or different account must start a separate series.
+
+```json
+{"action":"edit","revision":8,"id":"ACCOUNT","handle":"@mirapress","genres":["Printmaking","Paper craft"],"sameAccount":true}
+```
+
+`sameAccount` is an optional Boolean. It must be true if the normalized handle changes. Only send true after the owner confirms this is the same account. Trimming, Unicode compatibility normalization, case and the initial `@` are ignored for comparing handles. A simple genre edit needs no confirmation. Apply the same validation as `add`. A saved series allows 1–8 distinct genres of up to 32 characters each, and a handle up to 64 characters. A platform may have multiple accounts.
+
+Success returns the full updated workspace. Example excerpt after editing the active series, with the original result omitted for brevity.
+
+```json
+{"revision":9,"primary":"ACCOUNT","accounts":[{"id":"ACCOUNT","platform":"YouTube","format":"Shorts","distribution":"organic","handle":"@mirapress","genres":["Printmaking","Paper craft"],"source":"local"}]}
+```
+
+The server keeps the primary selection, id, evidence, original dates, saved rules and listing id. Genres can update the public topics, career and island designs. The saved design choice index remains selected. A handle never appears in member search or the public card. The server rejects scope changes, bad values or missing confirmation with 400, an unavailable or foreign id with 404, and a stale revision or duplicate series with 409. On validation failure, keep the editor and its values available for correction. Cancelling sends no request.
