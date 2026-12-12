@@ -22,7 +22,7 @@ Compare frontend variants using the same sample, API, model and tests. The origi
 
 | Element | Description |
 | --- | --- |
-| FAITH index and Calculation | The earlier rate is 100. Show observed and reviewed growth, responses per post in both windows and returning accounts. Open Potential for the exact arithmetic, minimum sample rules and stability check. |
+| FAITH index and Calculation | Zero means stable performance. Show growth with a plus sign, decline with a minus sign and missing history with a dash. Show observed and reviewed growth, responses per post in both windows and returning accounts. Open Potential for the exact arithmetic, minimum sample rules and stability check. |
 | Set aside repeated ads | Toggle exclusion of copied promotional clusters in both periods. Source-marked service replies stay excluded. |
 | Set aside shared phrases | Test the effect of sidelining a coordinated-looking fan prompt. Shared wording is ambiguous. |
 | Hide disclosed AI works | Exclude generated works with supporting disclosures from the external trend. This may change external support for a match. It has no weight in the personal index. |
@@ -52,8 +52,8 @@ Each engine button shows one summary from the same API response. Select a module
 
 ## Acceptance checks
 
-1. Confirm 150 on the original sample. Keep the repeated ads and confirm 200. Open Potential and check 100 × 18 ÷ 9.
-2. Keep all external works. Growth becomes 100% and the personal index stays 200. Restore defaults.
+1. Confirm +50 on the original sample. Keep the repeated ads and confirm +100. Open Potential and check 100 × (18 − 9) ÷ 9.
+2. Keep all external works. Growth becomes 100% and the personal index stays +100. Restore defaults.
 3. Exclude shared phrases. Bucharest has 9 requesting accounts, down from 19. Inspect the matching evidence.
 4. Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj” in Matching. Only the first is a request.
 5. Approve an available alternative and preview it. Change a filter and verify approval is required again.
