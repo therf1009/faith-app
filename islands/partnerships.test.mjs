@@ -190,6 +190,47 @@ test('One negative decision prevents renewal regardless of the order or the raw 
   }
 })
 
+test('Both partners see the same count comparison regardless of their independent renewal decisions', t => {
+  const { add, change, act, first, service } = fixture(t)
+  add(1); add(2)
+  const scenarios = [
+    ['signups',11,15,'sign-ups rose for both partners'],
+    ['attendees',10,12,'attendance rose for one partner and stayed flat for the other'],
+    ['sales',12,2,'sales rose for one partner and fell for the other'],
+    ['responses',10,10,'responses stayed flat for both partners'],
+    ['sales',9,10,'sales stayed flat for one partner and fell for the other'],
+    ['signups',8,6,'sign-ups fell for both partners'],
+  ]
+  for (const [i,[unit,a,b,description]] of scenarios.entries()) {
+    const n = i+3
+    add(n)
+    change(1,invite(n,{unit}))
+    assert.equal(first(n).outlook,null)
+    act(n,'accept')
+    assert.equal(act(1,{...review(),after:a}).outlook,null)
+    assert.equal(first(n).outlook,null)
+    const second = act(n,{...review(i===0?'finish':'renew'),after:b})
+    assert.equal(second.state,i===0?'ended':'renewed')
+    assert.equal(second.outlook,'Reported '+description+'. Counts alone cannot establish cause or value after costs.')
+    assert.equal(first(1).outlook,second.outlook)
+    assert.doesNotMatch(JSON.stringify(service.read(2)),/outlook|Reported|after|before/)
+  }
+})
+
+test('Closing early never invents an outcome for the missing partner', t => {
+  const { add, change, act, first } = fixture(t)
+  add(1); add(2); add(3)
+  for (const n of [2,3]) {
+    change(1,invite(n))
+    act(n,'accept')
+    if (n===3) act(n,review())
+    const closed = act(1,'end')
+    assert.equal(closed.state,'ended')
+    assert.equal(closed.outlook,null)
+    assert.equal(first(n).outlook,null)
+  }
+})
+
 test('A topic change invalidates acceptance, but does not stop cancellation', t => {
   const { add, change, act } = fixture(t)
   add(1)

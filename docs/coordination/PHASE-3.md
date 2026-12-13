@@ -12,10 +12,12 @@ Return the same private shape. Read the primary channel via /api/workspace. All 
  "primary":"channel-id","source":"example","fictional":true,"start":"2026-08-01",
  "report":{"leader":"Art","topics":[{
    "name":"Art","prior":{"posts":5,"views":1000,"viewers":500,"responses":100,"responders":80,"supporters":20,"aiAdded":null,"aiLost":null},
-   "current":{"posts":5,"views":1500,"viewers":600,"responses":125,"responders":100,"supporters":30,"aiAdded":120,"aiLost":40,"basis":"experiment"},
+   "current":{"posts":5,"views":1500,"viewers":600,"responses":125,"responders":100,"supporters":30,"aiAdded":null,"aiLost":null,"basis":"experiment","split":{"randomized":true,"disjoint":true,"segments":[{"slotsPerArm":1000,"withAI":500,"control":380},{"slotsPerArm":800,"withAI":210,"control":250}]}},
    "returning":60,"returningViewers":200,"viewerLoyalty":40,"index":125,"growth":25,"loyalty":75,
    "viewGrowth":50,"trend":"rising","potential":67.8,"scout":64.4,
-   "diagnosis":{"added":120,"lost":40,"net":80,"adjusted":1420},"notes":[]
+   "diagnosis":{"added":120,"lost":40,"net":80,"adjusted":1420},
+   "comparison":{"segments":2,"coveredViews":1340,"sensitive":true},
+   "notes":["The reported experiment covers 1340 of 1500 views. Differences between equal groups can arise by chance.","Removing one segment changes the direction of the view comparison."]
  }]},"job":null
 }
 ```
@@ -50,6 +52,16 @@ Workspace returns `islandUnread`, including after sign-in. A submitted local req
 
 The downloadable [activity example](../../islands/public/topic-example.json) is a second way to supply evidence. For an input with posts, call `reduceTopics(input)` from `islands/public/topic-activity.js` in the browser, then submit only its aggregate result as evidence. Validate the 2 MiB limit before reading. The existing reply format also works under a single “All posts” topic. Annotated files give every post a topic and may include first-week views. Stable aliases across periods are needed for overlap. Mark a reply with `supportive` only for documented support. Missing coverage leaves support unknown. No timestamps, actual text, aliases or reply flags leave the tab.
 
+## Comparing views in declared experiments
+
+The Art exercise computes the same +120 and −40 from two independently declared equal-size comparisons. Instead of supplied estimates, the following period in an import leaves aiAdded and aiLost null. In the example the first segment has 120 more recorded views in the AI arm, the second has 40 fewer. The reported difference is +80 views. Replacing only the tested AI arm with the equal-size control gives 1,420 instead of 1,500. Each slot can supply at most one counted view. The two arms' views must both be included in the observed total. Segment assignment and the intervention are supplied by the owner.
+
+```json
+{"posts":5,"views":1500,"viewers":600,"responses":125,"responders":100,"supporters":30,"aiAdded":null,"aiLost":null,"basis":"experiment","split":{"randomized":true,"disjoint":true,"segments":[{"slotsPerArm":1000,"withAI":500,"control":380},{"slotsPerArm":800,"withAI":210,"control":250}]}}
+```
+
+In the response the topic keeps the same diagnosis shape and adds optional `comparison` with `segments` (number), `coveredViews` and `sensitive` (boolean or null for a single segment). A note gives the covered count and whether one segment can change the direction. Segments must be chosen before the test and share the same intervention. Splitting a noisy result by its sign can inflate both magnitudes. These are sample differences. Never classify individual views, infer authorship, extrapolate to untested traffic or adjust other scores.
+
 ## GET /api/collab and POST /api/collab
 
 Same response for reads and changes. When unavailable return empty arrays. An active link appears only for its two participants. Use each link's latest version for writes. Reload on 409. Never display private metrics, identifiers or interests beyond the supplied common ones.
@@ -73,4 +85,6 @@ Separate POST examples, no workspace revision on this route:
 Choose signups, responses, attendees or sales. Pending invites can be accepted by recipient only. Active, review or renewed allow contact via 1–280 character messages {mine,text,at} with epoch milliseconds. Each participant submits one self-reported comparison on the same unit, comparable periods and a decision (renew or finish). Confirm before sending. Each review is {before,after,change,decision} with signed absolute change. Review state awaits the second. Renewed requires both, otherwise ended after both report. Either can end or decline. No payments, external outreach or inferred commercial outcomes.
 
 Reviews become visible to both partners as soon as submitted. Counts are integers from 0 to 1,000,000,000. A pair has one review cycle and up to 50 messages. Leaving Collab is required before switching kind, primary series or fictional status. Unlisting resets participation. Consent withdrawal removes all associated private records.
+
+Each partnership also supplies `outlook`, null before both reports and a short comparison afterwards. Show the comparison near the renewal decision. An increase can support a discussion. Costs, attribution and personal priorities remain the partners' own decisions.
 

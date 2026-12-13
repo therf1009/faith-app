@@ -15,8 +15,30 @@ function shape(value, required, optional = []) {
   'Check the fields in the topic report. Use null for unavailable measurements.')
 }
 
+// Equal-sized slots in two arms of the same experiment. Only one view per
+// slot. Disjoint allocation and randomization are owner attestations. Never
+// project the difference onto unrelated or untested views.
+function readSplit(split,views) {
+  shape(split,['randomized','disjoint','segments'])
+  check(split.randomized === true && split.disjoint === true &&
+    Array.isArray(split.segments) && split.segments.length >= 1 && split.segments.length <= 8,
+  'Confirm randomized allocation and one to eight disjoint, predefined segments.')
+  let total = 0
+  const segments = Array.from(split.segments,row=>{
+    shape(row,['slotsPerArm','withAI','control'])
+    const { slotsPerArm,withAI,control } = row
+    check(count(slotsPerArm) && slotsPerArm > 0 && count(withAI) && count(control) &&
+      withAI <= slotsPerArm && control <= slotsPerArm,
+    'Use equal positive group sizes and at most one view per slot in each group.')
+    total += withAI + control
+    return { slotsPerArm,withAI,control }
+  })
+  check(total <= views,'Both groups must fit within the observed view total.')
+  return { randomized:true,disjoint:true,segments }
+}
+
 function readPeriod(data) {
-  shape(data, ['posts', 'views', 'viewers', 'responses', 'responders', 'supporters', 'aiAdded', 'aiLost'], ['basis'])
+  shape(data, ['posts', 'views', 'viewers', 'responses', 'responders', 'supporters', 'aiAdded', 'aiLost'], ['basis','split'])
   const { posts, views, viewers, responses, responders, supporters, aiAdded, aiLost, basis = null } = data
   check(count(posts) && posts <= 256 && count(responses) && count(responders) &&
     [views, viewers, supporters, aiAdded, aiLost].every(n => n === null || count(n)),
@@ -32,6 +54,11 @@ function readPeriod(data) {
   check(views === null || viewers === null || viewers <= views,
     'The number of distinct viewers cannot exceed views.')
   const supplied = aiAdded !== null || aiLost !== null
+  if (Object.hasOwn(data,'split')) {
+    check(!supplied && basis === 'experiment' && views !== null && posts > 0,
+      'Use experiment groups with measured views and leave both view estimates null.')
+    return { posts,views,viewers,responses,responders,supporters,aiAdded,aiLost,basis,split:readSplit(data.split,views) }
+  }
   check(supplied ? views !== null && ['platform', 'experiment'].includes(basis) : basis === null,
     'For a supplied AI estimate, include views and its platform or experiment basis. Otherwise omit the basis.')
   check(aiAdded === null || aiAdded <= views, 'Estimated added views cannot exceed observed views.')
@@ -72,7 +99,9 @@ export function validateEvidence(input, now = Date.now()) {
 }
 
 const period = p => ({ posts: p.posts, filtered: p.responses, rate: p.posts ? p.responses / p.posts : null })
-const points = fraction => Math.round(1000 * fraction) / 10
+// Components are bounded by one. Correct a binary rounding error at an
+// exact half tenth, e.g. 0.7 × 0.75 + 0.3 × 0.625 = 0.7125.
+const points = fraction => Math.round(1000 * (fraction + Number.EPSILON)) / 10
 
 function evaluate(topic, artist) {
   const { name, prior, current, returning, returningViewers } = topic
@@ -119,12 +148,26 @@ function evaluate(topic, artist) {
 
   // The server can check arithmetic and declared provenance only. No causal
   // estimate is learned from views, replies, repeated wording or anomaly flags.
-  const { aiAdded: added, aiLost: lost } = current
+  let { aiAdded: added, aiLost: lost } = current
+  let comparison
+  if (current.split) {
+    const groups = current.split.segments
+    const deltas = groups.map(s=>s.withAI-s.control)
+    added = deltas.reduce((sum,d)=>sum+Math.max(0,d),0)
+    lost = deltas.reduce((sum,d)=>sum+Math.max(0,-d),0)
+    const coveredViews = groups.reduce((sum,s)=>sum+s.withAI+s.control,0)
+    const sensitive = deltas.length < 2 ? null :
+      deltas.some(d=>Math.sign(added-lost-d) !== Math.sign(added-lost))
+    comparison = {segments:groups.length,coveredViews,sensitive}
+    notes.push('The reported experiment covers '+coveredViews+' of '+current.views+
+      ' views. Differences between equal groups can arise by chance.')
+    if (sensitive) notes.push('Removing one segment changes the direction of the view comparison.')
+  }
   const net = added !== null && lost !== null ? added - lost : null
   const diagnosis = { added, lost, net, adjusted: net === null ? null : current.views - net }
-  if (added !== null || lost !== null) notes.push('View effects are supplied estimates. FAITH cannot verify the attribution.')
+  if (!comparison && (added !== null || lost !== null)) notes.push('View effects are supplied estimates. FAITH cannot verify the attribution.')
   if (net === null) notes.push('A net AI effect needs both added and lost view estimates.')
-  return { name, prior, current, returning, returningViewers: returningViewers ?? null, index, growth,
+  return { name, prior, current, ...(comparison ? {comparison}:{}), returning, returningViewers: returningViewers ?? null, index, growth,
     loyalty, viewerLoyalty, viewGrowth, trend, potential, scout, diagnosis, notes }
 }
 

@@ -229,4 +229,9 @@ export const MIGRATIONS = [
     ` + PREPARATION_SQL,
   },
   { version: 10, name: 'mutual introductions and partnership reviews', sql: PARTNERSHIP_SQL },
+  {
+    version: 11,
+    name: 'independent private seed for a prepared island',
+    sql: 'ALTER TABLE workspaces ADD COLUMN prepared_seed TEXT;',
+  },
 ]

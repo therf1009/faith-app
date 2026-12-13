@@ -4,6 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { randomBytes } from 'node:crypto'
+import { createAuth } from './auth.mjs'
 import { openStorage } from './storage.mjs'
 import { createApp } from './server.mjs'
 import { providerStatus } from './providers.mjs'
@@ -21,33 +23,64 @@ const subjects = [
 ]
 const channels = [['YouTube','Shorts'],['Instagram','Reels'],['TikTok','Video'],['Threads','Posts']]
 
-function populate(dir) {
+function populate(dir, pair = []) {
   const store = openStorage({dir})
   try {
     let n=0
     for(const [craft,genre,second,...names] of subjects) {
       for(const name of names) {
         const [platform,format] = channels[n%channels.length]
-        const {id} = store.addUser('island'+n+'@example.invalid','!fixture')
+        const role=pair[n]
+        const {id} = role ? store.user(role.email) : store.addUser('island'+n+'@example.invalid','!fixture')
         const save = data => store.workspace.update(id,data)
         save({action:'setup',revision:0,consent:true,name:name+' · Demo',craft})
         save({action:'add',revision:1,platform,format,distribution:'organic',genres:[genre,second],handle:'@example'+n})
         save({action:'visibility',revision:2,listed:true})
+        if (role) {
+          store.workspace.studio.change(id,{action:'example',revision:3})
+          store.workspace.studio.change(id,{action:'settings',revision:4,kind:role.kind,interests:['Illustration'],collab:true})
+        }
         n++
       }
     }
   } finally { store.close() }
 }
 
-export function walkthrough() {
+function sandbox() {
   const dir = mkdtempSync(join(tmpdir(),'faith-walkthrough-'))
   // Only a directory just created by this invocation can be removed here.
   const clean = () => rmSync(dir,{recursive:true,force:true,maxRetries:5})
-  try {
-    populate(dir)
+  function start(pair) {
+    populate(dir,pair)
     const server = createApp({dataDir:dir,fictionalOnly:true,temporary:true,providers:providerStatus({})})
     server.once('close',clean)
     return server
+  }
+  return {dir,clean,start}
+}
+
+export function walkthrough() {
+  const {start,clean}=sandbox()
+  try { return start() } catch (error) { clean(); throw error }
+}
+
+// Two ordinary logins in the optional temporary walkthrough only. Nothing
+// is sent to either user. The testers must initiate and accept the invitation.
+export async function pairedWalkthrough() {
+  const {dir,start,clean}=sandbox()
+  const pair=['artist','brand'].map(kind=>({
+    email:kind+'@example.invalid',kind,password:randomBytes(12).toString('base64url'),
+  }))
+  try {
+    const store=openStorage({dir})
+    try {
+      const auth=createAuth(store)
+      for (const {email,password} of pair) {
+        const login=await auth.register({email,password,role:'creator'},{address:'127.0.0.1'})
+        auth.logout(login.token)
+      }
+    } finally {store.close()}
+    return {server:start(pair),pair}
   } catch (error) {
     clean()
     throw error
@@ -55,13 +88,20 @@ export function walkthrough() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const server = walkthrough()
+  const {server,pair}=process.argv[2]==='--pair' ? await pairedWalkthrough() : {server:walkthrough()}
   server.once('error', error => {
     console.error(error.code==='EADDRINUSE' ? 'The walkthrough port 4319 is already in use.' : error.message)
     server.close()
     process.exitCode = 1
   })
   server.listen(4319,'127.0.0.1',() => {
+    if (pair) {
+      console.log('FAITH Collab · Open http://127.0.0.1:4319/#signin in two separate browser profiles.')
+      console.log('Use these temporary details only in this fictional demo. Leave this console open.')
+      for (const p of pair) console.log(p.kind+'   '+p.email+'   '+p.password)
+      console.log('Open My space, then Creator tools and Collab. Stop with Ctrl+C to erase the demo.')
+      return
+    }
     console.log('FAITH · Temporary fictional demo at http://127.0.0.1:4319/#create')
     console.log('Use invented details. Open Creators, then Member islands. Stop with Ctrl+C to erase this demo.')
   })

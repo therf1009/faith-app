@@ -57,6 +57,7 @@ test('tools enforce session, consent, primary ownership, permission, strict sche
   assert.equal(r.kind,'creator')
   assert.equal(r.report.leader,'Art')
   assert.equal(r.report.topics[0].loyalty,75)
+  assert.equal(r.report.topics[0].potential,71.3)
   assert.equal(r.report.topics[0].scout,null)
   assert.equal(r.report.topics[0].diagnosis.net,null)
   assert.equal(r.report.topics[1].loyalty,30)
@@ -73,11 +74,17 @@ test('tools enforce session, consent, primary ownership, permission, strict sche
 test('published example reconciles, Phase 2 measurements remain independent and follow account switches',async t=>{
   const app=await local(t), p=await creator(app,'creative')
   const template=await expect(p,'studio/example')
-  assert.deepEqual(template.topics[0],examples[1].find(x=>x.action==='import').evidence.topics[0])
+  const supplied=examples[1].find(x=>x.action==='import').evidence
+  assert.deepEqual(template.topics[0].current,examples.find(x=>x.split))
   await studio(p,examples[1][0])
   const base=await studio(p,examples[1][1])
   const actual=base.report.topics[0], expected=examples[0].report.topics[0]
-  for (const key of Object.keys(expected)) if(key!=='notes') assert.deepEqual(actual[key],expected[key],key)
+  assert.deepEqual(actual,expected)
+  assert.deepEqual(actual.comparison,{segments:2,coveredViews:1340,sensitive:true})
+  const q=await creator(app,'supplied')
+  const other=await studio(q,{action:'import',revision:2,complete:true,evidence:supplied})
+  assert.deepEqual(other.report.topics[0].diagnosis,actual.diagnosis)
+  assert.equal(other.report.topics[0].comparison,undefined)
   assert.equal(base.report.topics[1].trend,'falling')
   assert.equal(base.report.topics[1].diagnosis.adjusted,null)
   const id=base.primary
@@ -96,6 +103,8 @@ test('published example reconciles, Phase 2 measurements remain independent and 
   assert.equal(original.report.topics[0].index,w.accounts[0].result.score)
   assert.equal(original.report.topics[0].loyalty,w.accounts[0].result.loyalty.returnRate)
   assert.equal(original.report.topics[0].diagnosis.net,null)
+  assert.equal(original.report.topics[0].viewGrowth,null)
+  assert.equal(original.report.leader,null)
 })
 
 test('requested island completes without a status poll, survives a restart and only shares decoration',async t=>{
@@ -219,4 +228,48 @@ test('real and fictional participation never mix, and a brand can join by intere
   await expect(b,'workspace',{action:'visibility',listed:false,revision:4})
   assert.equal((await studio(b)).collab,false)
   assert.deepEqual((await link(a)).partnerships,[])
+})
+
+test('unscored legacy fictional files cannot be used to enter real brand discovery',async t=>{
+  const {reduceActivity}=await import('./public/local-activity.js')
+  const legacy=reduceActivity(JSON.parse(file('./public/reply-example.json')))
+  const app=await local(t),a=await creator(app,'profile'),b=await creator(app,'brand')
+  const data=await expect(a,'studio/example')
+  data.fictional=false
+  await studio(a,{action:'import',revision:2,evidence:data,complete:true})
+  await expect(a,'workspace',{action:'visibility',listed:true,revision:3})
+  await studio(a,{revision:4,...settings('artist',true)})
+  await expect(b,'workspace',{action:'visibility',listed:true,revision:2})
+  const pref={...settings('brand',true),interests:['Art']}
+  const id=(await b.home()).data.primary
+  const save={action:'local',complete:true,id,...legacy}
+  await studio(b,{revision:3,...pref})
+  assert.equal((await link(a)).matches.length,1)
+  await expect(b,'workspace',{revision:4,...save},409)
+  assert.equal((await b.home()).data.accounts[0].source,'empty')
+  await studio(b,{revision:4,...pref,collab:false})
+  await expect(b,'workspace',{revision:5,...save})
+  const s=await studio(b,{revision:6,...pref})
+  assert.equal(s.fictional,true)
+  assert.equal(s.source,'empty')
+  assert.deepEqual((await link(a)).matches,[])
+  const dataLog=JSON.parse(file('../data/synthetic-creators/datasets/vlad.json'))
+  dataLog.topic='t'.repeat(49)
+  await expect(b,'workspace',{revision:7,id,action:'import',scenario:dataLog})
+  assert.equal((await studio(b)).fictional,true)
+  assert.deepEqual((await link(a)).matches,[])
+})
+
+test('an observed loss of every responder is a measured zero rather than an absent cohort',async t=>{
+  const app=await local(t),p=await creator(app,'lost')
+  const sample=structuredClone(input)
+  for(const post of sample.posts) if(post.at.startsWith('2026-09') || post.at.slice(0,10)>='2026-08-29') post.replies=[]
+  await studio(p,{revision:2,...settings('artist')})
+  const s=await studio(p,{revision:3,action:'import',complete:true,evidence:reduceTopics(sample)})
+  for (const topic of s.report.topics) {
+    assert.equal(topic.current.supporters,0)
+    assert.equal(topic.loyalty,0)
+    assert.equal(topic.scout,0)
+    assert.equal(topic.potential,0)
+  }
 })
