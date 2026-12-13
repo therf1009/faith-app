@@ -75,14 +75,46 @@ Each copy is a snapshot. What changes on one PC does not reach the other. Do not
 
 ## Deploy one instance
 
-Run one process with Node.js 24, behind a reverse proxy that provides HTTPS, with a persistent writable volume:
+The app's production entry point is `islands/server.mjs`. `.env.production.example` contains the settings for `https://faith.adv.ro` on port `3004`; copy it to `.env.production` on the host and use Node.js 24:
 
 ```sh
-HOST=0.0.0.0 FAITH_ORIGIN=https://faith.example.com FAITH_DATA_DIR=/srv/faith-data FAITH_TRUST_PROXY=on node islands/server.mjs
+node --env-file=.env.production islands/server.mjs
 ```
 
-- Let only the proxy reach the port. It must overwrite or append to `X-Forwarded-For`, otherwise leave `FAITH_TRUST_PROXY` out.
-- Registration is closed. Create the accounts on your own computer and move the data folder to the volume, or set `FAITH_REGISTRATION=on` for a moment.
+`HOST=0.0.0.0` makes the listener reachable from a proxy in another container or host. If the proxy is on the same host, `HOST=127.0.0.1` is narrower and also works. In either case, firewall port `3004` so only the proxy can reach it. Point `FAITH_DATA_DIR` at a writable persistent volume when the default `faith-data/` directory is not persistent.
+
+No reverse-proxy, process-manager or hosting configuration is present in this repository. Configure the existing host to route only `faith.adv.ro` to this process on port `3004`, preserve the request `Host` and browser `Origin`, and terminate HTTPS there. Set DNS for `faith.adv.ro` to the proxy/hosting endpoint and provision a TLS certificate for that hostname. Keep this as a separate hostname rule; do not change another site's virtual host or shared listener. The client uses root-relative `/api/...` requests and asset URLs, so forward paths unchanged and serve it at `/`, not a subpath.
+
+`FAITH_ORIGIN=https://faith.adv.ro` is the app's public origin and the value checked for same-origin API writes. The current app configures no external OAuth callback URLs or separate CORS allowlist; provider configuration only reports local setting presence.
+
+For an existing Nginx reverse proxy, this is a separate virtual host example. Replace the certificate paths with the paths provided by the host; it does not require changing any other site:
+
+```nginx
+server {
+    listen 80;
+    server_name faith.adv.ro;
+    return 301 https://faith.adv.ro$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name faith.adv.ro;
+    ssl_certificate     /path/to/faith.adv.ro/fullchain.pem;
+    ssl_certificate_key /path/to/faith.adv.ro/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+```
+
+`FAITH_ORIGIN` enables the HTTPS-only origin check and secure session cookie. Registration is explicitly closed; create accounts locally and move the database onto the persistent volume, or enable registration only for a controlled period. `FAITH_TRUST_PROXY=on` is appropriate only when the proxy sets/appends `X-Forwarded-For` as in the example; otherwise turn it off.
+
 - Do not start a second process on the same volume. Sign-in limits are counted in memory.
 - A password check takes 128 MB for a moment and two run at once, so leave about 512 MB for the app.
 
