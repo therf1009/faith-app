@@ -187,7 +187,7 @@ export function createEvidence(db, version, now) {
   const save = db.prepare(`INSERT INTO channel_evidence(channel_id,source,saved_at,input_json,result_json,revision_key)
     VALUES(?,?,?,?,?,?) ON CONFLICT(channel_id) DO UPDATE SET source=excluded.source, saved_at=excluded.saved_at,
     input_json=excluded.input_json, result_json=excluded.result_json, revision_key=excluded.revision_key`)
-  const key = 'account-v3-' + version
+  const key = 'account-v4-' + version
 
   function report(source, input, at, controls = input.controls) {
     if (source !== 'summary') return calculate(input.scenario, controls)

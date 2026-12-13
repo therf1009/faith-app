@@ -13,7 +13,7 @@ const entries = git('ls-tree','-r','--full-tree',commit).split('\n')
 const tracked = new Set(entries.filter(row=>/^100(644|755) blob /.test(row)).map(row=>row.split('\t')[1]))
 const runtime = [
   'DEMO.md','start-faith-demo.cmd','start-faith-pair.cmd',
-  ...['cases','engine','faith','integrity','market','matching','potential','scenario','traffic'].map(n=>n+'.mjs'),
+  ...['cases','engine','faith','integrity','market','matching','potential','scenario','traffic','topic-insights'].map(n=>n+'.mjs'),
   ...['analysis','assets','auth','creators','design','feed','forum','members','migrations','places','providers',
     'seed','server','storage','walkthrough','workspace','preparation','insights','partnerships','studio'].map(n=>'islands/'+n+'.mjs'),
   'islands/public/index.html','islands/public/wall.webp',

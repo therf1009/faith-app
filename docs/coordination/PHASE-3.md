@@ -87,3 +87,17 @@ Choose signups, responses, attendees or sales. Pending invites can be accepted b
 Reviews become visible to both partners as soon as submitted. Counts are integers from 0 to 1,000,000,000. A pair has one review cycle and up to 50 messages. Leaving Collab is required before switching kind, primary series or fictional status. Unlisting resets participation. Consent withdrawal removes all associated private records.
 
 Each partnership also supplies `outlook`, null before both reports and a short comparison afterwards. Show the comparison near the renewal decision. An increase can support a discussion. Costs, attribution and personal priorities remain the partners' own decisions.
+
+## Directory refresh · #46
+
+The original review controls and six steps are unchanged. For the 20 fictional cases, POST `/api/analyze` with `{"id":"sorina","consent":true}` now also returns `phase3`, one topic in the same shape as `report.topics[0]` below. Reuse its returned values after every change of review rules. The default response includes these fields.
+
+```json
+{"phase3":{"name":"The Breakfast Kiln","prior":{"responders":384},"returning":141,"loyalty":36.71875,"index":115.84507042253522,"potential":43.1,"scout":null,"viewerLoyalty":null,"viewGrowth":null,"trend":"unknown","diagnosis":{"added":null,"lost":null,"net":null,"adjusted":null}}}
+```
+
+The responder return rate is a percentage. Potential is an exploratory 0–100 score, nullable independently of that rate. Traffic totals lack first-week coverage. Do not infer viewer loyalty, support, AI effects or a view trend. The historical channel uses GET `/api/channel/notocto` only. Its `phase3.runs` array contains seven comparisons with `key`, `format`, `windows` and `result`. Each result follows the same topic shape with unavailable first-week quantities set to null. The historical visible-comment comparison is separate. This excerpt omits the dates, scope and runs.
+
+```json
+{"phase3":{"asOf":"2026-12-12","historicalOverlap":{"earlierAccounts":11,"laterAccounts":18,"accountsInBoth":2,"pctOfEarlier":18.181818181818183}}}
+```

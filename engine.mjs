@@ -3,6 +3,7 @@ import { integrity } from './integrity.mjs'
 import { traffic } from './traffic.mjs'
 import { market } from './market.mjs'
 import { performance, potential } from './potential.mjs'
+import { seriesEvidence, insights } from './topic-insights.mjs'
 import { match } from './matching.mjs'
 import { faith } from './faith.mjs'
 
@@ -63,7 +64,11 @@ export function analyze(input,source=cases) {
     step('matching','Matching',matches.trace),
     step('faith','Faith',guide.trace)
   ]
-  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,promptSensitivity,
+  // Keep the directory, saved reports and Creator tools on the same review
+  // decisions. These logs do not document supporter or viewer identities.
+  const series = profile.fictional === true && seriesEvidence({ topic:profile.topic, prior, current, loyalty:personal.loyalty })
+  const phase3 = series ? insights(series).topics[0] : null
+  return {id,topic:profile.topic,medium:profile.medium,prior,current,...personal,promptSensitivity,phase3,
     activity:signals.activity,rules,excludeGenerated,marketGrowth,unfilteredGrowth,
     options:matches.options,suggested:matches.suggested,advice:guide.advice,debug}
 }

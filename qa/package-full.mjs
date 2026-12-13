@@ -20,7 +20,7 @@ for(const line of git('ls-tree','-rz','--full-tree',sha).toString().split('\0').
 }
 
 for(const required of ['start-faith.cmd','start-faith-demo.cmd','start-faith-pair.cmd','.env.example','engine.mjs','islands/server.mjs',
-  'README.md','DEMO.md','AGENTS.md','CLAUDE.md','docs/phase-3-review/README.md',
+  'README.md','DEMO.md','AGENTS.md','CLAUDE.md','docs/phase-3-review/README.md','topic-insights.mjs',
   ...['PROTOCOL','ROADMAP','TASKS','API-CONTRACT','DECISIONS','HANDOVER','STATUS','PHASE-3'].map(n=>'docs/coordination/'+n+'.md'),
   'islands/studio.mjs','islands/preparation.mjs','islands/partnerships.mjs','islands/insights.mjs',
   'islands/public/topic-activity.js','islands/public/topic-example.json','islands/real.mjs',

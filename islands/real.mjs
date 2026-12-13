@@ -2,6 +2,7 @@
 // published snapshot of public pages. Nothing is estimated: what is unknown stays null.
 // They never enter the fictional engine cases or the feed.
 import { readFile } from 'node:fs/promises'
+import { insights } from '../topic-insights.mjs'
 
 const DATA = new URL('../data/youtube/notOcto/2026-12-12/', import.meta.url)
 const read = async name => JSON.parse(await readFile(new URL(name, DATA), 'utf8'))
@@ -20,6 +21,35 @@ const shorts = uploads.filter(u => u.format === 'short')
 const median = a.formats.short.medianViews
 const strong = shorts.filter(u => u.views >= median).length
 const { earlierAccounts, laterAccounts, accountsInBoth } = a.faith.activeShorts.commenterOverlap
+
+// Recount releases in all seven archived comparisons. The watch pages
+// supply counts at capture, never the first 168 hours of each upload.
+function archivedRun(key, format, windows) {
+  const [prior,current] = windows.map(({from,through}) => {
+    const posts = uploads.filter(u => u.format === format &&
+      u.publishedUtc.slice(0,10) >= from && u.publishedUtc.slice(0,10) <= through).length
+    return { posts, responses:null, responders:null, views:null, viewers:null,
+      supporters:null, aiAdded:null, aiLost:null }
+  })
+  const topic = { name:format, prior, current, returning:null, returningViewers:null }
+  const [result] = insights({topics:[topic]}).topics
+  return { key, format, windows, result }
+}
+const formats = ['short','video','live']
+const phase3 = {
+  asOf:a.asOf,
+  runs:[
+    ...formats.map(f=>archivedRun('current',f,a.faith.asOfReleaseWindows)),
+    ...formats.map(f=>archivedRun('last-upload',f,a.faith.lastReleaseWindows)),
+    archivedRun('active-shorts','short',a.faith.activeShorts.windows),
+  ],
+  historicalOverlap: {
+    earlierAccounts, laterAccounts, accountsInBoth,
+    pctOfEarlier:earlierAccounts ? 100*accountsInBoth/earlierAccounts : null,
+    windows:a.faith.activeShorts.windows,
+    scope:'Visible commenting accounts at capture on two groups of Shorts. First-week replies and viewer overlap are unavailable.'
+  }
+}
 
 /** What the figures on the island stand for: the counts below, and nothing else. */
 const scene = {
@@ -42,7 +72,7 @@ const scene = {
 const report = {
   real: true, fictional: a.fictional, asOf: a.asOf, channel: a.channel, formats: a.formats, months: a.monthlyShorts, highlights: a.highlights,
   index: { value: a.faith.index, status: a.faith.status, windows: a.faith.asOfReleaseWindows },
-  compare: a.faith.activeShorts, test: a.nextTest, genreTrends,
+  compare: a.faith.activeShorts, test: a.nextTest, genreTrends, phase3,
   messages: { total: own + others, own, repeats: others - pairs, counted: pairs, kinds },
   tags: [...tags].map(([tag, count]) => ({ tag, count })).sort((x, y) => y.count - x.count).slice(0, 6),
   uploads: uploads.map(u => ({ id: u.id, format: u.format, title: u.title, url: u.url, at: u.publishedUtc, seconds: u.durationSeconds, views: u.views, accounts: u.commentsVisible.otherAccounts })),

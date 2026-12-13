@@ -2,6 +2,7 @@
 // evidence follows one account, format and distribution, even after a switch.
 import { Refusal } from './auth.mjs'
 import { validateEvidence, insights } from './insights.mjs'
+import { seriesEvidence } from '../topic-insights.mjs'
 import { createPreparation } from './preparation.mjs'
 import { createPartnerships } from './partnerships.mjs'
 
@@ -41,23 +42,6 @@ function parseInterests(input) {
   return list
 }
 
-// The original full fictional engine records a distinct responder cohort.
-// Anonymous Phase 2 totals cannot be inverted to reconstruct that cohort.
-function fromSeries({ source, result:r }) {
-  if (!['sample','fictional'].includes(source) || !r?.loyalty || !r.topic?.trim() ||
-      r.topic.length > 48 || /[\p{C}<>]/u.test(r.topic)) return null
-  const side = (p, responders) => ({
-    posts:p.posts, responses:p.filtered, responders, viewers:null,
-    // Legacy traffic counters have no per-release observation window.
-    views:null,
-    supporters:null, aiAdded:null, aiLost:null,
-  })
-  return { start:r.prior.start, fictional:true, topics:[{
-    name:r.topic.trim(), prior:side(r.prior,r.loyalty.previous), current:side(r.current,r.loyalty.current),
-    returning:r.loyalty.returning, returningViewers:null,
-  }] }
-}
-
 export function createStudio(db, now, transaction, evidence, refresh) {
   const owner = db.prepare(`SELECT w.*,u.revision,s.kind,s.interests,s.collab,
     c.id AS channel FROM workspaces w JOIN users u ON u.id=w.user_id
@@ -74,7 +58,7 @@ export function createStudio(db, now, transaction, evidence, refresh) {
   function details(home) {
     const saved = home.channel && override.get(home.channel)
     const series = !saved && home.channel ? evidence.read(home.channel) : null
-    const input = saved ? JSON.parse(saved.evidence) : series && fromSeries(series)
+    const input = saved ? JSON.parse(saved.evidence) : (['sample','fictional'].includes(series?.source) ? seriesEvidence(series.result) : null)
     // Even a sample that cannot support the overlap measure has provenance.
     const fictional = input?.fictional ?? Boolean(series?.fictional || ['sample','fictional'].includes(series?.source))
     const kind = home.kind ?? 'creator'
