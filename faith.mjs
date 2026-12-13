@@ -1,5 +1,13 @@
 // Translate reviewed evidence into an experiment, without making a booking or a prediction.
 const pct = n => (n>0?'+':'')+Number(n.toFixed(1))+'%'
+const accounts = (n, kind='') => n+' '+kind+(n===1?'account':'accounts')
+function requestEvidence({topic,own,external}) {
+  const outside = external ? ' It also found matching language from '+accounts(external,'external ')+'.' :
+    ' No matching external requests were counted.'
+  const caution = own.accounts===1 ? ' A single account cannot establish wider demand.' : ''
+  return 'The model found possible requests for '+topic+' from '+accounts(own.accounts)+
+    ' across '+own.posts+' of your posts.'+outside+caution
+}
 export function faith(performance,marketGrowth,traffic,matching) {
   const {score,filteredGrowth,fragile,reason,loyalty,promptSensitivity}=performance
   const wording = score!=null && (promptSensitivity?.directionChanged || promptSensitivity?.score===null)
@@ -11,8 +19,7 @@ export function faith(performance,marketGrowth,traffic,matching) {
     'External supply changed by '+pct(marketGrowth)+'.'
   const strength=score==null?reason:'Reviewed responses per post changed by '+pct(filteredGrowth)+'.'
   const disparity=filteredGrowth!=null&&marketGrowth!=null&&Math.sign(filteredGrowth)!==Math.sign(marketGrowth)
-  const rationale=winner ? winner.own.accounts+' accounts requested '+winner.topic+' across '+
-    winner.own.posts+' posts. '+winner.external+' external accounts also asked.' :
+  const rationale=winner ? requestEvidence(winner) :
     'No available offer has requests across two of your posts.'
   const caution=performance.sensitivity?.undefinedChecks?'One post supplies the entire baseline. Collect another period first.':
     fragile?'One post changes the direction of growth. Collect another period first.':
