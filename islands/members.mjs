@@ -10,7 +10,7 @@ const pageNumber = (text, max) => {
 }
 
 const CARD_VERSION = 2
-export function createMembers(db, transaction) {
+export function createMembers(db, transaction, readyIsland = () => null) {
   // Only rebuild the opt-in projection for a changed profile or card format.
   // This service never reads credentials, goals, handles, counts or event logs.
   const profile = db.prepare('SELECT member_id, name, craft, listed, island_choice FROM workspaces WHERE user_id = ?')
@@ -28,7 +28,8 @@ export function createMembers(db, transaction) {
     }
     const accounts = sources.all(user).map(a => ({ platform: a.platform, genres: JSON.parse(a.genres) }))
     const { member_id: id, name, craft } = home
-    const { platforms, genres, career, island } = identity(home, accounts)
+    const { platforms, genres, career, island: preview } = identity(home, accounts)
+    const island = readyIsland(user) ?? preview
     const search = fold([name, craft, ...platforms, ...genres].join(' '))
     upsert.run(id, user, fold(name), search, JSON.stringify({ id, name, craft, platforms, genres, career, island }), CARD_VERSION)
     db.prepare('DELETE FROM member_topics WHERE member_id = ?').run(id)

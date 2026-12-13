@@ -46,6 +46,10 @@ The existing instant island is a preview. Request preparation with prepare and c
 
 Job is null before request. State is queued, preparing, ready, cancelled or failed. Dates are epoch ms. Ready jobs return an island in the existing member renderer format, path is an array of short strings.
 
+Workspace returns `islandUnread`, including after sign-in. A submitted local request yields between stages, stores progress and resumes after restart. Status reads can resume work. The next profile change or replacement of the primary topic evidence retires an outdated design. Only the resulting decoration can appear on the existing opt-in card. Topic names, scores and paths remain private outside an agreed Collab topic.
+
+The downloadable [activity example](../../islands/public/topic-example.json) is a second way to supply evidence. For an input with posts, call `reduceTopics(input)` from `islands/public/topic-activity.js` in the browser, then submit only its aggregate result as evidence. Validate the 2 MiB limit before reading. The existing reply format also works under a single “All posts” topic. Annotated files give every post a topic and may include first-week views. Stable aliases across periods are needed for overlap. Mark a reply with `supportive` only for documented support. Missing coverage leaves support unknown. No timestamps, actual text, aliases or reply flags leave the tab.
+
 ## GET /api/collab and POST /api/collab
 
 Same response for reads and changes. When unavailable return empty arrays. An active link appears only for its two participants. Use each link's latest version for writes. Reload on 409. Never display private metrics, identifiers or interests beyond the supplied common ones.
@@ -67,4 +71,6 @@ Separate POST examples, no workspace revision on this route:
 ```
 
 Choose signups, responses, attendees or sales. Pending invites can be accepted by recipient only. Active, review or renewed allow contact via 1–280 character messages {mine,text,at} with epoch milliseconds. Each participant submits one self-reported comparison on the same unit, comparable periods and a decision (renew or finish). Confirm before sending. Each review is {before,after,change,decision} with signed absolute change. Review state awaits the second. Renewed requires both, otherwise ended after both report. Either can end or decline. No payments, external outreach or inferred commercial outcomes.
+
+Reviews become visible to both partners as soon as submitted. Counts are integers from 0 to 1,000,000,000. A pair has one review cycle and up to 50 messages. Leaving Collab is required before switching kind, primary series or fictional status. Unlisting resets participation. Consent withdrawal removes all associated private records.
 
