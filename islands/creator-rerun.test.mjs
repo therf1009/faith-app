@@ -5,14 +5,32 @@ import { join } from 'node:path'
 import { reconcile } from '../qa/creators.mjs'
 import { local, series, setup } from './fixtures.mjs'
 import { openFile } from './storage.mjs'
-import { performance } from './public/views.js'
+import { formula, performance, potentialParts } from './public/views.js'
 import { change } from './public/channel.js'
 
 const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'))
 const saved = read('data/synthetic-creators/analysis.json')
 const archive = read('data/youtube/notOcto/2026-12-12/phase-3.json')
 
+test('measured viewers have other weights, so no table of 70 and 30 is shown for them', () => {
+  assert.equal(potentialParts({potential:67.8,loyalty:75,index:125,viewerLoyalty:40}),null)
+  assert.equal(potentialParts({potential:null,loyalty:20,index:null,viewerLoyalty:null}),null)
+  assert.deepEqual(potentialParts({potential:30,loyalty:0,index:400,viewerLoyalty:null}),{back:0,change:100,total:30})
+})
+
 test('the published creator refresh is reproducible from the original evidence', () => reconcile())
+
+/** "How we count" has one meaning for Potential, and its parts add up to the server's score. */
+function explained(result) {
+  const p=result.phase3, how=formula(result), parts=potentialParts(p)
+  assert.match(how,/<summary>FAITH index<\/summary>/)
+  assert.doesNotMatch(how,/<summary>Potential<\/summary>|NaN|undefined/)
+  assert.equal(Boolean(parts),p.potential!=null,result.id)
+  if (!parts) return assert.match(how,/It needs a comparison of two months and at least 20 accounts/)
+  assert.ok(Math.abs(parts.total-p.potential)<=0.0501,result.id)
+  assert.equal(parts.back,100*p.returning/p.prior.responders)
+  assert.ok(how.includes(`<td>${p.potential}</td>`) && how.includes(`${p.returning} of ${p.prior.responders} is `),result.id)
+}
 
 test('the signed-in directory matches both report scenarios and respects evidence limits',async t=>{
   const app=await local(t), browser=app.visitor()
@@ -27,6 +45,7 @@ test('the signed-in directory matches both report scenarios and respects evidenc
     assert.deepEqual(data.phase3,row.phase3,row.id)
     const p=data.phase3
     const page=performance({result:data})
+    explained(data)
     assert.ok(page.includes(p.potential==null?'Potential unavailable':'Potential '+p.potential+'/100'))
     assert.ok(page.includes('('+Number(row.returnRate.toFixed(1))+'%)'))
     assert.doesNotMatch(page,/NaN|undefined|Scout/)
@@ -44,6 +63,7 @@ test('the signed-in directory matches both report scenarios and respects evidenc
     assert.equal(other.status,200)
     assert.equal(other.data.phase3.potential,row.withoutSharedWording.potential)
     assert.equal(other.data.phase3.index,row.withoutSharedWording.index)
+    explained(other.data)
     if(row.id==='sorina')assert.match(performance({result:other.data}),/Potential 39\/100/)
   }
   const channel=await browser.send('/api/channel/notocto')

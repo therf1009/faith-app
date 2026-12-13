@@ -374,6 +374,10 @@ dialog details { border-top: 1px solid #00000040; }
 dialog ol { display: grid; gap: 8px; padding: 2px 0 16px; overflow-wrap: anywhere; }
 dialog :focus-visible { outline-color: var(--ink); }
 .sum { font: 400 1.3rem var(--mono); }
+.parts { width: 100%; }
+.parts th { white-space: normal; }
+.parts th small { display: block; font-weight: 450; }
+.parts :is(td, th):last-child { text-align: right; vertical-align: top; }
 .scroll { overflow: auto; margin-top: 14px; }
 
 #tip { position: fixed; left: 0; top: 0; z-index: 9; max-width: min(300px, calc(100vw - 16px)); padding: 9px 14px; border-radius: 10px; background: var(--bone); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; white-space: pre-line; pointer-events: none; }

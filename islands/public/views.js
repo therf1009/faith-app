@@ -438,6 +438,32 @@ export const help = (hasReport = true) => `${close}<h2 id="info-title">How it wo
   <h3>Pictures</h3>
   <p>Member islands are built from shapes on this device. The original map uses CC0 artworks from the Cleveland Museum of Art. See the art credits in the project files.</p>`
 
+/**
+ * The parts of the exploratory Potential score, for the case without viewer counts (see
+ * docs/creator-tools.md). The score itself always comes from the server.
+ */
+export function potentialParts(p) {
+  if (p?.potential == null || p.loyalty == null || p.index == null || p.viewerLoyalty != null) return null
+  const change = Math.min(100, p.index / 2)
+  return { back: p.loyalty, change, total: p.loyalty * 0.7 + change * 0.3 }
+}
+
+function potential(p) {
+  if (!p) return ''
+  const parts = potentialParts(p)
+  return `<h3>Potential, the score out of 100</h3>
+    ${p.potential == null ? '<p>It needs a comparison of two months and at least 20 accounts that responded in the first one. This creator does not have both yet.</p>'
+    : parts ? `<table class="parts"><thead><tr><th scope="col">Part</th><th scope="col">Points</th></tr></thead><tbody>
+      <tr><th scope="row">Accounts that came back<small>${num(p.returning)} of ${num(p.prior.responders)} is ${num(parts.back)}%. Each percent gives 0.7 points, up to 70.</small></th><td>${num(parts.back * 0.7)}</td></tr>
+      <tr><th scope="row">Change in responses per post<small>The FAITH index is ${num(p.index)}. Each index point gives 0.15 points, up to 30 from an index of 200.</small></th><td>${num(parts.change * 0.3)}</td></tr>
+      <tr><th scope="row">Potential<small>Rounded once, from the exact parts.</small></th><td>${num(p.potential)}</td></tr></tbody></table>
+    <p>The same rate as the month before gives 15 points. So a creator can have points when nobody came back.</p>` : ''}
+    <p>It is an exploratory score. It does not predict sales, bookings or growth, and it does not change the FAITH index.</p>`
+}
+
+// The engine calls this step Potential as well. Here that word means the score out of 100.
+const STEP_NAMES = { Potential: 'FAITH index' }
+
 export function formula(r) {
   const row = (s, name) => `<tr><th scope="row">${name}<small>${period(s)}</small></th><td>${s.posts}</td><td>${num(s.observed)}</td><td>${num(s.removed)}</td><td>${num(s.filtered)}</td><td>${num(s.rate)}</td></tr>`
   return `${close}<h2 id="info-title">How we count</h2>
@@ -446,6 +472,7 @@ export function formula(r) {
     <div class="scroll" tabindex="0" role="region" aria-label="Counts for both periods"><table><thead><tr><th scope="col">2026</th><th scope="col">Posts</th><th scope="col">Observed pairs</th><th scope="col">Set aside</th><th scope="col">Counted</th><th scope="col">Per post</th></tr></thead><tbody>${row(r.prior, 'Month before')}${row(r.current, 'This month')}</tbody></table></div>
     <p>A month here is 28 days. We compare two months when both have at least five posts and the first has at least 20 counted responses.${r.score == null ? '' : ` The FAITH index is the same result written another way: the month before is 100, so this month is ${num(r.score)}.`}</p>
     <p>Likes in example posts are scripted and have no effect on the index.</p>
+    ${potential(r.phase3)}
     <h3>Every step, for the curious</h3>
-    ${r.debug.map(d => `<details><summary>${esc(d.name)}</summary><ol>${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`).join('')}`
+    ${r.debug.map(d => `<details><summary>${esc(STEP_NAMES[d.name] ?? d.name)}</summary><ol>${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`).join('')}`
 }
