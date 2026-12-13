@@ -1,4 +1,4 @@
-# FAITH · Phase 2
+# FAITH · Phase 3
 
 **HackStage 2026 · Tools for Artists & Talents · Supervised prototype**
 
@@ -16,11 +16,27 @@ On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.
 
 For a [populated fictional walkthrough](DEMO.md), double-click `start-faith-demo.cmd` or run `node islands/walkthrough.mjs`. Open [the temporary demo](http://127.0.0.1:4319/#create) and use invented details. It starts with 20 fictional cases and 38 demo members across four pages. It uses a separate database and cookie, omits the historical channel and removes the demo data on clean shutdown. Use Ctrl+C to stop it.
 
-Run `node --test` from the repository root. Tests use temporary folders. Run `node qa/evidence.mjs` for the separate [analytical audit](docs/analytical-validation.md). See [browser checks](qa/README.md) for the optional Chrome suite.
+For the [two-person Collab walkthrough](DEMO.md#artist-and-brand-walkthrough), run `start-faith-pair.cmd` or `node islands/walkthrough.mjs --pair`. Sign in as the fictional artist and brand in separate browser profiles with the temporary credentials displayed in the console. Both use the same local server. Run only one temporary demo at a time.
+
+Run `node --test` from the repository root. Tests use temporary folders. Run `node qa/evidence.mjs` for the separate [analytical audit](docs/analytical-validation.md) and `node qa/topics.mjs` for loyalty, Scout and experiment checks. See [browser and complete archive checks](qa/README.md) for additional verification.
 
 Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands/README.md](islands/README.md) explains the accounts, backups, moving to another PC and deployment.
 
-## Try Phase 2
+## Try the creator tools
+
+Set up a profile, add a primary channel and open **My space → Creator tools**. Load the two-topic fictional exercise to try the following features. Remove it to return to the saved channel comparison. See [how the measures work](docs/creator-tools.md) for definitions, weights and limitations.
+
+| Tool | What to check |
+|---|---|
+| Island preparation | Request the enhanced local design. An in-app notice appears when it is ready. The path combines declared genres with a leading topic where supported. |
+| Diagnosis | Compare supplied additional and lost view estimates, or equal-size experimental groups. Missing evidence stays unknown. |
+| Potential and trends | Compare views per post, responses per post, returning responders and separately measured returning viewers for each topic. |
+| FAITH Scout | Set the profile type to artist. The private 0–100 indicator prioritizes loyal responders and sustained support. |
+| FAITH Collab | List the island and explicitly opt in. Find a shared topic, agree to contact, compare the outcomes on both sides and make independent renewal decisions. |
+
+Two or more active participants are needed for a conversation. The normal server starts with zero user accounts. The [Phase 2 creator audit and screenshots](docs/phase-2-review/README.md) accompany the full project. Local databases and credentials stay outside Git. Existing users should [make a local backup](islands/README.md#move-to-another-pc) before starting a newer version against their data.
+
+## Core workspace and directory
 
 1. Choose **I’m a creator** to open **My space**, or **Explore creators** to start with the Feed. Registering gives no permission to process posts.
 2. Set up a profile, confirm local processing and add an account, format and genres. Add a separate series for each channel, format or distribution. **Edit account** corrects a handle or changes its genres without losing its analysis. Only the primary series can supply a private career measurement. Choose **Change look** to try three island designs based on your work.
@@ -40,7 +56,7 @@ node server.mjs
 
 Open [the debug console](http://127.0.0.1:4317/). Stop with Ctrl+C. Keep the loopback address for local use. All choices disappear on refresh. The application opens the synthetic scenario with simulated consent.
 
-For parallel work use `phase-2` as the integration branch. It starts from `feat/login-directory`. See [ownership](AGENTS.md), [task assignments](docs/coordination/TASKS.md) and [the Phase 2 API with examples](docs/coordination/API-CONTRACT.md). The debug console remains separate.
+For parallel work use `phase-3`, built on Phase 2 at `379a758`. See [ownership](AGENTS.md), [task assignments](docs/coordination/TASKS.md), [core API](docs/coordination/API-CONTRACT.md) and [creator tools API](docs/coordination/PHASE-3.md). The debug console remains separate.
 
 - [Current interface, controls and acceptance checks](FRONTEND-PROTOTYPE.md)
 - [Original product plan](FAITH-Plan.md), [broader UI roadmap](FAITH-Frontend.md) and [team research](FAITH-Teams.md) describe future capabilities. Their illustrative figures differ from this runnable sample.
@@ -115,4 +131,4 @@ The [official event rules](https://hackstage.ai/rules) cover build timing, discl
 
 - The project uses Node.js built-ins, browser APIs, native printing and the bundled Three.js library. See [art credits](islands/public/art/CREDITS.md) and [Islands disclosures](islands/README.md#disclosure). Data includes [the 20 original simulations](data/synthetic-creators/README.md), [the debug scenario](cases.mjs) and the separate public research snapshot. No live APIs are used.
 - The supplied design directions informed the layout and provided the fonts. Anton and Space Mono use the SIL Open Font License 1.1. Permanent Marker uses Apache 2.0. Notices accompany the embedded fonts in [type.css](type.css).
-- OpenAI ChatGPT / Codex assisted with research, planning, the earlier interface, event logs, scoring, classifiers, backend services, account analysis, design settings, tests, review and documentation. Anthropic Claude Code assisted with the Islands experience, visual design, 3D worlds, Forum, Phase 1 sign-in and directory, testing and frontend assessment. No external model is invoked by the application. See [current status](docs/coordination/STATUS.md) for Phase 2 contributions.
+- OpenAI ChatGPT / Codex assisted with research, planning, the earlier interface, event logs, scoring, classifiers, backend services, account analysis, design settings, tests, review and documentation. Anthropic Claude Code assisted with the Islands experience, visual design, 3D worlds, Forum, Phase 1 sign-in and directory, testing and frontend assessment. No external model is invoked by the application. See [current status](docs/coordination/STATUS.md) for the full contribution record.

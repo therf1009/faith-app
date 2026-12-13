@@ -23,6 +23,8 @@ The private career description follows the saved primary series. With several ac
 
 ## Settings
 
+Phase 3 adds [creator tools](../docs/creator-tools.md) and a [private studio API](../docs/coordination/PHASE-3.md). The portable backup retains saved topic files as reviewed aggregates, island requests, notifications, opted-in partnerships and their private messages. Keep the backup private. Restore it to a new folder. Opening the upgraded database in Phase 2 is unsupported. The original source folder stays usable if it has its own Phase 2 database.
+
 Set these as environment variables, or copy `.env.example` to `.env` and start with `node --env-file=.env islands/server.mjs`. The Windows launcher reads `.env` by itself.
 
 | Variable | Meaning |

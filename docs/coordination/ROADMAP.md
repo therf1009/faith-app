@@ -1,4 +1,18 @@
-# Phase 2 roadmap
+# Phase 3 roadmap
+
+[CHATGPT-LEAD] Start at Phase 2 commit 379a758. Track delivery and branch ownership in [TASKS](TASKS.md).
+
+| Priority | Deliverable | Depends on | Completion signal |
+|---|---|---|---|
+| P0 | Contract, consent and resumable preparation | #37 | Separate SQLite migrations, status after interruption, notification persists until read |
+| P0 | Topic evidence, diagnosis, Potential and Scout | #38 and #43 | Measured overlap, per-post denominator, attribution boundaries and independent checks |
+| P1 | Collab and renewal | #39 after #38 | Mutual contact, shared outcome units, bilateral decisions and deletion tests |
+| P0 | One creator entry, private tools and prepared scene | #40 after #37 and #38 | Usable on phones, keyboard and desktop with unavailable evidence |
+| P1 | Partnership screens | #41 after #39 and #40 | Two users can compare signed changes and make independent decisions |
+| P1 | Paired walkthrough and full project verification | #44 and #37 | Full project matches Git, launchers work from clean extraction, both participants verified |
+| Later | Production validation and connectors | Owner approval | Evaluate on independent cohorts, define moderation, data retention and recovery, then review provider permissions and costs |
+
+## Phase 2 baseline
 
 [CHATGPT-LEAD] Build on the working sign-in, directory, Forum, islands and six analytical modules.
 

@@ -1,6 +1,8 @@
 # Offline operation and optional model trial
 
-[CHATGPT-LEAD] Phase 2 · reviewed 13 December 2026
+[CHATGPT-LEAD] Phase 3 · reviewed 13 December 2026
+
+The [creator tools](../creator-tools.md) add local calculations for topical engagement, diagnosis and artist support. An explicitly requested preparation can use the leading measured topic to select an island. The server persists work between steps, resumes unfinished requests on restart and stores an in-app notification. No embedded timer simulates provider latency. Neither live platform access nor generative inference is active.
 
 ## What runs now
 

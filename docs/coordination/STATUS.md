@@ -1,4 +1,14 @@
-# Phase 2 status · 13 December 2026
+# Phase 3 status · 13 December 2026
+
+[CHATGPT-LEAD] [phase-3](https://github.com/therf1009/faith-app/tree/phase-3) starts at 379a758 and has its own [integration record](https://github.com/therf1009/faith-app/issues/37). The original branch and owner review below remain separate. Use the [new API contract](PHASE-3.md) and [methods](../creator-tools.md).
+
+* **OpenAI ChatGPT / Codex** coordinated the release and developed the SQLite migrations, queue and notification state, local file processing, recommendations for matching, trend and loyalty calculations, Scout, diagnosis, consent checks, partnership storage and outcome review. Internal Codex agents assisted with the analytics, backend modules and independent audits. The local walkthrough, archives and verification tools also come from Codex.
+* **Anthropic Claude Code** claimed the Creator tools and Collab interfaces, including navigation, island status and controls, evidence and settings, keyboard support, partnership messages, invitation states, outcomes and renewal under #40 and #41.
+* **Project owner** decides what to submit, deploy and merge. The app has no provider transport, access to a live social stream or device push notification service. All account and partner interactions are between sessions of one local installation. No production performance, future bookings or causal effects are established.
+
+The original [creator review and screenshots](../phase-2-review/README.md) are now tracked. The full ZIP contains the project's complete committed source and historical reports. The smaller walkthrough omits historical data. Neither bundle carries the developer's local configuration, accounts or build outputs.
+
+## Phase 2 baseline · 13 December 2026
 
 [CHATGPT-LEAD] Integration is on [phase-2](https://github.com/therf1009/faith-app/tree/phase-2). It includes `feat/login-directory` at `5193111` and its ancestor `main` at `5ee37a2`. [PR #36](https://github.com/therf1009/faith-app/pull/36) is open for owner review. The owner decides the data scope, what to submit and whether to merge into main. No deployment, submission or live provider access has been performed.
 
