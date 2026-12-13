@@ -45,7 +45,7 @@ function partnership(s, p) {
       <label class="sr" for="m-${id}">Message to ${esc(p.partner.name)}</label>
       <textarea id="m-${id}" name="text" rows="1" maxlength="280" required data-key="m-${id}" placeholder="Write a message">${esc(typed['message-' + p.id]?.text)}</textarea>
       <button type="submit" class="chip" data-key="sendm-${id}">Send</button><p class="problem" role="alert"></p></form>` : ''}
-    ${p.mine || p.theirs ? `<div class="outcomes">${result('Your comparison', p.mine, p)}${result(esc(p.partner.name), p.theirs, p)}</div><p class="quiet">Each side reports its own numbers. FAITH has not checked them.</p>` : ''}
+    ${p.mine || p.theirs ? `<div class="outcomes">${result('Your comparison', p.mine, p)}${result(esc(p.partner.name), p.theirs, p)}</div>${p.outlook ? `<p>${esc(p.outlook)}</p>` : ''}<p class="quiet">Each side reports its own numbers. FAITH has not checked them.</p>` : ''}
     <div class="space-line">${p.state === 'pending' && p.incoming ? act('Accept', 'link:accept', p, 'chip', busy) : ''}${['active', 'review'].includes(p.state) && !p.mine ? act('Compare results', 'dialog:review', p, 'chip', busy) : ''}
       ${p.state === 'ended' ? '' : act(p.state !== 'pending' ? 'End partnership' : p.incoming ? 'Decline' : 'Cancel invitation', 'dialog:end', p, 'plain-button', busy)}</div>
   </li>`

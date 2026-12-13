@@ -58,8 +58,15 @@ function diagnosis(t) {
   if (!known) return panel('AI and your views', `<p><b>Unknown</b></p>
     <p class="quiet">No estimate was supplied. FAITH does not guess it from style, repeated wording or sudden jumps. Unknown does not mean zero.</p>`)
   const row = (name, n, text = signed(n)) => `<div><dt>${name}</dt><dd>${text}</dd></div>`
+  const lost = d.lost == null ? 'Unknown' : d.lost ? '−' + num(d.lost) : '0'
+  // Test groups show how two groups differ, not which views came from AI.
+  const c = t.comparison
+  if (c) return panel('Your AI test', `<dl class="tool-list">
+      ${row('Where the AI group had more views', d.added)}${row('Where the AI group had fewer views', d.lost, lost)}
+      ${row('Difference', d.net)}${row('Views if the AI group had matched the other', null, count(d.adjusted))}</dl>
+    <p class="quiet">${num(c.segments)} ${c.segments === 1 ? 'comparison' : 'comparisons'} of two equal groups, with ${num(c.coveredViews)} of ${num(t.current.views)} views. ${c.sensitive ? 'Leaving one out changes the direction, so this does not settle it. ' : ''}You supplied these numbers. They do not show which single views came from AI.</p>`)
   return panel('AI and your views', `<dl class="tool-list">
-      ${row('Views added by AI activity', d.added)}${row('Views lost to AI activity', d.lost, d.lost == null ? 'Unknown' : d.lost ? '−' + num(d.lost) : '0')}
+      ${row('Views added by AI activity', d.added)}${row('Views lost to AI activity', d.lost, lost)}
       ${row('Net effect', d.net)}${row('Views without this effect', null, count(d.adjusted))}</dl>
     <p class="quiet">${BASIS[t.current.basis] ?? 'Basis not stated'}. These are your own estimates for the current period. FAITH has not verified them.</p>`)
 }
@@ -242,7 +249,9 @@ export function dialog(s, name, id) {
 
 const TOP = ['start', 'fictional', 'topics']
 const TOPIC = ['name', 'prior', 'current', 'returning', 'returningViewers']
-const PERIOD = ['posts', 'views', 'viewers', 'responses', 'responders', 'supporters', 'aiAdded', 'aiLost', 'basis']
+const PERIOD = ['posts', 'views', 'viewers', 'responses', 'responders', 'supporters', 'aiAdded', 'aiLost', 'basis', 'split']
+const SPLIT = ['randomized', 'disjoint', 'segments']
+const SEGMENT = ['slotsPerArm', 'withAI', 'control']
 /**
  * Posts and replies are added up here, in the browser. Totals with any field that the template does
  * not have stay on this device as well, because they may hold names or comments.
@@ -260,8 +269,13 @@ export function evidence(text, reduce = reduceTopics) {
   if (!Array.isArray(data.topics)) throw new Error('This file has no list of topics. Nothing was sent.')
   for (const topic of data.topics) {
     known(topic, TOPIC)
-    known(topic.prior, PERIOD)
-    known(topic.current, PERIOD)
+    for (const period of [topic.prior, topic.current]) {
+      known(period, PERIOD)
+      if (!('split' in period)) continue
+      known(period.split, SPLIT)
+      if (!Array.isArray(period.split.segments)) throw new Error('This file does not follow the template. Nothing was sent.')
+      for (const segment of period.split.segments) known(segment, SEGMENT)
+    }
   }
   return data
 }

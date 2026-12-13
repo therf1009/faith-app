@@ -139,6 +139,25 @@ test('only totals leave the browser, whichever file was chosen', () => {
   assert.throws(() => studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
 })
 
+test('a declared test is shown as a difference between groups, and its template can be imported', () => {
+  const split = { randomized: true, disjoint: true, segments: [{ slotsPerArm: 1000, withAI: 500, control: 380 }, { slotsPerArm: 800, withAI: 210, control: 250 }] }
+  const topic = { ...clone(art), comparison: { segments: 2, coveredViews: 1340, sensitive: true } }
+  Object.assign(topic.current, { aiAdded: null, aiLost: null, split })
+  const s = open('topics')
+  s.tools.data.report.topics = [topic]
+  const page = plain(studio.page(s))
+  assert.match(page, /AI group had more views \+120 Where the AI group had fewer views −40 Difference \+80[\s\S]*1,420/)
+  assert.match(page, /2 comparisons of two equal groups, with 1,340 of 1,500 views\. Leaving one out changes the direction/)
+  assert.doesNotMatch(page, /added by AI|lost to AI/)
+  topic.comparison = { segments: 1, coveredViews: 880, sensitive: null }
+  assert.doesNotMatch(plain(studio.page(s)), /Leaving one out/)
+
+  const totals = { start: '2026-08-01', fictional: true, topics: [{ name: 'Art', prior: art.prior, current: topic.current, returning: 60 }] }
+  assert.deepEqual(studio.evidence(JSON.stringify(totals)), totals)
+  split.segments[0].users = ['reader-1']
+  assert.throws(() => studio.evidence(JSON.stringify(totals)), /“users”[\s\S]*Nothing was sent/)
+})
+
 test('Collab explains how to start, and shows a match with the shared interests only', () => {
   assert.match(studio.page(open('collab')), /Turn on Collab/)
   const s = open('collab', { collab: true }, { collab: links() })
@@ -171,6 +190,7 @@ test('both sides see what they can do in each state, and nobody can write before
   assert.doesNotMatch(show({ state: 'active', messages: Array(50).fill({ mine: true, text: 'Hi', at: 1797070000000 }) }), /message-form/)
   const ended = show({ state: 'ended', mine, theirs })
   assert.match(plain(ended), /did not both choose to continue/)
+  assert.match(plain(show({ state: 'renewed', mine, theirs, outlook: 'Reported sign-ups <b>rose</b>.' })), /Reported sign-ups &lt;b&gt;rose/)
   assert.doesNotMatch(ended, /message-form|dialog:end/)
 })
 
