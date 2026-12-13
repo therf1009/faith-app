@@ -46,6 +46,18 @@ const fields = {
   message:['id','version','text'], review:['id','version','before','after','decision'],
 }
 
+// Describe each partner's direction. Summing could hide one partner's loss.
+// The two renewal decisions remain independent of these self-reported counts.
+function outlook(unit, mine, theirs) {
+  if (!mine || !theirs) return null
+  const label = { signups:'sign-ups', responses:'responses', attendees:'attendance', sales:'sales' }[unit]
+  const direction = n => n > 0 ? 'rose' : n < 0 ? 'fell' : 'stayed flat'
+  const high = direction(Math.max(mine.change,theirs.change))
+  const low = direction(Math.min(mine.change,theirs.change))
+  const change = high === low ? high+' for both partners' : high+' for one partner and '+low+' for the other'
+  return 'Reported '+label+' '+change+'. Counts alone cannot establish cause or value after costs.'
+}
+
 // A capped discovery heuristic, never published or used for Scout or the
 // personal index. Strong potential and recurring responses outweigh reach.
 // Recurring viewers and recurring responders are different populations.
@@ -143,10 +155,11 @@ export function createPartnerships(db, now, getProfile) {
       const thread = messages.all(id).map(m => ({
         mine: Boolean(m.from_inviter) !== incoming, text:m.body, at:m.sent_at,
       }))
+      const mine = JSON.parse(incoming ? row.recipient_review : row.inviter_review)
+      const theirs = JSON.parse(incoming ? row.inviter_review : row.recipient_review)
       partnerships.push({
         id, version, partner:other.display, topic, unit, state, incoming, messages:thread,
-        mine:JSON.parse(incoming ? row.recipient_review : row.inviter_review),
-        theirs:JSON.parse(incoming ? row.inviter_review : row.recipient_review),
+        mine, theirs, outlook:outlook(unit, mine, theirs),
       })
     }
     return { available:true, fictional:me.profile.fictional, matches:matches(me, rows).map(r => r.match), partnerships }
