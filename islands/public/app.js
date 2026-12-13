@@ -1072,7 +1072,7 @@ async function loadTools(asked = false) {
   }
   if (state.stage !== 'studio') return
   paint()
-  if (!tools.error && studio.waiting(tools.data.job)) toolTimer = setTimeout(loadTools, 2500)
+  if (!tools.error && studio.waiting(tools.data.job)) toolTimer = setTimeout(loadTools, 1500)
 }
 
 const TOLD = { settings: 'Settings saved', stop: 'Collab is off', example: 'Example added', import: 'Topics added', clear: 'Topics cleared', prepare: 'Preparation requested', cancel: 'Preparation cancelled', dismiss: 'Dismissed', primary: 'Primary account changed', invite: 'Invitation sent', accept: 'Invitation accepted', message: 'Message sent', review: 'Comparison sent', end: 'Closed' }
@@ -1121,7 +1121,7 @@ async function saveTools(ready, form = null) {
   await loadTools()
   if (tools !== state.tools || state.stage !== 'studio') return
   if (failed) {
-    tools.error = stale ? failed.message + ' This page now shows the latest version.' : failed.message
+    tools.error = !stale ? failed.message : /reload/i.test(failed.message) ? 'Something changed before this arrived. You now see the latest version. Check it, then try again.' : failed.message
     paint()
   }
   // The button that was used may be gone.

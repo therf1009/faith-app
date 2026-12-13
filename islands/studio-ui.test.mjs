@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { identity } from './design.mjs'
+import { readFileSync } from 'node:fs'
 import { series, setup } from './fixtures.mjs'
 import * as collab from './public/collab.js'
 import * as studio from './public/studio.js'
@@ -118,21 +119,24 @@ test('interests are trimmed, unique and limited', () => {
   assert.throws(() => studio.interests('x'.repeat(33)), /32/)
 })
 
-test('only totals leave the browser, whichever file was chosen', async () => {
+test('only totals leave the browser, whichever file was chosen', () => {
   const topic = { name: 'Art', prior: art.prior, current: art.current, returning: 60, returningViewers: 200 }
   const totals = { start: '2026-08-01', fictional: true, topics: [topic] }
-  assert.deepEqual(await studio.evidence(JSON.stringify(totals)), totals)
-  await assert.rejects(studio.evidence('{'), /not valid JSON/)
-  await assert.rejects(studio.evidence(JSON.stringify({ ...totals, replies: [] })), /“replies”[\s\S]*Nothing was sent/)
-  await assert.rejects(studio.evidence(JSON.stringify({ ...totals, topics: [{ ...topic, email: 'a@example.test' }] })), /“email”/)
-  await assert.rejects(studio.evidence('[]'), /Nothing was sent/)
+  assert.deepEqual(studio.evidence(JSON.stringify(totals)), totals)
+  assert.throws(() => studio.evidence('{'), /not valid JSON/)
+  assert.throws(() => studio.evidence(JSON.stringify({ ...totals, replies: [] })), /“replies”[\s\S]*Nothing was sent/)
+  assert.throws(() => studio.evidence(JSON.stringify({ ...totals, topics: [{ ...topic, email: 'a@example.test' }] })), /“email”/)
+  assert.throws(() => studio.evidence('[]'), /Nothing was sent/)
+  const example = studio.evidence(readFileSync(new URL('./public/topic-example.json', import.meta.url), 'utf8'))
+  assert.ok(example.topics.length)
+  assert.doesNotMatch(JSON.stringify(example), /listener-|enjoyed|clip-/)
   const raw = { posts: [{ id: 'one', replies: [{ user: 'reader-1', text: 'private words' }] }] }
-  const sent = await studio.evidence(JSON.stringify(raw), given => {
+  const sent = studio.evidence(JSON.stringify(raw), given => {
     assert.deepEqual(given, raw)
     return totals
   })
   assert.doesNotMatch(JSON.stringify(sent), /private words|reader-1/)
-  await assert.rejects(studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
+  assert.throws(() => studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
 })
 
 test('Collab explains how to start, and shows a match with the shared interests only', () => {
@@ -142,6 +146,7 @@ test('Collab explains how to start, and shows a match with the shared interests 
   assert.match(studio.dialog(s, 'invite', jo.id), /data-member="member-1" data-topic="Music"/)
   const none = open('collab', { collab: true }, { collab: { available: true, fictional: true, matches: [], partnerships: [] } })
   assert.match(plain(studio.page(none)), /Fictional members\.[\s\S]*No matches yet/)
+  assert.doesNotMatch(plain(studio.page(none)), /your partners/)
 })
 
 test('both sides see what they can do in each state, and nobody can write before both agree', () => {
@@ -163,6 +168,7 @@ test('both sides see what they can do in each state, and nobody can write before
   assert.match(plain(waiting), /Jo still has to send theirs[\s\S]*\+4 sign-ups/)
   assert.doesNotMatch(waiting, /dialog:review/)
   assert.doesNotMatch(show({ state: 'renewed', mine, theirs: mine }), /dialog:review/)
+  assert.doesNotMatch(show({ state: 'active', messages: Array(50).fill({ mine: true, text: 'Hi', at: 1797070000000 }) }), /message-form/)
   const ended = show({ state: 'ended', mine, theirs })
   assert.match(plain(ended), /did not both choose to continue/)
   assert.doesNotMatch(ended, /message-form|dialog:end/)
@@ -183,5 +189,16 @@ test('a Collab request carries the version, whole numbers and nothing else', () 
   assert.deepEqual(collab.submission('review', form, { before: '1,000', after: '0', decision: 'finish', sure: 'on' }), { action: 'review', id: 'link-1', version: 3, before: 1000, after: 0, decision: 'finish' })
   assert.deepEqual(collab.submission('message', form, { text: ' Hello ' }), { action: 'message', id: 'link-1', version: 3, text: 'Hello' })
   assert.deepEqual(collab.submission('end', form, {}), { action: 'end', id: 'link-1', version: 3 })
+  assert.equal(collab.submission('message', form, { text: 'One\n two' }).text, 'One two')
+  assert.throws(() => collab.submission('message', form, { text: '<3' }), /cannot contain/)
   for (const before of ['', '-1', '1.5', 'ten', '1000000001']) assert.throws(() => collab.submission('review', form, { before, after: '1', decision: 'renew' }), /whole numbers/)
+})
+
+// `.tools` and `.links` once clashed here, and the page header collapsed on wide screens.
+test('the new stylesheets do not restyle classes that belong to other pages', () => {
+  const read = name => readFileSync(new URL(`./public/${name}.css`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const starts = css => new Set([...css.matchAll(/(?:^|[,{}])\s*\.([a-z][a-z-]*)/g)].map(m => m[1]))
+  const others = ['style', 'map', 'members', 'forum', 'channel', 'workspace'].map(name => starts(read(name)))
+  const clashes = ['studio', 'collab'].flatMap(name => [...starts(read(name))]).filter(name => others.some(set => set.has(name)))
+  assert.deepEqual(clashes.filter(name => !['space-panel', 'space-score'].includes(name)), [])
 })

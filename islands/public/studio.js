@@ -1,4 +1,5 @@
 import * as collab from './collab.js'
+import { reduceTopics } from './topic-activity.js'
 import { arrow, button, esc, many, num } from './views.js'
 
 /**
@@ -46,7 +47,7 @@ function bars(title, a, b, unit) {
     <div class="rate-track" aria-hidden="true">${n == null ? '' : `<b style="width:${(100 * n) / top}%"></b>`}</div>`).join('')}</div>`
 }
 
-const part = (title, share, some, all, what) => `<div class="came-back"><p><b>${share == null ? 'Unknown' : num(share) + '%'}</b> ${title}</p>
+const part = (title, share, some, all, what) => `<div class="came-back"><p>${share == null ? `<b>Unknown</b> how many ${title}` : `<b>${num(share)}%</b> of ${title}`}</p>
   ${share == null ? '' : `<div class="share-track" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, share))}%"></i></div>`}
   <p class="quiet">${some == null || all == null ? `The number of ${what} was not supplied.` : `${num(some)} of ${num(all)} ${what} from the earlier period.`}</p></div>`
 
@@ -83,12 +84,12 @@ function detail(t, d) {
     </section>
     ${panel('Responses per post', t.index == null ? '<p><b>Not enough history to compare.</b></p>' : `<p><b>Index ${num(t.index)}</b> · ${pct(t.growth)}. The earlier rate is 100.</p>
       ${bars('Responses per post', t.prior.responses == null || !t.prior.posts ? null : t.prior.responses / t.prior.posts, t.current.responses == null || !t.current.posts ? null : t.current.responses / t.current.posts, 'responses')}`)}
-    ${panel('Who came back', part('of accounts that responded did so again', t.loyalty, t.returning, t.prior.responders, 'accounts') + part('of viewers watched again', t.viewerLoyalty, t.returningViewers, t.prior.viewers, 'viewers')
+    ${panel('Who came back', part('accounts that responded did so again', t.loyalty, t.returning, t.prior.responders, 'accounts') + part('viewers watched again', t.viewerLoyalty, t.returningViewers, t.prior.viewers, 'viewers')
       + '<p class="quiet">These are two separate counts. One cannot be worked out from the other.</p>')}
     ${diagnosis(t)}
     <section class="space-panel lens span"><h2>Worth exploring</h2><div class="gauges">
-      ${gauge('Potential', t.potential, t.potential == null ? 'Not enough evidence yet.' : 'Compares your own topics.')}
-      ${d.kind === 'artist' ? gauge('Scout', t.scout, t.scout == null ? 'Needs more history and evidence of support.' : 'Gives more weight to loyalty. Only you can see it.') : ''}</div>
+      ${gauge('Potential', t.potential, t.potential == null ? 'Not enough evidence yet.' : 'Combines accounts that came back with the change in responses.')}
+      ${d.kind === 'artist' ? gauge('Scout', t.scout, t.scout == null ? 'Needs more history and evidence of support.' : 'Mostly accounts that came back, then support and growth. Only you can see it.') : ''}</div>
       <p class="quiet">These scores are exploratory. They do not predict a booking, a sale or a placement.</p>
       ${t.notes?.length ? `<ul class="file-rules">${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       ${counts(t)}
@@ -96,7 +97,7 @@ function detail(t, d) {
   </div>`
 }
 
-/** The chosen topic, or else the strongest one. */
+/** The chosen topic, or else the one whose views per post grew the most. */
 export const chosen = s => {
   const { topics = [], leader } = s.tools.data.report ?? {}
   return topics.find(t => t.name === s.tools.topic) ?? topics.find(t => t.name === leader) ?? topics[0]
@@ -116,7 +117,7 @@ function topics(s) {
     <section class="space-panel lens topic-list"><h2>Your topics</h2>
       <p class="quiet">${day(d.start, 0)} to ${day(d.start, 27)}, then ${day(d.start, 28)} to ${day(d.start, 55)}</p>
       <div role="group" aria-label="Topics">${list.map((x, i) => `<button type="button" class="account-tab" data-do="tools:topic:${i}" data-key="topic-${i}" aria-pressed="${x === t}">
-        <b>${esc(x.name)}${x.name === d.report.leader && list.length > 1 ? '<em>Strongest</em>' : ''}</b><span>${esc(trend(x))}${x.viewGrowth == null ? '' : ' · ' + pct(x.viewGrowth)}</span>
+        <b>${esc(x.name)}${x.name === d.report.leader && list.length > 1 ? '<em>Fastest growing</em>' : ''}</b><span>${esc(trend(x))}${x.viewGrowth == null ? '' : ' · ' + pct(x.viewGrowth)}</span>
         <i class="topic-size" aria-hidden="true" style="width:${(100 * (per(x.current) ?? 0)) / top}%"></i></button>`).join('')}</div>
       ${list.length > 1 ? '<p class="quiet">The bars show current views per post.</p>' : ''}${bar}
     </section>
@@ -128,9 +129,9 @@ function topics(s) {
 
 const STATES = {
   queued: ['Waiting to start', 'Your request is saved. You can leave this page and come back.'],
-  preparing: ['Preparing your island', 'You can leave this page and come back. Your current island stays in place.'],
-  cancelled: ['Preparation cancelled', 'Your current island has not changed.'],
-  failed: ['Preparation did not finish', 'Your current island has not changed. You can try again.'],
+  preparing: ['Preparing your island', 'You can leave this page and come back.'],
+  cancelled: ['Preparation cancelled', 'You still have your instant island.'],
+  failed: ['Preparation did not finish', 'You still have your instant island. You can try again.'],
 }
 export const waiting = job => ['queued', 'preparing'].includes(job?.state)
 /** The design on the turntable of this page. */
@@ -140,8 +141,8 @@ function island(s, portrait) {
   const { data: d, busy } = s.tools
   const job = d.job
   const ready = job?.state === 'ready' && job.island
-  const [title, text] = ready ? ['Your island is ready', 'This design follows your craft, accounts and genres.']
-    : STATES[job?.state] ?? ['Prepare your island', 'The island here is an instant preview. Ask for a prepared one, based on your craft, accounts and genres.']
+  const [title, text] = ready ? ['Your island is ready', `It follows your craft, your genres and the topic that grew the most, if there is one.${s.home.listed ? ' Members see this design too.' : ''}`]
+    : STATES[job?.state] ?? ['Prepare your island', `This is your instant island. The prepared one also looks at the topic that grew the most.${s.home.listed ? ' Members will see it when it is ready.' : ''}`]
   return `<section class="space-panel hero-space lens">
     <div class="space-cap">
       <p class="space-tag">${ready ? 'Prepared design' : 'Current island'}${job?.fictional ? ' · fictional data' : ''}</p>
@@ -150,9 +151,10 @@ function island(s, portrait) {
       <p>${text}</p>
       ${ready && job.path?.length ? `<div><h3>How it was chosen</h3><ol class="genre-path">${job.path.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>` : ''}
       <div class="space-line">${waiting(job) ? chip('Cancel', 'send:cancel', 'chip', busy)
-        : ready ? `${job.unread ? chip('Got it', 'send:dismiss', 'chip', busy) : ''}${chip('Prepare again', 'send:prepare', 'plain-button', busy)}`
+        : ready ? (job.unread ? chip('Got it', 'send:dismiss', 'chip', busy) : '')
           : chip((job ? 'Try again' : 'Prepare my island') + arrow, 'send:prepare', 'main', busy)}
         <a class="plain-button" href="#me">Change look in My space</a></div>
+      ${ready ? '<p class="quiet">If you change your profile, accounts, look or topics, you get an instant island again and can prepare a new one.</p>' : ''}
       <p class="quiet">This runs on this server from fixed design rules. No outside service sees your profile.</p>
     </div>
     ${portrait}
@@ -173,7 +175,7 @@ function settings(s) {
       ${d.collab ? '<p class="quiet">To change this, or your primary account, turn off Collab first.</p>' : ''}
       <div class="field-row"><label for="interests">Interests, separated by commas</label>
         <input id="interests" name="interests" data-key="interests" maxlength="280" autocomplete="off" value="${esc(f.interests)}" placeholder="Printmaking, jazz, street food" aria-describedby="interests-note"></div>
-      <p class="quiet" id="interests-note">Up to eight. Collab shows a match only the interests you both have.</p>
+      <p class="quiet" id="interests-note">Up to eight. A match sees only the interests you both have. A brand can also be matched by them.</p>
       <div class="collab-choice"><label class="check"><input type="checkbox" name="collab" data-key="collab"${f.collab ? ' checked' : ''}${home.listed || d.collab ? '' : ' disabled'} aria-describedby="collab-note"><span>Match me with other listed members</span></label>
         <div id="collab-note" class="quiet">${home.listed || d.collab
           ? '<p>FAITH uses your topic results to order matches. Others see your name, whether you are a creator, artist or brand, the shared topic and your common interests. They never see your results.</p>'
@@ -207,10 +209,10 @@ export function page(s, portrait = '') {
     <nav class="tool-menu" aria-label="Creator tools"><ul>${Object.entries(SECTIONS).map(([id, name]) => `<li><a href="#studio${id === 'topics' ? '' : '/' + id}" data-key="tool-${id}"${s.tool === id ? ' aria-current="page"' : ''}>${name}${note[id] ? `<i aria-hidden="true"></i><span class="sr">, ${note[id]}</span>` : ''}</a></li>`).join('')}</ul></nav>
   </header>`
   const alert = error ? `<section class="space-panel lens tool-error" role="alert"><p>${esc(error)}</p>${chip('Load again', 'refresh')}</section>` : ''
-  if (!data) return `<div class="private-home tools">${head}${alert || '<section class="space-panel lens"><p role="status">Opening your tools…</p></section>'}</div>`
+  if (!data) return `<div class="private-home creator-tools">${head}${alert || '<section class="space-panel lens"><p role="status">Opening your tools…</p></section>'}</div>`
   const notice = unread && s.tool !== 'island' ? `<section class="space-panel lens ready-line"><p class="ready-note" role="status"><i aria-hidden="true"></i>Your prepared island is ready.</p><div class="space-line"><a class="chip" href="#studio/island">See it</a>${chip('Dismiss', 'send:dismiss', 'plain-button', s.tools.busy)}</div></section>` : ''
   const body = { topics, island: () => island(s, portrait), collab: collab.view, settings }[s.tool](s)
-  return `<div class="private-home tools">${head}${alert}${notice}${body}</div>`
+  return `<div class="private-home creator-tools">${head}${alert}${notice}${body}</div>`
 }
 
 /* ---------------------------------------------------------------- dialogs */
@@ -245,7 +247,7 @@ const PERIOD = ['posts', 'views', 'viewers', 'responses', 'responders', 'support
  * Posts and replies are added up here, in the browser. Totals with any field that the template does
  * not have stay on this device as well, because they may hold names or comments.
  */
-export async function evidence(text, reduce) {
+export function evidence(text, reduce = reduceTopics) {
   let data
   try { data = JSON.parse(text) } catch { throw new Error('This file is not valid JSON. Nothing was sent.') }
   const known = (part, names) => {
@@ -253,7 +255,7 @@ export async function evidence(text, reduce) {
     const other = Object.keys(part).find(k => !names.includes(k))
     if (other) throw new Error(`The template has no field called “${other.slice(0, 40)}”. Nothing was sent.`)
   }
-  if (Array.isArray(data?.posts)) data = await (reduce ?? (await import('./topic-activity.js')).reduceTopics)(data)
+  if (Array.isArray(data?.posts)) data = reduce(data)
   known(data, TOP)
   if (!Array.isArray(data.topics)) throw new Error('This file has no list of topics. Nothing was sent.')
   for (const topic of data.topics) {
@@ -289,7 +291,7 @@ export async function submission(form, s) {
   if (action === 'import') {
     if (!input.evidence?.size) throw new Error('Choose a file first.')
     if (input.evidence.size > 2097152) throw new Error('Use a file of up to 2 MiB. Nothing was sent.')
-    return studio({ action: 'import', complete: Boolean(input.complete), evidence: await evidence(await input.evidence.text()) })
+    return studio({ action: 'import', complete: Boolean(input.complete), evidence: evidence(await input.evidence.text()) })
   }
   return { path: '/api/collab', body: collab.submission(action, form, input) }
 }

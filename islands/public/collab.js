@@ -8,6 +8,8 @@ import { arrow, button, esc, num } from './views.js'
 
 const UNITS = { signups: 'Sign-ups', responses: 'Responses', attendees: 'Attendees', sales: 'Sales' }
 const KINDS = { creator: 'Creator', artist: 'Artist', brand: 'Brand' }
+/** The server keeps this many messages for each pair. */
+const LIMIT = 50
 const unit = id => UNITS[id] ?? id
 const kind = id => KINDS[id] ?? id
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n))
@@ -39,7 +41,7 @@ function partnership(s, p) {
     <p class="quiet">${esc(kind(p.partner.kind))} · ${esc(p.topic)} · measured in ${esc(unit(p.unit).toLowerCase())}</p>
     ${text ? `<p>${esc(text)}</p>` : ''}
     ${p.messages?.length ? `<ol class="messages" aria-label="Messages with ${esc(p.partner.name)}">${p.messages.map(m => `<li class="${m.mine ? 'mine' : ''}"><p><b class="sr">${m.mine ? 'You' : esc(p.partner.name)}: </b>${esc(m.text)}</p><time datetime="${new Date(m.at).toISOString()}">${when(m.at)}</time></li>`).join('')}</ol>` : ''}
-    ${talking(p) ? `<form class="message-form" data-tools="message" data-link="${id}" data-version="${p.version}" data-typed="message-${id}">
+    ${talking(p) && p.messages.length >= LIMIT ? '<p class="quiet">This conversation has reached its limit of 50 messages.</p>' : talking(p) ? `<form class="message-form" data-tools="message" data-link="${id}" data-version="${p.version}" data-typed="message-${id}">
       <label class="sr" for="m-${id}">Message to ${esc(p.partner.name)}</label>
       <textarea id="m-${id}" name="text" rows="1" maxlength="280" required data-key="m-${id}" placeholder="Write a message">${esc(typed['message-' + p.id]?.text)}</textarea>
       <button type="submit" class="chip" data-key="sendm-${id}">Send</button><p class="problem" role="alert"></p></form>` : ''}
@@ -52,19 +54,19 @@ function partnership(s, p) {
 export function view(s) {
   const { data, collab: c, busy } = s.tools
   if (!data.collab) return `<section class="space-panel lens blank-space"><h2>Find somebody to work with</h2>
-    <p>Collab matches members who share a topic or an interest and who both want to be found. Nobody can write to you until you accept.</p>
+    <p>Collab matches members who work on the same topic and who both want to be found. Brands can match by their interests. Nobody can write to you until you accept.</p>
     ${s.home.listed ? `<a class="main" href="#studio/settings">Turn on Collab${arrow}</a>` : `<p>List your island first. Then turn on Collab in Settings.</p><a class="main" href="#me">Open My space${arrow}</a>`}</section>`
   if (!c) return '<section class="space-panel lens"><p role="status">Looking for matches…</p></section>'
   const links = [...c.partnerships].sort((a, b) => Number(a.state === 'ended') - Number(b.state === 'ended'))
   return `<div class="collab-page">
     <div class="collab-head"><p>${c.fictional ? '<b>Fictional members.</b> These matches are part of the demo.' : 'Matches are private. Only the two sides see an invitation.'}</p>${button('Check again', 'tools:refresh', { kind: 'plain-button', off: busy })}</div>
-    ${links.length ? `<section aria-labelledby="links-title"><h2 id="links-title" class="collab-title">Partnerships</h2><ul class="links">${links.map(p => partnership(s, p)).join('')}</ul></section>` : ''}
+    ${links.length ? `<section aria-labelledby="links-title"><h2 id="links-title" class="collab-title">Partnerships</h2><ul class="partners">${links.map(p => partnership(s, p)).join('')}</ul></section>` : ''}
     <section aria-labelledby="matches-title"><h2 id="matches-title" class="collab-title">Matches</h2>
       ${c.matches.length ? `<ul class="matches">${c.matches.map(m => `<li class="space-panel lens"><h3><a href="#members/${esc(m.id)}" data-key="match-${esc(m.id)}">${esc(m.name)}</a></h3>
         <p>${esc(kind(m.kind))} · ${esc(m.topic)}</p>
         ${m.common.length ? `<div><p class="quiet">You both like</p><ul class="common">${m.common.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         ${act('Invite', 'dialog:invite', m, 'chip', busy)}</li>`).join('')}</ul>`
-        : `<div class="space-panel lens"><p><b>${c.available === false ? 'Matching is not available yet.' : 'No matches yet.'}</b></p><p>Add topics or interests that others may share. New matches appear here when you check again.</p><div class="space-line"><a class="chip" href="#studio/settings">Edit interests</a><a class="plain-button" href="#studio">Your topics</a></div></div>`}
+        : `<div class="space-panel lens"><p><b>${c.available === false ? 'Matching is not available yet.' : links.length ? 'No new matches.' : 'No matches yet.'}</b></p><p>${data.kind === 'brand' ? 'Add interests that are topics of other members.' : data.report.topics.length ? (links.length ? 'A member appears once, so your partners are not here.' : 'Nobody shares a measured topic with you yet.') + ' Common interests change the order of matches, but do not make one.' : 'Add topics first, because a match needs a measured topic that you both have.'} New matches appear here when you check again.</p><div class="space-line"><a class="chip" href="#studio/settings">Edit interests</a><a class="plain-button" href="#studio">Your topics</a></div></div>`}
     </section></div>`
 }
 
@@ -89,7 +91,7 @@ export function dialog(s, name, id) {
     <p class="problem" role="alert"></p><button class="main" type="submit">Send comparison</button>${button('Cancel', 'close', { kind: 'plain-button' })}</form>`)
   const [title, text, label] = p.state !== 'pending' ? ['End this partnership?', `You and ${who} will not be able to write to each other here any more.`, 'End partnership']
     : p.incoming ? ['Decline this invitation?', `${who} will see that it is closed.`, 'Decline'] : ['Cancel this invitation?', `${who} will not be able to accept it any more.`, 'Cancel invitation']
-  return pane(title, ask('end', text, label).replace('<form ', `<form data-link="${esc(p.id)}" data-version="${p.version}" `))
+  return pane(title, ask('end', `${text} While you both stay in Collab, this pair cannot start again.`, label).replace('<form ', `<form data-link="${esc(p.id)}" data-version="${p.version}" `))
 }
 
 const amount = text => {
@@ -102,8 +104,9 @@ export function submission(action, form, input) {
   if (action === 'invite') return { action, member, topic, unit: input.unit }
   const body = { action, id, version: Number(version) }
   if (action === 'message') {
-    const text = input.text.trim()
+    const text = input.text.trim().replace(/\s+/g, ' ')
     if (!text) throw new Error('Write something first.')
+    if (/[<>]/.test(text)) throw new Error('Messages cannot contain < or >.')
     return { ...body, text }
   }
   return action === 'review' ? { ...body, before: amount(input.before), after: amount(input.after), decision: input.decision } : body
