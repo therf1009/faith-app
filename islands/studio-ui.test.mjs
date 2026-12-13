@@ -139,6 +139,30 @@ test('only totals leave the browser, whichever file was chosen', () => {
   assert.throws(() => studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
 })
 
+test('a malformed totals file stays on this device, whichever field is wrong', () => {
+  const split = { randomized: true, disjoint: true, segments: [{ slotsPerArm: 1000, withAI: 500, control: 380 }] }
+  const totals = () => clone({ start: '2026-08-01', fictional: true, topics: [{ name: 'Art', prior: art.prior, current: { ...art.current, aiAdded: null, aiLost: null, split }, returning: 60, returningViewers: null }] })
+  assert.deepEqual(studio.evidence(JSON.stringify(totals())), totals())
+  const places = [x => x, x => x.topics[0], x => x.topics[0].prior, x => x.topics[0].current, x => x.topics[0].current.split, x => x.topics[0].current.split.segments[0]]
+  const hidden = [[{ text: 'private' }], { text: 'private' }, 'private <b>words</b>', -1, 1.5, 1e13]
+  for (const place of places) {
+    for (const key of Object.keys(place(totals()))) for (const value of hidden) {
+      const bad = totals()
+      place(bad)[key] = value
+      assert.throws(() => studio.evidence(JSON.stringify(bad)), /Nothing was sent/, `${key}: ${JSON.stringify(value)}`)
+    }
+    for (const key of ['', '__proto__', 'constructor', 'email']) {
+      const bad = totals()
+      Object.defineProperty(place(bad), key, { value: 'private', enumerable: true })
+      assert.throws(() => studio.evidence(JSON.stringify(bad)), /Nothing was sent/, `unknown field "${key}"`)
+    }
+  }
+  for (const topics of [[], Array(9).fill(totals().topics[0])]) assert.throws(() => studio.evidence(JSON.stringify({ ...totals(), topics })), /“topics”/)
+  const missing = totals()
+  delete missing.topics[0].prior.views
+  assert.throws(() => studio.evidence(JSON.stringify(missing)), /“views”/)
+})
+
 test('a declared test is shown as a difference between groups, and its template can be imported', () => {
   const split = { randomized: true, disjoint: true, segments: [{ slotsPerArm: 1000, withAI: 500, control: 380 }, { slotsPerArm: 800, withAI: 210, control: 250 }] }
   const topic = { ...clone(art), comparison: { segments: 2, coveredViews: 1340, sensitive: true } }
@@ -164,7 +188,7 @@ test('Collab explains how to start, and shows a match with the shared interests 
   assert.match(plain(studio.page(s)), /Jo Creator · Music You both like Piano/)
   assert.match(studio.dialog(s, 'invite', jo.id), /data-member="member-1" data-topic="Music"/)
   const none = open('collab', { collab: true }, { collab: { available: true, fictional: true, matches: [], partnerships: [] } })
-  assert.match(plain(studio.page(none)), /Fictional members\.[\s\S]*No matches yet/)
+  assert.match(plain(studio.page(none)), /topic figures here are invented\. What you send is not: the other member really receives[\s\S]*No matches yet/)
   assert.doesNotMatch(plain(studio.page(none)), /your partners/)
 })
 
@@ -211,7 +235,8 @@ test('a Collab request carries the version, whole numbers and nothing else', () 
   assert.deepEqual(collab.submission('end', form, {}), { action: 'end', id: 'link-1', version: 3 })
   assert.equal(collab.submission('message', form, { text: 'One\n two' }).text, 'One two')
   assert.throws(() => collab.submission('message', form, { text: '<3' }), /cannot contain/)
-  for (const before of ['', '-1', '1.5', 'ten', '1000000001']) assert.throws(() => collab.submission('review', form, { before, after: '1', decision: 'renew' }), /whole numbers/)
+  for (const [typed, n] of [['0', 0], [' 12 ', 12], ['1200', 1200], ['1,200,300', 1200300], ['1000000000', 1e9], ['1,000,000,000', 1e9]]) assert.equal(collab.submission('review', form, { before: typed, after: '1', decision: 'renew' }).before, n)
+  for (const before of ['', '-1', '+1', '1.5', '1,5', '1 2', '1 200', '1.200', '12,34', '1,2345', '0,123', ',100', '100,', '1,,000', '1e3', '0x10', '１２', 'ten', '1000000001', '1,000,000,001', '10,000,000,000']) assert.throws(() => collab.submission('review', form, { before, after: '1', decision: 'renew' }), /whole numbers/i, before)
 })
 
 // `.tools` and `.links` once clashed here, and the page header collapsed on wide screens.

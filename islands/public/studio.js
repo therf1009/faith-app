@@ -47,7 +47,7 @@ function bars(title, a, b, unit) {
     <div class="rate-track" aria-hidden="true">${n == null ? '' : `<b style="width:${(100 * n) / top}%"></b>`}</div>`).join('')}</div>`
 }
 
-const part = (title, share, some, all, what) => `<div class="came-back"><p>${share == null ? `<b>Unknown</b> how many ${title}` : `<b>${num(share)}%</b> of ${title}`}</p>
+const cameBack = (title, share, some, all, what) => `<div class="came-back"><p>${share == null ? `<b>Unknown</b> how many ${title}` : `<b>${num(share)}%</b> of ${title}`}</p>
   ${share == null ? '' : `<div class="share-track" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, share))}%"></i></div>`}
   <p class="quiet">${some == null || all == null ? `The number of ${what} was not supplied.` : `${num(some)} of ${num(all)} ${what} from the earlier period.`}</p></div>`
 
@@ -91,7 +91,7 @@ function detail(t, d) {
     </section>
     ${panel('Responses per post', t.index == null ? '<p><b>Not enough history to compare.</b></p>' : `<p><b>Index ${num(t.index)}</b> · ${pct(t.growth)}. The earlier rate is 100.</p>
       ${bars('Responses per post', t.prior.responses == null || !t.prior.posts ? null : t.prior.responses / t.prior.posts, t.current.responses == null || !t.current.posts ? null : t.current.responses / t.current.posts, 'responses')}`)}
-    ${panel('Who came back', part('accounts that responded did so again', t.loyalty, t.returning, t.prior.responders, 'accounts') + part('viewers watched again', t.viewerLoyalty, t.returningViewers, t.prior.viewers, 'viewers')
+    ${panel('Who came back', cameBack('accounts that responded did so again', t.loyalty, t.returning, t.prior.responders, 'accounts') + cameBack('viewers watched again', t.viewerLoyalty, t.returningViewers, t.prior.viewers, 'viewers')
       + '<p class="quiet">These are two separate counts. One cannot be worked out from the other.</p>')}
     ${diagnosis(t)}
     <section class="space-panel lens span"><h2>Worth exploring</h2><div class="gauges">
@@ -247,34 +247,43 @@ export function dialog(s, name, id) {
 
 /* ---------------------------------------------------------------- requests */
 
-const TOP = ['start', 'fictional', 'topics']
-const TOPIC = ['name', 'prior', 'current', 'returning', 'returningViewers']
-const PERIOD = ['posts', 'views', 'viewers', 'responses', 'responders', 'supporters', 'aiAdded', 'aiLost', 'basis', 'split']
-const SPLIT = ['randomized', 'disjoint', 'segments']
-const SEGMENT = ['slotsPerArm', 'withAI', 'control']
+const amount = n => n === null || (Number.isSafeInteger(n) && n >= 0 && n <= 1e12)
+const flag = v => typeof v === 'boolean'
+const list = v => Array.isArray(v) && v.length > 0 && v.length <= 8
+const part = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+const title = v => typeof v === 'string' && v.normalize('NFKC').trim().replace(/ +/g, ' ').length <= 48 && !/[\p{C}<>]/u.test(v)
+const date = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v)
+const basis = v => [null, 'platform', 'experiment'].includes(v)
+const TOP = { start: date, fictional: flag, topics: list }
+const TOPIC = { name: title, prior: part, current: part, returning: amount, returningViewers: amount }
+const PERIOD = { posts: amount, views: amount, viewers: amount, responses: amount, responders: amount, supporters: amount, aiAdded: amount, aiLost: amount, basis, split: part }
+const SPLIT = { randomized: flag, disjoint: flag, segments: list }
+const SEGMENT = { slotsPerArm: amount, withAI: amount, control: amount }
+const OPTIONAL = ['returningViewers', 'basis', 'split']
 /**
- * Posts and replies are added up here, in the browser. Totals with any field that the template does
- * not have stay on this device as well, because they may hold names or comments.
+ * Posts and replies are added up here, in the browser. Totals stay on this device too, unless every
+ * field is in the template and holds the kind of value it should. Anything else may be private text.
  */
 export function evidence(text, reduce = reduceTopics) {
   let data
   try { data = JSON.parse(text) } catch { throw new Error('This file is not valid JSON. Nothing was sent.') }
-  const known = (part, names) => {
-    if (!part || typeof part !== 'object' || Array.isArray(part)) throw new Error('This file does not follow the template. Nothing was sent.')
-    const other = Object.keys(part).find(k => !names.includes(k))
-    if (other) throw new Error(`The template has no field called “${other.slice(0, 40)}”. Nothing was sent.`)
+  const check = (value, fields) => {
+    if (!part(value)) throw new Error('This file does not follow the template. Nothing was sent.')
+    const other = Object.keys(value).find(k => !Object.hasOwn(fields, k))
+    if (other !== undefined) throw new Error(`The template has no field called “${other.slice(0, 40)}”. Nothing was sent.`)
+    for (const [key, fits] of Object.entries(fields)) {
+      if (!Object.hasOwn(value, key) ? !OPTIONAL.includes(key) : !fits(value[key])) throw new Error(`Check “${key}” against the template. Nothing was sent.`)
+    }
   }
   if (Array.isArray(data?.posts)) data = reduce(data)
-  known(data, TOP)
-  if (!Array.isArray(data.topics)) throw new Error('This file has no list of topics. Nothing was sent.')
+  check(data, TOP)
   for (const topic of data.topics) {
-    known(topic, TOPIC)
+    check(topic, TOPIC)
     for (const period of [topic.prior, topic.current]) {
-      known(period, PERIOD)
-      if (!('split' in period)) continue
-      known(period.split, SPLIT)
-      if (!Array.isArray(period.split.segments)) throw new Error('This file does not follow the template. Nothing was sent.')
-      for (const segment of period.split.segments) known(segment, SEGMENT)
+      check(period, PERIOD)
+      if (!period.split) continue
+      check(period.split, SPLIT)
+      for (const segment of period.split.segments) check(segment, SEGMENT)
     }
   }
   return data

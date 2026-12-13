@@ -59,7 +59,7 @@ export function view(s) {
   if (!c) return '<section class="space-panel lens"><p role="status">Looking for matches…</p></section>'
   const links = [...c.partnerships].sort((a, b) => Number(a.state === 'ended') - Number(b.state === 'ended'))
   return `<div class="collab-page">
-    <div class="collab-head"><p>${c.fictional ? '<b>Fictional members.</b> These matches are part of the demo.' : 'Matches are private. Only the two sides see an invitation.'}</p>${button('Check again', 'tools:refresh', { kind: 'plain-button', off: busy })}</div>
+    <div class="collab-head"><p>${c.fictional ? '<b>The topic figures here are invented.</b> What you send is not: the other member really receives your invitations, messages and comparisons.' : 'Matches are private. Only the two sides see an invitation.'}</p>${button('Check again', 'tools:refresh', { kind: 'plain-button', off: busy })}</div>
     ${links.length ? `<section aria-labelledby="links-title"><h2 id="links-title" class="collab-title">Partnerships</h2><ul class="partners">${links.map(p => partnership(s, p)).join('')}</ul></section>` : ''}
     <section aria-labelledby="matches-title"><h2 id="matches-title" class="collab-title">Matches</h2>
       ${c.matches.length ? `<ul class="matches">${c.matches.map(m => `<li class="space-panel lens"><h3><a href="#members/${esc(m.id)}" data-key="match-${esc(m.id)}">${esc(m.name)}</a></h3>
@@ -95,9 +95,11 @@ export function dialog(s, name, id) {
 }
 
 const amount = text => {
-  const digits = String(text).trim().replace(/[\s,]/g, '')
-  if (!/^\d{1,10}$/.test(digits) || Number(digits) > 1e9) throw new Error('Enter whole numbers from 0 to 1,000,000,000.')
-  return Number(digits)
+  const typed = String(text).trim()
+  // A comma is accepted only between groups of three digits. "1,5" must never become 15.
+  const n = /^(\d{1,10}|[1-9]\d{0,2}(,\d{3})+)$/.test(typed) ? Number(typed.replaceAll(',', '')) : NaN
+  if (!(n <= 1e9)) throw new Error('Use whole numbers from 0 to 1,000,000,000, for example 1200.')
+  return n
 }
 export function submission(action, form, input) {
   const { member, topic, link: id, version } = form.dataset
