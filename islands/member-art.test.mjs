@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { accents, identity, landforms, motifs, palette } from './design.mjs'
-import { inks } from './public/member-sculpt.js'
+import { inks, sceneOf, scenes, sculpt } from './public/member-sculpt.js'
 import { model, render } from './public/member-print.js'
 import { browse, defaults, isMemberId, portrait, query } from './public/members.js'
 
@@ -77,4 +77,59 @@ test('member UI encodes discovery fields, preserves topics, separates private da
   assert.match(browse(empty),/No matching islands/)
   assert.match(browse({ ...empty, memberFilters:defaults() }),/No listed islands yet/)
   assert.match(browse({ ...empty, memberId:id }),/Island unavailable/)
+})
+
+const seedFor = (motif, scene, skip = 0) => {
+  for (let seed = 1; ; seed++) if (sceneOf({ seed, motif })[0] === scene && !skip--) return seed
+}
+
+/** Which of the pixels belong to the island. */
+const outline = spec => {
+  const bytes = render(model(spec), 128)
+  return Array.from({ length: 128*96 }, (_, k) => bytes[k*4+3] > 0)
+}
+
+test('every subject has three scenes, and members spread evenly over them', () => {
+  assert.deepEqual(Object.keys(scenes).sort(), [...motifs].sort())
+  for (const motif of motifs) {
+    const found = {}
+    for (let i = 0; i < 600; i++) {
+      const [name] = sceneOf({ motif, seed: Math.imul(i+1, 0x9e3779b1) >>> 0 })
+      found[name] = (found[name] ?? 0) + 1
+    }
+    assert.equal(Object.keys(found).length, 3, motif)
+    assert.ok(Math.min(...Object.values(found)) > 150, motif)
+  }
+})
+
+test('two seeds with the same palette, shape and accents differ in outline and in words', () => {
+  for (const motif of motifs) {
+    const base = { motif, palette: 'lagoon', landform: 'terrace', accents: ['leaves', 'tiles'] }
+    const drawn = scenes[motif].map(([name, words]) => {
+      const spec = { ...base, seed: seedFor(motif, name) }
+      assert.ok(portrait(spec).includes(words))
+      return outline(spec)
+    })
+    for (const [a, b] of [[0,1],[0,2],[1,2]]) {
+      const changed = drawn[a].filter((on, k) => on !== drawn[b][k]).length
+      assert.ok(changed > 250, `${motif} ${a} and ${b}: ${changed}`)
+    }
+  }
+  assert.match(portrait({ seed: 1, motif: 'trail', palette: 'iris', landform: 'cove', accents: ['flags', 'stars'] }), /An iris cove/)
+})
+
+test('every scene repeats exactly and stays inside its picture at any turn', () => {
+  for (const motif of motifs) for (const [name] of scenes[motif]) for (const skip of [0, 1, 2, 3]) {
+    const spec = { motif, seed: seedFor(motif, name, skip), palette: palette[skip], landform: landforms[skip%3], accents: ['flags', 'notes'] }
+    const scene = model(spec)
+    assert.deepEqual(sculpt(spec), scene.mesh)
+    assert.ok(scene.mesh.length < 12000, name)
+    assert.ok(scene.mesh.every(face => face.flat().every(Number.isFinite)), name)
+    for (const [angle, full] of [[.255, false], [0, true], [1.2, true], [2.4, true], [3.6, true], [4.8, true]]) {
+      const bytes = render(scene, 128, angle, full)
+      for (let k = 0; k < 128*96; k++) if (bytes[k*4+3]) {
+        assert.ok(k%128 > 0 && k%128 < 127 && k >= 128 && k < 128*95, `${name} at ${angle}`)
+      }
+    }
+  }
 })
