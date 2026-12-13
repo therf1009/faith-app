@@ -87,4 +87,3 @@ Choose signups, responses, attendees or sales. Pending invites can be accepted b
 Reviews become visible to both partners as soon as submitted. Counts are integers from 0 to 1,000,000,000. A pair has one review cycle and up to 50 messages. Leaving Collab is required before switching kind, primary series or fictional status. Unlisting resets participation. Consent withdrawal removes all associated private records.
 
 Each partnership also supplies `outlook`, null before both reports and a short comparison afterwards. Show the comparison near the renewal decision. An increase can support a discussion. Costs, attribution and personal priorities remain the partners' own decisions.
-
