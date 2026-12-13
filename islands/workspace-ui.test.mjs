@@ -12,6 +12,7 @@ test('shared wording sensitivity, measured pairs and demo provenance are visible
     const result = analyze({ id: 'sorina', consent: true, decisions: { prompt } }, creators)
     const page = performance({ result })
     assert.match(page, /Counted responses/)
+    assert.match(page, /In 3D · 1 figure ≈ 4 responses/)
     assert.doesNotMatch(page, /Total comments|real people/)
     assert.match(page, prompt === 'keep' ? /Setting shared wording aside gives <b>−16%/ : /Counting shared wording gives <b>\+16%/)
     assert.match(page, /data-key="compare-prompts"/)
@@ -23,6 +24,10 @@ test('shared wording sensitivity, measured pairs and demo provenance are visible
   }
   assert.match(bar({stage:'feed',people:[{real:true}]}), /1 real channel/)
   assert.doesNotMatch(help(false), /notOcto/)
+  assert.match(help(false), /up to 12 listed profiles/)
+  assert.match(help(false), /once per post in its first seven days/)
+  assert.match(help(false), /Source-marked automatic replies stay out/)
+  assert.doesNotMatch(help(false), /shows everybody|one comment, or a few|overrule them/)
   assert.match(sign({stage:'create'}), /name="role" value="creator"/)
   assert.doesNotMatch(sign({stage:'signin'}), /name="role"/)
 })

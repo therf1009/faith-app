@@ -30,6 +30,8 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
  for(const [i,name] of ['channel','shorts','comments','change','test'].entries()){
   if (i)await click('[data-do="step:'+i+'"]')
   await wait('[data-step='+name+']')
+  if (name==='channel')assert.match(await page.locator('#view').innerText(),/One figure represents about/)
+  if (name==='shorts')assert.match(await page.locator('#view').innerText(),/lifetime totals at the snapshot date/)
   await snap(name)
   assert.ok(!(await page.locator('#view').innerText()).includes('undefined'))
  }

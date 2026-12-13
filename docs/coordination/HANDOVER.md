@@ -25,4 +25,6 @@ The two app launchers on Windows are `start-faith-demo.cmd` and `start-faith.cmd
 
 ## Next release decisions
 
-The human owner selects the release branch, submission material and approved data scope. A fictional-only server hides the historical route. The repository still contains historical research files. Check publication and contest permissions separately before packaging or sharing the repository. No demo run proves real-world accuracy or readiness to operate a public network.
+[PR #36](https://github.com/therf1009/faith-app/pull/36) is the owner review of `phase-2` against `main`. Check its head against the final evidence on [#7](https://github.com/therf1009/faith-app/issues/7). A comment or technical review from either agent is not the owner's approval. Keep the candidate stable pending that decision.
+
+The human owner selects the submission material and approved data scope. For an invented-data demonstration, use the [portable ZIP](../../qa/README.md#portable-walkthrough). The full repository contains the historical notOcto archive, even if a runtime switch hides the route. Verify permissions separately before including it. No demo run establishes real-world accuracy or readiness to operate a public network.

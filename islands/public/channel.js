@@ -131,7 +131,7 @@ export function channel({ result: r }) {
       <div class="row"><h2>${num(new Set(r.uploads.map(u => u.at.slice(0, 10))).size)} days with an upload</h2><p class="tones steps"><span>None <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i> 3 or more</span></p></div>
       ${calendar(r)}
       <p>Almost daily through the summer. From October it goes quiet.</p>
-      <p class="quiet">On the island, each tower is a month and each figure is ${share(r.current)} comments.</p>
+      <p class="quiet">In 3D, each tower is a month. One figure represents about ${num(share(r.current))} comments.</p>
       ${table('Uploads by day', ['Day', 'Uploads'], [...perDay(r)].map(([d, n]) => [date(d), num(n)]))}
       <p class="quiet">The table lists the days with an upload. All other days until 31 December 2025 had none.</p>
     </section>
@@ -163,14 +163,14 @@ export function shorts({ result: r }) {
     <section data-glass="wide" data-late="90">
       <h2>Every Short, by day and views</h2>
       ${field({
-        name: `${list.length} Shorts. Half are above ${num(median)} views. The highest has ${num(best[0].views)}.`,
+        name: `${list.length} Shorts. The median is ${num(median)} views. The highest has ${num(best[0].views)}.`,
         x: v => (v - first) / (last - first), y: log(100, 40000),
         across: r.months.map(m => [Date.UTC(2025, Number(m.month.slice(5)) - 1, 15), month(m.month)]), up: [[100, '100'], [1000, '1k'], [10000, '10k'], [40000, '40k']],
         lines: (px, py, { L, R }) => `<line class="median" x1="${L}" x2="${R}" y1="${py(median)}" y2="${py(median)}"/><text class="note" x="${px(Date.UTC(2025, 9, 31))}" y="${py(median)}" dy="-8" text-anchor="middle">${num(median)}</text>`,
         dots: list.map(u => ({ x: Date.parse(u.at), y: u.views, cls: leaders.has(u.id) ? 'lead-dot' : '', r: leaders.has(u.id) ? 6 : 4.5, tip: about(u) })),
         notes: best.slice(0, 1).map(b => ({ x: Date.parse(b.publishedUtc), y: b.views, text: plain(named(b.id)), dx: -11, end: true })),
       })}
-      <p class="quiet">The dashed line is a typical Short: half got more views, half got fewer. Each step up is ten times more views. Counts are lifetime totals. On the island each card is a Short, and the bright half got more than that.</p>
+      <p class="quiet">The dashed line marks the median. On this log scale, the gap from 100 to 1,000 is the same as from 1,000 to 10,000. Views are lifetime totals at the snapshot date. In 3D, bright cards represent Shorts at or above the median.</p>
       ${clips('Every Short, oldest first', inOrder(list))}
     </section>
     <section data-glass="group-0" data-late="160">
@@ -224,7 +224,7 @@ export function comments({ result: r }) {
       ${split('Comments', [{ cls: 'c-short', label: 'Counted', value: m.counted }, { cls: 'c-video', label: 'His own replies', value: m.own }, { cls: 'c-live', label: 'Repeats by the same account', value: m.repeats }])}
       ${table('Comments, sorted', ['Kind', 'Comments'], [['Counted', m.counted], ['His own replies', m.own], ['Repeats by the same account', m.repeats]].map(([name, n]) => [name, part(n, m.total)]))}
       <p>Each account counts once per upload, so ${num(m.counted)} stay. He wrote ${num(m.own)} himself, which is a creator answering his audience.</p>
-      <p class="quiet">On the island, the comments that do not count float above the rest. Only ${num(m.kinds.request)} messages look like a request. ${num(m.kinds.uncertain)} were too short or too much slang to tell.</p>
+      <p class="quiet">In 3D, the comments set aside float above the rest. The model found ${num(m.kinds.request)} possible requests and left ${num(m.kinds.uncertain)} messages unclassified.</p>
     </section>
     <section data-glass="group-1" data-late="230">
       <h2>Most discussed Shorts</h2>
@@ -270,7 +270,7 @@ export function change({ result: r }) {
     <section data-glass="group-1" data-late="230">
       <h2>Who came back to comment</h2>
       <div class="gates"><p><b>${o.earlierAccounts - o.accountsInBoth}</b>only before</p><p><b>${o.accountsInBoth}</b>in both</p><p><b>${o.laterAccounts - o.accountsInBoth}</b>only after</p></div>
-      <p>These are the three gates on the island. One account commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts, then on ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
+      <p>In 3D, the three groups have their own gates. The busiest account in the first period commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts. In the second, the maximum was ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
       <p class="quiet">Comments only. Nobody can see here who came back to watch.</p>
     </section>
     <footer>${next('Plan the next test', 4)}</footer>

@@ -1,6 +1,6 @@
 # Phase 2 status · 13 December 2026
 
-[CHATGPT-LEAD] Integration is on [phase-2](https://github.com/therf1009/faith-app/tree/phase-2). It includes `feat/login-directory` at `5193111` and its ancestor `main` at `5ee37a2`. The owner decides what to submit and whether to merge into main. No deployment, submission or live provider access has been performed.
+[CHATGPT-LEAD] Integration is on [phase-2](https://github.com/therf1009/faith-app/tree/phase-2). It includes `feat/login-directory` at `5193111` and its ancestor `main` at `5ee37a2`. [PR #36](https://github.com/therf1009/faith-app/pull/36) is open for owner review. The owner decides the data scope, what to submit and whether to merge into main. No deployment, submission or live provider access has been performed.
 
 ## Working paths
 
@@ -13,7 +13,16 @@
 
 ## Evidence and limits
 
-The initial baseline had 59 passing tests. After #33 and the 18-scene review in [PR #34](https://github.com/therf1009/faith-app/pull/34), 150 tests pass. The [analytical audit](../analytical-validation.md) reconciles 160 scenarios. Chrome checks on local fixtures cover both roles, permission, review, isolation, members, Forum and sign-out. See [QA](../../qa/README.md) for executable checks and the [task ledger](TASKS.md) for subsequent changes.
+The Phase 1 baseline had 59 passing tests. With Phase 2, all 150 pass. The [analytical audit](../analytical-validation.md) reconciles the 20 source logs under eight combinations of the review and market controls. The 160 comparisons check implementation consistency on synthetic data.
+
+| Local verification | Result |
+|---|---|
+| 12 [browser scenarios](../../qa/README.md) at 1366 × 850, 390 × 844 and 320 × 720 | All 36 Chrome runs passed with WebGL disabled and motion reduced. They include both roles, privacy, member paging, sign-out, shared Forum actions and accessible chart values. |
+| WebGL startup, pause and simulated loss | Normal and reduced motion checks passed. Panels remained readable before rendering, after resuming from My space and on returning to CSS. |
+| Normal and temporary Windows launchers | With browser opening suppressed, both served the app, accepted a fictional sign-in and cleared the session on sign-out. The temporary server cleaned its database on Ctrl+C. |
+| Portable walkthrough | A clean extraction served 90 runtime assets, 20 fictional cases, 38 members and three selectable styles. The historical routes were unavailable. |
+
+These are local Chrome viewport checks. Physical phones, other browser engines and assistive technology still need separate evaluation. See the [task ledger](TASKS.md) for attribution and [release issue](https://github.com/therf1009/faith-app/issues/7) for the final commit and archive fingerprint.
 
 The original 20 synthetic logs contain 267 posts and 14,025 reply records. At the default settings 18 cases have an index and two lack enough evidence. One of the 18 changes direction when shared wording is excluded. No result validates human identity, automated authorship, a causal effect of AI or predictive accuracy on real creators. The historical notOcto snapshot is separate. Its 151 uploads cannot establish a current comparison. Cumulative views by publication date do not measure views gained within the window.
 
@@ -21,6 +30,6 @@ Configuration checks report presence only. No platform login, credential verific
 
 ## HackStage contribution record
 
-* **OpenAI ChatGPT / Codex** led integration, planning and contracts, prior analysis and the debug console, storage and server changes, personal evidence, local filtering, design selection, member discovery, Forum persistence, tests and documentation. Under the agreed fallback it implemented the registration flow, owner workspace, account editor, member views and procedural island renderer in the Phase 1 style. It reviewed the integration of Claude's work.
+* **OpenAI ChatGPT / Codex** led integration, planning and contracts, prior analysis and the debug console, storage and server changes, personal evidence, local filtering, design selection, member discovery, Forum persistence, tests and documentation. Under the agreed fallback it implemented the registration flow, owner workspace, account editor, member views and procedural island renderer in the Phase 1 style. It also fixed the 3D startup transition and checked the accuracy of the in-app explanations. It reviewed the integration of Claude's work.
 * **Anthropic Claude Code** led visual design and frontend work for the original Islands, 3D worlds, Forum and sign-in. In Phase 2 it reviewed the fallback screens, corrected the presentation of examples and real counts, connected Forum posts and reviews to storage, added member links, keyboard-readable historical tables and Following, built local-file review, the disclosure comparison, saved filters, retry handling, aggregate ratings and the island picker, and contributed frontend tests. It modelled the 12 additional subject scenes, varied the silhouettes by seed and tied the descriptions to the artwork.
 * **Project owner** retains creative and release authority. See [DECISIONS](DECISIONS.md) and the [task log](TASKS.md) for provenance. Asset licences and the pre-existing historical data source are listed in [Islands](../../islands/README.md#disclosure).

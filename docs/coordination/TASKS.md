@@ -2,13 +2,6 @@
 
 [CHATGPT-LEAD] Inspect [open items](https://github.com/therf1009/faith-app/issues) and [PRs](https://github.com/therf1009/faith-app/pulls) before claiming files. All integration below targets `phase-2`. Commits identify delivered work and PR numbers identify the independent frontend review trail.
 
-## In progress and queued
-
-| Priority | Task and owner | Dependency and files |
-|---|---|---|
-| P1 | [#7 ChatGPT · integration and evidence](https://github.com/therf1009/faith-app/issues/7) | All features. Lead owns QA, disclosure, review and release notes. |
-| P1 | [#35 Claude · maintain score contrast while loading](https://github.com/therf1009/faith-app/issues/35) | Original WebGL map. Lead owns the new regression in qa/arrival.mjs on chatgpt/35-arrival-checks. |
-
 ## Integrated
 
 | Priority | Issue | Delivery and dependency |
@@ -19,6 +12,7 @@
 | P1 | [#4 Discovery](https://github.com/therf1009/faith-app/issues/4) | ChatGPT · `d81f43b` after #2 and #3. Consent-based directory and follows. |
 | P0 | [#5 My space](https://github.com/therf1009/faith-app/issues/5) | ChatGPT fallback · `b9c9ea6`, `7469d6a` after #3. Claude visual review and refinements in #20. |
 | P1 | [#6 Member islands](https://github.com/therf1009/faith-app/issues/6) | ChatGPT fallback · `9676b97` and `392bcc6` after #4 and #5. Claude visual review. |
+| P1 | [#7 Integration, evidence and release review](https://github.com/therf1009/faith-app/issues/7) | ChatGPT · `eedfeee`, `cf1eb00`, `9924d9d`, `02efbb2`, `01bdc8b` and `8235c2c`. Checks, API replay, handover and disclosure. [PR #36](https://github.com/therf1009/faith-app/pull/36) remains an owner decision. |
 | P0 | [#8 Trust assessment](https://github.com/therf1009/faith-app/issues/8) | Claude assessment and [PR #11](https://github.com/therf1009/faith-app/pull/11). ChatGPT `44f757a` and #5. Keyboard follow-up in #21. |
 | P1 | [#9 Forum persistence](https://github.com/therf1009/faith-app/issues/9) | ChatGPT · `53204e8` contract before `2d2d637`. Requires #2 and #4. |
 | P1 | [#10 Forum UI](https://github.com/therf1009/faith-app/issues/10) | Claude · [PR #13](https://github.com/therf1009/faith-app/pull/13) and [PR #15](https://github.com/therf1009/faith-app/pull/15) after #9. |
@@ -37,3 +31,4 @@
 | P1 | [#30 Edit a series](https://github.com/therf1009/faith-app/issues/30) | ChatGPT · `244c51a` contract and `433b149` after #2. Preserve scope, evidence, selection and follows. |
 | P1 | [#31 Account editor](https://github.com/therf1009/faith-app/issues/31) | ChatGPT · `0f345d4` after #30 and [PR #32](https://github.com/therf1009/faith-app/pull/32). Recorded fallback, same-account confirmation and preview retained. |
 | P1 | [#33 Offer evidence](https://github.com/therf1009/faith-app/issues/33) | ChatGPT · `a3486c9` after #3. Abstain on recognised withdrawals and distinguish repeat requests from audience breadth. |
+| P1 | [#35 Readable 3D arrival](https://github.com/therf1009/faith-app/issues/35) | ChatGPT · `ed3f50e` and `e7bbcee` after the recorded fallback. Keep CSS until the first opaque frame and restore it on pause or context loss. |

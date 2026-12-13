@@ -2,6 +2,18 @@ export default async ({page,register,click,wait,visit,snap,assert,webgl})=>{
   await register()
   await wait('#compose')
   assert.match(await page.locator('#bar .sample').innerText(),/Demo/i)
+  if(await page.locator('#bar .how').isVisible()) await click('#bar .how')
+  else {
+    await click('#bar .me')
+    await click('[data-key="help-menu"]')
+  }
+  await wait('#info[open]')
+  const guide=await page.locator('#info').innerText()
+  assert.match(guide,/up to 12 listed profiles/)
+  assert.doesNotMatch(guide,/notocto|shows everybody/i)
+  await snap('help')
+  await page.keyboard.press('Escape')
+  await page.locator('#info[open]').waitFor({state:'detached'})
   await visit('list')
   await wait('.member-link')
   assert.equal(await page.locator('.person').count(),20)

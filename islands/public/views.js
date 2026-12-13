@@ -280,7 +280,7 @@ export function performance({ result: r }) {
       <ul>${tile('Views', now.views)}${tile('Counted responses', { prior: a.filtered, current: b.filtered }, '', change != null)}${tile('Shares', now.shares)}${tile('New followers', now.follows)}${tile('Watch time', now.seconds, ' s')}${tile('Posts', { prior: a.posts, current: b.posts })}</ul>
       </section>
     <section class="posts" data-glass="wide" data-late="170">
-      <div class="row"><h2>Responses per post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? `<span class="per">1 figure on the island is ${share(b)} responses</span>` : ''}</p></div>
+      <div class="row"><h2>Responses per post</h2><p class="key"><i class="in"></i>Counted <i class="out"></i>Set aside${share(b) > 1 ? `<span class="per">In 3D · 1 figure ≈ ${share(b)} responses</span>` : ''}</p></div>
       <div class="charts" style="grid-template-columns:${a.posts}fr ${b.posts}fr">${chart(a, 'Month before', 'before')}${chart(b, 'This month', '')}</div>
       ${r.fragile ? '<p class="warn">Removing one post can change the trend or leave no baseline.</p>' : ''}
       <p class="came">${num(b.observed)} account–post pairs observed · ${num(b.removed)} set aside · ${num(b.filtered)} counted</p>
@@ -378,7 +378,7 @@ export function market({ result: r, pending }, who) {
 
 export function opportunities({ result: r, pick, reviewed, pending }, who) {
   return `<div class="panels opportunities">
-    <section class="title" data-glass="main"><h1 tabindex="-1">What to do next?</h1><p>${esc(who.goal)} ${care(r.advice.caution)}</p><p class="quiet">Each idea is a door on the island.</p></section>
+    <section class="title" data-glass="main"><h1 tabindex="-1">What to do next?</h1><p>${esc(who.goal)} ${care(r.advice.caution)}</p><p class="quiet">In 3D, each idea has a door on the island.</p></section>
     ${r.options.map((o, i) => `<article class="option${pick === i ? ' picked' : ''}${o.blocked ? ' blocked' : ''}" data-glass="group-${i}" data-late="${80 + i * 80}"${pick === i ? ' data-tone="acid"' : ''} aria-labelledby="o-${i}">
       <p class="kind">${o.blocked ? 'Not possible' : r.suggested === i ? 'Best match' : 'Also possible'}</p>
       <h2 id="o-${i}">${esc(o.title)}</h2><p>${esc(o.partner)}</p>
@@ -423,13 +423,16 @@ export function brief({ result: r, pick, pending }, who) {
 
 const close = button('Close', 'close', { kind: 'plain-button' })
 export const help = (hasReport = true) => `${close}<h2 id="info-title">How it works</h2>
+  <p><b>My space</b> keeps each account, format and distribution separate. Your analysis is private. Preview a filter change before saving it. A fictional example never becomes your career history.</p>
+  <p>The FAITH index compares reviewed responses per post with your earlier rate. An index of 100 means no change. Each responding account counts once per post in its first seven days. Criticism counts too.</p>
+  <p>Source-marked automatic replies stay out. You decide how to treat repeated wording. A file with explicit AI assistance labels gives a second reading. FAITH cannot tell who wrote an unmarked reply.</p>
+  <p><b>Creators → Member islands</b> shows up to 12 listed profiles at a time. Filter by platform or genre. Sharing a profile and sharing a post are separate choices.</p>
   <p>The 20 example creators and their replies are fictional. Post text, likes and star reviews in the examples are scripted. Analytical figures come from their event logs.</p>
   ${hasReport ? '<p>notOcto is a separate historical YouTube snapshot, shown with permission. Its first-week response score is unavailable.</p>' : ''}
-  <p>Islands shows everybody on a 3D map. Scroll, pinch or press + and − to move closer, and drag to look around. In an analysis, each figure on the island is one comment, or a few. Press / to search.</p>
-  <p>FAITH compares creators only with their own past. Each responding account counts once per post, and criticism counts too. The rules can be wrong, so you can overrule them.</p>
-  <p>A review scenario lasts until you leave that creator. Account analysis stays private. A member can choose to share a profile and individual posts. A photo you add stays in this browser. Use your own, or one you may use.</p>
+  <p><b>Islands</b> opens the original 3D map. Scroll, pinch or press + and − to zoom. Drag to look around. The figures are rounded groups. Read the tables for exact counts. Press / to search.</p>
+  <p>A review of an example lasts until you leave that creator. A photo you add stays in this browser. Use your own, or one you may use.</p>
   <h3>Pictures</h3>
-  <p>The islands are cut from works in the Cleveland Museum of Art, all released as CC0. The full list is in the README.</p>`
+  <p>Member islands are built from shapes on this device. The original map uses CC0 artworks from the Cleveland Museum of Art. See the art credits in the project files.</p>`
 
 export function formula(r) {
   const row = (s, name) => `<tr><th scope="row">${name}<small>${period(s)}</small></th><td>${s.posts}</td><td>${num(s.observed)}</td><td>${num(s.removed)}</td><td>${num(s.filtered)}</td><td>${num(s.rate)}</td></tr>`
