@@ -11,6 +11,7 @@ node qa/browser.mjs all 1366 850
 node qa/browser.mjs all 390 844
 node qa/browser.mjs discovery 320 720
 node qa/browser.mjs discovery 1366 850 on
+node qa/browser.mjs arrival 1366 850 motion
 ```
 
 The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on` enables the browser's WebGL implementation and retains reduced motion. `motion` also allows normal scene animation. The WebGL check requires a capable driver. The first three commands test the fallback independently. A real device and assistive technology still merit separate review.
@@ -26,6 +27,7 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 | forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
 | following | A dropped success response, one safe retry, a deliberate repeat, empty results, fresh follow and returning to the filtered Feed |
 | analysis | A complete review and plan with changed rules, followed by the five pages of the existing historical report |
+| arrival | An original score before, during and after a delayed 3D load. With WebGL, resume after My space and retire the canvas after simulated context loss. |
 | charts | Keyboard opening, focus, scrolling region and collapse for all ten accessible chart tables, plus upload calendar totals |
 | walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |
 
