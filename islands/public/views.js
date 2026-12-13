@@ -33,7 +33,7 @@ const magnifier = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 /** Says whether what is on screen is invented or real. The map and the list show both. */
 function origin(s) {
   if (s.temporary) return ['', 'Demo', ' · temporary']
-  if (s.stage === 'me') return ['', 'Private', ' space']
+  if (s.stage === 'me' || s.stage === 'studio') return ['', 'Private', ' space']
   if (s.stage === 'members') return ['', 'Members', '']
   if (!s.people) return ['', 'Offline', '']
   if (s.stage === 'feed') return s.people.some(p => p.real) ? ['', 'Mixed', ' · 1 real channel'] : ['', 'Demo feed', '']
@@ -51,6 +51,7 @@ export function bar(s) {
   <div id="menu" class="lens" popover>
     <p class="email" title="${esc(s.user.email)}">${esc(s.user.email)}</p>
     <a href="#me">My space</a>
+    <a href="#studio">Creator tools</a>
     <a href="#members">Member islands</a>
     <a href="#intro">What FAITH does</a>
     ${button('How it works', 'help', { key: 'help-menu', kind: 'item' })}
@@ -58,7 +59,7 @@ export function bar(s) {
   </div>` : ''}`
 }
 
-const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${(s.stage === id || (s.stage === 'members' && id === 'list')) ? ' aria-current="page"' : ''}>${label}</a></li>`
+const place = (s, id, label) => `<li><a class="step" href="#${id}" data-key="to-${id}"${(s.stage === id || (s.stage === 'members' && id === 'list') || (s.stage === 'studio' && id === 'me')) ? ' aria-current="page"' : ''}>${label}</a></li>`
 
 /** The menu, or the five steps of an analysis. The page slides under it, so lens.js makes its glass. */
 export function pill(s, who, steps = STEPS) {

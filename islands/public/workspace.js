@@ -1,4 +1,5 @@
 import { localActivity } from './local-activity.js'
+import { entry } from './studio.js'
 import { esc, num, many, button, arrow } from './views.js'
 
 const pct = n => n == null ? 'Unavailable' : (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n)) + '%'
@@ -152,11 +153,11 @@ export function dialogue(home, account, action) {
   if (action === 'edit') return editAccount(home, account)
   if (action === 'activity') return activity(home, account)
   const [title, body, label] = {
-    revoke: ['Withdraw permission?', 'This erases your profile, island, accounts, activity, follows, Forum posts, likes and reviews on this server. You keep your sign-in. Private backups are separate.', 'Withdraw and erase'],
+    revoke: ['Withdraw permission?', 'This erases your profile, island, accounts, activity, topics, follows, Forum posts, likes and reviews on this server. Collab conversations and partnership reviews are deleted for the other side too. You keep your sign-in. Private backups are separate.', 'Withdraw and erase'],
     remove: ['Remove account?', 'Remove this series and its report from your workspace. Other accounts stay in place.', 'Remove account'],
     clear: ['Clear activity?', 'Delete the saved input and calculation for this series. The account stays in place.', 'Clear activity'],
     visibility: home.listed
-      ? ['Leave the directory?', 'Your card, incoming follows and shared posts and reviews will be removed. Private activity stays in My space.', 'Unlist my profile']
+      ? ['Leave the directory?', 'Your card, incoming follows and shared posts and reviews will be removed. Collab turns off, and its conversations and partnership reviews are deleted for both sides. Private activity stays in My space.', 'Unlist my profile']
       : ['List my island?', 'Signed-in members will see your display name, craft, platforms, genres and island. These update when you edit them. Your goal, handles, activity and scores stay private.', 'List my island'],
   }[action]
   return pane(title, `<form class="space-form" data-space="${action}">
@@ -371,6 +372,7 @@ export function workspace(s, portrait = '') {
             <b>${esc(a.platform)} · ${esc(a.format)}</b><span>${esc(a.handle)} · ${esc(a.distribution)}</span></button>`).join('')}
           ${chip('+ Add account','space:add',p ? 'chip' : 'main')}
         </section>
+        ${entry(s)}
         ${providers(h.providers)}
         <section class="space-panel lens">
           <h2>Permission</h2>

@@ -8,6 +8,7 @@ import { LOOKS } from './looks.js'
 import { REGIONS } from './regions.js'
 import * as views from './views.js'
 import * as space from './workspace.js'
+import * as studio from './studio.js'
 import * as members from './members.js'
 import { closePrints, showPrints } from './member-display.js'
 
@@ -30,6 +31,7 @@ const blank = () => ({
   registration: false, notice: null,
   home: null, selected: null, preview: null, trying: null,
   memberId: null, group: null, memberFilters: members.defaults(),
+  tool: 'topics', tools: studio.blank(),
 })
 let state = blank()
 let sequence = 0
@@ -95,6 +97,7 @@ function wipe() {
   cancel()
   clearTimeout(expiry)
   clearTimeout(newsTimer)
+  clearTimeout(toolTimer)
   const info = $('#info')
   if (info.open) info.close()
   info.replaceChildren()
@@ -343,10 +346,10 @@ function spot(region, id) {
 
 /* ---------------------------------------------------------------- routes */
 
-const address = () => (state.stage === 'members' && state.memberId ? '#members/' + state.memberId : state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
+const address = () => (state.stage === 'studio' ? '#studio' + (state.tool === 'topics' ? '' : '/' + state.tool) : state.stage === 'members' && state.memberId ? '#members/' + state.memberId : state.stage === 'inside' ? `#${state.id}/${steps()[state.step]}` : state.stage === 'profile' ? '#' + state.id : state.stage === 'feed' ? '#feed' + (state.post ? '/' + state.post : '') : state.stage === 'map' ? ['#map', state.look.region, state.look.id].filter(Boolean).join('/') : '#' + state.stage)
 
 /** `#forum` and `#` are the addresses of the first version. */
-const PLACES = { me: 'me', members: 'members', feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
+const PLACES = { me: 'me', studio: 'studio', members: 'members', feed: 'feed', forum: 'feed', list: 'list', map: 'map', intro: 'intro' }
 
 function route(hash, moveFocus = true) {
   const [id, step, third] = hash.replace(/^#/, '').split('/')
@@ -373,6 +376,7 @@ function route(hash, moveFocus = true) {
     state.stage = Object.hasOwn(PLACES, id) ? PLACES[id] : 'feed'
     state.post = state.stage === 'feed' && state.feed.posts.some(p => p.id === step) ? step : null
     if (state.stage === 'map') state.look = spot(step, third)
+    if (state.stage === 'studio') state.tool = Object.hasOwn(studio.SECTIONS, step ?? '') ? step : 'topics'
     if (state.stage === 'members') state.memberId = members.isMemberId(step) ? step : null
   } else {
     if (id !== state.id) {
@@ -399,6 +403,9 @@ function route(hash, moveFocus = true) {
   painted = address()
   if (state.post) callUp(state.post)
   if (state.stage === 'members') findMembers(state.memberFilters, previousMember)
+  if (state.stage === 'studio') loadTools()
+  else clearTimeout(toolTimer)
+  if (state.stage === 'me' && !['me', 'loading'].includes(last)) renewHome()
 }
 /** Brings one post to the middle of the screen, for links and search results. */
 function callUp(id) {
@@ -429,11 +436,11 @@ const replace = (node, html) => {
   if (held && document.activeElement === document.body) node.querySelector(`[data-key="${CSS.escape(held)}"]:not(:disabled)`)?.focus({ preventScroll: true })
 }
 
-const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', me: 'My space', members: 'Member islands', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
+const TITLES = { start: 'Opening', failed: 'No answer', loading: 'Opening', signin: 'Sign in', create: 'Create account', me: 'My space', studio: 'Creator tools', members: 'Member islands', feed: 'Feed', list: 'Creators', map: 'Islands', intro: 'Who’s really here?' }
 
 // Keep the full wall on capable devices. A still is instant on lighter pages
 // for reduced motion and software rendering. The map is always available.
-const needsScene = () => !['me', 'members'].includes(state.stage) &&
+const needsScene = () => !['me', 'members', 'studio'].includes(state.stage) &&
   (creatorOpen() || state.stage === 'intro' || (!calm.matches && !softwareGraphics()))
 let software
 function softwareGraphics() {
@@ -450,6 +457,7 @@ function body() {
   if (state.stage === 'loading') return state.error ? views.failed(state.error) : views.loading('Opening your feed')
   if (!state.user) return views.sign(state)
   if (state.stage === 'me') return space.workspace(state, members.portrait(space.shown(state)))
+  if (state.stage === 'studio') return studio.page(state, state.tool === 'island' && state.home.profile ? members.portrait(studio.design(state)) : '')
   if (state.stage === 'members') return members.browse(state)
   if (state.stage === 'feed') return talk.feed(state)
   if (state.stage === 'intro') return views.intro()
@@ -466,7 +474,7 @@ function paint() {
   document.body.dataset.step = state.stage === 'inside' ? steps()[state.step] : ''
   document.body.dataset.flat = String(['none', 'failed'].includes(state.island))
   document.documentElement.style.setProperty('--accent', (creatorOpen() && LOOKS[state.id]?.accent) || '#c6ff1a')
-  const key = [state.stage, state.id, state.step, ...(state.stage === 'map' ? Object.values(state.look) : [])].join()
+  const key = [state.stage, state.id, state.step, ...(state.stage === 'map' ? Object.values(state.look) : state.stage === 'studio' ? [state.tool] : [])].join()
   const main = $('#view')
   if (main.dataset.view !== key) held = null
   const same = main.dataset.view === key
@@ -479,9 +487,9 @@ function paint() {
   if (!same || state.stage !== 'feed') replace(main, body())
   if (state.stage === 'list') refresh()
   bend()
-  if (state.stage === 'me' || state.stage === 'members') {
+  if (['me', 'members', 'studio'].includes(state.stage)) {
     isle?.pause()
-    const designs = state.stage === 'me' ? [space.shown(state)] : state.group?.items.map(p => p.island) || []
+    const designs = state.stage === 'me' ? [space.shown(state)] : state.stage === 'studio' ? [studio.design(state)] : state.group?.items.map(p => p.island) || []
     showPrints(main, designs, localPrint)
   } else {
     closePrints()
@@ -490,7 +498,7 @@ function paint() {
   const number = main.querySelector('[data-count]')
   if (number && !same && !calm.matches) countUp(number)
   const who = creatorOpen() ? person().name : state.stage === 'map' && state.look.level && `${state.people.find(p => p.id === state.look.id)?.name ?? views.regionName(state.look.region)}, Islands`
-  document.title = (state.stage === 'inside' ? `${pages().STEPS[state.step].label}, ${who}` : who || TITLES[state.stage]) + ' | FAITH Engine'
+  document.title = (state.stage === 'studio' ? `${studio.SECTIONS[state.tool]}, ` : '') + (state.stage === 'inside' ? `${pages().STEPS[state.step].label}, ${who}` : who || TITLES[state.stage]) + ' | FAITH Engine'
 }
 
 /** Other parts stick below the bar, whose height depends on the width and the type size. */
@@ -620,6 +628,26 @@ const ACTIONS = {
     if (action === 'primary') return saveSpace(null)
     if (action === 'keep') return state.preview && saveSpace(null, space.ruling(state))
     modal(space.dialogue(state.home, space.active(state), action))
+  },
+  tools(action, option, id) {
+    const { tools } = state
+    if (action === 'refresh') return loadTools(true)
+    if (tools.busy || !tools.data) return
+    if (action === 'send') return saveTools({ path: '/api/studio', body: { action: option } })
+    if (action === 'link') {
+      const link = tools.collab?.partnerships.find(p => p.id === id)
+      return link && saveTools({ path: '/api/collab', body: { action: option, id, version: link.version } })
+    }
+    if (action === 'dialog') {
+      const html = studio.dialog(state, option, id)
+      return html && modal(html)
+    }
+    if (action === 'topic') {
+      tools.topic = tools.data.report.topics[Number(option)]?.name ?? null
+      paint()
+      $('#status').textContent = `Showing ${tools.topic}`
+      if (innerWidth <= 760) $('.topic-detail')?.scrollIntoView({ block: 'start' })
+    }
   },
   refreshHome: () => { $('#info').close(); location.reload() },
   step: arg => visit(`#${state.id}/${steps()[arg]}`),
@@ -995,6 +1023,111 @@ async function saveSpace(form, ready = null) {
   }
 }
 
+/* ---------------------------------------------------------------- creator tools */
+
+let toolTimer = 0
+let toolTurn = 0
+
+/** Like change(), for the private tools. Resolves to null when somebody else is signed in by now. */
+async function call(path, body) {
+  const mine = state
+  const response = await send(path, body).catch(() => null)
+  if (mine !== state) return null
+  if (!response) throw new Error('FAITH did not answer. Check the connection and try again.')
+  if (response.status === 401) return signedOut('Your session has ended. Sign in again.', response.data.registration)
+  if (!response.ok) throw Object.assign(new Error(response.data.error || 'That did not go through. Try again.'), { status: response.status })
+  return response.data
+}
+
+async function renewHome() {
+  const home = await call('/api/workspace').catch(() => null)
+  // A save that finished in the meantime is newer than this answer.
+  if (!home || state.saving || home.revision < state.home.revision) return
+  state.home = home
+  paint()
+}
+
+/** Reads the tools again. While an island is being prepared it asks every few seconds, on this page only. */
+async function loadTools(asked = false) {
+  clearTimeout(toolTimer)
+  if (state.stage !== 'studio' || !state.home.profile) return
+  const { tools } = state
+  const turn = ++toolTurn
+  const before = tools.data?.job
+  try {
+    const data = await call('/api/studio')
+    const links = data?.collab && turn === toolTurn ? await call('/api/collab') : null
+    if (!data || turn !== toolTurn || tools !== state.tools) return
+    Object.assign(tools, { data, collab: links, error: null })
+    if (data.revision !== state.home.revision || data.primary !== state.home.primary) {
+      const home = await call('/api/workspace')
+      if (!home || turn !== toolTurn || tools !== state.tools) return
+      state.home = home
+    }
+    if (studio.waiting(before) && data.job?.state === 'ready') $('#status').textContent = 'Your prepared island is ready'
+    else if (asked) $('#status').textContent = 'Up to date'
+  } catch (error) {
+    if (turn !== toolTurn || tools !== state.tools) return
+    tools.error = error.message
+  }
+  if (state.stage !== 'studio') return
+  paint()
+  if (!tools.error && studio.waiting(tools.data.job)) toolTimer = setTimeout(loadTools, 2500)
+}
+
+const TOLD = { settings: 'Settings saved', stop: 'Collab is off', example: 'Example added', import: 'Topics added', clear: 'Topics cleared', prepare: 'Preparation requested', cancel: 'Preparation cancelled', dismiss: 'Dismissed', primary: 'Primary account changed', invite: 'Invitation sent', accept: 'Invitation accepted', message: 'Message sent', review: 'Comparison sent', end: 'Closed' }
+
+/** One change at a time. What was typed stays until the server has it. */
+async function saveTools(ready, form = null) {
+  const { tools } = state
+  if (tools.busy) return
+  const problem = form?.querySelector('.problem')
+  const submit = form?.querySelector('[type=submit]')
+  if (problem) problem.textContent = ''
+  tools.busy = true
+  if (submit) submit.disabled = true
+  clearTimeout(toolTimer)
+  // A reading that is on its way was asked for before this change.
+  toolTurn++
+  let failed = null
+  try {
+    const { path, body } = ready ?? await studio.submission(form, state)
+    if (path !== '/api/collab') body.revision = path === '/api/studio' ? tools.data.revision : state.home.revision
+    const data = await call(path, body)
+    if (!data || tools !== state.tools) return
+    if (path === '/api/collab') tools.collab = data
+    else if (path === '/api/studio') tools.data = data
+    else state.home = data
+    const key = form?.dataset.typed ?? (form?.dataset.tools === 'stop' ? 'settings' : null)
+    if (key) delete tools.typed[key]
+    if (form?.closest('#info')) $('#info').close()
+    $('#status').textContent = TOLD[body.action] ?? 'Saved'
+    // Where a form stops Collab, its own name says more than the action.
+    if (form?.dataset.tools === 'stop') $('#status').textContent = TOLD.stop
+  } catch (error) {
+    failed = error
+  } finally {
+    tools.busy = false
+    if (submit) submit.disabled = false
+  }
+  if (tools !== state.tools) return
+  // Somebody changed this first, here or on the other side. Show what is true now, and say so.
+  const stale = failed?.status === 409
+  if (stale && form?.closest('#info')) $('#info').close()
+  if (failed && !stale && problem?.isConnected) {
+    problem.textContent = failed.message
+    return problem.scrollIntoView({ block: 'nearest' })
+  }
+  await loadTools()
+  if (tools !== state.tools || state.stage !== 'studio') return
+  if (failed) {
+    tools.error = stale ? failed.message + ' This page now shows the latest version.' : failed.message
+    paint()
+  }
+  // The button that was used may be gone.
+  if (document.activeElement === document.body) $('#view h1')?.focus({ preventScroll: true })
+}
+
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-do]')
   if (!button || button.disabled) {
@@ -1014,6 +1147,11 @@ document.addEventListener('submit', event => {
   if (event.target.id === 'auth') enrol(event.target)
   if (event.target.id === 'member-filters') findMembers(members.read(event.target))
   if (event.target.dataset.space) saveSpace(event.target)
+  if (event.target.dataset.tools) {
+    // Leaving Collab deletes what the other side has too, so it is asked once more.
+    if (event.target.dataset.tools === 'settings' && state.tools.data.collab && !event.target.elements.collab.checked) modal(studio.dialog(state, 'stop'))
+    else saveTools(null, event.target)
+  }
   // The results are already up to date. On a phone this puts the keyboard away.
   if (event.target.id === 'filters') document.activeElement.blur()
   if (event.target.id === 'compose' || event.target.dataset.review) publish(event.target)
@@ -1022,6 +1160,7 @@ document.addEventListener('submit', event => {
 ui.addEventListener('input', ({ target }) => {
   const form = target.form
   if (form?.matches('#compose, .write')) state.drafts.set(form.dataset.review ?? '', Object.fromEntries(new FormData(form)))
+  if (form?.dataset.typed) state.tools.typed[form.dataset.typed] = { ...Object.fromEntries(new FormData(form)), ...(form.elements.collab && { collab: form.elements.collab.checked }) }
   // Words written into an empty field are a new post, even if they are the same ones.
   if (target.id === 'words' && !target.value.trim()) state.sent = null
 })

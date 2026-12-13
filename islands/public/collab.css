@@ -1,0 +1,36 @@
+/* Collab, inside creator tools. */
+.collab-page { display: grid; gap: 22px; min-width: 0; }
+.collab-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 4px 18px; border-radius: 24px; background: var(--ink); }
+.collab-title { display: inline-block; margin-bottom: 12px; padding: 8px 14px; background: var(--ink); font-size: 1.25rem; }
+.links, .matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 18px; }
+.matches { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.matches > li { grid-template-rows: auto auto 1fr auto; }
+.matches > li > .chip { justify-self: start; align-self: end; }
+.links h3, .matches h3 { font-size: 1.25rem; overflow-wrap: anywhere; }
+.links .space-line h3 { flex: 1 1 auto; min-width: 0; }
+.matches h3 a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.matches h3 a:hover { color: var(--acid); }
+.common { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.common li { padding: 4px 12px; border: 1px solid #ffffff60; border-radius: 16px; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.links .is-ended { background-color: #1a1a18f2; }
+.links .is-ended .space-tag { color: var(--soft); }
+.messages { display: grid; gap: 10px; max-height: 340px; overflow-y: auto; padding: 2px 6px 2px 0; }
+.messages li { justify-self: start; max-width: 88%; }
+.messages li > p { padding: 9px 14px; border-radius: 18px 18px 18px 4px; background: #33342f; overflow-wrap: anywhere; white-space: pre-wrap; }
+.messages .mine { justify-self: end; }
+.messages .mine > p { border-radius: 18px 18px 4px 18px; background: var(--acid); color: var(--ink); }
+.messages time { display: block; margin-top: 3px; font-size: 0.8125rem; color: var(--soft); }
+.messages .mine time { text-align: right; }
+.message-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: end; }
+.message-form textarea { width: 100%; min-height: 48px; max-height: 180px; padding: 11px 16px; border: 1.5px solid #ffffff80; border-radius: 22px; background: #0000003d; color: inherit; font: inherit; line-height: 1.35; resize: none; field-sizing: content; }
+.message-form textarea::placeholder { color: var(--soft); opacity: 1; }
+.message-form textarea:focus-visible { border-color: var(--acid); outline: 2px solid var(--acid); outline-offset: 0; }
+.message-form .problem { grid-column: 1 / -1; }
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.outcome { display: grid; align-content: start; gap: 2px; overflow-wrap: anywhere; }
+.outcome h4 { margin: 0 0 4px; font-size: 0.9375rem; }
+.outcome p b { font-size: 1.5rem; font-weight: 900; }
+.decision { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.decision legend { margin-bottom: 4px; }
+.decision label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 650; cursor: pointer; }
+.decision input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }

@@ -1,0 +1,187 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { identity } from './design.mjs'
+import { series, setup } from './fixtures.mjs'
+import * as collab from './public/collab.js'
+import * as studio from './public/studio.js'
+import { dialogue, workspace } from './public/workspace.js'
+
+const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+const clone = data => structuredClone(data)
+
+/** The examples of docs/coordination/PHASE-3.md. */
+const art = {
+  name: 'Art', prior: { posts: 5, views: 1000, viewers: 500, responses: 100, responders: 80, supporters: 20, aiAdded: null, aiLost: null },
+  current: { posts: 5, views: 1500, viewers: 600, responses: 125, responders: 100, supporters: 30, aiAdded: 120, aiLost: 40, basis: 'experiment' },
+  returning: 60, returningViewers: 200, viewerLoyalty: 40, index: 125, growth: 25, loyalty: 75,
+  viewGrowth: 50, trend: 'rising', potential: 67.8, scout: 64.4, diagnosis: { added: 120, lost: 40, net: 80, adjusted: 1420 }, notes: [],
+}
+const nothing = {
+  name: 'Music', prior: { posts: 2, views: null, viewers: null, responses: null, responders: null, supporters: null, aiAdded: null, aiLost: null },
+  current: { posts: 5, views: 0, viewers: null, responses: 0, responders: 0, supporters: null, aiAdded: null, aiLost: null },
+  returning: null, returningViewers: null, viewerLoyalty: null, index: null, growth: null, loyalty: null,
+  viewGrowth: null, trend: 'unknown', potential: null, scout: null, diagnosis: null, notes: ['The earlier period has too few posts.'],
+}
+const data = {
+  revision: 4, kind: 'artist', interests: ['Printmaking'], collab: false, primary: 'one', source: 'example', fictional: true, start: '2026-08-01',
+  report: { leader: 'Art', topics: [art, nothing] }, job: null,
+}
+const job = { state: 'queued', requestedAt: 1797070000000, completedAt: null, unread: false, island: null, path: [], fictional: true }
+const jo = { id: 'member-1', name: 'Jo', kind: 'creator' }
+const link = { id: 'link-1', version: 3, partner: jo, topic: 'Music', unit: 'signups', state: 'pending', incoming: true, messages: [], mine: null, theirs: null }
+const links = (...partnerships) => ({ available: true, fictional: false, matches: [{ ...jo, topic: 'Music', common: ['Piano'] }], partnerships })
+
+const account = { ...series, id: 'one', result: null, source: 'empty', sample: null }
+const home = { ...identity({ ...setup, member_id: 'sample' }, [account]), revision: 4, profile: setup, primary: 'one', listed: true, accounts: [account], samples: [], providers: [], consentedAt: Date.now(), islandUnread: false }
+const open = (tool, changes = {}, more = {}) => ({ home, tool, tools: { ...studio.blank(), data: { ...clone(data), ...changes }, ...more } })
+
+test('a measured topic shows its units, and an owner estimate is never presented as a finding', () => {
+  const page = plain(studio.page(open('topics')))
+  assert.match(page, /Fictional example/)
+  assert.match(page, /\+50% Rising · first-week views per post/)
+  assert.match(page, /Earlier 200 views Current 300 views/)
+  assert.match(page, /Index 125 · \+25%/)
+  assert.match(page, /75% of accounts that responded did so again 60 of 80 accounts/)
+  assert.match(page, /40% of viewers watched again 200 of 500 viewers/)
+  assert.match(page, /Views added by AI activity \+120 Views lost to AI activity −40 Net effect \+80 Views without this effect 1,420/)
+  assert.match(page, /From an experiment you ran\. These are your own estimates/)
+  assert.match(page, /do not predict a booking, a sale or a placement/)
+})
+
+test('missing values are unknown and never zero, and a real zero stays a zero', () => {
+  const s = open('topics', {}, { topic: 'Music' })
+  const page = plain(studio.page(s))
+  assert.equal(studio.chosen(s).name, 'Music')
+  assert.match(page, /Too early to compare/)
+  assert.match(page, /Not enough history to compare/)
+  assert.match(page, /Unknown does not mean zero/)
+  assert.match(page, /The number of accounts was not supplied/)
+  assert.match(page, /First-week views Unknown 0 /)
+  assert.match(page, /The earlier period has too few posts/)
+  assert.doesNotMatch(page, /NaN|undefined|null|Infinity|Views added by AI/)
+  const partial = open('topics')
+  Object.assign(partial.tools.data.report.topics[0], { diagnosis: { added: 0, lost: null, net: null, adjusted: null } })
+  assert.match(plain(studio.page(partial)), /Views added by AI activity 0 Views lost to AI activity Unknown Net effect Unknown Views without this effect Unknown/)
+})
+
+test('Scout is for artists only', () => {
+  assert.match(plain(studio.page(open('topics'))), /Scout 64\.4/)
+  for (const kind of ['creator', 'brand']) assert.doesNotMatch(plain(studio.page(open('topics', { kind }))), /Scout/)
+})
+
+test('every state of the preparation is named, without a time or a made-up progress', () => {
+  const at = changes => open('island', { job: { ...job, ...changes } })
+  assert.match(studio.page(open('island')), /tools:send:prepare/)
+  for (const state of ['queued', 'preparing']) {
+    const s = at({ state })
+    assert.ok(studio.waiting(s.tools.data.job))
+    assert.match(studio.page(s), /tools:send:cancel/)
+    assert.equal(studio.design(s), home.island)
+    assert.doesNotMatch(plain(studio.page(s)), /\d+ ?%|minutes?|hours?|seconds?/)
+  }
+  for (const state of ['failed', 'cancelled']) {
+    assert.ok(!studio.waiting({ state }))
+    assert.match(studio.page(at({ state })), /Try again/)
+  }
+  const ready = at({ state: 'ready', unread: true, island: home.islandOptions[1], path: ['Printmaking', '<b>Studio</b>'] })
+  assert.equal(studio.design(ready), home.islandOptions[1])
+  assert.match(studio.page(ready), /tools:send:dismiss/)
+  assert.match(studio.page(ready), /&lt;b&gt;Studio/)
+  assert.match(studio.page({ ...ready, tool: 'topics' }), /Your prepared island is ready/)
+})
+
+test('My space has one entry, which says when an island is ready, and warns about Collab', () => {
+  const s = { home, trying: null }
+  assert.equal(workspace(s).match(/data-key="open-tools"/g).length, 1)
+  assert.doesNotMatch(workspace(s), /prepared island is ready/)
+  assert.match(workspace({ ...s, home: { ...home, islandUnread: true } }), /prepared island is ready[\s\S]*href="#studio\/island"/)
+  for (const action of ['visibility', 'revoke']) assert.match(dialogue(home, account, action), /Collab[\s\S]*(both sides|other side too)/)
+})
+
+test('settings need a listed island for Collab, and fix the kind while it is on', () => {
+  assert.doesNotMatch(studio.page(open('settings')), /name="collab"[^>]* disabled/)
+  const hidden = open('settings')
+  hidden.home = { ...home, listed: false }
+  assert.match(studio.page(hidden), /name="collab"[^>]* disabled/)
+  const on = studio.page(open('settings', { collab: true }))
+  assert.equal(on.match(/name="kind"[^>]* disabled/g).length, 3)
+  assert.match(on, /turn off Collab first/)
+  assert.match(studio.dialog(open('settings', { collab: true }), 'stop'), /for you and for the other side/)
+  const typed = open('settings', {}, { typed: { settings: { interests: 'Jazz, <i>' } } })
+  assert.match(studio.page(typed), /value="Jazz, &lt;i&gt;"/)
+})
+
+test('interests are trimmed, unique and limited', () => {
+  assert.deepEqual(studio.interests(' Jazz, jazz ,Piano,, '), ['Jazz', 'Piano'])
+  assert.deepEqual(studio.interests(''), [])
+  assert.throws(() => studio.interests('a,b,c,d,e,f,g,h,i'), /eight/)
+  assert.throws(() => studio.interests('x'.repeat(33)), /32/)
+})
+
+test('only totals leave the browser, whichever file was chosen', async () => {
+  const topic = { name: 'Art', prior: art.prior, current: art.current, returning: 60, returningViewers: 200 }
+  const totals = { start: '2026-08-01', fictional: true, topics: [topic] }
+  assert.deepEqual(await studio.evidence(JSON.stringify(totals)), totals)
+  await assert.rejects(studio.evidence('{'), /not valid JSON/)
+  await assert.rejects(studio.evidence(JSON.stringify({ ...totals, replies: [] })), /“replies”[\s\S]*Nothing was sent/)
+  await assert.rejects(studio.evidence(JSON.stringify({ ...totals, topics: [{ ...topic, email: 'a@example.test' }] })), /“email”/)
+  await assert.rejects(studio.evidence('[]'), /Nothing was sent/)
+  const raw = { posts: [{ id: 'one', replies: [{ user: 'reader-1', text: 'private words' }] }] }
+  const sent = await studio.evidence(JSON.stringify(raw), given => {
+    assert.deepEqual(given, raw)
+    return totals
+  })
+  assert.doesNotMatch(JSON.stringify(sent), /private words|reader-1/)
+  await assert.rejects(studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
+})
+
+test('Collab explains how to start, and shows a match with the shared interests only', () => {
+  assert.match(studio.page(open('collab')), /Turn on Collab/)
+  const s = open('collab', { collab: true }, { collab: links() })
+  assert.match(plain(studio.page(s)), /Jo Creator · Music You both like Piano/)
+  assert.match(studio.dialog(s, 'invite', jo.id), /data-member="member-1" data-topic="Music"/)
+  const none = open('collab', { collab: true }, { collab: { available: true, fictional: true, matches: [], partnerships: [] } })
+  assert.match(plain(studio.page(none)), /Fictional members\.[\s\S]*No matches yet/)
+})
+
+test('both sides see what they can do in each state, and nobody can write before both agree', () => {
+  const show = changes => studio.page(open('collab', { collab: true }, { collab: links({ ...link, ...changes }) }))
+  const mine = { before: 10, after: 14, change: 4, decision: 'renew' }
+  const theirs = { before: 9, after: 6, change: -3, decision: 'finish' }
+  const incoming = show({})
+  assert.match(incoming, /tools:link:accept:link-1/)
+  assert.match(incoming, />Decline</)
+  assert.doesNotMatch(incoming, /message-form/)
+  assert.equal(collab.open(links(link)), 1)
+  const outgoing = show({ incoming: false })
+  assert.doesNotMatch(outgoing, /link:accept|message-form/)
+  assert.match(outgoing, />Cancel invitation</)
+  for (const state of ['active', 'review', 'renewed']) assert.match(show({ state }), /message-form/)
+  assert.match(show({ state: 'active' }), /dialog:review/)
+  assert.match(plain(show({ state: 'review', theirs })), /Jo has sent a comparison\. Send yours[\s\S]*−3 sign-ups 9 before, 6 after Wants to finish/)
+  const waiting = show({ state: 'review', mine })
+  assert.match(plain(waiting), /Jo still has to send theirs[\s\S]*\+4 sign-ups/)
+  assert.doesNotMatch(waiting, /dialog:review/)
+  assert.doesNotMatch(show({ state: 'renewed', mine, theirs: mine }), /dialog:review/)
+  const ended = show({ state: 'ended', mine, theirs })
+  assert.match(plain(ended), /did not both choose to continue/)
+  assert.doesNotMatch(ended, /message-form|dialog:end/)
+})
+
+test('text from another member is never markup', () => {
+  const bad = '<img src=x onerror=1>'
+  const page = studio.page(open('collab', { collab: true }, { collab: {
+    available: true, fictional: false, matches: [{ ...jo, name: bad, topic: bad, common: [bad] }],
+    partnerships: [{ ...link, state: 'active', topic: bad, partner: { ...jo, name: bad }, messages: [{ mine: false, text: bad, at: 1797070000000 }] }],
+  } }))
+  assert.doesNotMatch(page, /<img src=x/)
+  assert.ok(page.includes('&lt;img src=x'))
+})
+
+test('a Collab request carries the version, whole numbers and nothing else', () => {
+  const form = { dataset: { link: 'link-1', version: '3' } }
+  assert.deepEqual(collab.submission('review', form, { before: '1,000', after: '0', decision: 'finish', sure: 'on' }), { action: 'review', id: 'link-1', version: 3, before: 1000, after: 0, decision: 'finish' })
+  assert.deepEqual(collab.submission('message', form, { text: ' Hello ' }), { action: 'message', id: 'link-1', version: 3, text: 'Hello' })
+  assert.deepEqual(collab.submission('end', form, {}), { action: 'end', id: 'link-1', version: 3 })
+  for (const before of ['', '-1', '1.5', 'ten', '1000000001']) assert.throws(() => collab.submission('review', form, { before, after: '1', decision: 'renew' }), /whole numbers/)
+})
