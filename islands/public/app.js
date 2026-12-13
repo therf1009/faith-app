@@ -1050,6 +1050,13 @@ async function renewHome() {
   // A save that finished in the meantime is newer than this answer.
   if (!home || state.saving || home.revision < state.home.revision) return
   state.home = home
+  // Another tab can withdraw consent or remove the listing.
+  if (!home.profile || (!home.listed && state.tools.data?.collab)) {
+    clearTimeout(toolTimer)
+    toolTurn++
+    state.tools = studio.blank()
+    if (state.stage === 'studio' && home.profile) loadTools()
+  }
   paint()
 }
 
@@ -1064,6 +1071,7 @@ async function loadTools(asked = false) {
     const data = await call('/api/studio')
     const links = data?.collab && turn === toolTurn ? await call('/api/collab') : null
     if (!data || turn !== toolTurn || tools !== state.tools) return
+    if (!data.collab && tools.data?.collab) tools.typed = {}
     Object.assign(tools, { data, collab: links, error: null })
     if (data.revision !== state.home.revision || data.primary !== state.home.primary) {
       const home = await call('/api/workspace')
@@ -1074,6 +1082,8 @@ async function loadTools(asked = false) {
     else if (asked) $('#status').textContent = 'Up to date'
   } catch (error) {
     if (turn !== toolTurn || tools !== state.tools) return
+    // The other participant may have withdrawn since the last read.
+    tools.collab = null
     tools.error = error.message
   }
   if (state.stage !== 'studio') return

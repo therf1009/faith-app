@@ -49,6 +49,17 @@ test('a measured topic shows its units, and an owner estimate is never presented
   assert.match(page, /do not predict a booking, a sale or a placement/)
 })
 
+test('a small positive rate and an index near 100 stay distinct from zero and no change', () => {
+  const s = open('topics')
+  const t = studio.chosen(s)
+  Object.assign(t.current, { posts: 100, views: 1 })
+  Object.assign(t, { index: 99.99, growth: -0.01 })
+  assert.match(plain(studio.page(s)), /Current &lt;0.1 views/)
+  assert.match(plain(studio.page(s)), /Index &lt;100 · −&lt;0.1%/)
+  Object.assign(t, { index: 100.01, growth: 0.01 })
+  assert.match(plain(studio.page(s)), /Index &gt;100 · \+&lt;0.1%/)
+})
+
 test('missing values are unknown and never zero, and a real zero stays a zero', () => {
   const s = open('topics', {}, { topic: 'Music' })
   const page = plain(studio.page(s))

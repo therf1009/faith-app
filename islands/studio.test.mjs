@@ -260,6 +260,39 @@ test('unscored legacy fictional files cannot be used to enter real brand discove
   assert.deepEqual((await link(a)).matches,[])
 })
 
+test('all twenty original cases keep their index and never acquire unsupported topic metrics',async t=>{
+  const app=await local(t), p=await creator(app,'archive')
+  await studio(p,{revision:2,...settings('artist')})
+  let home=await expect(p,'workspace')
+  assert.equal(new Set(home.samples.map(s=>s.id)).size,20)
+  const withheld=[]
+  for (const sample of home.samples) {
+    home=await expect(p,'workspace',{action:'sample',sample:sample.id,id:home.primary,revision:home.revision})
+    const r=home.accounts[0].result
+    const data=await studio(p)
+    assert.equal(data.fictional,true)
+    assert.equal(data.source,'series')
+    assert.equal(data.report.topics.length,1)
+    const [topic]=data.report.topics
+    assert.equal(topic.name,r.topic)
+    if (r.score===null) {
+      assert.equal(topic.index,null)
+      assert.equal(topic.potential,null)
+      withheld.push(sample.id)
+    } else {
+      assert.ok(Math.abs(topic.index-r.score)<1e-8,sample.id)
+      assert.ok(Number.isFinite(topic.potential) && topic.potential>=0 && topic.potential<=100)
+    }
+    // Older cases supply responding accounts, but no first-week views,
+    // verified viewer overlap, separate AI test or documented support.
+    assert.equal(topic.viewerLoyalty,null)
+    assert.equal(topic.viewGrowth,null)
+    assert.equal(topic.diagnosis.net,null)
+    assert.equal(topic.scout,null)
+  }
+  assert.deepEqual(withheld.sort(),['lazar','sabina'])
+})
+
 test('an observed loss of every responder is a measured zero rather than an absent cohort',async t=>{
   const app=await local(t),p=await creator(app,'lost')
   const sample=structuredClone(input)

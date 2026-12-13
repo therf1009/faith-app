@@ -17,6 +17,8 @@ const signed = (n, unit = '') => n == null ? 'Unknown' : (n > 0 ? '+' : n < 0 ? 
 const pct = n => n && Math.abs(n) < 0.05 ? (n > 0 ? '+' : '−') + '&lt;0.1%' : signed(n, '%')
 const rate = n => n > 0 && n < 0.05 ? '&lt;0.1%' : n < 100 && n >= 99.95 ? '&gt;99.9%' : num(n) + '%'
 const count = n => (n == null ? 'Unknown' : num(n))
+const average = n => n > 0 && n < 0.05 ? '&lt;0.1' : num(n)
+const indexLabel = n => n !== 100 && num(n) === '100' ? (n > 100 ? '&gt;100' : '&lt;100') : average(n)
 const per = p => (p.views == null || !p.posts ? null : p.views / p.posts)
 const chip = (label, action, kind = 'chip', off = false) => button(label, 'tools:' + action, { kind, off })
 const problem = '<p class="problem" role="alert"></p>'
@@ -45,7 +47,7 @@ const trend = t => TRENDS[t.trend ?? 'unknown'] ?? t.trend
 function bars(title, a, b, unit) {
   if (a == null && b == null) return ''
   const top = Math.max(1, a ?? 0, b ?? 0)
-  return `<div class="response-bars tool-bars"><b>${title}</b>${[['Earlier', a], ['Current', b]].map(([name, n]) => `<div>${name}<span>${n == null ? 'Unknown' : `${num(n)} ${unit}`}</span></div>
+  return `<div class="response-bars tool-bars"><b>${title}</b>${[['Earlier', a], ['Current', b]].map(([name, n]) => `<div>${name}<span>${n == null ? 'Unknown' : `${average(n)} ${unit}`}</span></div>
     <div class="rate-track" aria-hidden="true">${n == null ? '' : `<b style="width:${(100 * n) / top}%"></b>`}</div>`).join('')}</div>`
 }
 
@@ -91,7 +93,7 @@ function detail(t, d) {
       <p><b>${esc(trend(t))}</b> · first-week views per post</p>
       ${bars('Views per post', before, now, 'views')}
     </section>
-    ${panel('Responses per post', t.index == null ? '<p><b>Not enough history to compare.</b></p>' : `<p><b>Index ${num(t.index)}</b> · ${pct(t.growth)}. The earlier rate is 100.</p>
+    ${panel('Responses per post', t.index == null ? '<p><b>Not enough history to compare.</b></p>' : `<p><b>Index ${indexLabel(t.index)}</b> · ${pct(t.growth)}. The earlier rate is 100.</p>
       ${bars('Responses per post', t.prior.responses == null || !t.prior.posts ? null : t.prior.responses / t.prior.posts, t.current.responses == null || !t.current.posts ? null : t.current.responses / t.current.posts, 'responses')}`)}
     ${panel('Who came back', cameBack('accounts that responded did so again', t.loyalty, t.returning, t.prior.responders, 'accounts') + cameBack('viewers watched again', t.viewerLoyalty, t.returningViewers, t.prior.viewers, 'viewers')
       + '<p class="quiet">These are two separate counts. One cannot be worked out from the other.</p>')}
