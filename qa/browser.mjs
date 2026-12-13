@@ -11,7 +11,7 @@ import { providerStatus } from '../islands/providers.mjs'
 
 const [task='all',w='1366',h='850',webgl='off',demoDir] = process.argv.slice(2)
 const width=Number(w),height=Number(h)
-const checks=['me','local','looks','discovery','forum','following','analysis','charts','walkthrough']
+const checks=['me','local','disclosure','looks','edit','discovery','forum','following','analysis','charts','walkthrough']
 if(![...checks,'all'].includes(task) || !['off','on','motion'].includes(webgl) ||
   ![width,height].every(x=>Number.isSafeInteger(x)&&x>=300&&x<=4096)) {
   throw new Error('Use node qa/browser.mjs [all|'+checks.join('|')+'] [width] [height] [off|on|motion]')

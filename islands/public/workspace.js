@@ -70,6 +70,32 @@ function addAccount(home) {
   </form>`)
 }
 
+const labelKey = handle => handle.trim().normalize('NFKC').toLowerCase().replace(/^@/,'')
+const renamed = (before,after) => labelKey(before) !== labelKey(after)
+const topics = text => text.split(',').map(g=>g.trim()).filter(Boolean)
+
+/** Reconfirm a rename if its text changes after the owner ticked the box. */
+export function editHandle(input) {
+  const consent = input.form.elements.namedItem('sameAccount')
+  const needed = input.value.trim() && renamed(input.defaultValue,input.value)
+  consent.checked = false
+  consent.disabled = !needed
+  consent.closest('label').hidden = !needed
+}
+
+function editAccount(home, account) {
+  const context = [account.platform,account.format,account.distribution].map(esc).join(' · ')
+  return pane('Edit account', `<form class="space-form" data-space="edit">
+    <p><b>${context}</b></p>
+    <p>Correct this account and keep its activity. For a different account, platform, format or distribution, choose Add account instead.</p>
+    ${field('handle','Account handle',64,account.handle,'@studio','required spellcheck="false" autocapitalize="none"')}
+    <label class="check" hidden><input type="checkbox" name="sameAccount" required disabled><span>This is the same account. Its activity belongs with this handle.</span></label>
+    ${field('genres','Genres, separated by commas',270,account.genres.join(', '),'Illustration, printmaking')}
+    <p class="quiet">${home.listed ? 'Members will see your updated genres. Your handle stays private.' : 'Your profile is private.'} Changing genres can change your island.</p>
+    ${submit('Save changes')}
+  </form>`)
+}
+
 function activity(home, account) {
   const prior = '5/4, 4/4, 5/4, 4/4, 6/4'
   const current = '7/6, 6/6, 6/6, 7/6, 6/6'
@@ -123,6 +149,7 @@ function activity(home, account) {
 export function dialogue(home, account, action) {
   if (action === 'setup') return pane('Your profile', (home.listed ? '<p>Members can see your name and craft. Your goal stays private.</p>' : '') + setupForm(home.profile))
   if (action === 'add') return addAccount(home)
+  if (action === 'edit') return editAccount(home, account)
   if (action === 'activity') return activity(home, account)
   const [title, body, label] = {
     revoke: ['Withdraw permission?', 'This erases your profile, island, accounts, activity, follows, Forum posts, likes and reviews on this server. You keep your sign-in. Private backups are separate.', 'Withdraw and erase'],
@@ -274,7 +301,7 @@ function performance(home, p, preview) {
     <section class="space-panel lens">
       <div class="space-line"><h2>${esc(p.handle)}</h2>${p.id === home.primary ? '<span class="space-tag">Primary</span>' : chip('Set as primary','space:primary')}</div>
       <p>${esc(p.platform)} · ${esc(p.format)} · ${esc(p.distribution)} · ${p.genres.map(esc).join(', ')}</p>
-      <div class="space-line">${chip(r ? 'Replace activity' : 'Add activity','space:activity','main')}${r ? link('Clear activity','space:clear') : ''}${link('Remove account','space:remove')}</div>
+      <div class="space-line">${chip(r ? 'Replace activity' : 'Add activity','space:activity','main')}${link('Edit account','space:edit')}${r ? link('Clear activity','space:clear') : ''}${link('Remove account','space:remove')}</div>
     </section>
     ${!r ? `<section class="space-panel lens"><h2>Building your baseline</h2><p>No activity yet. Start with a fictional example or bring your own replies or counts. FAITH needs at least five posts in both periods and 20 counted responses in the first.</p></section>` :
       `<div class="space-grid">
@@ -381,8 +408,14 @@ export async function submission(form, home, account) {
   if (action === 'setup') return { ...data, ...input, consent: Boolean(input.consent) }
   if (action === 'visibility') return { ...data, listed: !home.listed }
   if (action === 'revoke') return { ...data, confirm: true }
-  if (action === 'add') return { ...data, ...input, genres: input.genres.split(',').map(g => g.trim()).filter(Boolean) }
+  if (action === 'add') return { ...data, ...input, genres: topics(input.genres) }
   data.id = account.id
+  if (action === 'edit') {
+    const change = renamed(account.handle,input.handle)
+    if (change && !input.sameAccount) throw new Error('Confirm this is the same account before saving a different handle.')
+    const genres = input.genres === account.genres.join(', ') ? account.genres : topics(input.genres)
+    return { ...data, handle:input.handle.trim(), genres, ...(change && {sameAccount:true}) }
+  }
   if (action === 'summary') return { ...data, complete: Boolean(input.complete), start: input.start, prior: pairs(input.prior), current: pairs(input.current) }
   if (action === 'local') {
     if (!input.complete) throw new Error('Confirm permission, anonymous labels and complete first weeks.')
