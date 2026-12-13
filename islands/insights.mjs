@@ -99,7 +99,9 @@ export function validateEvidence(input, now = Date.now()) {
 }
 
 const period = p => ({ posts: p.posts, filtered: p.responses, rate: p.posts ? p.responses / p.posts : null })
-const points = fraction => Math.round(1000 * fraction) / 10
+// Components are bounded by one. Correct a binary rounding error at an
+// exact half tenth, e.g. 0.7 × 0.75 + 0.3 × 0.625 = 0.7125.
+const points = fraction => Math.round(1000 * (fraction + Number.EPSILON)) / 10
 
 function evaluate(topic, artist) {
   const { name, prior, current, returning, returningViewers } = topic

@@ -57,6 +57,7 @@ test('tools enforce session, consent, primary ownership, permission, strict sche
   assert.equal(r.kind,'creator')
   assert.equal(r.report.leader,'Art')
   assert.equal(r.report.topics[0].loyalty,75)
+  assert.equal(r.report.topics[0].potential,71.3)
   assert.equal(r.report.topics[0].scout,null)
   assert.equal(r.report.topics[0].diagnosis.net,null)
   assert.equal(r.report.topics[1].loyalty,30)
