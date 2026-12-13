@@ -35,6 +35,20 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 
 Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis and charts checks also visit the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.
 
+## Artist and brand in separate browser sessions
+
+Use the optional Chrome setup above. Each run signs in the artist and brand in separate contexts and registers a new creator from scratch. All three use the same temporary local server. The third argument can point to a trusted extracted full project or demo. A dash selects this checkout. The final argument can enable WebGL.
+
+```sh
+node qa/creator-journey.mjs 1366 850
+node qa/creator-journey.mjs 390 844
+node qa/creator-journey.mjs 320 720
+node qa/creator-journey.mjs 1366 850 - on
+node qa/creator-journey.mjs 390 844 "<extracted project directory>"
+```
+
+The check compares the rendered values with the API, verifies that Scout stays with the artist and checks the in-app notice through dismissal. It walks through matching, consent to message, two reported outcomes, renewal and closure. It tries a malformed report and a malformed file, checks the outgoing totals for a valid example and simulates a failed refresh after unlisting. Previously displayed messages and comparisons should disappear even if the server is then unreachable.
+
 ## Full project
 
 Run `node qa/package-full.mjs` from a clean Git checkout for a complete ZIP of HEAD. Extract into a fresh folder and run `node qa/package-full.mjs "<path to the extracted FAITH-Phase-3 folder>"` in the original checkout before starting either launcher. This compares the entire file set and each Git blob. It allows line-ending conversion only on text. The archive includes the historical channel, the Phase 2 audit and screenshots, offline examples, both servers and all launchers, tests and docs. Configuration remains a template. A database is created on first use. Neither package contains local users, sessions, API keys, user imports or Git history.

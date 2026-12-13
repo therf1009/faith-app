@@ -9,6 +9,9 @@ if (process.argv.length!==3) throw Error('Use node qa/verify-demo.mjs <extracted
 const root=resolve(process.argv[2])
 const files=readdirSync(root,{recursive:true}).map(s=>s.replaceAll('\\','/'))
 assert.ok(files.includes('DEMO.md') && files.includes('start-faith-demo.cmd') && files.includes('start-faith-pair.cmd'))
+for (const name of ['studio.js','studio.css','collab.js','collab.css','topic-activity.js','topic-example.json']) {
+  assert.ok(files.includes('islands/public/'+name),'Missing creator tool '+name)
+}
 for(const name of files) assert.doesNotMatch(name,/(^|\/)(?:\.env|env$|\.git|faith-data|faith-backups|youtube|faces|notocto|real\.mjs)|\.(?:sqlite|pdf|key|pem)/i)
 const {walkthrough}=await import(pathToFileURL(join(root,'islands','walkthrough.mjs')).href)
 const server=walkthrough()

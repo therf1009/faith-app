@@ -24,7 +24,9 @@ Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands
 
 ## Try the creator tools
 
-Set up a profile, add a primary channel and open **My space → Creator tools**. Load the two-topic fictional exercise to try the following features. Remove it to return to the saved channel comparison. See [how the measures work](docs/creator-tools.md) for definitions, weights and limitations.
+See the [Phase 3 walkthrough and screenshots](docs/phase-3-review/README.md) for the topic comparison, prepared island and two sides of a renewal.
+
+Set up a profile, add a primary channel and open **My space → Creator tools → Topics → Add topics → Use the example**. The fictional exercise compares Art and Music. Use **Clear topics** to return to the saved channel comparison. See [how the measures work](docs/creator-tools.md) for definitions, weights and limitations.
 
 | Tool | What to check |
 |---|---|
@@ -131,4 +133,4 @@ The [official event rules](https://hackstage.ai/rules) cover build timing, discl
 
 - The project uses Node.js built-ins, browser APIs, native printing and the bundled Three.js library. See [art credits](islands/public/art/CREDITS.md) and [Islands disclosures](islands/README.md#disclosure). Data includes [the 20 original simulations](data/synthetic-creators/README.md), [the debug scenario](cases.mjs) and the separate public research snapshot. No live APIs are used.
 - The supplied design directions informed the layout and provided the fonts. Anton and Space Mono use the SIL Open Font License 1.1. Permanent Marker uses Apache 2.0. Notices accompany the embedded fonts in [type.css](type.css).
-- OpenAI ChatGPT / Codex assisted with research, planning, the earlier interface, event logs, scoring, classifiers, backend services, account analysis, design settings, tests, review and documentation. Anthropic Claude Code assisted with the Islands experience, visual design, 3D worlds, Forum, Phase 1 sign-in and directory, testing and frontend assessment. No external model is invoked by the application. See [current status](docs/coordination/STATUS.md) for the full contribution record.
+- OpenAI ChatGPT / Codex assisted with research, planning, the earlier interface, event logs, scoring, classifiers, backend services, account analysis, design settings, preparation, matching, outcome comparisons, testing, review and documentation. Anthropic Claude Code led visual design and the Islands frontend, including the 3D worlds, Forum, sign-in, directory, Creator tools, Collab interface and frontend tests. No external model is invoked by the application. See [current status](docs/coordination/STATUS.md) for the full contribution record.

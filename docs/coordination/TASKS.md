@@ -9,10 +9,11 @@
 | P0 | [#37 Integration](https://github.com/therf1009/faith-app/issues/37) | ChatGPT · `9b72d4d` contract before frontend handoff, `ac7f257` preparation, `18a8138` service integration, `287a59d` provenance and privacy, `4d284f6` full archive. |
 | P0 | [#38 Potential and Scout](https://github.com/therf1009/faith-app/issues/38) | ChatGPT · `afa252e` measures, `96e83e3` local processing, `2454f96` rounding and `0187793` independent audit. |
 | P1 | [#39 Collaboration](https://github.com/therf1009/faith-app/issues/39) | ChatGPT · `9b9a05a` introductions and renewal, `9e26e70` comparison of both outcomes. Uses #38 and listing consent. |
-| P0 | [#40 Creator tools](https://github.com/therf1009/faith-app/issues/40) | Claude Code · claimed after #37 contract. Owns the secondary menu, notification, path, evidence, scores and artist controls. |
-| P1 | [#41 Partnership screens](https://github.com/therf1009/faith-app/issues/41) | Claude Code · shares the #40 route and settings. Depends on #39. |
+| P0 | [#40 Creator tools](https://github.com/therf1009/faith-app/issues/40) | Claude Code · [PR #45](https://github.com/therf1009/faith-app/pull/45) after the #37 contract. Secondary menu, notification, path, evidence, scores and artist controls. |
+| P1 | [#41 Partnership screens](https://github.com/therf1009/faith-app/issues/41) | Claude Code · [PR #45](https://github.com/therf1009/faith-app/pull/45) shares the #40 route and settings. Uses #39 and the #44 walkthrough. |
 | P1 | [#43 View experiment](https://github.com/therf1009/faith-app/issues/43) | ChatGPT · `46b1721` contract then `032a139` calculations and stability. |
 | P1 | [#44 Two-session demo](https://github.com/therf1009/faith-app/issues/44) | ChatGPT · `76ed893` two temporary sign-ins for #39–41. No scripted partnership or reactions. |
+| P0 | [#45 Joint review](https://github.com/therf1009/faith-app/pull/45) | Claude Code · `228befc` and `0c7fe79` address the integration review. ChatGPT · additional checks of stale responses and precision, three-session Chrome exercise, extracted packages and branch verification under #37. |
 
 ## Phase 2 integration
 

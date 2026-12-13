@@ -20,8 +20,12 @@ for(const line of git('ls-tree','-rz','--full-tree',sha).toString().split('\0').
 }
 
 for(const required of ['start-faith.cmd','start-faith-demo.cmd','start-faith-pair.cmd','.env.example','engine.mjs','islands/server.mjs',
+  'README.md','DEMO.md','AGENTS.md','CLAUDE.md','docs/phase-3-review/README.md',
+  ...['PROTOCOL','ROADMAP','TASKS','API-CONTRACT','DECISIONS','HANDOVER','STATUS','PHASE-3'].map(n=>'docs/coordination/'+n+'.md'),
   'islands/studio.mjs','islands/preparation.mjs','islands/partnerships.mjs','islands/insights.mjs',
   'islands/public/topic-activity.js','islands/public/topic-example.json','islands/real.mjs',
+  'islands/public/studio.js','islands/public/studio.css','islands/public/collab.js','islands/public/collab.css',
+  'islands/studio-ui.test.mjs','qa/creator-journey.mjs','docs/creator-tools.md',
   'data/youtube/notOcto/2026-12-12/FAITH-notOcto.pdf','docs/phase-2-review/creator-audit.md']) {
   assert.ok(tree.has(required),'Missing '+required)
 }
