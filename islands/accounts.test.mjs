@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import test, { after } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { parseEnv } from 'node:util'
 import { analyze } from '../engine.mjs'
 import { makeBackup } from './backup.mjs'
 import { creators as original, directory } from './creators.mjs'
@@ -348,33 +349,40 @@ test('the analysis takes the known controls and nothing else', async t => {
   }
 })
 
-test('a deployment uses secure cookies, closes registration and trusts one address', async t => {
-  const origin = 'https://faith.example.com'
-  const app = await start(t, { origin, registration: true })
+test('the production example offers Create account on arrival and after sign-out', async t => {
+  const env = parseEnv(readFileSync(new URL('../.env.production.example', import.meta.url), 'utf8'))
+  const { host, port, app: production } = settings(env)
+  assert.deepEqual([host, port, production.origin, production.trustProxy],
+    ['0.0.0.0', 3004, 'https://faith.adv.ro', true])
+  const app = await start(t, production)
   const me = app.browser()
+  const first = await me.get('/api/auth/me')
+  assert.match(views.sign(first.data), /href="#create">Create account/)
   const made = await me.post('/api/auth/register', WHO)
+  assert.equal(made.status, 201)
   assert.match(made.headers.get('set-cookie'), /^__Host-faith=[\w-]{43}; HttpOnly; SameSite=Lax; Path=\/; Max-Age=\d+; Secure$/)
   assert.ok(made.headers.get('strict-transport-security'))
   assert.equal((await me.post('/api/auth/login', WHO, { origin: app.url })).status, 403)
+  const out = await me.post('/api/auth/logout')
+  assert.match(views.sign(out.data), /href="#create">Create account/)
+})
 
-  const closed = await start(t, { origin })
-  assert.equal((await closed.browser().get('/api/auth/me')).data.registration, false)
-  assert.equal((await closed.browser().post('/api/auth/register', WHO)).status, 403)
+test('a deployment keeps registration closed by default or when explicitly disabled', async t => {
+  const origin = 'https://faith.example.com'
+  for (const flag of [undefined, 'off']) {
+    const closed = await start(t, settings({ FAITH_ORIGIN: origin, FAITH_REGISTRATION: flag }).app)
+    const me = closed.browser()
+    assert.equal((await me.get('/api/auth/me')).data.registration, false)
+    assert.equal((await me.post('/api/auth/register', WHO)).status, 403)
+    assert.equal((await me.post('/api/auth/logout')).data.registration, false)
+  }
+})
 
+test('deployment settings require a valid HTTPS origin for remote access', () => {
+  const origin = 'https://faith.example.com'
   const { host, port, app: local } = settings({})
   assert.deepEqual([host, port, local.origin, local.registration], ['127.0.0.1', 4318, null, null])
   assert.equal(settings({ HOST: '0.0.0.0', FAITH_ORIGIN: origin }).app.origin, origin)
-  const production = settings({
-    HOST: '0.0.0.0',
-    PORT: '3004',
-    FAITH_ORIGIN: 'https://faith.adv.ro',
-    FAITH_REGISTRATION: 'off',
-    FAITH_TRUST_PROXY: 'on',
-  })
-  assert.deepEqual(
-    [production.host, production.port, production.app.origin, production.app.registration, production.app.trustProxy],
-    ['0.0.0.0', 3004, 'https://faith.adv.ro', false, true],
-  )
   for (const env of [{ HOST: '0.0.0.0' }, { HOST: '192.168.1.5' }, { FAITH_ORIGIN: 'http://faith.example.com' }, { FAITH_ORIGIN: origin + '/app' }, { FAITH_ORIGIN: 'faith' }, { FAITH_REGISTRATION: 'yes' }]) assert.throws(() => settings(env), JSON.stringify(env))
 })
 

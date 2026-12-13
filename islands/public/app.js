@@ -112,7 +112,7 @@ function wipe() {
   state = { ...blank(), temporary:state.temporary }
 }
 
-function signedOut(notice = null, registration = state.registration) {
+function signedOut(notice, registration) {
   wipe()
   Object.assign(state, { notice, registration: Boolean(registration) })
   route('#signin')
@@ -192,8 +192,8 @@ async function leave() {
   cancel()
   state.leaving = true
   paint()
-  const { ok } = await send('/api/auth/logout', {}).catch(() => ({}))
-  if (ok) return signedOut()
+  const { ok, data } = await send('/api/auth/logout', {}).catch(() => ({}))
+  if (ok) return signedOut(null, data.registration)
   Object.assign(state, { leaving: false, error: 'You are still signed in, because FAITH did not answer.', retry: leave })
   paint()
 }

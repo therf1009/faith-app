@@ -96,4 +96,6 @@ export default async ({page,register,click,fill,wait,visit,snap,assert})=>{
  await click('[data-do="signout"]')
  await wait('#email')
  await snap('out')
+ await click('a[href="#create"]')
+ await wait('form[action="/api/auth/register"]')
 }
