@@ -12,10 +12,12 @@ Return the same private shape. Read the primary channel via /api/workspace. All 
  "primary":"channel-id","source":"example","fictional":true,"start":"2026-08-01",
  "report":{"leader":"Art","topics":[{
    "name":"Art","prior":{"posts":5,"views":1000,"viewers":500,"responses":100,"responders":80,"supporters":20,"aiAdded":null,"aiLost":null},
-   "current":{"posts":5,"views":1500,"viewers":600,"responses":125,"responders":100,"supporters":30,"aiAdded":120,"aiLost":40,"basis":"experiment"},
+   "current":{"posts":5,"views":1500,"viewers":600,"responses":125,"responders":100,"supporters":30,"aiAdded":null,"aiLost":null,"basis":"experiment","split":{"randomized":true,"disjoint":true,"segments":[{"slotsPerArm":1000,"withAI":500,"control":380},{"slotsPerArm":800,"withAI":210,"control":250}]}},
    "returning":60,"returningViewers":200,"viewerLoyalty":40,"index":125,"growth":25,"loyalty":75,
    "viewGrowth":50,"trend":"rising","potential":67.8,"scout":64.4,
-   "diagnosis":{"added":120,"lost":40,"net":80,"adjusted":1420},"notes":[]
+   "diagnosis":{"added":120,"lost":40,"net":80,"adjusted":1420},
+   "comparison":{"segments":2,"coveredViews":1340,"sensitive":true},
+   "notes":["The reported experiment covers 1340 of 1500 views. Differences between equal groups can arise by chance.","Removing one segment changes the direction of the view comparison."]
  }]},"job":null
 }
 ```

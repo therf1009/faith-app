@@ -10,7 +10,10 @@ const exercise = {
     {
       name:'Art', returning:60, returningViewers:200,
       prior:{posts:5,views:1000,viewers:500,responses:100,responders:80,supporters:20,aiAdded:null,aiLost:null},
-      current:{posts:5,views:1500,viewers:600,responses:125,responders:100,supporters:30,aiAdded:120,aiLost:40,basis:'experiment'},
+      current:{posts:5,views:1500,viewers:600,responses:125,responders:100,supporters:30,aiAdded:null,aiLost:null,basis:'experiment',
+        split:{randomized:true,disjoint:true,segments:[
+          {slotsPerArm:1000,withAI:500,control:380},{slotsPerArm:800,withAI:210,control:250},
+        ]}},
     },
     {
       name:'Music', returning:24, returningViewers:null,

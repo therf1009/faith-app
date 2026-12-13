@@ -73,11 +73,17 @@ test('tools enforce session, consent, primary ownership, permission, strict sche
 test('published example reconciles, Phase 2 measurements remain independent and follow account switches',async t=>{
   const app=await local(t), p=await creator(app,'creative')
   const template=await expect(p,'studio/example')
-  assert.deepEqual(template.topics[0],examples[1].find(x=>x.action==='import').evidence.topics[0])
+  const supplied=examples[1].find(x=>x.action==='import').evidence
+  assert.deepEqual(template.topics[0].current,examples.find(x=>x.split))
   await studio(p,examples[1][0])
   const base=await studio(p,examples[1][1])
   const actual=base.report.topics[0], expected=examples[0].report.topics[0]
-  for (const key of Object.keys(expected)) if(key!=='notes') assert.deepEqual(actual[key],expected[key],key)
+  assert.deepEqual(actual,expected)
+  assert.deepEqual(actual.comparison,{segments:2,coveredViews:1340,sensitive:true})
+  const q=await creator(app,'supplied')
+  const other=await studio(q,{action:'import',revision:2,complete:true,evidence:supplied})
+  assert.deepEqual(other.report.topics[0].diagnosis,actual.diagnosis)
+  assert.equal(other.report.topics[0].comparison,undefined)
   assert.equal(base.report.topics[1].trend,'falling')
   assert.equal(base.report.topics[1].diagnosis.adjusted,null)
   const id=base.primary

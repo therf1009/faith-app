@@ -140,3 +140,37 @@ test('AI diagnosis preserves unknown effects and requires a declared source for 
     invalid(input(topic('AI', {}, bad)))
   }
 })
+
+test('equal-arm differences stay local to the measured groups, mark instability and never move scores',()=>{
+  const groups = [{slotsPerArm:300,withAI:240,control:150},{slotsPerArm:400,withAI:150,control:185}]
+  const split = {randomized:true,disjoint:true,segments:groups}
+  const group = s => topic('Dance',{},{basis:'experiment',split:s})
+  const r = one(group(split))
+  assert.deepEqual(r.diagnosis,{added:90,lost:35,net:55,adjusted:945})
+  assert.deepEqual(r.comparison,{segments:2,coveredViews:725,sensitive:true})
+  const flip = one(group({...split,segments:groups.map(g=>({...g,withAI:g.control,control:g.withAI}))}))
+  assert.deepEqual(flip.diagnosis,{added:35,lost:90,net:-55,adjusted:1055})
+  const no = one(topic())
+  for(const key of ['potential','scout','index','trend','viewGrowth','loyalty']) {
+    assert.equal(r[key],no[key])
+    assert.equal(flip[key],no[key])
+  }
+  const reversed=one(group({...split,segments:groups.toReversed()}))
+  assert.deepEqual(reversed.diagnosis,r.diagnosis)
+  assert.deepEqual(reversed.comparison,r.comparison)
+  const single = one(group({...split,segments:groups.slice(0,1)}))
+  assert.equal(single.comparison.sensitive,null)
+  assert.equal(single.diagnosis.lost,0)
+  const clean=validateEvidence(input(group(split)),closed)
+  assert.deepEqual(validateEvidence(clean,closed),clean)
+})
+
+test('incomplete assignment, impossible experimental totals and mixing estimates are rejected',()=>{
+  const valid = {slotsPerArm:600,withAI:5,control:20}
+  const base={disjoint:true,randomized:true,segments:[valid]}
+  const split=(edit,changes={})=>input(topic('Dance',{},{basis:'experiment',split:{...base,...edit},...changes}))
+  for (const edit of [{disjoint:false},{randomized:false},{segments:[]},{segments:Array(9).fill(valid)},{id:'private'}]) invalid(split(edit))
+  for (const row of [null, {...valid,slotsPerArm:0},{...valid,control:601},{...valid,withAI:27.5},
+    {...valid,control:-1},{...valid,withAI:600,control:600},{...valid,raw:'extra'}]) invalid(split({segments:[row]}))
+  for (const bad of [{views:null},{aiAdded:10},{aiLost:20},{basis:'platform'}]) invalid(split({},bad))
+})
