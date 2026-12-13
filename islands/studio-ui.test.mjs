@@ -107,6 +107,14 @@ test('My space has one entry, which says when an island is ready, and warns abou
   assert.equal(workspace(s).match(/data-key="open-tools"/g).length, 1)
   assert.doesNotMatch(workspace(s), /prepared island is ready/)
   assert.match(workspace({ ...s, home: { ...home, islandUnread: true } }), /prepared island is ready[\s\S]*href="#studio\/island"/)
+  const page = workspace(s)
+  assert.ok(page.indexOf('data-key="open-tools"') < page.indexOf('My accounts'), 'the way in comes before the accounts')
+  for (const [id, place] of [['topics', '#studio'], ['island', '#studio/island'], ['collab', '#studio/collab'], ['settings', '#studio/settings']]) assert.ok(page.includes(`href="${place}" data-key="to-${id}"`))
+  // It names the tools. A score or a result would be a claim without evidence here.
+  assert.doesNotMatch(plain(page.slice(page.indexOf('tools-entry'), page.indexOf('My accounts'))), /\d/)
+  const fresh = workspace({ ...s, home: { ...home, profile: null } })
+  assert.match(fresh, /opens your creator tools/)
+  assert.doesNotMatch(fresh, /open-tools/)
   for (const action of ['visibility', 'revoke']) assert.match(dialogue(home, account, action), /Collab[\s\S]*(both sides|other side too)/)
 })
 

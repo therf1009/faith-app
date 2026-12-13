@@ -1,7 +1,14 @@
 /* Creator tools: the type, glass and cut buttons of My space, with one small menu. */
 .ready-note { display: flex; align-items: center; gap: 10px; font-weight: 750; }
 .ready-note i, .tool-menu i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); }
-.tools-entry .chip { justify-self: start; }
+.tools-entry ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tools-entry li { display: grid; }
+.tools-entry a { display: grid; align-content: start; gap: 4px; padding: 14px 16px; border: 1px solid #ffffff50; border-radius: 18px; text-decoration: none; }
+.tools-entry a:hover { border-color: var(--acid); }
+.tools-entry a b { color: var(--acid); font-size: 1.0625rem; font-weight: 800; }
+.tools-entry a span { font-size: 0.9375rem; line-height: 1.4; }
+.unlocks { padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
+.unlocks b { color: var(--bone); }
 
 .creator-tools .tool-head { padding-block: 16px 14px; gap: 10px; }
 .tool-head h1 { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
@@ -74,6 +81,7 @@
 .collab-choice .quiet a { display: inline-block; }
 
 @media (max-width: 1050px) {
+  .tools-entry ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-detail { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -81,6 +89,8 @@
   .kinds { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
+  .tools-entry ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tools-entry a { padding: 10px 14px; gap: 2px; }
   .tool-menu ul { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; }
   .tool-menu a { padding: 0 6px; font-size: 0.9375rem; gap: 5px; }
   .tool-menu i { width: 8px; height: 8px; }

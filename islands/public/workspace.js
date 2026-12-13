@@ -1,5 +1,5 @@
 import { localActivity } from './local-activity.js'
-import { entry } from './studio.js'
+import { entry, overview } from './studio.js'
 import { esc, num, many, button, arrow } from './views.js'
 
 const pct = n => n == null ? 'Unavailable' : (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n)) + '%'
@@ -51,6 +51,7 @@ function start(home) {
       <h2>Creator setup</h2>
       <p>Start with your craft. Your island is private until you choose to list it.</p>
       ${setupForm(null)}
+      <div class="unlocks"><b>This also opens your creator tools.</b> See which topics grow and who comes back, prepare an island and find partners. Nothing is analysed until you add your activity.</div>
     </section>
   </div>`
 }
@@ -360,10 +361,12 @@ export function workspace(s, portrait = '') {
         <h1 tabindex="-1">${esc(h.profile.name)}</h1>
         ${choosing ? looks(s) : `<p>${esc(h.career.replace(h.profile.name + ' · ', ''))}</p>
         ${h.profile.goal ? `<p class="quiet">My goal · ${esc(h.profile.goal)}</p>` : ''}
+        ${entry(s)}
         <div class="space-line">${chip(h.listed ? 'Unlist island' : 'List my island','space:visibility')}${link('Edit profile','space:setup')}${h.islandOptions.length > 1 ? link('Change look','space:looks') : ''}<a class="plain-button" href="#members">Member islands</a></div>`}
       </div>
       ${portrait}
     </section>
+    ${overview()}
     <div class="channel-layout">
       <aside class="my-channels">
         <section class="space-panel lens">
@@ -372,7 +375,6 @@ export function workspace(s, portrait = '') {
             <b>${esc(a.platform)} · ${esc(a.format)}</b><span>${esc(a.handle)} · ${esc(a.distribution)}</span></button>`).join('')}
           ${chip('+ Add account','space:add',p ? 'chip' : 'main')}
         </section>
-        ${entry(s)}
         ${providers(h.providers)}
         <section class="space-panel lens">
           <h2>Permission</h2>
