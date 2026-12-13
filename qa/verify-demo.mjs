@@ -30,6 +30,7 @@ try {
   for (let page=1;page<=4;page++) {
     const data=await (await get('/api/members?page='+page)).json()
     assert.equal(data.total,38)
+    if(page===1)assert.equal(new Set(data.items.slice(0,6).map(p=>p.island.motif)).size,6)
     assert.equal(data.items.length,page===4?2:12)
     for (const p of data.items) {
       assert.equal(p.island.method,'local')

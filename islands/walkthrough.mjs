@@ -8,13 +8,16 @@ import { openStorage } from './storage.mjs'
 import { createApp } from './server.mjs'
 import { providerStatus } from './providers.mjs'
 
+// Only the invented names are curated. Ordinary member sorting gives each
+// full demo page two artists per subject. Every island still uses the real
+// generator, a new member id and the same three options as an empty install.
 const subjects = [
-  ['Printmaker', 'Art', 'Illustration', 'Paper Fern', 'Red Pencil', 'Inkwell', 'Two Dots', 'Linen Blue', 'Cut & Fold', 'Window Press'],
-  ['Garden maker', 'Gardening', 'Flowers', 'Field Notes', 'Daisy Club', 'Seed Box', 'Fern House', 'Moss Hill', 'Little Sprout'],
-  ['Musician', 'Music', 'Live', 'Side B', 'Eight Bars', 'Copper Key', 'Rooftop Choir', 'Tape Reel', 'Green Chord'],
-  ['Game maker', 'Gaming', 'Coding', 'Bit Island', 'Arcade Lantern', 'Pixel Pond', 'Lilac Games', 'One More Coin', 'Tiny Circuit'],
-  ['Outdoor filmmaker', 'Hiking', 'Travel', 'North Loop', 'Birch Trail', 'Dawn Camp', 'Cloud Pass', 'Slate Peak', 'Blue Valley'],
-  ['Baker', 'Baking', 'Recipes', 'Sugar Finch', 'Bread Lab', 'Golden Crumb', 'Oat Cottage', 'Pear Kitchen', 'Warm Oven', 'Jam Jar'],
+  ['Printmaker', 'Art', 'Illustration', 'Paper Fern', 'Red Pencil', 'Inkwell', 'Two Dots', 'Blue Linen', 'Fold & Cut', 'Window Press'],
+  ['Garden maker', 'Gardening', 'Flowers', 'Orchid Notes', 'Daisy Club', 'Seed Box', 'Fern House', 'Velvet Moss', 'Little Sprout'],
+  ['Musician', 'Music', 'Live', 'Side B', 'Eight Bars', 'Copper Key', 'Rooftop Choir', 'Lamp Radio', 'Green Chord'],
+  ['Game maker', 'Gaming', 'Coding', 'Dot Island', 'Arcade Lantern', 'Pixel Pond', 'Lilac Games', 'One More Coin', 'Tiny Circuit'],
+  ['Outdoor filmmaker', 'Hiking', 'Travel', 'North Loop', 'Birch Trail', 'Dawn Camp', 'Juniper Pass', 'Slate Peak', 'Valley Light'],
+  ['Baker', 'Baking', 'Recipes', 'Sugar Finch', 'Bread Lab', 'Golden Crumb', 'Oat Cottage', 'Zest Kitchen', 'Warm Oven', 'Jam Jar'],
 ]
 const channels = [['YouTube','Shorts'],['Instagram','Reels'],['TikTok','Video'],['Threads','Posts']]
 
