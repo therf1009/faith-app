@@ -25,7 +25,7 @@ const STATES = {
   active: () => ['Working together', 'Only the two of you can read this.'],
   review: p => ['Comparing results', p.mine ? `Your comparison is saved. ${p.partner.name} still has to send theirs.` : `${p.partner.name} has sent a comparison. Send yours to decide together.`],
   renewed: () => ['Renewed', 'You both chose to continue.'],
-  ended: p => ['Ended', p.mine && p.theirs ? 'You did not both choose to continue.' : 'This partnership is closed.'],
+  ended: p => ['Ended', !p.mine || !p.theirs ? 'This partnership is closed.' : p.mine.decision === 'renew' && p.theirs.decision === 'renew' ? 'You both chose to continue, and it was ended later.' : 'You did not both choose to continue.'],
 }
 const talking = p => ['active', 'review', 'renewed'].includes(p.state)
 

@@ -139,6 +139,23 @@ test('only totals leave the browser, whichever file was chosen', () => {
   assert.throws(() => studio.evidence(JSON.stringify(raw), () => ({ ...totals, posts: raw.posts })), /Nothing was sent/)
 })
 
+test('a tiny change is never written as none, and Potential names what it uses', () => {
+  const s = open('topics')
+  const show = change => {
+    s.tools.data.report.topics = [{ ...clone(art), ...change }]
+    return plain(studio.page(s))
+  }
+  const up = show({ viewGrowth: 0.01, growth: -0.02, loyalty: 0.02, viewerLoyalty: 99.98 })
+  assert.match(up, /Rising · \+&lt;0\.1%/)
+  assert.match(up, /−&lt;0\.1%/)
+  assert.match(up, /&lt;0\.1% of accounts/)
+  assert.match(up, /&gt;99\.9% of viewers/)
+  assert.doesNotMatch(up, /[+−]0%|\b0% of|\b100% of/)
+  assert.match(show({ viewGrowth: 0, trend: 'steady', loyalty: 0, viewerLoyalty: 100 }), /Steady · 0%[\s\S]*\b0% of accounts[\s\S]*\b100% of viewers/)
+  assert.match(show({}), /came back, viewers who came back and the change/)
+  assert.match(show({ viewerLoyalty: null }), /Combines accounts that came back and the change/)
+})
+
 test('a malformed totals file stays on this device, whichever field is wrong', () => {
   const split = { randomized: true, disjoint: true, segments: [{ slotsPerArm: 1000, withAI: 500, control: 380 }] }
   const totals = () => clone({ start: '2026-08-01', fictional: true, topics: [{ name: 'Art', prior: art.prior, current: { ...art.current, aiAdded: null, aiLost: null, split }, returning: 60, returningViewers: null }] })
@@ -214,6 +231,10 @@ test('both sides see what they can do in each state, and nobody can write before
   assert.doesNotMatch(show({ state: 'active', messages: Array(50).fill({ mine: true, text: 'Hi', at: 1797070000000 }) }), /message-form/)
   const ended = show({ state: 'ended', mine, theirs })
   assert.match(plain(ended), /did not both choose to continue/)
+  const both = plain(show({ state: 'ended', mine: { ...mine, decision: 'renew' }, theirs: { ...theirs, decision: 'renew' } }))
+  assert.match(both, /You both chose to continue, and it was ended later/)
+  assert.doesNotMatch(both, /did not both/)
+  assert.match(plain(show({ state: 'ended', mine, theirs: null })), /This partnership is closed/)
   assert.match(plain(show({ state: 'renewed', mine, theirs, outlook: 'Reported sign-ups <b>rose</b>.' })), /Reported sign-ups &lt;b&gt;rose/)
   assert.doesNotMatch(ended, /message-form|dialog:end/)
 })

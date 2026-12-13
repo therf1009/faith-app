@@ -989,6 +989,12 @@ async function saveSpace(form, ready = null) {
       // The design and labels do not change a series or its filter preview.
       if (!['design','edit'].includes(body.action)) state.preview = null
       if (['visibility', 'revoke'].includes(body.action)) renewForum(body.action === 'revoke')
+      // These delete topics, conversations or reviews. No copy, draft or late answer may bring them back.
+      if (['visibility', 'revoke', 'remove', 'clear'].includes(body.action)) {
+        clearTimeout(toolTimer)
+        toolTurn++
+        state.tools = studio.blank()
+      }
       if (body.action === 'add') state.selected = data.accounts.at(-1).id
       else if (!data.accounts.some(a => a.id === state.selected)) state.selected = data.primary
     }
@@ -1103,7 +1109,10 @@ async function saveTools(ready, form = null) {
     if (form?.closest('#info')) $('#info').close()
     $('#status').textContent = TOLD[body.action] ?? 'Saved'
     // Where a form stops Collab, its own name says more than the action.
-    if (form?.dataset.tools === 'stop') $('#status').textContent = TOLD.stop
+    if (form?.dataset.tools === 'stop') {
+      Object.assign(tools, { collab: null, typed: {} })
+      $('#status').textContent = TOLD.stop
+    }
   } catch (error) {
     failed = error
   } finally {

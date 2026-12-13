@@ -13,7 +13,9 @@ export const blank = () => ({ data: null, collab: null, error: null, busy: false
 const KINDS = { creator: ['Creator', 'You publish your own work.'], artist: ['Artist', 'Adds a private Scout score, when there is enough evidence.'], brand: ['Brand', 'You look for creators to work with. No audience data is needed.'] }
 
 const signed = (n, unit = '') => n == null ? 'Unknown' : (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n)) + unit
-const pct = n => signed(n, '%')
+// A small change is not the same as none, so it is never rounded to 0% or to 100%.
+const pct = n => n && Math.abs(n) < 0.05 ? (n > 0 ? '+' : '−') + '&lt;0.1%' : signed(n, '%')
+const rate = n => n > 0 && n < 0.05 ? '&lt;0.1%' : n < 100 && n >= 99.95 ? '&gt;99.9%' : num(n) + '%'
 const count = n => (n == null ? 'Unknown' : num(n))
 const per = p => (p.views == null || !p.posts ? null : p.views / p.posts)
 const chip = (label, action, kind = 'chip', off = false) => button(label, 'tools:' + action, { kind, off })
@@ -47,7 +49,7 @@ function bars(title, a, b, unit) {
     <div class="rate-track" aria-hidden="true">${n == null ? '' : `<b style="width:${(100 * n) / top}%"></b>`}</div>`).join('')}</div>`
 }
 
-const cameBack = (title, share, some, all, what) => `<div class="came-back"><p>${share == null ? `<b>Unknown</b> how many ${title}` : `<b>${num(share)}%</b> of ${title}`}</p>
+const cameBack = (title, share, some, all, what) => `<div class="came-back"><p>${share == null ? `<b>Unknown</b> how many ${title}` : `<b>${rate(share)}</b> of ${title}`}</p>
   ${share == null ? '' : `<div class="share-track" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, share))}%"></i></div>`}
   <p class="quiet">${some == null || all == null ? `The number of ${what} was not supplied.` : `${num(some)} of ${num(all)} ${what} from the earlier period.`}</p></div>`
 
@@ -95,7 +97,7 @@ function detail(t, d) {
       + '<p class="quiet">These are two separate counts. One cannot be worked out from the other.</p>')}
     ${diagnosis(t)}
     <section class="space-panel lens span"><h2>Worth exploring</h2><div class="gauges">
-      ${gauge('Potential', t.potential, t.potential == null ? 'Not enough evidence yet.' : 'Combines accounts that came back with the change in responses.')}
+      ${gauge('Potential', t.potential, t.potential == null ? 'Not enough evidence yet.' : `Combines accounts that came back${t.viewerLoyalty != null && t.prior.viewers >= 20 ? ', viewers who came back' : ''} and the change in responses.`)}
       ${d.kind === 'artist' ? gauge('Scout', t.scout, t.scout == null ? 'Needs more history and evidence of support.' : 'Mostly accounts that came back, then support and growth. Only you can see it.') : ''}</div>
       <p class="quiet">These scores are exploratory. They do not predict a booking, a sale or a placement.</p>
       ${t.notes?.length ? `<ul class="file-rules">${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
