@@ -1,3 +1,6 @@
+import { PREPARATION_SQL } from './preparation.mjs'
+import { PARTNERSHIP_SQL } from './partnerships.mjs'
+
 // The shape of the database, as an ordered list. Each entry runs once and is never edited
 // after a release: a change to the tables is a new entry at the end.
 export const MIGRATIONS = [
@@ -208,4 +211,22 @@ export const MIGRATIONS = [
     name: 'version the opt-in display card separately from the account',
     sql: 'ALTER TABLE member_cards ADD COLUMN card_version INTEGER NOT NULL DEFAULT 1;',
   },
+  {
+    version: 9,
+    name: 'private creator tools, topic evidence and island preparation',
+    sql: `
+      CREATE TABLE studio_settings (
+        user_id INTEGER PRIMARY KEY REFERENCES workspaces(user_id) ON DELETE CASCADE,
+        kind TEXT NOT NULL CHECK(kind IN ('creator','artist','brand')),
+        interests TEXT NOT NULL CHECK(json_valid(interests)),
+        collab INTEGER NOT NULL CHECK(collab IN (0,1))
+      ) STRICT;
+      CREATE TABLE studio_topics (
+        channel_id TEXT PRIMARY KEY REFERENCES channels(id) ON DELETE CASCADE,
+        source TEXT NOT NULL CHECK(source IN ('example','import')),
+        evidence TEXT NOT NULL CHECK(json_valid(evidence))
+      ) STRICT;
+    ` + PREPARATION_SQL,
+  },
+  { version: 10, name: 'mutual introductions and partnership reviews', sql: PARTNERSHIP_SQL },
 ]

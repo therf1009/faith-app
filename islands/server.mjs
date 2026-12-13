@@ -25,7 +25,7 @@ for (const entry of await readdir(ROOT, { recursive: true })) {
 }
 files.set('/', 'index.html')
 // Only these deliberately fictional files may be downloaded as JSON.
-const replyExamples = new Set(['reply-example.json', 'reply-disclosure-example.json'])
+const replyExamples = new Set(['reply-example.json', 'reply-disclosure-example.json','topic-example.json'])
 for (const name of replyExamples) files.set('/'+name, name)
 
 /** A picture named after a creator in public/faces is shown as their photo. */
@@ -72,6 +72,27 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
   const history = !fictionalOnly && existsSync(new URL('./real.mjs', import.meta.url))
     ? () => import('./real.mjs') : null
   const storage = openStorage({ dir: dataDir, seedDir, now })
+  const { studio } = storage.workspace
+  // Only process a request the owner submitted. Each stage commits before
+  // yielding to HTTP. No timer, third-party worker or scheduled account scans.
+  const queue = new Set()
+  let turn
+  function resume(user) {
+    queue.add(user)
+    if (!turn) turn = setImmediate(drain)
+  }
+  function drain() {
+    turn = null
+    const user = queue.values().next().value
+    queue.delete(user)
+    try {
+      if (studio.advance(user)?.state === 'preparing') queue.add(user)
+    } catch {
+      // A transient storage failure leaves the last committed stage resumable.
+      console.warn('An island request was interrupted. Open Creator tools to resume.')
+    }
+    if (queue.size) turn = setImmediate(drain)
+  }
   const assets = staticAssets(ROOT)
   const auth = createAuth(storage, { now, ...options })
   const secure = Boolean(origin?.startsWith('https:'))
@@ -94,6 +115,13 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     if (!trusted(req)) return json(403, { error: 'Open FAITH from its own address.' })
 
     if (req.method === 'GET') {
+      if (['/api/studio','/api/studio/example','/api/collab'].includes(route)) {
+        const user = auth.owner(token)
+        if (!user) return signIn()
+        if (route === '/api/studio/example') return json(200,studio.example(user),
+          {'Content-Disposition':'attachment; filename="faith-topics.json"'})
+        return json(200,route === '/api/collab' ? studio.collab(user) : studio.read(user))
+      }
       if (route === '/api/forum') {
         const user = auth.owner(token)
         const query = new URLSearchParams(req.url.slice(route.length))
@@ -122,12 +150,12 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
       return json(200, [...storage.directory(), ...extra].map(pictured))
     }
 
-    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review', '/api/members/follow', '/api/forum']
+    const known = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/analyze', '/api/workspace', '/api/workspace/review', '/api/members/follow', '/api/forum','/api/studio','/api/collab']
     if (req.method !== 'POST' || !known.includes(route)) return json(404, { error: 'Not found.' })
     if (!route.startsWith('/api/auth/') && !auth.owner(token)) return signIn()
     if (!sameOrigin(req)) return json(403, { error: 'Open FAITH from its own address.' })
     if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') return json(415, { error: 'Send JSON.' })
-    const text = await read(req, route === '/api/workspace' ? 1024 * 1024 : LIMIT)
+    const text = await read(req, route === '/api/workspace' ? 1024 * 1024 : route === '/api/studio' ? 32768 : LIMIT)
     if (text === null) return json(413, { error: 'That is too much data.' }, { Connection: 'close' })
 
     if (route === '/api/auth/logout') {
@@ -138,6 +166,14 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
     try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
     // Re-check the session after the request body arrives. It may have expired
     // or been revoked while the upload was in flight.
+    if (route === '/api/studio' || route === '/api/collab') {
+      const user = auth.owner(token)
+      if (!user) return signIn()
+      if (route === '/api/collab') return json(200,studio.collab(user,data))
+      const result = studio.change(user,data)
+      if (data.action === 'prepare') resume(user)
+      return json(200,result)
+    }
     if (route === '/api/forum') {
       const user = auth.owner(token)
       return user ? json(200, storage.forum.change(user, data)) : signIn()
@@ -197,7 +233,12 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
   })
   server.headersTimeout = 10_000
   server.requestTimeout = 15_000
-  server.on('close', () => storage.close())
+  server.once('listening', () => studio.pending().forEach(resume))
+  server.on('close', () => {
+    if (turn) clearImmediate(turn)
+    queue.clear()
+    storage.close()
+  })
   return server
 }
 

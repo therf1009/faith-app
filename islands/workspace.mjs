@@ -3,6 +3,7 @@ import { Refusal } from './auth.mjs'
 import { createEvidence } from './analysis.mjs'
 import { identity, privateCareer } from './design.mjs'
 import { createMembers } from './members.mjs'
+import { createStudio } from './studio.mjs'
 
 const CONSENT_VERSION = 1
 const MAX_CHANNELS = 16
@@ -51,7 +52,8 @@ function channel(data) {
 
 export function createWorkspace(db, transaction, now, version) {
   const evidence = createEvidence(db, version, now)
-  const members = createMembers(db, transaction)
+  const studio = createStudio(db, now, transaction, evidence, user => members.refresh(user))
+  const members = createMembers(db, transaction, studio.readyIsland)
   const owner = db.prepare('SELECT role, revision FROM users WHERE id = ?')
   const workspace = db.prepare('SELECT * FROM workspaces WHERE user_id = ?')
   const channels = db.prepare('SELECT * FROM channels WHERE user_id = ? ORDER BY rowid')
@@ -67,8 +69,14 @@ export function createWorkspace(db, transaction, now, version) {
     }))
     const primary = rows.find(row => row.chosen)?.id ?? null
     const design = home ? identity(home, accounts) : null
+    const prepared = home && studio.readyIsland(user)
+    if (prepared) {
+      design.island = prepared
+      design.islandOptions[home.island_choice] = prepared
+    }
     return {
       role, revision, consentedAt: home?.consented_at ?? null, listed: Boolean(home?.listed),
+      islandUnread:studio.unread(user),
       profile: home ? { name: home.name, craft: home.craft, goal: home.goal } : null,
       primary, accounts, samples: samples.all(), island: design?.island ?? null,
       islandChoice: home?.island_choice ?? null, islandOptions: design?.islandOptions ?? [],
@@ -152,7 +160,9 @@ export function createWorkspace(db, transaction, now, version) {
 
   function update(user, data) {
     return transaction(() => {
+      const before = studio.context(user)
       change(user, data)
+      studio.afterWorkspace(user, before, data)
       if (['visibility', 'setup', 'add', 'edit', 'remove', 'design'].includes(data.action)) members.refresh(user)
       db.prepare('UPDATE users SET revision = revision + 1 WHERE id = ?').run(user)
       return read(user)
@@ -166,5 +176,5 @@ export function createWorkspace(db, transaction, now, version) {
     if (!row) throw new Refusal(404, 'Account unavailable.')
     return evidence.review(row.id, data)
   }
-  return { read, update, review, members }
+  return { read, update, review, members, studio }
 }
