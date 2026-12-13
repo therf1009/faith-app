@@ -23,6 +23,18 @@ Open [Create account](http://127.0.0.1:4319/#create). Use an invented email such
 
 For a second account on the same platform, choose **Add account**. Use **Edit account** for a typo or new genres on an existing account. Only confirm a rename if the saved activity still belongs to that account. The selected example never becomes a personal career claim.
 
+## Artist and brand walkthrough
+
+Stop the temporary demo first because both walkthroughs use port 4319. Run **start-faith-pair.cmd** or `node islands/walkthrough.mjs --pair`. The console displays two temporary demo logins. Use them only for this run. They change on every start. Open [Sign in](http://127.0.0.1:4319/#signin) in a regular window and a private window. Two tabs in the same window share one session.
+
+1. Sign in as the artist in one and the brand in the other. The two profiles already share a fictional example, a mutual interest and explicit participation in Collab. The other 36 gallery profiles have no login. Neither party has sent a message.
+2. From **My space**, open **Creator tools**. Compare Art and Music. The artist sees a private Scout score of 64.4 for Art. The brand sees no Scout score. The supplied Art experiment contains two groups that move in opposite directions.
+3. Use island preparation on either profile. Return to the workspace and check the ready notification. Open the private path and acknowledge it.
+4. Open **Collab**. Invite the other participant and choose a unit. In the other window refresh, accept and exchange a message. Refresh before each action if either side has made a change.
+5. Submit a comparison on each side. Try 10 to 16 on one side and 10 to 8 on the other. Check the two outcomes. Both participants must choose to renew. Neither report establishes a cause or net profit.
+
+Stop with Ctrl+C. Both walkthroughs are local, temporary and fictional. Use the full project for the historical channel and persistent accounts.
+
 ## Scope and credits
 
 The app compares a creator's own response rates. It cannot verify identity or infer AI authorship from style. The synthetic events, fictional profiles and scripted reactions are demonstration material. No estimates of adoption, sales or causal effects are implied. The portable ZIP omits the separate historical archive. The shared frontend source still contains its inactive view definitions.

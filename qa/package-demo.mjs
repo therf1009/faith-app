@@ -12,7 +12,7 @@ const commit = git('rev-parse','--verify','HEAD')
 const entries = git('ls-tree','-r','--full-tree',commit).split('\n')
 const tracked = new Set(entries.filter(row=>/^100(644|755) blob /.test(row)).map(row=>row.split('\t')[1]))
 const runtime = [
-  'DEMO.md','start-faith-demo.cmd',
+  'DEMO.md','start-faith-demo.cmd','start-faith-pair.cmd',
   ...['cases','engine','faith','integrity','market','matching','potential','scenario','traffic'].map(n=>n+'.mjs'),
   ...['analysis','assets','auth','creators','design','feed','forum','members','migrations','places','providers',
     'seed','server','storage','walkthrough','workspace','preparation','insights','partnerships','studio'].map(n=>'islands/'+n+'.mjs'),

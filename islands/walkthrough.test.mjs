@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { walkthrough } from './walkthrough.mjs'
+import { walkthrough, pairedWalkthrough } from './walkthrough.mjs'
 import { credentials, local } from './fixtures.mjs'
 
 test('the temporary walkthrough keeps its roster and session separate from ordinary accounts', async t=>{
@@ -45,4 +45,50 @@ test('the temporary walkthrough keeps its roster and session separate from ordin
   assert.equal((await get('/api/members?page=4')).items.length,2)
   assert.equal((await member.send('/api/members')).data.total,0)
   assert.equal((await get('/api/forum')).total,0)
+})
+
+test('optional pair uses fresh credentials for two real sessions and never invents contact or renewal',async t=>{
+  const {server,pair}=await pairedWalkthrough()
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>new Promise(resolve=>{ server.close(resolve); server.closeAllConnections() }))
+  const origin='http://127.0.0.1:'+server.address().port
+  const visitor=()=>{
+    let cookie=''
+    return async (path,data,status=200)=>{
+      const r=await fetch(origin+'/api/'+path,{method:data?'POST':'GET',headers:{
+        origin,cookie,'content-type':'application/json','x-faith-request':'1',
+      },body:data?JSON.stringify(data):undefined})
+      if(r.headers.has('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0]
+      assert.equal(r.status,status,path)
+      return r.json()
+    }
+  }
+  const [a,b]=[visitor(),visitor()]
+  assert.notEqual(pair[0].password,pair[1].password)
+  await a('auth/login',{email:pair[0].email,password:pair[1].password},401)
+  for(const [i,p] of [a,b].entries()) {
+    await p('studio',undefined,401)
+    await p('auth/login',{email:pair[i].email,password:pair[i].password})
+    const s=await p('studio')
+    assert.ok(s.fictional && s.collab)
+    assert.equal(s.kind,pair[i].kind)
+    assert.equal(s.report.topics[0].scout,i===0?64.4:null)
+    assert.equal((await p('members')).total,38)
+    const c=await p('collab')
+    assert.equal(c.matches.length,1)
+    assert.equal(c.partnerships.length,0)
+    assert.ok(!JSON.stringify(c).includes(pair[1-i].password))
+  }
+  const [m]=(await a('collab')).matches
+  const {id}=(await a('collab',{action:'invite',member:m.id,topic:m.topic,unit:'attendees'})).partnerships[0]
+  assert.equal((await b('collab')).partnerships[0].state,'pending')
+  await b('collab',{action:'accept',id,version:1})
+  await a('collab',{action:'message',id,text:'A joint print show?',version:2})
+  assert.equal((await b('collab')).partnerships[0].messages[0].text,'A joint print show?')
+  const review={action:'review',id,version:3,before:15,after:26,decision:'renew'}
+  await b('collab',review)
+  const done=(await a('collab',{...review,version:4,after:12,decision:'finish'})).partnerships[0]
+  assert.equal(done.state,'ended')
+  assert.match(done.outlook,/rose for one partner and fell for the other/)
+  assert.equal((await b('collab')).partnerships[0].outlook,done.outlook)
 })

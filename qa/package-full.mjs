@@ -19,7 +19,7 @@ for(const line of git('ls-tree','-rz','--full-tree',sha).toString().split('\0').
   tree.set(name,id)
 }
 
-for(const required of ['start-faith.cmd','start-faith-demo.cmd','.env.example','engine.mjs','islands/server.mjs',
+for(const required of ['start-faith.cmd','start-faith-demo.cmd','start-faith-pair.cmd','.env.example','engine.mjs','islands/server.mjs',
   'islands/studio.mjs','islands/preparation.mjs','islands/partnerships.mjs','islands/insights.mjs',
   'islands/public/topic-activity.js','islands/public/topic-example.json','islands/real.mjs',
   'data/youtube/notOcto/2026-12-12/FAITH-notOcto.pdf','docs/phase-2-review/creator-audit.md']) {
