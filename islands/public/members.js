@@ -1,3 +1,4 @@
+import { sceneOf } from './member-sculpt.js'
 import { arrow, button, esc, many, num } from './views.js'
 
 export const defaults = () => ({ q: '', genre: '', platform: '', following: false, page: 1 })
@@ -14,16 +15,10 @@ export function read(form) {
   return { q: get('q'), genre: get('genre'), platform: get('platform'), following: values.has('following'), page: 1 }
 }
 
-const objects = {
-  studio: 'an easel, brushes and paint', garden: 'a flower garden and watering can',
-  stage: 'a keyboard and two speakers', kitchen: 'a layer cake and a cup of coffee',
-  arcade: 'an arcade cabinet with a joystick', trail: 'a hiking tent below snowy peaks',
-}
-
 export function portrait(info, full = true) {
   if (!info) return ''
   const { palette, motif, landform } = info
-  const description = esc(`A ${palette} ${landform} with ${objects[motif]}`)
+  const description = esc(`${palette === 'iris' ? 'An' : 'A'} ${palette} ${landform} with ${sceneOf(info)[1]}`)
   const label = esc(motif[0].toUpperCase()+motif.slice(1)+' · '+landform)
   const directions = 'Use the left and right arrow keys or drag to turn. Home resets the view.'
   return `<div class="member-art theme-${esc(palette)} ${full ? 'turntable' : 'miniature'}">
