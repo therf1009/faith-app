@@ -222,3 +222,7 @@ Success returns the full updated workspace. Example excerpt after editing the ac
 ```
 
 The server keeps the primary selection, id, evidence, original dates, saved rules and listing id. Genres can update the public topics, career and island designs. The saved design choice index remains selected. A handle never appears in member search or the public card. The server rejects scope changes, bad values or missing confirmation with 400, an unavailable or foreign id with 404, and a stale revision or duplicate series with 409. On validation failure, keep the editor and its values available for correction. Cancelling sends no request.
+
+## Phase 3 additions
+
+[Creator tools, preparation, diagnosis, Collab and Scout](PHASE-3.md) extend this contract.
