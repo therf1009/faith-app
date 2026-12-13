@@ -25,16 +25,24 @@ const problem = '<p class="problem" role="alert"></p>'
 const day = (start, plus) => new Date(Date.parse(start) + plus * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const panel = (title, body, cls = '') => `<section class="space-panel lens ${cls}"><h2>${title}</h2>${body}</section>`
 
-/** The one way in, from My space. */
+/** The way in from My space, beside the owner's name. A finished island comes first. */
 export function entry(s) {
   const ready = s.home.islandUnread
-  return `<section class="space-panel lens tools-entry">
-    <h2>Creator tools</h2>
-    <p class="quiet">Topics and loyalty, your prepared island and Collab.</p>
-    ${ready ? '<p class="ready-note"><i aria-hidden="true"></i>Your prepared island is ready.</p>' : ''}
-    <a class="chip" href="#studio${ready ? '/island' : ''}" data-key="open-tools">Open creator tools</a>
-  </section>`
+  return `${ready ? '<p class="ready-note"><i aria-hidden="true"></i>Your prepared island is ready.</p>' : ''}
+    <a class="${s.home.accounts.length ? 'main' : 'chip'}" href="#studio${ready ? '/island' : ''}" data-key="open-tools">${ready ? 'See my prepared island' : 'Open creator tools'}${s.home.accounts.length ? arrow : ''}</a>`
 }
+
+const ABOUT = {
+  topics: 'Which topics grow, who comes back, a diagnosis of your views and a Potential score.',
+  island: 'Prepare an island from your craft and your topics.',
+  collab: 'Find a partner, write to each other and compare the results.',
+  settings: 'Creator, artist or brand. Artists also get a private Scout score.',
+}
+/** What is inside, with a link to each part. It names the tools and never shows a result. */
+export const overview = () => `<nav class="space-panel lens tools-entry" aria-labelledby="tools-title">
+    <h2 id="tools-title">Creator tools</h2>
+    <ul>${Object.entries(SECTIONS).map(([id, name]) => `<li><a href="#studio${id === 'topics' ? '' : '/' + id}" data-key="to-${id}"><b>${name}</b><span>${ABOUT[id]}</span></a></li>`).join('')}</ul>
+  </nav>`
 
 /* ---------------------------------------------------------------- topics */
 
