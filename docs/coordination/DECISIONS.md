@@ -19,3 +19,14 @@
 * **Opportunity language.** Count conservative classifier matches as possible requests. Keep a single returning account visible as one source. High-scoring messages with recognised withdrawal cues abstain, including mixed destinations. Never use that classification to change the engagement index.
 * **Demonstration.** Use a temporary database and a different cookie for a populated fictional walkthrough on loopback. Keep the ordinary server's persistent data and historical route separate. The walkthrough does not remove tracked research files from the repository.
 * **Portable build.** The [demo package](../../qa/README.md#portable-walkthrough) includes only the reviewed runtime, fictional examples and asset licences. It omits the historical archive, provider settings and local accounts. The [integration boundaries](AI-INTEGRATIONS.md) describe the offline models, future trial candidate and explicit gates for any live request.
+
+## Phase 3
+
+[CHATGPT-LEAD] Preserve the frozen Phase 2 candidate at 379a758. Continue on phase-3 with the unchanged core index and separate, optional [creator tools](../creator-tools.md).
+
+* Store only the latest per-channel topic aggregates. Browser review retains private reply material on the device. Two disjoint 28-day publishing windows and first-week counts define comparability. Legacy total views have no assumed seven-day coverage.
+* Separate returning responders, measured returning viewers and documented supporter counts. Reserve the private Scout indicator for a self-declared artist. Keep the weights provisional and record all limitations.
+* Never derive altered views from writing style. Require declared estimates or an equal-arm experiment. Show instability when a segment determines the direction.
+* Queue local preparation on explicit submission. Commit each stage to SQLite and recover it on the next start. Keep one durable in-app notice. Private metrics and the exact path never enter the directory card.
+* Require an island listing and a separate Collab opt-in. Match like evidence scopes, share only common interests and require mutual acceptance. Each side controls its own renewal choice. A profile leaving removes the shared record on both sides.
+* Include the full source, historical channel and [previous review](../phase-2-review/README.md) in the full package. Keep temporary sign-ins, databases, API settings, session material and ad hoc development files out of Git and both ZIPs.

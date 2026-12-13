@@ -1,8 +1,20 @@
 # Task ledger
 
-[CHATGPT-LEAD] Inspect [open items](https://github.com/therf1009/faith-app/issues) and [PRs](https://github.com/therf1009/faith-app/pulls) before claiming files. All integration below targets `phase-2`. Commits identify delivered work and PR numbers identify the independent frontend review trail.
+[CHATGPT-LEAD] Inspect [open items](https://github.com/therf1009/faith-app/issues) and [PRs](https://github.com/therf1009/faith-app/pulls) before claiming files. Phase 3 integrates on `phase-3`. Phase 2 stays at `379a758` pending owner review.
 
-## Integrated
+## Phase 3
+
+| Priority | Issue | Owner, evidence and dependencies |
+|---|---|---|
+| P0 | [#37 Integration](https://github.com/therf1009/faith-app/issues/37) | ChatGPT · `9b72d4d` contract before frontend handoff, `ac7f257` preparation, `18a8138` service integration, `287a59d` provenance and privacy, `4d284f6` full archive. |
+| P0 | [#38 Potential and Scout](https://github.com/therf1009/faith-app/issues/38) | ChatGPT · `afa252e` measures, `96e83e3` local processing, `2454f96` rounding and `0187793` independent audit. |
+| P1 | [#39 Collaboration](https://github.com/therf1009/faith-app/issues/39) | ChatGPT · `9b9a05a` introductions and renewal, `9e26e70` comparison of both outcomes. Uses #38 and listing consent. |
+| P0 | [#40 Creator tools](https://github.com/therf1009/faith-app/issues/40) | Claude Code · claimed after #37 contract. Owns the secondary menu, notification, path, evidence, scores and artist controls. |
+| P1 | [#41 Partnership screens](https://github.com/therf1009/faith-app/issues/41) | Claude Code · shares the #40 route and settings. Depends on #39. |
+| P1 | [#43 View experiment](https://github.com/therf1009/faith-app/issues/43) | ChatGPT · `46b1721` contract then `032a139` calculations and stability. |
+| P1 | [#44 Two-session demo](https://github.com/therf1009/faith-app/issues/44) | ChatGPT · `76ed893` two temporary sign-ins for #39–41. No scripted partnership or reactions. |
+
+## Phase 2 integration
 
 | Priority | Issue | Delivery and dependency |
 |---|---|---|

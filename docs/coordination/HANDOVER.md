@@ -1,6 +1,6 @@
 # Session handover
 
-[CHATGPT-LEAD] Fetch `origin/phase-2`, inspect main, open PRs and issue comments, then check [STATUS](STATUS.md), [TASKS](TASKS.md), [DECISIONS](DECISIONS.md) and [API-CONTRACT](API-CONTRACT.md). Confirm file ownership on GitHub before editing. The integration branch includes Phase 1. Preserve all unmerged work.
+[CHATGPT-LEAD] Fetch `origin/phase-3`, inspect main, phase-2, open PRs and issue comments, then check [STATUS](STATUS.md), [TASKS](TASKS.md), [DECISIONS](DECISIONS.md), [API-CONTRACT](API-CONTRACT.md) and [PHASE-3](PHASE-3.md). Confirm file ownership on GitHub before editing. Preserve all unmerged work. The release issue is [#37](https://github.com/therf1009/faith-app/issues/37).
 
 ## Reproduce the app
 
@@ -9,11 +9,13 @@ Use Node.js 24 from the repository root. No key or package installation is requi
 | Command | Purpose |
 |---|---|
 | `node --test` | Node regression suite on isolated fixtures |
+| `node qa/evidence.mjs` and `node qa/topics.mjs` | Synthetic consistency checks and deliberately invalid inputs |
+| `node islands/walkthrough.mjs --pair` | Artist and brand, one session in each of two browser profiles at http://127.0.0.1:4319/#signin |
 | `node islands/walkthrough.mjs` | Temporary fictional-only demo at http://127.0.0.1:4319/#create with 38 members |
 | `node islands/server.mjs` | Normal local app at http://127.0.0.1:4318, persistent data and the historical report |
 | `node server.mjs` | Separate earlier analysis console on port 4317 |
 
-The two app launchers on Windows are `start-faith-demo.cmd` and `start-faith.cmd`. Use an invented account and password in the temporary demo. Use Ctrl+C to shut down cleanly. The normal server applies append-only migrations on startup. Back up any existing data folder first. Never point a test server at a personal database. See [QA](../../qa/README.md) for optional Chrome checks.
+The three Windows launchers are `start-faith-demo.cmd`, `start-faith-pair.cmd` and `start-faith.cmd`. Run one temporary demo at a time. Use invented details only. Stop with Ctrl+C. The normal server applies append-only migrations on startup. Back up any existing data folder first. Never point a test server at a personal database. See [QA](../../qa/README.md) for optional Chrome and archive checks.
 
 ## Review checklist
 
@@ -21,7 +23,8 @@ The two app launchers on Windows are `start-faith-demo.cmd` and `start-faith.cmd
 2. Add two accounts with the same platform and format. Confirm a handle change, change the primary, switch between reports and reload. The private narrative follows the measured primary. Review a named example and the downloadable fictional file with marked replies. It gives an index of 125 from four to five reviewed responses per post and 100 without the five marked later replies. No raw aliases, reply text or individual disclosures should cross the request boundary.
 3. Confirm that a listed profile contains no handle, goal, email, metrics, account keys or alternative designs. Check paging, filtering and keyboard return from a member detail. Verify unlisting, consent withdrawal and sign-out.
 4. Use two independent sessions to check private and shared Forum content, review totals, follows and removal. Check the original five steps, sign-off reset, missing data and historical route separately.
-5. Update [the release issue](https://github.com/therf1009/faith-app/issues/7) with checks, exact branch and limitations. Keep model calls, social APIs, billing, scheduled workflows, submission and main integration disabled pending the appropriate approval.
+5. In the [pair walkthrough](../../DEMO.md#artist-and-brand-walkthrough), check the artist-only score, in-app notice and two sides of the partnership. Check independent decisions and deletion of shared history on unlisting. Verify the [complete package](../../qa/README.md#full-project) against the release commit.
+6. Update [the release issue](https://github.com/therf1009/faith-app/issues/37) with checks, exact branch and limitations. Keep model calls, social APIs, billing, scheduled workflows, submission and main integration disabled pending the appropriate approval.
 
 ## Next release decisions
 

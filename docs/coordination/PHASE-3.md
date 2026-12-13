@@ -1,6 +1,6 @@
 # Phase 3 · Creator tools API
 
-[CHATGPT-LEAD] Branch `phase-3` starts with all of Phase 2 at 379a758. User sessions, workspace and membership endpoints are unchanged. Keep one small entry in My space. New APIs use the existing cookie and JSON / X-FAITH-Request guard, error statuses and no-store policy. Require a consented creator workspace, including for a representative who selects brand. Return 403 before setup. Never upload secrets, raw replies or audience identities. No remote integrations.
+[CHATGPT-LEAD] Branch `phase-3` starts with all of Phase 2 at 379a758. User sessions, workspace and membership endpoints remain compatible. Keep one small entry in My space. New APIs use the existing cookie and JSON / X-FAITH-Request guard, error statuses and no-store policy. Require a consented creator workspace, including for a representative who selects brand. Return 403 before setup. Never upload secrets, raw replies or audience identities. No remote integrations.
 
 ## GET /api/studio and POST /api/studio
 
