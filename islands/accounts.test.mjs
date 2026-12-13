@@ -364,6 +364,17 @@ test('a deployment uses secure cookies, closes registration and trusts one addre
   const { host, port, app: local } = settings({})
   assert.deepEqual([host, port, local.origin, local.registration], ['127.0.0.1', 4318, null, null])
   assert.equal(settings({ HOST: '0.0.0.0', FAITH_ORIGIN: origin }).app.origin, origin)
+  const production = settings({
+    HOST: '0.0.0.0',
+    PORT: '3004',
+    FAITH_ORIGIN: 'https://faith.adv.ro',
+    FAITH_REGISTRATION: 'off',
+    FAITH_TRUST_PROXY: 'on',
+  })
+  assert.deepEqual(
+    [production.host, production.port, production.app.origin, production.app.registration, production.app.trustProxy],
+    ['0.0.0.0', 3004, 'https://faith.adv.ro', false, true],
+  )
   for (const env of [{ HOST: '0.0.0.0' }, { HOST: '192.168.1.5' }, { FAITH_ORIGIN: 'http://faith.example.com' }, { FAITH_ORIGIN: origin + '/app' }, { FAITH_ORIGIN: 'faith' }, { FAITH_REGISTRATION: 'yes' }]) assert.throws(() => settings(env), JSON.stringify(env))
 })
 
