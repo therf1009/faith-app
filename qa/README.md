@@ -23,7 +23,7 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 
 | Check | What it exercises |
 |---|---|
-| me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, reload, removal and withdrawal |
+| me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, Creator tools, saved artist settings, Scout, reload, removal and withdrawal |
 | local | Browser file permission, exact anonymous count payload, marked reply and filename absent from requests, saved preview and restore after reload |
 | looks | Two platforms, a new primary account, saved and previewed measurements, cancel and Escape, one live island and a deliberate change shared on the listing |
 | edit | Two channels on one platform, a duplicate, a confirmed rename, genre-only changes, saved activity, a private preview and a public listing without handles |
@@ -31,7 +31,7 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 | discovery | 38 listed test profiles, four bounded pages, direct islands, arrow keys, focus on return, persistent follows, filtering, missing members and sign-out |
 | forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
 | following | A dropped success response, one safe retry, a deliberate repeat, empty results, fresh follow and returning to the filtered Feed |
-| analysis | A full review and plan, a change in Potential after filtering, true zero return, a withheld score and all five historical pages including the separate commenter overlap |
+| analysis | A full review and plan, Potential in Overview and How we count before and after filtering, true zero return, a withheld score and all five historical pages including the separate commenter overlap |
 | arrival | An original score before, during and after a delayed 3D load. With WebGL, resume after My space and retire the canvas after simulated context loss. |
 | charts | Keyboard opening, focus, scrolling region and collapse for all ten accessible chart tables, plus upload calendar totals |
 | walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |

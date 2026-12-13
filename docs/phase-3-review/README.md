@@ -6,6 +6,12 @@ These are captures of a local run in Chrome. The people, posts, attendance and e
 
 To try the same path, use Node.js 24 and run **start-faith-pair.cmd** or `node islands/walkthrough.mjs --pair`. Follow the [artist and brand walkthrough](../../DEMO.md#artist-and-brand-walkthrough). Sign in from a regular window and a private one. Both sessions share one temporary installation.
 
+## Find the tools
+
+In the full app, sign in and complete your profile in **My space**. The first button below your profile opens the creator tools. When an island is ready, that same button opens it, and the four links below the profile still take you to any section. The temporary artist and brand start with their profiles set up.
+
+![Open creator tools on the fictional artist profile, above the account controls](my-space.png)
+
 ## 1. Check the evidence
 
 Go to **My space → Creator tools → Topics**. In the example, Art gained 50% in first-week views per post. Responses per post gained 25%. Of the 80 accounts that responded earlier, 60 returned. The viewer overlap is separately measured at 200 of 500.

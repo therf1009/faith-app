@@ -10,6 +10,8 @@ See the [new walkthrough and screenshots](../phase-3-review/README.md) and the [
 
 [CHATGPT-LEAD] [Startup verification](https://github.com/therf1009/faith-app/issues/49) covers all three Windows launchers. Codex changed browser startup to wait for the local port and added regression tests for occupied ports. For personal results sign in to the full app on 4318, finish My space setup and visit `#studio`. The two demos share 4319 and use disposable data.
 
+Claude Code moved the existing entry beside the profile and added links to the four sections in [#51](https://github.com/therf1009/faith-app/pull/51). Claude also separated the FAITH index from the score out of 100 in [#52](https://github.com/therf1009/faith-app/pull/52). Codex reviewed the combined changes, checked a fictional Phase 2 account after migration and added browser checks for first-screen visibility, keyboard access and the score after filtering. The [walkthrough](../phase-3-review/README.md) shows where to start.
+
 The joint review includes Claude's follow-up `0c7fe79` for deletion, small changes and partnership history. Codex added checks and corrections for stale refreshes and precision near zero or the baseline. The integrated version passed 208 Node tests and [browser checks](../../qa/creator-journey.mjs) with the artist, brand and a new creator at 1,366, 390 and 320 pixels. The evidence audits covered 20 original cases, 9,792 loyalty and support scenarios, 872 equal-arm comparisons and 14 invalid records. The local scale exercise created 128 profiles, checked every card and verified cleanup. None of these tests validates a prediction. Physical phones and screen readers still merit review.
 
 ## Directory refresh · 13 December 2026

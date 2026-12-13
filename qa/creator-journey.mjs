@@ -73,7 +73,23 @@ try {
   const click=(page,selector)=>page.locator(selector).first().click()
   const wait=(page,selector)=>page.locator(selector).first().waitFor({state:'visible'})
   const visit=async(page,route)=>{await page.goto(url+'/#'+route);await page.waitForTimeout(150)}
+  // A browser click can silently scroll to a buried link. Check its
+  // position and hit target before moving focus or scrolling the page.
+  const checkEntry=async page=>{
+    const link=page.locator('[data-key=open-tools]')
+    assert.equal(await link.count(),1)
+    if(width<320 || height<720) return
+    await page.evaluate(()=>document.fonts.ready)
+    const visible=await link.evaluate(el=>{
+      const {top,right,bottom,left}=el.getBoundingClientRect()
+      return top>=0 && bottom<=innerHeight && left>=0 && right<=innerWidth &&
+        el.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))
+    })
+    assert.ok(visible,'Creator tools must be visible and clickable without scrolling')
+  }
   await check(a,'owner')
+  await checkEntry(a)
+  await checkEntry(b)
   assert.equal((await read(a,'studio')).kind,'artist')
   assert.equal((await read(b,'studio')).kind,'brand')
   assert.equal((await read(a,'collab')).matches.length,1)
@@ -83,7 +99,7 @@ try {
   const studio=await read(a,'studio')
   const art=studio.report.topics.find(t=>t.name==='Art')
   assert.deepEqual([art.potential,art.scout,art.comparison.coveredViews],[67.8,64.4,1340])
-  await click(a,'[data-key="open-tools"]')
+  await a.locator('[data-key=open-tools]').press('Enter')
   await wait(a,'#topic-title')
   assert.equal(await a.locator('#topic-title').textContent(),'Art')
   assert.deepEqual(await a.locator('.gauge b').allTextContents(),['67.8','64.4'])
@@ -109,6 +125,7 @@ try {
   await check(a,'prepared')
   await visit(a,'me')
   await wait(a,'.ready-note')
+  await checkEntry(a)
   await click(a,'[data-key=open-tools]')
   await wait(a,'.genre-path')
   await click(a,'[data-do="tools:send:dismiss"]')
