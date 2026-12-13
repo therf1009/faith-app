@@ -6,8 +6,11 @@
 
 | Priority | Issue | Owner, evidence and dependencies |
 |---|---|---|
+| P0 | [#49 Phase 3 startup](https://github.com/therf1009/faith-app/issues/49) | ChatGPT · verify all launchers, prevent accidental navigation to an older checkout and check the full directory. |
+| P0 | [#48 Creator tools entry](https://github.com/therf1009/faith-app/issues/48) | Claude Code · surface the existing tools in My space without changing the product design or API. Depends on #45. |
 | P0 | [#46 Creator rerun](https://github.com/therf1009/faith-app/issues/46) | ChatGPT · shared directory and studio calculations, 20 original cases, seven archived comparisons and a [reproducible report](../phase-3-review/creator-audit.md). |
 | P1 | [#47 Display results](https://github.com/therf1009/faith-app/issues/47) | Claude Code assignment handed back to ChatGPT after #46. Only existing Overview and Change text bindings, plus integration checks. |
+| P2 | [#50 Potential explanation](https://github.com/therf1009/faith-app/issues/50) | Claude Code · distinguish the FAITH index from the Potential score in report calculations. ChatGPT · README and integration review. |
 | P0 | [#37 Integration](https://github.com/therf1009/faith-app/issues/37) | ChatGPT · `9b72d4d` contract before frontend handoff, `ac7f257` preparation, `18a8138` service integration, `287a59d` provenance and privacy, `4d284f6` full archive. |
 | P0 | [#38 Potential and Scout](https://github.com/therf1009/faith-app/issues/38) | ChatGPT · `afa252e` measures, `96e83e3` local processing, `2454f96` rounding and `0187793` independent audit. |
 | P1 | [#39 Collaboration](https://github.com/therf1009/faith-app/issues/39) | ChatGPT · `9b9a05a` introductions and renewal, `9e26e70` comparison of both outcomes. Uses #38 and listing consent. |

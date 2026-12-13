@@ -3,6 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { spawn } from 'node:child_process'
 import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { analyze } from '../engine.mjs'
@@ -265,16 +266,43 @@ export function settings(env = process.env) {
   }
 }
 
+function serverUrl(server) {
+  const socket = server.address()
+  const host = socket.family === 'IPv6' ? '[' + socket.address + ']' : socket.address
+  return 'http://' + host + ':' + socket.port
+}
+
+// A fixed delay can open an older checkout when a second server fails
+// to start on the same port. Use the socket that actually bound.
+export function openWhenReady(server, hash = '', open = openWindowsBrowser) {
+  server.once('listening', () => {
+    if (loopback(server.address()?.address)) open(serverUrl(server) + '/' + hash)
+  })
+}
+
+function openWindowsBrowser(url) {
+  if (process.platform !== 'win32' || process.env.FAITH_NO_BROWSER) return
+  const child = spawn('explorer.exe', [url], { windowsHide:true, stdio:'ignore' })
+  child.once('error', () => console.warn('Open ' + url + ' in your browser.'))
+  child.unref()
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { host, port, app } = settings()
     const server = createApp(app)
     server.on('error', error => {
-      console.error(error.code === 'EADDRINUSE' ? `Port ${port} is in use. FAITH may already be running. Set PORT to use another one.` : error.message)
+      console.error(error.code === 'EADDRINUSE' ? `Port ${port} is in use. Phase 3 did not start. Stop the previous FAITH window with Ctrl+C and try again, or choose another PORT.` : error.message)
       server.emit('close')
       process.exitCode = 1
     })
-    server.listen(port, host, () => console.log(`FAITH: ${app.origin ?? `http://${host}:${port}`}\nStop it with Ctrl+C.`))
+    if (!app.origin && process.argv.includes('--open')) openWhenReady(server)
+    server.listen(port, host, () => {
+      const base = app.origin ?? serverUrl(server)
+      console.log(`FAITH Phase 3 · ${base}`)
+      console.log(`After sign-in and profile setup, open My space > Creator tools or ${base}/#studio`)
+      console.log('Stop with Ctrl+C.')
+    })
     // Closing the server closes the database, so the data folder can be moved afterwards.
     for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => {
       server.close(() => process.exit(0))

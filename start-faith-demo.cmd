@@ -7,9 +7,7 @@ if errorlevel 1 goto missing
 node -e "process.exit(Number(process.versions.node.split('.')[0]) >= 24 ? 0 : 1)"
 if errorlevel 1 goto missing
 echo This is the temporary demo. Use invented details only.
-echo Open http://127.0.0.1:4319/#create and stop with Ctrl+C.
-if not defined FAITH_NO_BROWSER start "" /min cmd /c "ping -n 4 127.0.0.1 >nul & start http://127.0.0.1:4319/#create"
-node islands/walkthrough.mjs
+node islands/walkthrough.mjs --open
 if not errorlevel 1 exit /b 0
 pause
 exit /b 1

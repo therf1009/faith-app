@@ -12,7 +12,9 @@ Use Node.js 24 or newer. There is nothing to install, and it works without an in
 node islands/server.mjs
 ```
 
-On Windows you can double-click `start-faith.cmd` instead. Open [http://127.0.0.1:4318](http://127.0.0.1:4318/), choose **Create account** and sign in. The original directory has 20 fictional cases and a separately labelled historical channel, notOcto. Stop with Ctrl+C.
+On Windows double-click **`start-faith.cmd` in the Phase 3 folder**. Check that the window says **FAITH Phase 3**. If the port is busy, stop the older server in its own window with Ctrl+C and try again. The launcher waits for its own server to start. The root `index.html` and port 4317 belong to the separate analysis console.
+
+Open [the full app](http://127.0.0.1:4318/) and sign in or choose **Create account**. The directory has 20 fictional cases and the historical notOcto channel. For your own tools, finish the profile and consent step in [My space](http://127.0.0.1:4318/#me), then open [Creator tools](http://127.0.0.1:4318/#studio). These links use the default local port. Stop with Ctrl+C.
 
 For a [populated fictional walkthrough](DEMO.md), double-click `start-faith-demo.cmd` or run `node islands/walkthrough.mjs`. Open [the temporary demo](http://127.0.0.1:4319/#create) and use invented details. It starts with 20 fictional cases and 38 demo members across four pages. It uses a separate database and cookie, omits the historical channel and removes the demo data on clean shutdown. Use Ctrl+C to stop it.
 
@@ -25,6 +27,8 @@ Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands
 ## Try the creator tools
 
 The [21 creator results](docs/phase-3-review/creator-audit.md) include all 20 fictional cases and a separate historical notOcto assessment. Open a creator’s **Overview** to see how many responding accounts returned and whether the series has enough history for Potential. Changing the reply filter recomputes both measures. In notOcto’s **Change** step the overlap refers to visible commenters on two historical groups of Shorts.
+
+The **FAITH index** compares responses per post. An index of 100 means no change. **Potential** is an exploratory score from 0 to 100. In the fictional directory up to 70 points come from returning responders and up to 30 from the index. For example, Sorina’s index is 115.8 and her Potential is 43.1/100. When measured returning viewers are available for a topic, they contribute up to 10 of the 70 loyalty points.
 
 See the [Phase 3 walkthrough and screenshots](docs/phase-3-review/README.md) for the topic comparison, prepared island and two sides of a renewal.
 
@@ -70,7 +74,7 @@ For parallel work use `phase-3`, built on Phase 2 at `379a758`. See [ownership](
 | Time | Show | What changes |
 | --- | --- | --- |
 | 0:00–0:40 | Report | Observed responses per post grew from 10 to 24. After review, 8 became 12. The index is 150 and growth is 50%. Of 80 previous accounts, 32 returned. |
-| 0:40–1:20 | Turn off **Set aside repeated ads**, then open **Calculation** | The index becomes 200. Potential shows 100 × 18 ÷ 9. Return to Report and restore defaults. |
+| 0:40–1:20 | Turn off **Set aside repeated ads**, then open **Calculation** | The FAITH index becomes 200. The earlier debug console labels this calculation **Potential** and shows 100 × 18 ÷ 9. Return to Report and restore defaults. |
 | 1:20–2:00 | Expand the external trend and traffic evidence | Including disclosed generated works changes growth from 14.3% to 100%. The personal index stays 150. A jump in views with falling watch time triggers review. No individual views are subtracted. |
 | 2:00–2:50 | Debug console → Matching | Test “Când mai cântați la Cluj?” and “Nu veniți la Cluj”. Inspect recognized terms, score, negation guard and ranking. |
 | 2:50–3:35 | Report → Review opportunities | Cluj has requests from 28 accounts across five posts. Check the calendar conflict. Approve an available option and preview its one-page brief. No outreach occurs. |
@@ -87,9 +91,9 @@ Both apps use the same engine for event logs. The signed-in app also accepts aut
 | [Human Integrity](integrity.mjs) | Posts, replies, start time, supervisor choices | Remove invalid, late, duplicate and self events. Exclude source-marked automation. Detect normalized repeats of at least eight words from five accounts across three posts in a rolling ten-minute window. Keep possible fan prompts by default. Count each account once per post. Criticism still counts. |
 | [Traffic](traffic.mjs) | Two sets of aggregate counters | Views at least 2× with watch time below 0.6×, follows or shares at least 3×, or clicks at least 3× with sign-ups below 2× prompt review. Missing or zero baselines stay unavailable. |
 | [Market](market.mjs) | External works, publisher keys, component-specific origin, disclosures, requests | Group reposts by work. Exclude generated works only with supporting disclosure when the filter is on. Conflicts and unsupported labels remain unknown. Assisted works remain visible. Show distinct requesting accounts both within the filter and across the wider conversation. |
-| [Potential](potential.mjs) | Reviewed rates and account sets | Index = 100 × current rate ÷ earlier rate. Require at least five posts in both periods and 20 earlier reviewed responses. Check whether omitting any one post changes direction. Count how many earlier accounts returned. |
+| [FAITH index](potential.mjs) | Reviewed rates and account sets | Index = 100 × current rate ÷ earlier rate. Require at least five posts in both periods and 20 earlier reviewed responses. Check whether omitting any one post changes direction. Count how many earlier accounts returned. |
 | [Matching](matching.mjs) | Reviewed replies, retained external requests, options | Fit a local multinomial Naive Bayes classifier on 24 original bilingual examples at startup. Require a topic match and check for negation, cancellation and avoidance. Require requests on two own posts and an eligible offer. Rank by distinct own requesting accounts, then external support, then input order. |
-| [Faith](faith.mjs) | Potential, external change, traffic flags, top eligible match | Explain growth and evidence quality, flag divergence and choose a measurable experiment from the available offers. Without a qualifying match, recommend gathering more evidence. |
+| [Faith](faith.mjs) | FAITH index, external change, traffic flags, top eligible match | Explain growth and evidence quality, flag divergence and choose a measurable experiment from the available offers. Without a qualifying match, recommend gathering more evidence. |
 
 The classifier uses unique tokens, add-one smoothing and a 0.75 positive threshold. It abstains on unfamiliar or weak evidence and on a high score with recognised cancellation or avoidance language. The score is uncalibrated. Mixed requests, shared phrases, coordinated fans and missing evidence can all mislead these rules. A single requesting account can recur across two posts. FAITH highlights that limitation. No classifier here verifies human identity, detects AI authorship of audio or determines whether individual views were automated. Data acquisition, authenticated platform access, automatic outreach and sales projections are outside this prototype.
 

@@ -13,6 +13,7 @@ The optional browser checks use an existing local Playwright JS installation and
 ```sh
 node qa/browser.mjs all 1366 850
 node qa/browser.mjs all 390 844
+node qa/browser.mjs me 390 844
 node qa/browser.mjs discovery 320 720
 node qa/browser.mjs discovery 1366 850 on
 node qa/browser.mjs arrival 1366 850 motion

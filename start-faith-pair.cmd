@@ -9,8 +9,7 @@ if errorlevel 1 goto missing
 echo A new fictional artist and brand will be ready in a moment.
 echo Use the sign-in details below in two separate browser profiles.
 echo The regular demo uses the same port. Stop it first.
-if not defined FAITH_NO_BROWSER start "" /min cmd /c "ping -n 5 127.0.0.1 >nul & start http://127.0.0.1:4319/#signin"
-node islands/walkthrough.mjs --pair
+node islands/walkthrough.mjs --pair --open
 if not errorlevel 1 exit /b 0
 pause
 exit /b 1

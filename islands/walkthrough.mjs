@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { randomBytes } from 'node:crypto'
 import { createAuth } from './auth.mjs'
 import { openStorage } from './storage.mjs'
-import { createApp } from './server.mjs'
+import { createApp, openWhenReady } from './server.mjs'
 import { providerStatus } from './providers.mjs'
 
 // Only the invented names are curated. Ordinary member sorting gives each
@@ -88,12 +88,13 @@ export async function pairedWalkthrough() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const {server,pair}=process.argv[2]==='--pair' ? await pairedWalkthrough() : {server:walkthrough()}
+  const {server,pair}=process.argv.includes('--pair') ? await pairedWalkthrough() : {server:walkthrough()}
   server.once('error', error => {
-    console.error(error.code==='EADDRINUSE' ? 'The walkthrough port 4319 is already in use.' : error.message)
+    console.error(error.code==='EADDRINUSE' ? 'Port 4319 is busy. This demo did not start. Stop the previous demo with Ctrl+C and try again.' : error.message)
     server.close()
     process.exitCode = 1
   })
+  if(process.argv.includes('--open')) openWhenReady(server,pair?'#signin':'#create')
   server.listen(4319,'127.0.0.1',() => {
     if (pair) {
       console.log('FAITH Collab · Open http://127.0.0.1:4319/#signin in two separate browser profiles.')
