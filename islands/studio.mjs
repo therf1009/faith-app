@@ -48,7 +48,8 @@ function fromSeries({ source, result:r }) {
       r.topic.length > 48 || /[\p{C}<>]/u.test(r.topic)) return null
   const side = (p, responders) => ({
     posts:p.posts, responses:p.filtered, responders, viewers:null,
-    views:Number.isSafeInteger(p.traffic?.views) ? p.traffic.views : null,
+    // Legacy traffic counters have no per-release observation window.
+    views:null,
     supporters:null, aiAdded:null, aiLost:null,
   })
   return { start:r.prior.start, fictional:true, topics:[{
@@ -72,12 +73,15 @@ export function createStudio(db, now, transaction, evidence, refresh) {
 
   function details(home) {
     const saved = home.channel && override.get(home.channel)
-    const input = saved ? JSON.parse(saved.evidence) : home.channel && fromSeries(evidence.read(home.channel))
+    const series = !saved && home.channel ? evidence.read(home.channel) : null
+    const input = saved ? JSON.parse(saved.evidence) : series && fromSeries(series)
+    // Even a sample that cannot support the overlap measure has provenance.
+    const fictional = input?.fictional ?? Boolean(series?.fictional || ['sample','fictional'].includes(series?.source))
     const kind = home.kind ?? 'creator'
     return {
       revision:home.revision, kind, interests:JSON.parse(home.interests ?? '[]'), collab:Boolean(home.collab),
       primary:home.channel, source:saved?.source ?? (input ? 'series' : 'empty'),
-      fictional:input?.fictional ?? false, start:input?.start ?? null,
+      fictional, start:input?.start ?? null,
       report:input ? insights(input,kind === 'artist') : { topics:[], leader:null },
     }
   }
@@ -96,7 +100,9 @@ export function createStudio(db, now, transaction, evidence, refresh) {
     if (!home) return null
     const { report,fictional } = details(home)
     const accounts = sources.all(user).map(a => ({platform:a.platform,genres:JSON.parse(a.genres)}))
-    return { home,accounts,leader:report.leader,fictional }
+    // The public card id must not let a visitor reproduce the hash of a
+    // guessed private topic. The general decorative theme is still visible.
+    return { home:{...home,member_id:home.prepared_seed ?? home.member_id},accounts,leader:report.leader,fictional }
   })
   function progress(user) {
     const before = active.get(user)?.state
@@ -154,6 +160,7 @@ export function createStudio(db, now, transaction, evidence, refresh) {
         jobs.clear(user)
         refresh(user)
       } else if (op === 'prepare') {
+        db.prepare('UPDATE workspaces SET prepared_seed=lower(hex(randomblob(24))) WHERE user_id=? AND prepared_seed IS NULL').run(user)
         jobs.start(user)
         refresh(user)
       } else if (op === 'dismiss') jobs.dismiss(user)

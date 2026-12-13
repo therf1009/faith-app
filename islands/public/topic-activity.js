@@ -70,7 +70,9 @@ function counts(group) {
   return {
     posts: group.posts, views: group.posts && group.viewsComplete ? group.views : null, viewers: null,
     responses: group.responses, responders: group.responders.size,
-    supporters: group.responses && group.supportComplete ? group.supporters.size : null,
+    // A fully observed period with no responders has zero supporting
+    // responders. A missing support label on any kept reply remains unknown.
+    supporters: group.posts && group.supportComplete ? group.supporters.size : null,
     aiAdded: null, aiLost: null,
   }
 }
