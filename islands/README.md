@@ -113,7 +113,9 @@ server {
 }
 ```
 
-`FAITH_ORIGIN` enables the HTTPS-only origin check and secure session cookie. Registration is explicitly closed; create accounts locally and move the database onto the persistent volume, or enable registration only for a controlled period. `FAITH_TRUST_PROXY=on` is appropriate only when the proxy sets/appends `X-Forwarded-For` as in the example; otherwise turn it off.
+The production example sets `FAITH_REGISTRATION=on`. Anyone who can reach the site can choose **Create account** below **Sign in**. On an existing host, update this setting in the active environment or `.env.production` and restart the app. Updating the example alone leaves the running site unchanged. To close signups, set `FAITH_REGISTRATION=off` and restart. Existing accounts can still sign in.
+
+`FAITH_ORIGIN` enables the HTTPS-only origin check and secure session cookie. Use `FAITH_TRUST_PROXY=on` only when the proxy sets or appends `X-Forwarded-For` as in the example.
 
 - Do not start a second process on the same volume. Sign-in limits are counted in memory.
 - A password check takes 128 MB for a moment and two run at once, so leave about 512 MB for the app.

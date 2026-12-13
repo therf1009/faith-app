@@ -161,7 +161,7 @@ export function createApp({ dataDir, origin = null, registration = null, trustPr
 
     if (route === '/api/auth/logout') {
       auth.logout(token)
-      return json(200, { ok: true }, { 'Set-Cookie': bake('', 0) })
+      return json(200, { ok: true, registration: open(req) }, { 'Set-Cookie': bake('', 0) })
     }
     let data
     try { data = JSON.parse(text) } catch { return json(400, { error: 'Invalid JSON.' }) }
