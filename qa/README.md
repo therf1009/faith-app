@@ -33,6 +33,10 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 
 Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis and charts checks also visit the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.
 
+## Full project
+
+Run `node qa/package-full.mjs` from a clean Git checkout for a complete ZIP of HEAD. Extract into a fresh folder and run `node qa/package-full.mjs "<path to the extracted FAITH-Phase-3 folder>"` in the original checkout before starting either launcher. This compares the entire file set and each Git blob. It allows line-ending conversion only on text. The archive includes the historical channel, the Phase 2 audit and screenshots, offline examples, both servers and all launchers, tests and docs. Configuration remains a template. A database is created on first use. Neither package contains local users, sessions, API keys, user imports or Git history.
+
 ## Portable walkthrough
 
 Run `node qa/package-demo.mjs` from a reviewed commit with Git installed. It takes tracked files from HEAD by an explicit list of runtime paths and asset types, never a copy of the user's data directory. It verifies the 20 fictional logs and includes the bundled licences. It writes a local ZIP under the ignored `artifacts` directory and prints the commit and SHA-256. It never uploads anything.
