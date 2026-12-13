@@ -2,6 +2,19 @@ export default async ({page,register,click,fill,wait,visit,snap,assert})=>{
  await register(true)
  await wait('[data-space=setup]')
  await snap('setup')
+ const fits=await page.locator('[data-space=setup]').evaluate(form=>{
+   const field=form.elements.namedItem('craft')
+   const css=getComputedStyle(field)
+   const ctx=document.createElement('canvas').getContext('2d')
+   ctx.font=css.font
+   const text=ctx.measureText(field.placeholder).width
+   const button=form.querySelector('button[type=submit]').getBoundingClientRect()
+   const bar=document.querySelector('#pill .pill')?.getBoundingClientRect()
+   const covered=bar?.height && bar.top>innerHeight/2 && button.bottom>bar.top
+   return {placeholder:text<=field.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight),
+     action:innerHeight<720 || innerWidth>430 || !covered}
+ })
+ assert.deepEqual(fits,{placeholder:true,action:true})
  await fill('#own-name','Mira Wood')
  await fill('#own-craft','Printmaker')
  await fill('#own-goal','Try a print workshop')

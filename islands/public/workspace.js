@@ -23,8 +23,8 @@ const source = (home, p) => {
 function setupForm(profile) {
   return `<form class="space-form" data-space="setup">
     ${field('name', 'Display name', 48, profile?.name, 'Your name or studio')}
-    ${field('craft', 'What do you make?', 64, profile?.craft, 'Illustrator, musician, food creator…')}
-    ${field('goal', 'What do you want to try? (optional)', 180, profile?.goal, 'Host a workshop', '')}
+    ${field('craft', 'Your craft', 64, profile?.craft, 'Illustrator, baker, DJ…')}
+    ${field('goal', 'Your goal (optional)', 180, profile?.goal, 'Host a workshop', '')}
     ${check('consent','I allow FAITH to store my profile and analyse the activity I add on this server. I can withdraw permission and erase it in My space.')}
     ${submit(profile ? 'Save profile' : 'Create my island')}
   </form>`
