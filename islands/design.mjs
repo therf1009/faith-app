@@ -118,11 +118,15 @@ export function privateCareer(career, account, accounts = [account]) {
   if (account?.source !== 'summary' && !(account?.source === 'local' && !account.fictional)) return career
   const r = account.result
   const { prior, current, filteredGrowth, fragile, reason } = r
-  const network = accounts.length > 1 ? account.platform+' ' : ''
-  const scope = network + account.format + ' (' + account.distribution + ')'
+  // Two channels may share both the platform and format. The private
+  // description follows the saved primary even while another tab is open.
+  const format = account.format + ' (' + account.distribution + ')'
+  const scope = accounts.length > 1
+    ? 'Your primary series, '+account.handle+' on '+account.platform+' '+format+','
+    : 'Your '+format+' comparison'
   const coverage = prior.posts === current.posts ? posts(prior.posts)+' in each period' :
     posts(prior.posts)+' in the first period and '+posts(current.posts)+' in the second'
-  const detail = ' Your '+scope+' comparison covers '+coverage+'. '
+  const detail = ' '+scope+' covers '+coverage+'. '
   if (filteredGrowth == null) return career + detail + reason
   if (r.promptSensitivity?.directionChanged || r.promptSensitivity?.score === null ||
       r.disclosureCheck?.directionChanged || r.disclosureCheck?.score === null || fragile) {
