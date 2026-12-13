@@ -958,8 +958,8 @@ async function saveSpace(form, ready = null) {
     } else {
       state.home = data
       state.trying = null
-      // A look has nothing to do with the filters that are being tried.
-      if (body.action !== 'design') state.preview = null
+      // The design and labels do not change a series or its filter preview.
+      if (!['design','edit'].includes(body.action)) state.preview = null
       if (['visibility', 'revoke'].includes(body.action)) renewForum(body.action === 'revoke')
       if (body.action === 'add') state.selected = data.accounts.at(-1).id
       else if (!data.accounts.some(a => a.id === state.selected)) state.selected = data.primary
@@ -976,6 +976,7 @@ async function saveSpace(form, ready = null) {
         $('.space-score h2')?.focus({ preventScroll: true })
       }
       else if (body.action === 'design') $('[data-key="space:looks"]')?.focus({ preventScroll: true })
+      else if (body.action === 'edit') $('[data-key="space:edit"]')?.focus({ preventScroll: true })
       else if (['setup', 'revoke'].includes(body.action)) scrollTo(0,0)
       else if (body.action === 'add') $('.account-report')?.scrollIntoView({ block: 'nearest' })
     }
@@ -1002,6 +1003,11 @@ document.addEventListener('click', event => {
   }
   const [name, ...args] = button.dataset.do.split(':')
   ACTIONS[name](...args)
+})
+$('#info').addEventListener('input', ({target}) => {
+  if (target.form?.dataset.space !== 'edit') return
+  target.form.querySelector('.problem').textContent = ''
+  if (target.name === 'handle') space.editHandle(target)
 })
 document.addEventListener('submit', event => {
   event.preventDefault()

@@ -95,3 +95,43 @@ test('a v7 listing is refreshed in place, preserving the chosen look, both caree
     await again.stop()
   }
 })
+
+test('only the owner can see which primary handle supplies a comparison across otherwise identical series', async t => {
+  const app = await local(t,{now:()=>date})
+  const owner = app.visitor(), reader = app.visitor()
+  await owner.register('printer','creator')
+  await reader.register('viewer','explorer')
+  let revision = 0
+  const save = async body => {
+    const reply = await owner.home({...body,revision})
+    assert.equal(reply.status,200)
+    assert.equal(reply.data.revision,++revision)
+    return reply.data
+  }
+  await save(setup)
+  const {primary:first} = await save(series)
+  const second = (await save({...series,handle:'@secondpress'})).accounts[1].id
+  await save({action:'summary',id:first,...evidence(baseline,Array(5).fill(6))})
+  await save({action:'summary',id:second,...evidence(baseline,Array(5).fill(2))})
+  const home = await save({action:'visibility',listed:true})
+  const listing = async () => (await reader.send('/api/members')).data.items[0]
+  const card = await listing()
+  assert.match(home.career,/Your primary series, @miraprints on YouTube Shorts \(organic\).*rose 50%/)
+  assert.doesNotMatch(home.career,/secondpress|fell/)
+  assert.doesNotMatch(JSON.stringify(card),/miraprints|secondpress|primary|organic|rose|fell|50%/)
+  const swapped = await save({action:'primary',id:second})
+  assert.match(swapped.career,/@secondpress on YouTube Shorts \(organic\).*fell 50%/)
+  assert.doesNotMatch(swapped.career,/miraprints|rose/)
+  assert.deepEqual(await listing(),card)
+  const renamed = await save({action:'edit',id:second,sameAccount:true,handle:'@renamed',genres:series.genres})
+  assert.match(renamed.career,/@renamed on YouTube Shorts \(organic\).*fell 50%/)
+  assert.doesNotMatch(renamed.career,/secondpress/)
+  assert.deepEqual(await listing(),card)
+  const example = await save({action:'sample',id:second,sample:'sorina'})
+  assert.equal(example.career,card.career)
+  const single = await save({action:'remove',id:second})
+  assert.equal(single.primary,first)
+  assert.match(single.career,/Your Shorts \(organic\) comparison.*rose 50%/)
+  assert.doesNotMatch(single.career,/renamed|primary|miraprints/)
+  assert.deepEqual(await listing(),card)
+})

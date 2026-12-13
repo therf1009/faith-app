@@ -23,12 +23,12 @@ Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands
 ## Try Phase 2
 
 1. Choose **I’m a creator** to open **My space**, or **Explore creators** to start with the Feed. Registering gives no permission to process posts.
-2. Set up a profile, confirm local processing and add a platform, account, format and genres. Add a second series to keep a different format, distribution or account separate. A local generator makes a personal island from your declared work.
-3. Choose **Add activity**. For a quick comparison use the named fictional example. For a reproducible file check, open **Check my replies on this device**, download the fictional example and select it. The reviewed rate moves from four to five per post, an index of 125. Change a rule, preview it and restore or save your choice.
+2. Set up a profile, confirm local processing and add an account, format and genres. Add a separate series for each channel, format or distribution. **Edit account** corrects a handle or changes its genres without losing its analysis. Only the primary series can supply a private career measurement. Choose **Change look** to try three island designs based on your work.
+3. Choose **Add activity**. For a quick comparison use a named fictional example. For a reproducible file check, open **Check my replies on this device** and try the example with marked replies. The reviewed rate rises from four to five per post, an index of 125. Setting aside five explicitly marked replies gives 100. No text detector is involved. Preview a rule change and restore or save it.
 4. Choose **List my island** only if you want to share a profile. Open **Creators → Member islands** to find and follow other listed creators. Private measurements, handles, goals and email stay out of listings.
 5. In **Feed**, save a private post. A listed creator can also choose to share one with other signed-in users. The original fictional examples retain their own labelled figures and scripted reactions.
 
-For the normal app, `FAITH_FICTIONAL_ONLY=on` with a fresh `FAITH_DATA_DIR` disables the historical channel and its report routes. This switch cannot validate user input, change an existing database or remove historical documents from the repository. No platform data or remote model is requested. Optional provider indicators show only whether local settings are present.
+For the normal app, `FAITH_FICTIONAL_ONLY=on` with a fresh `FAITH_DATA_DIR` disables the historical channel and its report routes. This switch cannot validate user input, change an existing database or remove historical documents from the repository. No platform data or remote model is requested. Optional provider indicators show only whether local settings are present. See [offline models and integrations](docs/coordination/AI-INTEGRATIONS.md) for what runs locally and how the optional model request is constrained.
 
 ## The earlier debug console
 

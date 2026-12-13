@@ -8,15 +8,17 @@ import { pathToFileURL } from 'node:url'
 import { createApp } from '../islands/server.mjs'
 import { openStorage } from '../islands/storage.mjs'
 import { providerStatus } from '../islands/providers.mjs'
-import { walkthrough } from '../islands/walkthrough.mjs'
 
-const [task='all',w='1366',h='850',webgl='off'] = process.argv.slice(2)
+const [task='all',w='1366',h='850',webgl='off',demoDir] = process.argv.slice(2)
 const width=Number(w),height=Number(h)
-const checks=['me','local','looks','discovery','forum','following','analysis','walkthrough']
+const checks=['me','local','disclosure','looks','edit','discovery','forum','following','analysis','charts','walkthrough']
 if(![...checks,'all'].includes(task) || !['off','on','motion'].includes(webgl) ||
   ![width,height].every(x=>Number.isSafeInteger(x)&&x>=300&&x<=4096)) {
   throw new Error('Use node qa/browser.mjs [all|'+checks.join('|')+'] [width] [height] [off|on|motion]')
 }
+if (demoDir && task!=='walkthrough') throw Error('A trusted extracted demo path is only valid for walkthrough.')
+const {walkthrough}=await import(demoDir ? pathToFileURL(resolve(demoDir,'islands','walkthrough.mjs')).href :
+  '../islands/walkthrough.mjs')
 const runtime = process.env.FAITH_PLAYWRIGHT_PATH
 const { chromium } = await import(runtime ? pathToFileURL(resolve(runtime)).href : 'playwright')
 const browser = await chromium.launch({
@@ -41,14 +43,14 @@ function populate(dir){
 
 async function run(mode){
   const dir=mkdtempSync(join(tmpdir(),'faith-browser-'))
-  const folder=join('artifacts','browser',[mode,width,height,webgl].join('-'))
+  const folder=join('artifacts','browser',[demoDir?'package':mode,width,height,webgl].join('-'))
   mkdirSync(folder,{recursive:true})
   const issues=[]
   let server, page
   try{
     if(mode==='discovery') populate(dir)
     server=mode==='walkthrough' ? walkthrough() : createApp({
-      dataDir:dir, cost:{N:1024}, fictionalOnly:mode!=='analysis',providers:providerStatus({}),
+      dataDir:dir, cost:{N:1024}, fictionalOnly:!['analysis','charts'].includes(mode),providers:providerStatus({}),
     })
     await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok))
     const url='http://127.0.0.1:'+server.address().port

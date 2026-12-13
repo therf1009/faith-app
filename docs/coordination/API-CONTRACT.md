@@ -52,6 +52,8 @@ Island settings are decorative. Render from closed choices and the unsigned seed
 
 ## Evidence per account
 
+The private workspace `career` describes only an eligible saved comparison on the primary series. In a workspace with several series, a measured statement names the owner's primary handle, platform, format and distribution. Selecting another tab or previewing a rule leaves this statement unchanged. The member API builds a separate public description from declared profile fields, platforms and genres. Never copy a private workspace description into a card or Forum byline.
+
 `source` is empty, sample, fictional, summary or local. The [browser-only file review](#browser-only-reply-review--12) is the local source. A sample is the named fictional creator's own snapshot. Never attribute its numbers to the member. For fictional event logs use `{"revision":2,"action":"import","id":"ACCOUNT","scenario":{...}}` with the full existing fictional template (see [event log fields](../../README.md#event-log-fields)). 1 MiB request limit. No raw personal exports. For manually supplied, authorised, anonymous counts use this format:
 
 ```json

@@ -20,16 +20,21 @@ The fourth argument defaults to `off` for WebGL disabled and reduced motion. `on
 | me | Creator versus explorer selection, local consent, series, named sample, filter preview, anonymous counts, listing, reload, removal and withdrawal |
 | local | Browser file permission, exact anonymous count payload, marked reply and filename absent from requests, saved preview and restore after reload |
 | looks | Two platforms, a new primary account, saved and previewed measurements, cancel and Escape, one live island and a deliberate change shared on the listing |
+| edit | Two channels on one platform, a duplicate, a confirmed rename, genre-only changes, saved activity, a private preview and a public listing without handles |
+| disclosure | The 125 to 100 comparison, a withheld alternative, true zero, overlap with automation, file privacy and replacement with unmarked activity |
 | discovery | 38 listed test profiles, four bounded pages, direct islands, arrow keys, focus on return, persistent follows, filtering, missing members and sign-out |
 | forum | Two independent sessions, draft audience, distinct member and demo likes, signed reviews, profile links, confirmation, deletion and unlisting |
 | following | A dropped success response, one safe retry, a deliberate repeat, empty results, fresh follow and returning to the filtered Feed |
 | analysis | A complete review and plan with changed rules, followed by the five pages of the existing historical report |
+| charts | Keyboard opening, focus, scrolling region and collapse for all ten accessible chart tables, plus upload calendar totals |
 | walkthrough | The separate fictional-only directory, original list, sample islands and sign-out |
 
-Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis check also visits the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.
+Screenshots go to the ignored `artifacts/browser/` directory. The checks use synthetic accounts and no external page requests. The analysis and charts checks also visit the pre-existing historical report on the local server. To exercise only invented content, run the other checks individually. Treat screenshots as local review material and inspect them before sharing. A successful run verifies the paths and geometry covered by these checks. It does not measure real-world predictive accuracy or establish accessibility conformance.
 
 ## Portable walkthrough
 
 Run `node qa/package-demo.mjs` from a reviewed commit with Git installed. It takes tracked files from HEAD by an explicit list of runtime paths and asset types, never a copy of the user's data directory. It verifies the 20 fictional logs and includes the bundled licences. It writes a local ZIP under the ignored `artifacts` directory and prints the commit and SHA-256. It never uploads anything.
 
 Extract the archive into a new directory. From the full checkout run `node qa/verify-demo.mjs "<path to the extracted FAITH-Demo folder>"`. Only use a trusted build, because the check starts the extracted server on a temporary loopback port. It checks the package contents, 20 reports, all 38 member profiles, style selection, offline settings, the absence of the historical routes and every runtime asset. Then use [the demo guide](../DEMO.md) for a visual check. The normal server still tests the separate historical route in a complete checkout.
+
+To test the extracted app in Chrome, use `node qa/browser.mjs walkthrough 1366 850 off "<path to the extracted FAITH-Demo folder>"`. Use `on` to include the 3D map on a supported driver.

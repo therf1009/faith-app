@@ -18,7 +18,7 @@ The two app launchers on Windows are `start-faith-demo.cmd` and `start-faith.cmd
 ## Review checklist
 
 1. Register both roles. Verify that setting up a profile, analysing a file and sharing a listing require separate choices.
-2. Add multiple account series, change the primary, switch between reports and reload. Review a named example and the downloadable fictional reply file. The latter gives an index of 125 from four to five reviewed responses per post. No raw aliases or reply text should cross the request boundary.
+2. Add two accounts with the same platform and format. Confirm a handle change, change the primary, switch between reports and reload. The private narrative follows the measured primary. Review a named example and the downloadable fictional file with marked replies. It gives an index of 125 from four to five reviewed responses per post and 100 without the five marked later replies. No raw aliases, reply text or individual disclosures should cross the request boundary.
 3. Confirm that a listed profile contains no handle, goal, email, metrics, account keys or alternative designs. Check paging, filtering and keyboard return from a member detail. Verify unlisting, consent withdrawal and sign-out.
 4. Use two independent sessions to check private and shared Forum content, review totals, follows and removal. Check the original five steps, sign-off reset, missing data and historical route separately.
 5. Update [the release issue](https://github.com/therf1009/faith-app/issues/7) with checks, exact branch and limitations. Keep model calls, social APIs, billing, scheduled workflows, submission and main integration disabled pending the appropriate approval.

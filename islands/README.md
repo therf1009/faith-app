@@ -13,11 +13,13 @@ On Windows, `start-faith.cmd` in the main folder does the same and opens the bro
 1. Open http://127.0.0.1:4318.
 2. Choose **Create account**. Any email works, because nothing is sent to it. The password needs 12 characters. It cannot be recovered, so keep it in a password manager.
 3. Choose **Explore creators** for the Feed, or **I’m a creator** for My space. An explorer can set up a profile later. Consent for processing is separate from listing an island.
-4. In **My space** add each channel, handle, format and distribution separately. Add genres and a named example, anonymous counts or an authorised local reply file. Rules can be previewed and saved per series.
+4. In **My space** add each account, format and distribution separately. Add genres and a named example, anonymous counts or an authorised local reply file. **Edit account** changes a handle or genres in place. Confirm that a renamed handle belongs to the same account. For a different account use **Add account**. Preview and save rules separately for each series.
 5. Open **Creators** for the examples and **Member islands** for profiles shared by signed-in users. **Islands** retains the original 3D map. Open an example and choose **View analysis**.
 6. notOcto is the historical channel. **Open the report** shows its figures. For the fictional-only demo with 38 member profiles, use `node islands/walkthrough.mjs` and http://127.0.0.1:4319/#create. Use invented details and Ctrl+C to stop.
 
 The first start creates `faith-data/faith.sqlite` and imports the 20 fictional creators. Later starts never import again, so edits and deletions stay. You stay signed in for seven days or until you sign out.
+
+The private career description follows the saved primary series. With several accounts it names the primary handle for a measured comparison, even while you inspect another series. Fictional activity cannot supply that statement. A shared card uses only declared profile details, platforms, genres and the chosen island. The [calculation guide](../docs/analytical-validation.md) explains the optional comparison for replies with a source disclosure.
 
 ## Settings
 
