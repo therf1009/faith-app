@@ -4,6 +4,8 @@
 
 Run `node qa/evidence.mjs` to reconcile all original fictional logs. Use `--json` for machine-readable totals and one row per sample. See [analytical validation](../docs/analytical-validation.md) for what the check can establish.
 
+Run `node qa/topics.mjs` for independent checks of [Phase 3 measures](../docs/creator-tools.md). Run `node qa/scale.mjs` for an optional local check with 128 invented workspaces. It tests discovery, 12-card pages, independent fictional and real-labelled fixture groups, private fields, completed island requests and deletion on consent withdrawal. All data is invented regardless of the label being tested. File sizes and durations describe the test machine only.
+
 The optional browser checks use an existing local Playwright JS installation and an installed Chrome browser. Set `FAITH_PLAYWRIGHT_PATH` to the absolute path of Playwright's `index.mjs` if it is outside normal package resolution. A different installed Playwright browser channel can be selected with `FAITH_BROWSER_CHANNEL`. These commands start their own loopback servers. They never use an existing FAITH server, the owner's provider settings or normal data directory.
 
 ```sh
