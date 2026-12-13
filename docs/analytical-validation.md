@@ -49,6 +49,14 @@ From the repository root, run `node --test` and `node qa/evidence.mjs`. The [aud
 
 With the default filters, Sorina changes direction when shared wording is set aside. Miron and Octav are sensitive to a single post. The two diagnostics answer different questions. The counts above concern synthetic examples and should never appear as adoption or accuracy metrics.
 
+## Checking possible requests
+
+The local model uses 12 original examples per class in English and Romanian. It scores unique words with add-one smoothing. The score is an uncalibrated model output. At 0.75 or higher a message with an exact topic can count toward an offer if it passes the other checks. Negations are set aside. A second guard abstains on recognised cancellation or avoidance language, even when polite words raise the score. The same guard applies to the creator's own replies and to external evidence.
+
+Run `node --test request-evidence.test.mjs` to reproduce the diagnostic examples. Before the guard, “Please cancel the concert in Cluj” and “Vă rog, fără concert în Cluj” both counted in favour of a Cluj concert. Each now returns `uncertain`. The unrounded model score is preserved for inspection. Replacing two invitations with two refusals in an otherwise identical fictional log removes the proposed offer without moving the index, traffic checks or external supply. One account on two posts still counts as a single source.
+
+These are deliberately chosen regression cases. They cannot estimate error rates. The guard can miss paraphrases or withhold valid interest, for example when a message cancels one destination and requests another. FAITH leaves the entire ambiguous message out of both offers. Review the wording before acting.
+
 ## Limits before a live pilot
 
 * The suite checks implementation consistency. It cannot validate real authorship, population-level precision, causal effects, actual demand or transport to a new audience.

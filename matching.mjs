@@ -44,16 +44,28 @@ const likelihood = (model,w) => ((model.counts.get(w) ?? 0)+1)/(model.total+voca
 const weights = new Map([...vocabulary].map(w=>[w,
   Math.log(likelihood(request,w)/likelihood(other,w))]))
 const threshold = 0.75
-const negated = /\b(no|not|never|nu|niciodata|n as|(?:don|doesn|didn|wouldn|won|can|couldn|shouldn) ?t)\b/
+const negated = /\b(no|not|never|cannot|nu|niciodata|n as|(?:don|doesn|didn|wouldn|won|can|couldn|shouldn) ?t)\b/
+
+// Politeness is a strong feature in a tiny corpus. A polite refusal can
+// clear the threshold too. We cannot attach each clause to the right topic,
+// so withhold the whole message, including any apparent second invitation.
+// “stop by” and “next stop” can be invitations, hence the narrower stop rule.
+const withdrawal = [
+  /\b(?:cancel(?:s|l?ed|l?ing|lations?)?|avoid(?:s|ing|ed)?|skip(?:s|ped|ping)?|scrap(?:s|ped|ping)?)\b/,
+  /\b(?:stop (?:[a-z]+ing|the|this|that|these|it|with)|stay away|keep (?:[a-z]+ ){0,4}away from|call(?:s|ed|ing)? (?:[a-z]+ ){0,4}off)\b/,
+  /\b(?:fara|evit(?:a|ati|am)|anul(?:a|ati|am|ez|area|at)|renunt(?:a|ati|am)|opriti|incetati|sariti peste)\b/,
+]
 
 export function classifyIntent(text) {
   const terms = features(text).filter(w=>weights.has(w))
   const logOdds = terms.reduce((sum,w)=>sum+weights.get(w),prior)
   const score = 1/(1+Math.exp(-logOdds))
-  const veto = negated.test(words(text).join(' '))
-  const label = veto ? 'other' : !terms.length ? 'uncertain' :
+  const message = words(text).join(' ')
+  const veto = negated.test(message)
+  const mixed = score>=threshold && withdrawal.some(pattern=>pattern.test(message))
+  const label = veto ? 'other' : mixed || !terms.length ? 'uncertain' :
     score>=threshold ? 'request' : score<=1-threshold ? 'other' : 'uncertain'
-  const reason = veto ? 'Negation guard' : !terms.length ? 'No known features' :
+  const reason = veto ? 'Negation guard' : mixed ? 'Withdrawal or mixed intent' : !terms.length ? 'No known features' :
     label==='uncertain' ? 'Weak evidence' : 'Model threshold'
   return {label,score,reason,features:terms,logOdds}
 }
@@ -99,7 +111,7 @@ export function match(offers,kept,retained) {
         sample.features.map(w=>' + '+w+' ('+weights.get(w).toFixed(3)+')').join('')+
         ' = '+sample.logOdds.toFixed(3)+'. Sigmoid = '+sample.score.toFixed(3)+
         ' → '+sample.label+' ('+sample.reason+').' : 'No eligible replies to classify.',
-      'Require score ≥ '+threshold+', no negation and an exact topic phrase. Scores are uncalibrated.',
+      'Require score ≥ '+threshold+' and an exact topic phrase. Set aside negation and abstain on cancellation or avoidance cues. Scores are uncalibrated.',
       'Require requests across two own posts and an available offer. Rank by distinct own accounts, then external accounts, then input order.'
     ],
     outputs:{
