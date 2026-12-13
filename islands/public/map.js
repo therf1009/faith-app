@@ -55,6 +55,7 @@ export async function openMap({ people: everyone, visit, lost }) {
   let look = null
   let at = { stage: null }
   let open = false
+  let waitingForGlass = false
   let seen = false
   let frame = 0
   let entered = 0
@@ -62,7 +63,7 @@ export async function openMap({ people: everyone, visit, lost }) {
   function close() {
     open = false
     cancelAnimationFrame(frame)
-    document.body.classList.remove('on-map', 'aim')
+    document.body.classList.remove('on-map', 'aim', 'glass-ready')
     events.abort()
     liquid?.renderer.dispose()
     liquid?.renderer.forceContextLoss()
@@ -89,7 +90,7 @@ export async function openMap({ people: everyone, visit, lost }) {
     cancelAnimationFrame(frame)
     open = false
     stage.hidden = true
-    document.body.classList.remove('on-map', 'aim')
+    document.body.classList.remove('on-map', 'aim', 'glass-ready')
     shapes.clear()
   }
 
@@ -124,6 +125,7 @@ export async function openMap({ people: everyone, visit, lost }) {
       }
       liquid.uniforms.uRest.value = resting()
       stage.hidden = false
+      waitingForGlass = true
       document.body.classList.add('on-map')
       previous = 0
       scrolled = scrollY
@@ -496,6 +498,12 @@ export async function openMap({ people: everyone, visit, lost }) {
     liquid.uniforms.uGlitch.value = calm.matches || glitch < 0.02 ? 0 : glitch
     liquid.uniforms.uAccent.value.set(THEMES[at.id]?.accent ?? ACID)
     liquid.render(world, list, world.time, list.behind)
+    // Keep reading the CSS panels on first load and after a pause. With
+    // reduced motion the first rendered frame already has full opacity.
+    if (waitingForGlass && open && Number(getComputedStyle(stage).opacity) === 1) {
+      document.body.classList.add('glass-ready')
+      waitingForGlass = false
+    }
   }
 
   return { view, show, close, pause, zoom, face: hang }
