@@ -98,14 +98,69 @@
       }
     ],
     "advice": {
-      "quality": "growing",
+      "quality": "sensitive to wording",
       "strength": "Reviewed responses per post changed by +15.8%.",
       "context": "External supply changed by +28.1%.",
-      "rationale": "60 accounts requested Cluj across 8 posts. 9 external accounts also asked.",
-      "caution": "A request does not guarantee a sale.",
+      "rationale": "The model found possible requests for Cluj from 60 accounts across 8 of your posts. It also found matching language from 9 external accounts.",
+      "caution": "The shared wording rule changes the direction. Check both readings before acting.",
       "next": "Open a 7-day RSVP list for the Cluj event. Look for 13 local sign-ups before booking.",
       "title": "Cluj · a wheel-throwing workshop for breakfast dishes",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "The Breakfast Kiln",
+      "prior": {
+        "posts": 7,
+        "responses": 426,
+        "responders": 384,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 8,
+        "responses": 564,
+        "responders": 529,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 141,
+      "returningViewers": null,
+      "index": 115.84507042253522,
+      "growth": 15.845070422535217,
+      "loyalty": 36.71875,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 43.1,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 84.34495192307692,
+      "loyalty": 37.70053475935829,
+      "potential": 39,
+      "directionChanged": true
     }
   },
   {
@@ -210,11 +265,66 @@
       "quality": "declining",
       "strength": "Reviewed responses per post changed by -25%.",
       "context": "External supply changed by +25%.",
-      "rationale": "17 accounts requested Brașov across 6 posts. 11 external accounts also asked.",
+      "rationale": "The model found possible requests for Brașov from 17 accounts across 6 of your posts. It also found matching language from 11 external accounts.",
       "caution": "Audience and market trends differ. Check direct interest before committing.",
       "next": "Open a 7-day RSVP list for the Brașov event. Look for 5 local sign-ups before booking.",
       "title": "Brașov · a morning meetup to count birds in the park",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "One Bench, Ten Minutes",
+      "prior": {
+        "posts": 6,
+        "responses": 136,
+        "responders": 126,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 119,
+        "responders": 113,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 80,
+      "returningViewers": null,
+      "index": 75,
+      "growth": -25.000000000000004,
+      "loyalty": 63.492063492063494,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 55.7,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 74.59105779716467,
+      "loyalty": 66.11570247933884,
+      "potential": 57.5,
+      "directionChanged": false
     }
   },
   {
@@ -321,11 +431,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +35.4%.",
       "context": "External supply changed by +30.6%.",
-      "rationale": "87 accounts requested Oradea across 8 posts. 26 external accounts also asked.",
+      "rationale": "The model found possible requests for Oradea from 87 accounts across 8 of your posts. It also found matching language from 26 external accounts.",
       "caution": "Check the flagged traffic before treating reach as demand.",
       "next": "Open a 7-day RSVP list for the Oradea event. Look for 24 local sign-ups before booking.",
       "title": "Oradea · a miniature kitchen workshop",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Rooms With the Lid On",
+      "prior": {
+        "posts": 8,
+        "responses": 584,
+        "responders": 528,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 8,
+        "responses": 791,
+        "responders": 714,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 84,
+      "returningViewers": null,
+      "index": 135.44520547945206,
+      "growth": 35.445205479452056,
+      "loyalty": 15.909090909090908,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 31.5,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 135.43859649122808,
+      "loyalty": 16.342412451361866,
+      "potential": 31.8,
+      "directionChanged": false
     }
   },
   {
@@ -432,11 +597,66 @@
       "quality": "sensitive to one post",
       "strength": "Reviewed responses per post changed by +15.8%.",
       "context": "External supply changed by +27%.",
-      "rationale": "36 accounts requested Iași across 7 posts. 14 external accounts also asked.",
+      "rationale": "The model found possible requests for Iași from 36 accounts across 7 of your posts. It also found matching language from 14 external accounts.",
       "caution": "One post changes the direction of growth. Collect another period first.",
       "next": "Open a 7-day RSVP list for the Iași event. Look for 11 local sign-ups before booking.",
       "title": "Iași · a bread workshop on reading the crumb",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "A Tale of Two Tins",
+      "prior": {
+        "posts": 6,
+        "responses": 262,
+        "responders": 237,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 354,
+        "responders": 336,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 89,
+      "returningViewers": null,
+      "index": 115.81243184296619,
+      "growth": 15.812431842966195,
+      "loyalty": 37.552742616033754,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 43.7,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 115.51339285714286,
+      "loyalty": 38.52813852813853,
+      "potential": 44.3,
+      "directionChanged": false
     }
   },
   {
@@ -541,11 +761,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +72%.",
       "context": "External supply changed by +27.6%.",
-      "rationale": "59 accounts requested refillable reading journal across 9 posts. 13 external accounts also asked.",
+      "rationale": "The model found possible requests for refillable reading journal from 59 accounts across 9 of your posts. It also found matching language from 13 external accounts.",
       "caution": "A request does not guarantee a sale.",
       "next": "Show a price for the refillable reading journal and count opt-ins over 7 days. Aim for 15 before funding a pilot.",
       "title": "Refillable reading journal pilot",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "The Open Spine",
+      "prior": {
+        "posts": 7,
+        "responses": 222,
+        "responders": 204,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 9,
+        "responses": 491,
+        "responders": 443,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 64,
+      "returningViewers": null,
+      "index": 172.022022022022,
+      "growth": 72.02202202202201,
+      "loyalty": 31.372549019607842,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 47.8,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 171.68458781362006,
+      "loyalty": 32.1608040201005,
+      "potential": 48.3,
+      "directionChanged": false
     }
   },
   {
@@ -650,11 +925,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +25.4%.",
       "context": "External supply changed by +29.3%.",
-      "rationale": "45 accounts requested Timișoara across 6 posts. 17 external accounts also asked.",
+      "rationale": "The model found possible requests for Timișoara from 45 accounts across 6 of your posts. It also found matching language from 17 external accounts.",
       "caution": "A request does not guarantee a sale.",
       "next": "Open a 7-day RSVP list for the Timișoara event. Look for 12 local sign-ups before booking.",
       "title": "Timișoara · a scent game workshop for dogs and their owners",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "A Nose Above the Floor",
+      "prior": {
+        "posts": 6,
+        "responses": 323,
+        "responders": 293,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 6,
+        "responses": 405,
+        "responders": 370,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 98,
+      "returningViewers": null,
+      "index": 125.38699690402476,
+      "growth": 25.386996904024763,
+      "loyalty": 33.44709897610922,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 42.2,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 125.39682539682539,
+      "loyalty": 34.3859649122807,
+      "potential": 42.9,
+      "directionChanged": false
     }
   },
   {
@@ -759,11 +1089,67 @@
       "quality": "limited history",
       "strength": "At least five posts in both periods are needed.",
       "context": "External supply changed by +26.5%.",
-      "rationale": "63 accounts requested printable drill pack across 7 posts. 11 external accounts also asked.",
+      "rationale": "The model found possible requests for printable drill pack from 63 accounts across 7 of your posts. It also found matching language from 11 external accounts.",
       "caution": "Gather a comparable baseline before projecting growth.",
       "next": "Show a price for the printable drill pack and count opt-ins over 7 days. Aim for 17 before funding a pilot.",
       "title": "Printable drill pack pilot",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Chalk on Eight Wheels",
+      "prior": {
+        "posts": 4,
+        "responses": 195,
+        "responders": 180,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 544,
+        "responders": 496,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 37,
+      "returningViewers": null,
+      "index": null,
+      "growth": null,
+      "loyalty": 20.555555555555557,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": null,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "At least five posts in both periods are needed.",
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": null,
+      "loyalty": 21.142857142857142,
+      "potential": null,
+      "directionChanged": null
     }
   },
   {
@@ -868,11 +1254,68 @@
       "quality": "limited history",
       "strength": "The earlier period needs at least 20 qualifying responses.",
       "context": "External supply changed by +29.6%.",
-      "rationale": "5 accounts requested Oradea across 3 posts. 11 external accounts also asked.",
+      "rationale": "The model found possible requests for Oradea from 5 accounts across 3 of your posts. It also found matching language from 11 external accounts.",
       "caution": "Gather a comparable baseline before projecting growth.",
       "next": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
       "title": "Oradea · a willow weaving workshop for small trays",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Willow by the Inch",
+      "prior": {
+        "posts": 5,
+        "responses": 13,
+        "responders": 13,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 6,
+        "responses": 47,
+        "responders": 47,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 3,
+      "returningViewers": null,
+      "index": null,
+      "growth": null,
+      "loyalty": 23.076923076923077,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": null,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "The earlier period needs at least 20 qualifying responses.",
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": null,
+      "loyalty": 37.5,
+      "potential": null,
+      "directionChanged": null
     }
   },
   {
@@ -977,11 +1420,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +33.1%.",
       "context": "External supply changed by -33.3%.",
-      "rationale": "44 accounts requested postcard set across 7 posts. 8 external accounts also asked.",
+      "rationale": "The model found possible requests for postcard set from 44 accounts across 7 of your posts. It also found matching language from 8 external accounts.",
       "caution": "Audience and market trends differ. Check direct interest before committing.",
       "next": "Show a price for the postcard set and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
       "title": "Postcard set pilot",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "A Puddle of Sea",
+      "prior": {
+        "posts": 8,
+        "responses": 286,
+        "responders": 265,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 333,
+        "responders": 303,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 74,
+      "returningViewers": null,
+      "index": 133.06693306693305,
+      "growth": 33.06693306693306,
+      "loyalty": 27.92452830188679,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 39.5,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 133.12852022529444,
+      "loyalty": 28.68217054263566,
+      "potential": 40,
+      "directionChanged": false
     }
   },
   {
@@ -1086,11 +1584,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +59.5%.",
       "context": "External supply changed by +27.3%.",
-      "rationale": "38 accounts requested Cluj across 7 posts. 16 external accounts also asked.",
+      "rationale": "The model found possible requests for Cluj from 38 accounts across 7 of your posts. It also found matching language from 16 external accounts.",
       "caution": "A request does not guarantee a sale.",
       "next": "Open a 7-day RSVP list for the Cluj event. Look for 17 local sign-ups before booking.",
       "title": "Cluj · a balcony herb swap and planting workshop",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Six Handspans of Green",
+      "prior": {
+        "posts": 7,
+        "responses": 348,
+        "responders": 318,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 555,
+        "responders": 507,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 148,
+      "returningViewers": null,
+      "index": 159.48275862068968,
+      "growth": 59.482758620689665,
+      "loyalty": 46.540880503144656,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 56.5,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 159.58702064896755,
+      "loyalty": 47.896440129449836,
+      "potential": 57.5,
+      "directionChanged": false
     }
   },
   {
@@ -1199,6 +1752,61 @@
       "next": "Ask one specific follow-up question on two posts and review the replies.",
       "title": "Collect more requests",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "One Move by Monday",
+      "prior": {
+        "posts": 5,
+        "responses": 95,
+        "responders": 91,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 186,
+        "responders": 174,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 19,
+      "returningViewers": null,
+      "index": 139.84962406015038,
+      "growth": 39.84962406015038,
+      "loyalty": 20.87912087912088,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 35.6,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 143.65079365079364,
+      "loyalty": 22.093023255813954,
+      "potential": 37,
+      "directionChanged": false
     }
   },
   {
@@ -1305,11 +1913,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +66.8%.",
       "context": "External supply changed by +28.6%.",
-      "rationale": "34 accounts requested mending sampler across 7 posts. 15 external accounts also asked.",
+      "rationale": "The model found possible requests for mending sampler from 34 accounts across 7 of your posts. It also found matching language from 15 external accounts.",
       "caution": "Check the flagged traffic before treating reach as demand.",
       "next": "Show a price for the mending sampler and count opt-ins over 7 days. Aim for 10 before funding a pilot.",
       "title": "Mending sampler pilot",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Streets in the Seams",
+      "prior": {
+        "posts": 6,
+        "responses": 165,
+        "responders": 150,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 7,
+        "responses": 321,
+        "responders": 291,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 53,
+      "returningViewers": null,
+      "index": 166.75324675324674,
+      "growth": 66.75324675324674,
+      "loyalty": 35.333333333333336,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 49.7,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 167.67857142857142,
+      "loyalty": 36.55172413793103,
+      "potential": 50.7,
+      "directionChanged": false
     }
   },
   {
@@ -1414,11 +2077,66 @@
       "quality": "declining",
       "strength": "Reviewed responses per post changed by -41.8%.",
       "context": "External supply changed by +28%.",
-      "rationale": "22 accounts requested Sibiu across 8 posts. 12 external accounts also asked.",
+      "rationale": "The model found possible requests for Sibiu from 22 accounts across 8 of your posts. It also found matching language from 12 external accounts.",
       "caution": "Audience and market trends differ. Check direct interest before committing.",
       "next": "Open a 7-day RSVP list for the Sibiu event. Look for 6 local sign-ups before booking.",
       "title": "Sibiu · a pencil sketching walk on a woodland trail",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "The Way Back in Graphite",
+      "prior": {
+        "posts": 6,
+        "responses": 236,
+        "responders": 216,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 8,
+        "responses": 183,
+        "responders": 169,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 72,
+      "returningViewers": null,
+      "index": 58.15677966101695,
+      "growth": -41.84322033898305,
+      "loyalty": 33.333333333333336,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 32.1,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 58.04347826086956,
+      "loyalty": 34.285714285714285,
+      "potential": 32.7,
+      "directionChanged": false
     }
   },
   {
@@ -1525,11 +2243,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +37.7%.",
       "context": "External supply changed by +27.3%.",
-      "rationale": "146 accounts requested Timișoara across 8 posts. 17 external accounts also asked.",
+      "rationale": "The model found possible requests for Timișoara from 146 accounts across 8 of your posts. It also found matching language from 17 external accounts.",
       "caution": "Check the flagged traffic before treating reach as demand.",
       "next": "Open a 7-day RSVP list for the Timișoara event. Look for 35 local sign-ups before booking.",
       "title": "Timișoara · a dumpling workshop for beginners",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Friday in a Fold",
+      "prior": {
+        "posts": 7,
+        "responses": 734,
+        "responders": 674,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 8,
+        "responses": 1155,
+        "responders": 1043,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 62,
+      "returningViewers": null,
+      "index": 137.68732970027247,
+      "growth": 37.68732970027247,
+      "loyalty": 9.198813056379821,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 27.1,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 137.72695530726256,
+      "loyalty": 9.451219512195122,
+      "potential": 27.3,
+      "directionChanged": false
     }
   },
   {
@@ -1633,11 +2406,66 @@
       "quality": "sensitive to one post",
       "strength": "Reviewed responses per post changed by 0%.",
       "context": "External supply changed by +27.8%.",
-      "rationale": "20 accounts requested București across 5 posts. 17 external accounts also asked.",
+      "rationale": "The model found possible requests for București from 20 accounts across 5 of your posts. It also found matching language from 17 external accounts.",
       "caution": "One post changes the direction of growth. Collect another period first.",
       "next": "Open a 7-day RSVP list for the București event. Look for 5 local sign-ups before booking.",
       "title": "București · a cat furniture design workshop",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "The Nap Test",
+      "prior": {
+        "posts": 5,
+        "responses": 145,
+        "responders": 133,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 5,
+        "responses": 145,
+        "responders": 133,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 52,
+      "returningViewers": null,
+      "index": 100,
+      "growth": 0,
+      "loyalty": 39.097744360902254,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 42.4,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 100,
+      "loyalty": 40.625,
+      "potential": 43.4,
+      "directionChanged": false
     }
   },
   {
@@ -1742,11 +2570,66 @@
       "quality": "declining",
       "strength": "Reviewed responses per post changed by -21.5%.",
       "context": "External supply changed by +29%.",
-      "rationale": "54 accounts requested Brașov across 10 posts. 14 external accounts also asked.",
+      "rationale": "The model found possible requests for Brașov from 54 accounts across 10 of your posts. It also found matching language from 14 external accounts.",
       "caution": "Audience and market trends differ. Check direct interest before committing.",
       "next": "Open a 7-day RSVP list for the Brașov event. Look for 13 local sign-ups before booking.",
       "title": "Brașov · a pop-up card workshop",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Postage in Motion",
+      "prior": {
+        "posts": 5,
+        "responses": 261,
+        "responders": 237,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 10,
+        "responses": 410,
+        "responders": 374,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 114,
+      "returningViewers": null,
+      "index": 78.54406130268198,
+      "growth": -21.45593869731801,
+      "loyalty": 48.10126582278481,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 45.5,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 78.43137254901961,
+      "loyalty": 49.35064935064935,
+      "potential": 46.3,
+      "directionChanged": false
     }
   },
   {
@@ -1851,11 +2734,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +52.4%.",
       "context": "External supply changed by +25.6%.",
-      "rationale": "27 accounts requested video course across 5 posts. 21 external accounts also asked.",
+      "rationale": "The model found possible requests for video course from 27 accounts across 5 of your posts. It also found matching language from 21 external accounts.",
       "caution": "A request does not guarantee a sale.",
       "next": "Show a price for the video course and count opt-ins over 7 days. Aim for 7 before funding a pilot.",
       "title": "Video course pilot",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Across the Tape",
+      "prior": {
+        "posts": 10,
+        "responses": 286,
+        "responders": 259,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 5,
+        "responses": 218,
+        "responders": 198,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 68,
+      "returningViewers": null,
+      "index": 152.44755244755245,
+      "growth": 52.44755244755245,
+      "loyalty": 26.254826254826256,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 41.2,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 152.68817204301075,
+      "loyalty": 26.984126984126984,
+      "potential": 41.8,
+      "directionChanged": false
     }
   },
   {
@@ -1960,11 +2898,66 @@
       "quality": "growing",
       "strength": "Reviewed responses per post changed by +50.2%.",
       "context": "External supply changed by +26.7%.",
-      "rationale": "14 accounts requested Oradea across 5 posts. 16 external accounts also asked.",
+      "rationale": "The model found possible requests for Oradea from 14 accounts across 5 of your posts. It also found matching language from 16 external accounts.",
       "caution": "A request does not guarantee a sale.",
       "next": "Open a 7-day RSVP list for the Oradea event. Look for 5 local sign-ups before booking.",
       "title": "Oradea · a natural dye workshop with fabric swatches",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "A Month on the Windowsill",
+      "prior": {
+        "posts": 7,
+        "responses": 108,
+        "responders": 108,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 6,
+        "responses": 139,
+        "responders": 139,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 0,
+      "returningViewers": null,
+      "index": 150.15432098765433,
+      "growth": 50.15432098765432,
+      "loyalty": 0,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 22.5,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 151.7799352750809,
+      "loyalty": 0,
+      "potential": 22.8,
+      "directionChanged": false
     }
   },
   {
@@ -2069,11 +3062,66 @@
       "quality": "declining",
       "strength": "Reviewed responses per post changed by -28.8%.",
       "context": "External supply changed by +30.8%.",
-      "rationale": "17 accounts requested paper sample pack across 5 posts. 11 external accounts also asked.",
+      "rationale": "The model found possible requests for paper sample pack from 17 accounts across 5 of your posts. It also found matching language from 11 external accounts.",
       "caution": "Audience and market trends differ. Check direct interest before committing.",
       "next": "Show a price for the paper sample pack and count opt-ins over 7 days. Aim for 5 before funding a pilot.",
       "title": "Paper sample pack pilot",
       "marketDiverges": true
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Groceries in Ink",
+      "prior": {
+        "posts": 6,
+        "responses": 184,
+        "responders": 169,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 6,
+        "responses": 131,
+        "responders": 121,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 68,
+      "returningViewers": null,
+      "index": 71.19565217391303,
+      "growth": -28.804347826086964,
+      "loyalty": 40.23668639053255,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 38.8,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 70.39106145251397,
+      "loyalty": 41.46341463414634,
+      "potential": 39.6,
+      "directionChanged": false
     }
   },
   {
@@ -2180,6 +3228,61 @@
       "next": "Ask one specific follow-up question on two posts and review the replies.",
       "title": "Collect more requests",
       "marketDiverges": false
+    },
+    "rules": {
+      "automation": "exclude",
+      "promotion": "exclude",
+      "prompt": "keep"
+    },
+    "excludeGenerated": true,
+    "phase3": {
+      "name": "Three Tails to the Wind",
+      "prior": {
+        "posts": 6,
+        "responses": 150,
+        "responders": 140,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "current": {
+        "posts": 6,
+        "responses": 214,
+        "responders": 194,
+        "viewers": null,
+        "views": null,
+        "supporters": null,
+        "aiAdded": null,
+        "aiLost": null
+      },
+      "returning": 35,
+      "returningViewers": null,
+      "index": 142.66666666666666,
+      "growth": 42.66666666666666,
+      "loyalty": 25,
+      "viewerLoyalty": null,
+      "viewGrowth": null,
+      "trend": "unknown",
+      "potential": 38.9,
+      "scout": null,
+      "diagnosis": {
+        "added": null,
+        "lost": null,
+        "net": null,
+        "adjusted": null
+      },
+      "notes": [
+        "View trends need five posts in each period, both view totals and positive earlier views.",
+        "A net AI effect needs both added and lost view estimates."
+      ]
+    },
+    "withoutSharedWording": {
+      "index": 144.13793103448276,
+      "loyalty": 25.925925925925927,
+      "potential": 39.8,
+      "directionChanged": false
     }
   }
 ]

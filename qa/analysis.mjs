@@ -4,6 +4,7 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
  await click('[data-do=start]')
  await wait('[data-step=performance]')
  assert.match(await page.locator('.score').innerText(),/16%/)
+ assert.match(await page.locator('.posts').innerText(),/36\.7%[\s\S]*Potential 43\.1\/100/)
  await snap('overview')
  await click('[data-key=compare-prompts]')
  await wait('[data-step=review]')
@@ -11,6 +12,9 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
  await wait('[data-do="defaults"]:enabled')
  assert.match(await page.locator('.live').innerText(),/−16%/)
  await snap('review')
+ await click('[data-do="step:0"]')
+ await wait('[data-step=performance]')
+ assert.match(await page.locator('.posts').innerText(),/Potential 39\/100/)
  await click('[data-do="step:2"]')
  await wait('[data-step=market]')
  await snap('others')
@@ -25,6 +29,13 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
  await click('[data-key="next"]')
  await wait('[data-step=brief]')
  await snap('plan')
+ for(const [id,expected] of [['alva',/\(0%\)[\s\S]*Potential 22\.5\/100/],['sabina',/Potential unavailable/]]) {
+  await visit(id)
+  await click('[data-do=start]')
+  await wait('[data-step=performance]')
+  assert.match(await page.locator('.posts').innerText(),expected)
+  await snap(id)
+ }
  await visit('notocto')
  await click('[data-do=start]')
  for(const [i,name] of ['channel','shorts','comments','change','test'].entries()){
@@ -32,6 +43,7 @@ export default async ({page,register,click,wait,visit,snap,assert})=>{
   await wait('[data-step='+name+']')
   if (name==='channel')assert.match(await page.locator('#view').innerText(),/One figure represents about/)
   if (name==='shorts')assert.match(await page.locator('#view').innerText(),/lifetime totals at the snapshot date/)
+  if (name==='change')assert.match(await page.locator('#view').innerText(),/11 earlier commenting accounts, 2 \(18\.2%\)/)
   await snap(name)
   assert.ok(!(await page.locator('#view').innerText()).includes('undefined'))
  }

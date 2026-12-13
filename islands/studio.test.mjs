@@ -275,6 +275,11 @@ test('all twenty original cases keep their index and never acquire unsupported t
     assert.equal(data.report.topics.length,1)
     const [topic]=data.report.topics
     assert.equal(topic.name,r.topic)
+    // The sample is independent of the member's role. Only the artist's
+    // private tools should mention the missing support evidence for Scout.
+    const scoutNote='Scout needs measured support actions in both periods.'
+    assert.deepEqual(r.phase3,{...topic,notes:topic.notes.filter(n=>n!==scoutNote)})
+    assert.equal(topic.notes.includes(scoutNote),topic.potential!==null)
     if (r.score===null) {
       assert.equal(topic.index,null)
       assert.equal(topic.potential,null)

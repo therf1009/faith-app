@@ -24,6 +24,8 @@ Accounts and creator data are kept in `faith-data/`, which Git ignores. [islands
 
 ## Try the creator tools
 
+The [21 creator results](docs/phase-3-review/creator-audit.md) include all 20 fictional cases and a separate historical notOcto assessment. Open a creator’s **Overview** to see how many responding accounts returned and whether the series has enough history for Potential. Changing the reply filter recomputes both measures. In notOcto’s **Change** step the overlap refers to visible commenters on two historical groups of Shorts.
+
 See the [Phase 3 walkthrough and screenshots](docs/phase-3-review/README.md) for the topic comparison, prepared island and two sides of a renewal.
 
 Set up a profile, add a primary channel and open **My space → Creator tools → Topics → Add topics → Use the example**. The fictional exercise compares Art and Music. Use **Clear topics** to return to the saved channel comparison. See [how the measures work](docs/creator-tools.md) for definitions, weights and limitations.

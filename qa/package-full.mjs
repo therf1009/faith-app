@@ -26,6 +26,8 @@ for(const required of ['start-faith.cmd','start-faith-demo.cmd','start-faith-pai
   'islands/public/topic-activity.js','islands/public/topic-example.json','islands/real.mjs',
   'islands/public/studio.js','islands/public/studio.css','islands/public/collab.js','islands/public/collab.css',
   'islands/studio-ui.test.mjs','qa/creator-journey.mjs','docs/creator-tools.md',
+  'data/synthetic-creators/analysis.json','data/youtube/notOcto/2026-12-12/phase-3.json',
+  'qa/creators.mjs','docs/phase-3-review/creator-audit.md',
   'data/youtube/notOcto/2026-12-12/FAITH-notOcto.pdf','docs/phase-2-review/creator-audit.md']) {
   assert.ok(tree.has(required),'Missing '+required)
 }

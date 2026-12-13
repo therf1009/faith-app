@@ -285,7 +285,10 @@ export function performance({ result: r }) {
       <div class="charts" style="grid-template-columns:${a.posts}fr ${b.posts}fr">${chart(a, 'Month before', 'before')}${chart(b, 'This month', '')}</div>
       ${r.fragile ? '<p class="warn">Removing one post can change the trend or leave no baseline.</p>' : ''}
       <p class="came">${num(b.observed)} account–post pairs observed · ${num(b.removed)} set aside · ${num(b.filtered)} counted</p>
-      ${r.loyalty.returnRate == null ? '' : `<p class="came">${r.loyalty.returning ? `<b>${many(r.loyalty.returning, 'account')}</b> came back to comment again, out of ${num(r.loyalty.previous)} the month before.` : `None of the ${num(r.loyalty.previous)} accounts that commented the month before came back.`}</p>`}
+      ${r.loyalty.returnRate == null ? '' : `<p class="came"><b>${num(r.loyalty.returning)} of ${num(r.loyalty.previous)}</b> earlier commenting accounts returned (${num(r.loyalty.returnRate)}%).</p>`}
+      ${!r.phase3 ? '' : r.phase3.potential == null
+        ? '<p class="came"><b>Potential unavailable.</b> More response history is needed.</p>'
+        : `<p class="came"><b>Potential ${num(r.phase3.potential)}/100</b> · An exploratory score based on returning responders and growth in responses per post.</p>`}
     </section>
     <footer>${button('How we count', 'formula', { kind: 'plain-button' })}${next(b.removed ? `See the ${many(b.removed, 'exclusion')}` : 'Review replies', 1)}</footer>
   </div>`

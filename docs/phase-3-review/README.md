@@ -32,4 +32,4 @@ Open **Collab**. Invite the other participant, choose **Attendees**, then press 
 
 The [browser check](../../qa/creator-journey.mjs) also registers a creator without a prepared profile, checks permissions, rejects malformed counts, verifies local file reduction and tests a failed refresh after unlisting. See [QA instructions](../../qa/README.md) for the regression suite and archive checks.
 
-The [Phase 2 creator audit](../phase-2-review/creator-audit.md) covers the original 20 examples and the historical notOcto report. Those results are separate from the fictional topic exercise. The [contribution record](../coordination/STATUS.md) distinguishes the two agents' work.
+See the [Phase 3 creator results](creator-audit.md) for the original 20 examples and the seven historical notOcto comparisons. The [Phase 2 creator audit](../phase-2-review/creator-audit.md) preserves the earlier baseline. Both are separate from the fictional topic exercise. The [contribution record](../coordination/STATUS.md) distinguishes the two agents' work.

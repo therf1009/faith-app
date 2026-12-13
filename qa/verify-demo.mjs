@@ -46,7 +46,15 @@ try {
     assert.ok(!c.real)
     const res=await post('/api/analyze',{id:c.id,consent:true})
     assert.equal(res.status,200)
-    if((await res.json()).score!=null) scored++
+    const report=await res.json()
+    assert.equal(report.phase3.index,report.score)
+    assert.equal(report.phase3.loyalty,report.loyalty.returnRate)
+    assert.equal(report.phase3.scout,null)
+    if(report.score!=null) {
+      assert.ok(Number.isFinite(report.phase3.potential))
+      scored++
+    } else assert.equal(report.phase3.potential,null)
+    if (c.id==='sorina') assert.equal(report.phase3.potential,43.1)
   }
   assert.equal(scored,18)
   const owner=await post('/api/workspace',{action:'setup',revision:0,consent:true,name:'Cloud Museum',craft:'Photographer'})

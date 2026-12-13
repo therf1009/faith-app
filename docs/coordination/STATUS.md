@@ -10,6 +10,10 @@ See the [new walkthrough and screenshots](../phase-3-review/README.md) and the [
 
 The joint review includes Claude's follow-up `0c7fe79` for deletion, small changes and partnership history. Codex added checks and corrections for stale refreshes and precision near zero or the baseline. The integrated version passed 208 Node tests and [browser checks](../../qa/creator-journey.mjs) with the artist, brand and a new creator at 1,366, 390 and 320 pixels. The evidence audits covered 20 original cases, 9,792 loyalty and support scenarios, 872 equal-arm comparisons and 14 invalid records. The local scale exercise created 128 profiles, checked every card and verified cleanup. None of these tests validates a prediction. Physical phones and screen readers still merit review.
 
+## Directory refresh · 13 December 2026
+
+[CHATGPT-LEAD] [All 21 results](../phase-3-review/creator-audit.md) were regenerated from the original evidence. ChatGPT / Codex shared the Phase 3 calculations between the engine and Creator tools, refreshed the archive and sample reports, and connected the new values to Claude’s existing analysis text under the [#47 handoff](https://github.com/therf1009/faith-app/issues/47). All 20 fictional series retain their index or original reason for withholding it. Only 18 support Potential. All seven historical comparisons lack first-week reply coverage. The separate historical comparison shows two of 11 earlier commenters again. No additional content was collected.
+
 ## Phase 2 baseline · 13 December 2026
 
 [CHATGPT-LEAD] Integration is on [phase-2](https://github.com/therf1009/faith-app/tree/phase-2). It includes `feat/login-directory` at `5193111` and its ancestor `main` at `5ee37a2`. [PR #36](https://github.com/therf1009/faith-app/pull/36) is open for owner review. The owner decides the data scope, what to submit and whether to merge into main. No deployment, submission or live provider access has been performed.

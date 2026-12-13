@@ -4,7 +4,7 @@
 
 ## Reproduce the app
 
-Start with the [Phase 3 walkthrough](../phase-3-review/README.md). The [integration record](https://github.com/therf1009/faith-app/issues/37) identifies the release commit and bundle verification. Rebuild from that revision for the same file set.
+Start with the [Phase 3 walkthrough](../phase-3-review/README.md). The [initial integration](https://github.com/therf1009/faith-app/issues/37) is followed by the [creator refresh](https://github.com/therf1009/faith-app/issues/46). Use the latter revision for the [updated reports](../phase-3-review/creator-audit.md) and rerun `node qa/creators.mjs` to check them.
 
 Use Node.js 24 from the repository root. No key or package installation is required.
 

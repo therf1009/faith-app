@@ -271,7 +271,7 @@ export function change({ result: r }) {
       <h2>Who came back to comment</h2>
       <div class="gates"><p><b>${o.earlierAccounts - o.accountsInBoth}</b>only before</p><p><b>${o.accountsInBoth}</b>in both</p><p><b>${o.laterAccounts - o.accountsInBoth}</b>only after</p></div>
       <p>In 3D, the three groups have their own gates. The busiest account in the first period commented on ${o.earlierMaxPostsPerAccount} of ${a.uploads} Shorts. In the second, the maximum was ${o.laterMaxPostsPerAccount} of ${b.uploads}.</p>
-      <p class="quiet">Comments only. Nobody can see here who came back to watch.</p>
+      <p class="quiet">${r.phase3?.historicalOverlap?.pctOfEarlier == null ? '' : `Of ${num(o.earlierAccounts)} earlier commenting accounts, ${num(o.accountsInBoth)} (${num(r.phase3.historicalOverlap.pctOfEarlier)}%) appeared in both groups of 2025 Shorts. `}Only comments visible at capture count here. Returning viewers are unknown.</p>
     </section>
     <footer>${next('Plan the next test', 4)}</footer>
   </div>`

@@ -9,6 +9,7 @@ The collection contains 267 posts and 14,025 reply records across two 28-day per
 1. Read [creators.json](creators.json) for the twenty profiles. Each record has a unique `id`, a test prompt and a relative `dataset` path to one editable event log.
 2. Load an individual file from [datasets](datasets/) using **Data → Choose file → Run file**. To use the API, send a JSON body to `POST /api/analyze` with `id` set to `"demo"`, `consent` set to `true` for the simulation and `scenario` set to that file's parsed event log.
 3. Join [analysis.json](analysis.json) to the roster by `id` to compare against the six engines' default results. The engine requires `"id": "demo"` inside each individual event log. Account and reply keys are local to their file.
+4. See the [Phase 3 results](../../docs/phase-3-review/creator-audit.md) for all 20 return rates, 18 Potential scores and the two withheld cases. The new `phase3` field uses the same reviewed cohort as Creator tools. `withoutSharedWording` is a second run with only the shared wording rule changed. Reproduce both with `node qa/creators.mjs`.
 ## Profiles and expected results
 
 | Dataset | Age | Activity | Platform | Test case | FAITH Index |

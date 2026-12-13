@@ -1,0 +1,457 @@
+{
+  "id": "notocto",
+  "fictional": false,
+  "uploads": 151,
+  "cumulativeViews": 337067,
+  "visibleAccountPostPairs": 284,
+  "phase3": {
+    "asOf": "2026-12-12",
+    "runs": [
+      {
+        "key": "current",
+        "format": "short",
+        "windows": [
+          {
+            "from": "2026-10-10",
+            "through": "2026-11-06"
+          },
+          {
+            "from": "2026-11-07",
+            "through": "2026-12-04"
+          }
+        ],
+        "result": {
+          "name": "short",
+          "prior": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "current",
+        "format": "video",
+        "windows": [
+          {
+            "from": "2026-10-10",
+            "through": "2026-11-06"
+          },
+          {
+            "from": "2026-11-07",
+            "through": "2026-12-04"
+          }
+        ],
+        "result": {
+          "name": "video",
+          "prior": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "current",
+        "format": "live",
+        "windows": [
+          {
+            "from": "2026-10-10",
+            "through": "2026-11-06"
+          },
+          {
+            "from": "2026-11-07",
+            "through": "2026-12-04"
+          }
+        ],
+        "result": {
+          "name": "live",
+          "prior": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "last-upload",
+        "format": "short",
+        "windows": [
+          {
+            "from": "2025-10-26",
+            "through": "2025-11-22"
+          },
+          {
+            "from": "2025-11-23",
+            "through": "2025-12-20"
+          }
+        ],
+        "result": {
+          "name": "short",
+          "prior": {
+            "posts": 2,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 2,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "last-upload",
+        "format": "video",
+        "windows": [
+          {
+            "from": "2025-10-26",
+            "through": "2025-11-22"
+          },
+          {
+            "from": "2025-11-23",
+            "through": "2025-12-20"
+          }
+        ],
+        "result": {
+          "name": "video",
+          "prior": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 2,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "last-upload",
+        "format": "live",
+        "windows": [
+          {
+            "from": "2025-10-26",
+            "through": "2025-11-22"
+          },
+          {
+            "from": "2025-11-23",
+            "through": "2025-12-20"
+          }
+        ],
+        "result": {
+          "name": "live",
+          "prior": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 0,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "At least five posts in both periods are needed. First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      },
+      {
+        "key": "active-shorts",
+        "format": "short",
+        "windows": [
+          {
+            "from": "2025-08-18",
+            "through": "2025-09-14"
+          },
+          {
+            "from": "2025-09-15",
+            "through": "2025-10-12"
+          }
+        ],
+        "result": {
+          "name": "short",
+          "prior": {
+            "posts": 24,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "current": {
+            "posts": 17,
+            "responses": null,
+            "responders": null,
+            "views": null,
+            "viewers": null,
+            "supporters": null,
+            "aiAdded": null,
+            "aiLost": null
+          },
+          "returning": null,
+          "returningViewers": null,
+          "index": null,
+          "growth": null,
+          "loyalty": null,
+          "viewerLoyalty": null,
+          "viewGrowth": null,
+          "trend": "unknown",
+          "potential": null,
+          "scout": null,
+          "diagnosis": {
+            "added": null,
+            "lost": null,
+            "net": null,
+            "adjusted": null
+          },
+          "notes": [
+            "First-week responses are unavailable.",
+            "View trends need five posts in each period, both view totals and positive earlier views.",
+            "Potential needs a measured overlap and at least 20 distinct earlier responding accounts.",
+            "A net AI effect needs both added and lost view estimates."
+          ]
+        }
+      }
+    ],
+    "historicalOverlap": {
+      "earlierAccounts": 11,
+      "laterAccounts": 18,
+      "accountsInBoth": 2,
+      "pctOfEarlier": 18.181818181818183,
+      "windows": [
+        {
+          "from": "2025-08-18",
+          "through": "2025-09-14"
+        },
+        {
+          "from": "2025-09-15",
+          "through": "2025-10-12"
+        }
+      ],
+      "scope": "Visible commenting accounts at capture on two groups of Shorts. First-week replies and viewer overlap are unavailable."
+    }
+  },
+  "nextTest": {
+    "type": "editorial proposal",
+    "status": "proposed",
+    "hypothesis": "A specific invitation to participate may attract more distinct commenters per Short.",
+    "design": "Publish two similar Fortnite Shorts a week for eight weeks. Give one a concrete prompt and the other no prompt. Alternate which goes first. Hold topic, length and posting times as steady as possible.",
+    "example": "Which sound should I use in the next clip?",
+    "measures": [
+      "First 168 hours per upload",
+      "Distinct non-creator responding accounts per Short",
+      "Views per Short",
+      "Number of pairs in which the prompt drew more accounts"
+    ],
+    "guardrail": "Compare median views and look for dependence on a single frequent account. Do not mix formats or infer sales.",
+    "prerequisites": "For an official personal index, collect authorized timestamped first-week comments for both 28-day periods. Require at least 5 comparable posts in each and at least 20 reviewed responses in the first."
+  }
+}

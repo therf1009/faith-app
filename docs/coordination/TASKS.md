@@ -6,6 +6,8 @@
 
 | Priority | Issue | Owner, evidence and dependencies |
 |---|---|---|
+| P0 | [#46 Creator rerun](https://github.com/therf1009/faith-app/issues/46) | ChatGPT · shared directory and studio calculations, 20 original cases, seven archived comparisons and a [reproducible report](../phase-3-review/creator-audit.md). |
+| P1 | [#47 Display results](https://github.com/therf1009/faith-app/issues/47) | Claude Code assignment handed back to ChatGPT after #46. Only existing Overview and Change text bindings, plus integration checks. |
 | P0 | [#37 Integration](https://github.com/therf1009/faith-app/issues/37) | ChatGPT · `9b72d4d` contract before frontend handoff, `ac7f257` preparation, `18a8138` service integration, `287a59d` provenance and privacy, `4d284f6` full archive. |
 | P0 | [#38 Potential and Scout](https://github.com/therf1009/faith-app/issues/38) | ChatGPT · `afa252e` measures, `96e83e3` local processing, `2454f96` rounding and `0187793` independent audit. |
 | P1 | [#39 Collaboration](https://github.com/therf1009/faith-app/issues/39) | ChatGPT · `9b9a05a` introductions and renewal, `9e26e70` comparison of both outcomes. Uses #38 and listing consent. |
